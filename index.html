@@ -957,6 +957,33 @@ input, textarea { caret-color: var(--brand); }
 
 .filter-strip .d-flex > input[type=date] { min-width: 0; flex: 1 1 0; padding-left: 8px; padding-right: 6px; }
 .filter-reset-btn { white-space: nowrap; }
+
+/* ===== Tab Dữ liệu + CLL3 & CSAT (02/12/2026) ===== */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.dl-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
+.dl-card h2 { font-size: 16px; font-weight: 700; margin: 4px 0 0; color: var(--ink); letter-spacing: -0.01em; }
+.dl-card p { font-size: 13px; color: var(--slate); margin: 0; line-height: 1.5; }
+.dl-card .dl-scope { color: var(--brand-dark); font-weight: 600; }
+.dl-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 19px; }
+.dl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.dl-primary { display: inline-flex; align-items: center; border: 0; border-radius: 12px; padding: 7px 14px; font-size: 13px; font-weight: 600; background: var(--brand); color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(106, 77, 244, 0.22); }
+.dl-primary:hover { background: var(--brand-dark); }
+.dl-primary:focus-visible, .dl-primary:focus-within { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+.clcs-chip { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
+.clcs-chip.is-cll { background: var(--brand-soft); color: var(--brand-dark); }
+.clcs-chip.is-csat { background: #FFF1DF; color: #8A4B0B; }
+.clcs-sub { font-size: 12px; color: var(--slate); margin-top: 2px; }
+.clcs-bad { color: var(--red); }
+.clcs-note { max-width: 260px; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.clcs-empty { color: #A3A0BC; font-style: italic; }
+.clcs-fields { display: grid; gap: 6px; }
+.clcs-fields label { font-weight: 700; font-size: 13px; margin-top: 6px; }
+.clcs-src-note { font-size: 13px; background: #F7F6FC; border-radius: 10px; padding: 10px 12px; white-space: pre-line; max-height: 160px; overflow-y: auto; overflow-wrap: anywhere; }
+.clcs-info b { font-size: 14px !important; font-family: inherit !important; overflow-wrap: anywhere; }
+.clcs-raw { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 4px 12px; font-size: 12.5px; margin: 0; }
+.clcs-raw dt { font-weight: 600; color: var(--slate); }
+.clcs-raw dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 575px) { .clcs-raw { grid-template-columns: 1fr; } .clcs-raw dd { margin-bottom: 6px; } }
 </style>
 </head>
 <body>
@@ -1040,6 +1067,11 @@ input, textarea { caret-color: var(--brand); }
             </button>
         </li>
         <li class="nav-item" role="presentation">
+            <button class="nav-link" id="clcs-tab" data-bs-toggle="tab" data-bs-target="#clcsContent" type="button" role="tab">
+                <i class="bi bi-arrow-repeat me-1"></i> CLL3 &amp; CSAT
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
             <button class="nav-link" id="hifpt-tab" data-bs-toggle="tab" data-bs-target="#hiFptContent" type="button" role="tab">
                 <i class="bi bi-phone-fill me-1" style="color:#F37021;"></i> HI FPT
             </button>
@@ -1082,6 +1114,11 @@ input, textarea { caret-color: var(--brand); }
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="phantich-tab" data-bs-toggle="tab" data-bs-target="#phanTichContent" type="button" role="tab">
                 <i class="bi bi-cpu me-1"></i> Phân tích SHD
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link d-none" id="data-tab" data-bs-toggle="tab" data-bs-target="#dataContent" type="button" role="tab">
+                <i class="bi bi-cloud-arrow-up me-1"></i> Dữ liệu
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -1143,15 +1180,6 @@ input, textarea { caret-color: var(--brand); }
     <div class="tab-content" id="mainTabsContent">
         <!-- TAB: BẢO TRÌ (gộp TPKT Check + Báo cáo Tổng quan, cùng 1 bộ lọc) -->
         <div class="tab-pane fade show active" id="btContent" role="tabpanel">
-            <div id="superAdminImportBar" class="hi-admin-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 d-none">
-                <span class="fw-bold small" style="color:#8A6A12;"><i class="bi bi-shield-lock-fill me-1"></i>SuperAdmin — Nhập dữ liệu ca bảo trì MỚI (dataBT)</span>
-                <div class="d-flex flex-wrap gap-2">
-                    <button class="filter-reset-btn" onclick="downloadNewDataTemplate()"><i class="bi bi-download me-1"></i>Tải file mẫu (Dữ liệu mới)</button>
-                    <button class="filter-reset-btn" onclick="triggerImportNewData()"><i class="bi bi-database-add me-1"></i>Nhập dữ liệu mới</button>
-                    <input type="file" id="importNewDataFileInput" accept=".xlsx,.xls" class="d-none" onchange="handleImportNewData(event)">
-                </div>
-            </div>
-
             <div class="filter-strip row g-2 mb-3 align-items-end" id="filterStripBar">
                 <div class="col-md-3 f-group">
                     <label>TG Hoàn Tất (từ - đến) · mặc định tháng này</label>
@@ -1198,7 +1226,7 @@ input, textarea { caret-color: var(--brand); }
                     </select>
                 </div>
 
-                <div class="col-md-5 mt-3">
+                <div class="col-md-5">
                     <label style="font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--slate);">TÌM KIẾM SỐ HỢP ĐỒNG</label>
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-transparent border-0 border-bottom" style="border-bottom:2px solid var(--line) !important; color:var(--slate);"><i class="bi bi-search"></i></span>
@@ -1206,11 +1234,8 @@ input, textarea { caret-color: var(--brand); }
                         <button class="btn btn-sm" type="button" onclick="clearSearchHopDong()" style="border:none; border-bottom:2px solid var(--line); border-radius:0; color:var(--slate);"><i class="bi bi-x-lg"></i></button>
                     </div>
                 </div>
-                <div class="col-md-7 mt-3 d-flex flex-wrap justify-content-end align-items-end gap-2">
+                <div class="col d-flex flex-wrap justify-content-end align-items-end gap-2">
                     <button class="filter-reset-btn" onclick="resetFilters()"><i class="bi bi-x-circle me-1"></i>Đặt lại</button>
-                    <button class="filter-reset-btn" onclick="downloadImportTemplate()"><i class="bi bi-download me-1"></i>Tải file mẫu</button>
-                    <button class="filter-reset-btn" onclick="triggerImportFile()"><i class="bi bi-file-earmark-arrow-up me-1"></i>Nhập Excel</button>
-                    <input type="file" id="importFileInput" accept=".xlsx,.xls" class="d-none" onchange="handleImportFile(event)">
                     <button class="filter-reset-btn" onclick="exportFilteredToExcel()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Xuất Excel</button>
                 </div>
             </div>
@@ -1892,9 +1917,6 @@ input, textarea { caret-color: var(--brand); }
             <div id="ppAdminBar" class="hi-admin-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 d-none">
                 <span class="fw-bold small" style="color:#8A6A12;"><i class="bi bi-shield-lock-fill me-1"></i>SuperAdmin — Hạ tầng nhà trọ Prepaid</span>
                 <div class="d-flex flex-wrap gap-2" id="ppAdminBtns">
-                    <label class="filter-reset-btn mb-0" style="cursor:pointer;"><i class="bi bi-database-add me-1"></i>Nhập Excel
-                        <input type="file" id="ppImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="prepaidImportFile(event)">
-                    </label>
                     <button type="button" class="filter-reset-btn" id="ppAddBtn" onclick="prepaidEdit(null)"><i class="bi bi-plus-lg me-1"></i>Thêm site</button>
                 </div>
             </div>
@@ -1965,10 +1987,6 @@ input, textarea { caret-color: var(--brand); }
             <div id="nsAdminBar" class="hi-admin-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 d-none">
                 <span class="fw-bold small" style="color:#8A6A12;"><i class="bi bi-shield-lock-fill me-1"></i>Admin / HR — Quản lý danh sách Nhân sự (dataNS)</span>
                 <div class="d-flex flex-wrap gap-2">
-                    <button class="filter-reset-btn" onclick="nsDownloadTemplate()"><i class="bi bi-download me-1"></i>Tải file mẫu</button>
-                    <label class="filter-reset-btn mb-0" style="cursor:pointer;"><i class="bi bi-upload me-1"></i>Nhập Excel
-                        <input type="file" accept=".xlsx,.xls,.csv" class="d-none" onchange="nsHandleImportFile(event)">
-                    </label>
                     <button class="filter-reset-btn" onclick="nsOpenEditModal(null)"><i class="bi bi-person-plus me-1"></i>Thêm nhân sự</button>
                 </div>
             </div>
@@ -2146,6 +2164,115 @@ input, textarea { caret-color: var(--brand); }
         </div>
 
         <!-- ===== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ===== -->
+
+        <!-- ===== CLL3 & CSAT (02/12/2026) ===== -->
+        <div class="tab-pane fade" id="clcsContent" role="tabpanel">
+            <div class="filter-strip row g-2 mb-3 align-items-end">
+                <div class="col-md-3 f-group">
+                    <label>Thời gian (từ - đến) · mặc định 30 ngày</label>
+                    <div class="d-flex gap-1">
+                        <input type="date" id="clcsFrom" class="form-control form-control-sm" aria-label="Từ ngày" onchange="clcsApply()">
+                        <input type="date" id="clcsTo" class="form-control form-control-sm" aria-label="Đến ngày" onchange="clcsApply()">
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 f-group"><label for="clcsLoai">Loại</label>
+                    <select id="clcsLoai" class="form-select form-select-sm" onchange="clcsApply()"><option value="">CLL3 + CSAT</option><option value="CLL3">CLL3</option><option value="CSAT">CSAT</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="clcsDoiTac">Đối tác</label>
+                    <select id="clcsDoiTac" class="form-select form-select-sm" onchange="clcsOnPartner()"><option value="">Tất cả Đối tác</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="clcsDoiTruong">Đội trưởng</label>
+                    <select id="clcsDoiTruong" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả Đội trưởng</option></select></div>
+                <div class="col-md-3 col-6 f-group"><label for="clcsXuLy">Xử lý</label>
+                    <select id="clcsXuLy" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="chua">Chưa xử lý (thiếu 1 trong 3 ô)</option><option value="da">Đã xử lý (đủ 3 ô)</option></select></div>
+                <div class="col-md-3 f-group"><label for="clcsSearch">Tìm Số HĐ / nhân viên / khách hàng</label>
+                    <input type="search" id="clcsSearch" name="q-clcsSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAK2380" oninput="clearTimeout(window._clcsT); window._clcsT = setTimeout(clcsApply, 250);"></div>
+                <div class="col-md-2 col-6 f-group d-none" id="clcsMapGroup"><label for="clcsMap">Map nhân sự</label>
+                    <select id="clcsMap" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="__UNMAPPED__">Chưa map (thiếu nhân sự)</option></select></div>
+                <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
+                    <span class="small align-self-center me-auto" id="clcsLoaded" style="color:var(--slate-soft);"></span>
+                    <button class="filter-reset-btn" onclick="clcsReset()"><i class="bi bi-x-circle me-1"></i>Đặt lại</button>
+                    <button class="filter-reset-btn" onclick="clcsFetch(true)"><i class="bi bi-arrow-clockwise me-1"></i>Tải lại</button>
+                    <button class="filter-reset-btn" onclick="clcsExport()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Xuất Excel</button>
+                </div>
+            </div>
+            <div class="stat-strip">
+                <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA</div><div class="stat-value" id="clcsKpiTotal">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">CLL3</div><div class="stat-value" id="clcsKpiCll">0</div></div>
+                <div class="stat-item accent-amber"><div class="stat-label">CSAT</div><div class="stat-value" id="clcsKpiCsat">0</div></div>
+                <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div></div>
+            </div>
+            <div class="table-panel">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
+                    <div class="fw-bold"><i class="bi bi-arrow-repeat me-2" style="color:var(--brand);"></i>Danh sách ca <span class="small fw-normal" id="clcsCount" style="color:var(--slate-soft);"></span></div>
+                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân, Giải pháp, Bài học kinh nghiệm. Đủ 3 ô = Đã xử lý.</div>
+                </div>
+                <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="clcsTable"></table></div>
+                <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="clcsPager"></div>
+            </div>
+        </div>
+
+        <!-- ===== DỮ LIỆU: nơi nhập file cho mọi tab (02/12/2026) ===== -->
+        <div class="tab-pane fade" id="dataContent" role="tabpanel">
+            <p class="small mb-3" style="color:var(--slate);" id="dlIntro">Chọn đúng loại dữ liệu rồi tải file Excel lên. Ca / nhân sự / site đã có sẽ được cập nhật theo quy tắc của từng loại.</p>
+            <div class="dl-grid">
+                <section class="dl-card d-none" id="dlCardBtNew" aria-labelledby="dlTBtNew">
+                    <div class="dl-ico"><i class="bi bi-tools" aria-hidden="true"></i></div>
+                    <h2 id="dlTBtNew">Bảo Trì · ca mới</h2>
+                    <p>File gốc <b>ChiTiet-DungHen-DungHan</b> (Số HĐ, Nhân viên, TG Tạo, TG Hoàn Tất, Ghi chú). Đội lấy theo Mobinet ở Nhân Sự. Ca đã có (trùng Số HĐ + TG Tạo) không bị ghi đè.</p>
+                    <p class="dl-scope d-none">Chỉ lưu ca thuộc Đối tác của bạn.</p>
+                    <div class="dl-actions">
+                        <button class="filter-reset-btn" onclick="downloadNewDataTemplate()"><i class="bi bi-download me-1"></i>File mẫu</button>
+                        <button class="dl-primary" onclick="triggerImportNewData()"><i class="bi bi-upload me-1"></i>Nhập file</button>
+                        <input type="file" id="importNewDataFileInput" accept=".xlsx,.xls" class="d-none" onchange="handleImportNewData(event)">
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardBtCheck" aria-labelledby="dlTBtCheck">
+                    <div class="dl-ico"><i class="bi bi-ui-checks" aria-hidden="true"></i></div>
+                    <h2 id="dlTBtCheck">Bảo Trì · cập nhật TPKT Check / XL Lại</h2>
+                    <p>Cập nhật hàng loạt cột TPKT Check và XL Lại cho ca đã có (khớp Số HĐ + TG Tạo), trong phạm vi tài khoản.</p>
+                    <div class="dl-actions">
+                        <button class="filter-reset-btn" onclick="downloadImportTemplate()"><i class="bi bi-download me-1"></i>File mẫu</button>
+                        <button class="dl-primary" onclick="triggerImportFile()"><i class="bi bi-upload me-1"></i>Nhập file</button>
+                        <input type="file" id="importFileInput" accept=".xlsx,.xls" class="d-none" onchange="handleImportFile(event)">
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardClcs" aria-labelledby="dlTClcs">
+                    <div class="dl-ico"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
+                    <h2 id="dlTClcs">CLL3 &amp; CSAT</h2>
+                    <p>File <b>BC_CLL30Ngay</b> (khoá Số HĐ + Tg hoàn tất CLPS) hoặc <b>GiaiTrinhCsat</b> (khoá Số HĐ + Thời gian đánh giá). Hệ thống tự nhận loại file. Nhập lại không xoá Nguyên nhân / Giải pháp / Bài học đã ghi.</p>
+                    <p class="dl-scope d-none">Chỉ lưu ca thuộc Đối tác của bạn.</p>
+                    <div class="dl-actions">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="clcsImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="clcsImportFile(event)">
+                        </label>
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardNs" aria-labelledby="dlTNs">
+                    <div class="dl-ico"><i class="bi bi-people" aria-hidden="true"></i></div>
+                    <h2 id="dlTNs">Nhân Sự</h2>
+                    <p>Danh sách nhân sự (Mã nhân viên, Đối tác, Đội trưởng, Mobinet…). Trùng Mã nhân viên thì cập nhật. Ca Chưa map có Mobinet khớp sẽ tự gắn đội.</p>
+                    <p class="dl-scope d-none">Chỉ nhập nhân sự của Đối tác bạn; ô Đối tác trống tự điền Đối tác của bạn.</p>
+                    <div class="dl-actions">
+                        <button class="filter-reset-btn" onclick="nsDownloadTemplate()"><i class="bi bi-download me-1"></i>File mẫu</button>
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="nsImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="dlImport('ns', event)">
+                        </label>
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardPp" aria-labelledby="dlTPp">
+                    <div class="dl-ico"><i class="bi bi-wifi" aria-hidden="true"></i></div>
+                    <h2 id="dlTPp">Prepaid · hạ tầng nhà trọ</h2>
+                    <p>Bảng NAME Building / Mã Kế Hoạch / Hạ tầng PON (Tổng port, Port dùng, Tên tập điểm, Đối tác, Tọa độ). Trùng tên site thì cập nhật, ô trống giữ giá trị cũ.</p>
+                    <p class="dl-scope d-none">Site mới gán Đối tác của bạn; chỉ cập nhật site đang thuộc Đối tác bạn.</p>
+                    <div class="dl-actions">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="ppImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="dlImport('pp', event)">
+                        </label>
+                    </div>
+                </section>
+            </div>
+        </div>
+
         <div class="tab-pane fade" id="accountsContent" role="tabpanel">
             <div class="filter-strip row g-2 mb-3 align-items-end">
                 <div class="col-md-3 col-12 f-group">
@@ -2189,6 +2316,39 @@ input, textarea { caret-color: var(--brand); }
 
     </div>
     </main>
+</div>
+
+
+<!-- MODAL: Xử lý ca CLL3 / CSAT -->
+<div class="modal fade" id="clcsModal" tabindex="-1" aria-labelledby="clcsMTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><h5 class="modal-title fw-bold mb-0" id="clcsMTitle">Ca</h5><div class="small" id="clcsMSub" style="color:var(--slate);"></div></div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="bt-res-grid clcs-info mb-3" id="clcsMInfo"></div>
+                <div id="clcsMNoteWrap" class="mb-3"><div class="small fw-bold mb-1">Ghi chú / giải trình trong file</div><div class="clcs-src-note" id="clcsMNote"></div></div>
+                <div class="clcs-fields">
+                    <label for="clcsNN">Nguyên nhân</label>
+                    <textarea id="clcsNN" class="form-control" rows="3" maxlength="2000" placeholder="VD: CL1 KTV đóng phiếu trước khi lắp xong nên KH phải gọi lại; CL3 modem bị treo…"></textarea>
+                    <label for="clcsGP">Giải pháp</label>
+                    <textarea id="clcsGP" class="form-control" rows="3" maxlength="2000" placeholder="VD: KTV theo dõi KH, modem còn treo thì chủ động đổi modem, không chờ KH báo lại."></textarea>
+                    <label for="clcsBH">Bài học kinh nghiệm</label>
+                    <textarea id="clcsBH" class="form-control" rows="4" maxlength="2000" placeholder="VD: Chỉ đóng phiếu khi đã xử lý xong. Lắp thêm AP thì kiểm tra cả hệ thống. Recare KH sau 1 ngày và 2–3 ngày."></textarea>
+                </div>
+                <div class="small mt-2" id="clcsMBy" style="color:var(--slate-soft);"></div>
+                <div class="small mt-2 d-none" id="clcsMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được ca này (ngoài đội / Đối tác của bạn hoặc tài khoản chỉ xem).</div>
+                <details class="mt-3"><summary class="small fw-bold">Thông tin gốc trong file</summary><div id="clcsMRaw" class="mt-2"></div></details>
+            </div>
+            <div class="modal-footer">
+                <span class="small me-auto" id="clcsMErr" style="color:var(--red);" role="alert"></span>
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn text-white" style="background:var(--brand);" id="clcsMSave" onclick="clcsSave()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- MODAL: Kết quả nhập dữ liệu Bảo Trì mới -->
@@ -2890,7 +3050,7 @@ input, textarea { caret-color: var(--brand); }
         let file = event.target.files[0];
         event.target.value = "";
         if (!file) return;
-        if (!currentUser || currentUser.role !== 'superadmin') { alert("Chỉ SuperAdmin mới được dùng tính năng này!"); return; }
+        if (!currentUser || !(currentUser.role === 'superadmin' || isPartnerMgrUi())) { alert("Chỉ SuperAdmin / Đối tác quản lý được nhập ca Bảo Trì mới!"); return; }
         if (typeof XLSX === 'undefined') { alert("Thư viện Excel chưa tải xong, vui lòng thử lại sau giây lát."); return; }
         try {
             let wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
@@ -2904,8 +3064,8 @@ input, textarea { caret-color: var(--brand); }
             const vn = t => { let d = new Date(t); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`; };
             let range = ts.length ? `${vn(Math.min(...ts))} → ${vn(Math.max(...ts))}` : '—';
             let future = ts.filter(t => t > Date.now() + 86400000).length;
-            if (!confirm(`Nhập MỚI ${rows.length} ca bảo trì?\nTG Hoàn Tất: ${range}${future ? `\n⚠ ${future} ca có TG Hoàn Tất ở tương lai — kiểm tra lại file` : ''}\n\nĐối tác / Đội trưởng / Block lấy theo Nhân viên ↔ Mobinet ở tab Nhân Sự.\nCa đã có (trùng Số HĐ + TG Tạo) bỏ qua, không ghi đè.`)) return;
-            let tot = { inserted: 0, skippedExisting: 0, skippedNoKey: 0, mapped: 0, unmapped: 0 }, miss = new Map();
+            if (!confirm(`Nhập MỚI ${rows.length} ca bảo trì?\nTG Hoàn Tất: ${range}${future ? `\n⚠ ${future} ca có TG Hoàn Tất ở tương lai — kiểm tra lại file` : ''}\n\nĐối tác / Đội trưởng / Block lấy theo Nhân viên ↔ Mobinet ở tab Nhân Sự.\nCa đã có (trùng Số HĐ + TG Tạo) bỏ qua, không ghi đè.${isPartnerMgrUi() ? `\nChỉ lưu ca thuộc Đối tác ${currentUser.doiTac}.` : ''}`)) return;
+            let tot = { inserted: 0, skippedExisting: 0, skippedNoKey: 0, scopeSkipped: 0, mapped: 0, unmapped: 0 }, miss = new Map();
             for (let i = 0; i < rows.length; i += BT_NEW_CHUNK) {
                 let res = await apiFetch("api/import/newdata", { method: "POST", body: JSON.stringify({ rows: rows.slice(i, i + BT_NEW_CHUNK) }) });
                 let r = await res.json();
@@ -2960,6 +3120,7 @@ input, textarea { caret-color: var(--brand); }
                 <div><span>Đã có, bỏ qua</span><b>${t.skippedExisting}</b></div>
                 <div><span>Map được Nhân Sự</span><b style="color:var(--brand-dark);">${t.mapped}</b></div>
                 <div><span>Chưa map</span><b style="color:${t.unmapped ? 'var(--red)' : 'inherit'};">${t.unmapped}</b></div>
+                ${t.scopeSkipped ? `<div><span>Thuộc Đối tác khác, bỏ qua</span><b>${t.scopeSkipped}</b></div>` : ''}
             </div>
             ${miss.length ? `<div class="small mt-3 mb-1 fw-bold">${miss.length} Mobinet chưa có trong Nhân Sự (đã nhập với Đội trưởng trống):</div>
                 <div class="bt-miss-list">${miss.map(x => `<div><span class="mono">${escapeHtml(x.nhanVien)}</span><span>${escapeHtml(x.doiTacQuanLy || '—')}</span><span class="mono">${x.count} ca</span></div>`).join('')}</div>
@@ -3171,7 +3332,7 @@ input, textarea { caret-color: var(--brand); }
         });
     })();
 
-    const APP_BUILD = "2026-11-23.1";
+    const APP_BUILD = "2026-12-02.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -3296,7 +3457,7 @@ input, textarea { caret-color: var(--brand); }
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab' };
+    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', clcs: 'clcs-tab' };
     const userPerm = tab => (currentUser && currentUser.perms && currentUser.perms[tab]) || '';
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
     function isRestrictedRole(tab = 'bt') {
@@ -3548,9 +3709,13 @@ input, textarea { caret-color: var(--brand); }
     function guardSearchAutofill() { [0, 600, 1500, 2500, 4000].forEach(ms => setTimeout(clearAutofilledSearch, ms)); }
     // Tạm ẩn tab SH & RKN (12/11/2026, theo yêu cầu) — đổi thành false để hiện lại
     const HIDE_RKN_TAB = true;
+    // Tạm ẩn với MỌI tài khoản (02/12/2026, theo yêu cầu) — code + dữ liệu giữ nguyên; bỏ id khỏi danh sách để hiện lại
+    // (window.TPKT_SHOW_HIDDEN_TABS: chỉ dùng cho test giao diện các tab đang ẩn — Worker vẫn kiểm quyền như thường)
+    const HIDDEN_TAB_IDS = window.TPKT_SHOW_HIDDEN_TABS ? [] : ['hifpt-tab', 'iqc-tab', 'lich-tab'];
+    const tabHiddenByConfig = id => HIDDEN_TAB_IDS.includes(id) || (id === 'rkn-tab' && HIDE_RKN_TAB);
     function initSessionUI() {
         guardSearchAutofill();
-        if (HIDE_RKN_TAB) document.getElementById('rkn-tab').closest('li').classList.add('d-none');
+        ['rkn-tab', ...HIDDEN_TAB_IDS].forEach(id => { if (tabHiddenByConfig(id)) document.getElementById(id).closest('li').classList.add('d-none'); });
         let av = document.getElementById('appAvatar');
         if (av && currentUser && currentUser.username) av.textContent = String(currentUser.username).trim().charAt(0).toUpperCase();
         setTimeout(() => appSetTitle(document.querySelector('#mainTabs .nav-link.active')), 0);
@@ -3582,7 +3747,6 @@ input, textarea { caret-color: var(--brand); }
             dtrPill.classList.add('d-none');
         }
 
-        document.getElementById('superAdminImportBar').classList.toggle('d-none', currentUser.role !== 'superadmin');
 
         // Tab "Phân tích SHD": mọi tài khoản (từ 01/11/2026); Chỉ xem thấy tab nhưng không có link.
         document.getElementById('phantich-tab').classList.toggle('d-none', !canUseShd());
@@ -3602,7 +3766,9 @@ input, textarea { caret-color: var(--brand); }
         document.getElementById('rkn-tab').classList.toggle('d-none', isHr);
         document.getElementById('iqc-tab').classList.toggle('d-none', isHr);
         document.getElementById('prepaid-tab').classList.toggle('d-none', isHr);
+        document.getElementById('clcs-tab').classList.toggle('d-none', isRestrictedUi);
         applyTabPerms();
+        dlInit();
         if (isHr) {
             // Tab mặc định cho HR là Nhân Sự
             document.getElementById('bt-tab').classList.remove('active');
@@ -3627,7 +3793,7 @@ input, textarea { caret-color: var(--brand); }
             let btn = document.getElementById(id); if (!btn) return;
             let pane = document.querySelector(btn.getAttribute('data-bs-target')), p = userPerm(tab);
             if (p === 'off') btn.classList.add('d-none');
-            if (p === 'view' && !(tab === 'rkn' && HIDE_RKN_TAB)) btn.classList.remove('d-none');
+            if (p === 'view' && !tabHiddenByConfig(id)) btn.classList.remove('d-none');
             if (pane) pane.classList.toggle('ro-tab', p === 'ro' || p === 'view');
         });
         roLockControls();
@@ -6246,6 +6412,7 @@ input, textarea { caret-color: var(--brand); }
             await nsFetchData(true);
             if (r.btRemapped > 0) await refreshData();   // ca Bảo Trì Chưa map vừa được gắn đội
             if (iqcLoadedFor) await iqcFetchData(true);   // IQC ghép đội lúc đọc → tải lại để ca Chưa map nhận đội mới
+            if (clcsLoaded) await clcsFetch(true);        // ca CLL3 / CSAT Chưa map vừa được gắn đội
         } catch (e) { console.error("Lỗi lưu Nhân sự:", e); alert("Lỗi kết nối, vui lòng thử lại!"); }
         finally { btn.disabled = false; }
     }
@@ -6282,7 +6449,8 @@ input, textarea { caret-color: var(--brand); }
         if (!raw.length) { alert("File không có dữ liệu!"); return; }
         let colMap = {};
         Object.keys(raw[0]).forEach(h => { let f = NS_HEADER_MAP[hiNorm(h).replace(/[^a-z0-9]/g, '')]; if (f) colMap[h] = f; });
-        let missing = ['doiTacQuanLy', 'maNhanVien'].filter(f => !Object.values(colMap).includes(f));
+        let ownPartner = isPartnerMgrUi() ? currentUser.doiTac : '';
+        let missing = (ownPartner ? ['maNhanVien'] : ['doiTacQuanLy', 'maNhanVien']).filter(f => !Object.values(colMap).includes(f));
         if (missing.length) { alert(`File thiếu cột: ${missing.map(f => NS_LABELS[f]).join(', ')}`); return; }
         let rows = [], errors = [], seen = new Set(), dctx = {};
         Object.keys(colMap).forEach(h => dctx[h] = hiDateCtx(raw.map(r => r[h]), txt.map(r => (r || {})[h])));
@@ -6291,6 +6459,7 @@ input, textarea { caret-color: var(--brand); }
             // Dùng chữ hiển thị (giữ số 0 đầu của Mã NV), riêng ngày đọc theo dd/mm
             Object.entries(colMap).forEach(([h, f]) => row[f] = f === 'ngayVaoCT' ? hiSmartDate(r[h], (txt[i] || {})[h], false, dctx[h]) : String((txt[i] || {})[h] ?? '').normalize('NFC').replace(/\s+/g, ' ').trim());
             if (!row.maNhanVien && !row.ten) return;
+            if (ownPartner && !row.doiTacQuanLy) row.doiTacQuanLy = ownPartner;   // Đối tác quản lý: ô Đối tác trống = Đối tác mình
             if (!row.maNhanVien || !row.doiTacQuanLy) { errors.push(`Dòng ${i + 2}: thiếu Mã NV / Đối tác`); return; }
             if (row.ngayVaoCT && !/^\d{2}\/\d{2}\/\d{4}$/.test(row.ngayVaoCT)) { errors.push(`Dòng ${i + 2} (${row.maNhanVien}): Ngày vào CT "${row.ngayVaoCT}" không đọc được`); return; }
             if (row.note.length > NS_NOTE_MAX) row.note = row.note.slice(0, NS_NOTE_MAX);
@@ -6319,13 +6488,13 @@ input, textarea { caret-color: var(--brand); }
             (nameWarn.length ? `\n\n⚠ Tên Đội trưởng khác cách viết (dấu) so với hệ thống — sẽ thành 2 Đội trưởng khác nhau:\n${nameWarn.slice(0, 8).join('\n')}\nNên sửa file cho thống nhất trước khi nhập.` : '') +
             `\n\nVí dụ dòng đầu: ${rows[0] ? `${rows[0].maNhanVien} · ${rows[0].ten} · vào CT ${rows[0].ngayVaoCT}` : '--'}\n\nNhập vào hệ thống?`;
         if (!rows.length || !confirm(msg)) return;
-        let ins = 0, upd = 0;
+        let ins = 0, upd = 0, skipped = [];
         for (let i = 0; i < rows.length; i += 500) {
             let r = await (await apiFetch("api/ns/import", { method: "POST", body: JSON.stringify({ rows: rows.slice(i, i + 500) }) })).json();
             if (!r.success) { alert(r.error || "Lỗi nhập file"); break; }
-            ins += r.inserted; upd += r.updated;
+            ins += r.inserted; upd += r.updated; skipped.push(...(r.skippedList || []));
         }
-        alert(`Hoàn tất: ${ins} thêm mới, ${upd} cập nhật.`);
+        alert(`Hoàn tất: ${ins} thêm mới, ${upd} cập nhật.` + (skipped.length ? `\n\n${skipped.length} dòng bỏ qua (thuộc Đối tác khác):\n${skipped.slice(0, 10).join('\n')}${skipped.length > 10 ? '\n…' : ''}` : ''));
         nsFetchData(true);
     }
     document.getElementById('ns-tab').addEventListener('shown.bs.tab', () => nsFetchData(false));
@@ -7619,7 +7788,7 @@ input, textarea { caret-color: var(--brand); }
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['clcs', 'CLL3 & CSAT']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['petonly', 'cus', 'Tài khoản DVKH theo Đối tác: không thấy Bảo Trì / HI FPT, chủ yếu xem.'],
@@ -7817,6 +7986,265 @@ input, textarea { caret-color: var(--brand); }
 
     // ================== SUPERADMIN SỬA / XOÁ TRỰC TIẾP (từ 12/11/2026) ==================
     const isSuperAdmin = () => !!currentUser && currentUser.role === 'superadmin';
+    // ================== TAB DỮ LIỆU (02/12/2026): mọi nút nhập file gom về đây ==================
+    // Đối tác quản lý = tài khoản user không gắn Đội trưởng, có Đối tác cụ thể (Worker giới hạn dữ liệu trong Đối tác này)
+    const isPartnerMgrUi = () => !!currentUser && currentUser.role === 'user' && !!currentUser.doiTac && currentUser.doiTac !== 'ALL' && !(currentUser.doiTruong || '').trim();
+    function dlInit() {
+        let u = currentUser || {}, role = u.role, sa = role === 'superadmin', partner = isPartnerMgrUi();
+        const edit = tab => userPerm(tab) !== 'off' && userPerm(tab) !== 'ro' && userPerm(tab) !== 'view';
+        const ops = role !== 'viewer' && role !== 'petonly' && role !== 'hr';
+        const show = {
+            dlCardBtNew: (sa || partner) && edit('bt'),
+            dlCardBtCheck: ops && edit('bt'),
+            dlCardClcs: (sa || role === 'admin' || partner) && edit('clcs'),
+            dlCardNs: (sa || role === 'admin' || role === 'hr' || partner) && edit('ns'),
+            dlCardPp: (sa || partner) && edit('prepaid'),
+        };
+        Object.entries(show).forEach(([id, on]) => document.getElementById(id).classList.toggle('d-none', !on));
+        document.querySelectorAll('#dataContent .dl-scope').forEach(el => el.classList.toggle('d-none', !partner));
+        document.getElementById('data-tab').classList.toggle('d-none', !Object.values(show).some(Boolean));
+    }
+    // Nhập Nhân Sự / Prepaid từ tab Dữ liệu: cần dữ liệu tab đó để so trùng / xem trước → tải trước rồi mới đọc file
+    async function dlImport(kind, ev) {
+        let input = ev.target;
+        try {
+            if (kind === 'ns') { await nsFetchData(false); return nsHandleImportFile({ target: input }); }
+            if (kind === 'pp') { await prepaidFetch(false); return prepaidImportFile({ target: input }); }
+        } catch (e) { console.error('Lỗi nhập file:', e); alert('Không đọc được dữ liệu hiện có — thử lại sau.'); input.value = ''; }
+    }
+
+    // ================== CLL3 & CSAT (02/12/2026) ==================
+    // Một bảng dataCLCS, cột loai = CLL3 / CSAT. Khoá: CLL3 = Số HĐ + Tg hoàn tất CLPS; CSAT = Số HĐ + Thời gian đánh giá.
+    let clcsData = [], clcsFiltered = [], clcsLoaded = false, clcsCan = { note: false, import: false }, clcsPage = 1, clcsEditing = null;
+    const CLCS_PAGE = 50;
+    const clcsDone = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim() && String(r.baiHoc || '').trim());
+    function clcsParseTime(v) {
+        let m = String(v || '').match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2})(?::(\d{2}))?)?/);
+        return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : null;
+    }
+    // Chuẩn hoá thời gian trong file về dd/mm/yyyy hh:mm:ss (CLL3: dd/mm/yyyy; CSAT: yyyy-mm-dd)
+    function clcsNormTime(v) {
+        if (v instanceof Date && !isNaN(v)) return `${hiPad(v.getDate())}/${hiPad(v.getMonth() + 1)}/${v.getFullYear()} ${hiPad(v.getHours())}:${hiPad(v.getMinutes())}:${hiPad(v.getSeconds())}`;
+        let t = String(v ?? '').trim(), m;
+        if ((m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/))) return `${hiPad(m[3])}/${hiPad(m[2])}/${m[1]} ${hiPad(m[4])}:${m[5]}:${m[6] || '00'}`;
+        if ((m = t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?: (\d{1,2}):(\d{2})(?::(\d{2}))?)?$/))) return `${hiPad(m[1])}/${hiPad(m[2])}/${m[3]} ${hiPad(m[4] || 0)}:${m[5] || '00'}:${m[6] || '00'}`;
+        return '';
+    }
+    // Đọc 1 sheet → { loai, rows, errors }. Nhận loại theo tiêu đề cột.
+    function clcsParseSheet(sh) {
+        let txt = XLSX.utils.sheet_to_json(sh, { defval: '', raw: false });
+        if (!txt.length) return { loai: '', rows: [], errors: ['File không có dữ liệu'] };
+        let heads = Object.keys(txt[0]), H = {};
+        heads.forEach(h => { H[hiNorm(h).replace(/[^a-z0-9()]/g, '')] = h; });
+        const col = (...names) => { for (let n of names) { let k = hiNorm(n).replace(/[^a-z0-9()]/g, ''); if (H[k]) return H[k]; } return null; };
+        let loai = col('Tg hoàn tất CLPS') ? 'CLL3' : (col('Thời gian đánh giá') && col('CSAT')) ? 'CSAT' : '';
+        if (!loai) return { loai: '', rows: [], errors: ['Không nhận ra file: cần cột "Tg hoàn tất CLPS" (CLL3) hoặc "Thời gian đánh giá" + "CSAT" (CSAT)'] };
+        const g = (r, h) => h ? String(r[h] ?? '').normalize('NFC').trim() : '';
+        let c = loai === 'CLL3'
+            ? { hd: col('Số HĐ'), t: col('Tg hoàn tất CLPS'), nv: col('Nhân viên'), kh: col('Khách Hàng'), dt: col('Đối tác'), lap: col('Số lần lặp'), gc: col('Ghi chú'),
+                pt: col('(Cấp 1)Phần tử lỗi'), nn: col('(Cấp 1)Nguyên nhân lỗi'), hx: col('(Cấp 1)Hướng xử lý') }
+            : { hd: col('Số HĐ'), t: col('Thời gian đánh giá'), nv: col('Nhân viên'), diem: col('CSAT'), ld: col('Loại đánh giá'), dtm: col('Đối tượng mời đánh giá CSAT'),
+                kenh: col('Kênh ghi nhận'), gc: col('Nội dung giải trình') };
+        if (!c.hd || !c.t) return { loai, rows: [], errors: ['File thiếu cột Số HĐ hoặc cột thời gian'] };
+        let rows = [], errors = [], seen = new Set();
+        txt.forEach((r, i) => {
+            let hd = g(r, c.hd); if (!hd) return;
+            let t = clcsNormTime(r[c.t]);
+            if (!t) { errors.push(`Dòng ${i + 2} (${hd}): thời gian "${g(r, c.t)}" không đọc được`); return; }
+            let k = hd + '|' + t; if (seen.has(k)) return; seen.add(k);
+            let raw = {}; heads.forEach(h => { let v = g(r, h); if (v && v !== '-') raw[h] = v.slice(0, 2000); });
+            let row = { loai, soHopDong: hd, thoiGian: t, nhanVien: g(r, c.nv), raw };
+            if (loai === 'CLL3') Object.assign(row, { khachHang: g(r, c.kh), doiTacFile: g(r, c.dt), soLanLap: g(r, c.lap), ghiChu: g(r, c.gc),
+                nhom: g(r, c.pt), moTa: [g(r, c.nn), g(r, c.hx)].filter(Boolean).join(' · ') });
+            else Object.assign(row, { diem: g(r, c.diem), nhom: g(r, c.ld), moTa: [g(r, c.dtm), g(r, c.kenh)].filter(Boolean).join(' · '), ghiChu: g(r, c.gc) });
+            rows.push(row);
+        });
+        return { loai, rows, errors };
+    }
+    async function clcsImportFile(ev) {
+        let f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+        if (!f) return;
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong, thử lại sau giây lát.'); return; }
+        let res;
+        try { let wb = XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' }); res = clcsParseSheet(wb.Sheets[wb.SheetNames[0]]); }
+        catch (e) { console.error('Lỗi đọc file CLL3 / CSAT:', e); alert('Không đọc được file Excel: ' + e.message); return; }
+        if (!res.loai || !res.rows.length) { alert(res.errors.join('\n') || 'File không có dòng hợp lệ'); return; }
+        let ts = res.rows.map(r => clcsParseTime(r.thoiGian)).filter(Boolean).map(d => d.getTime());
+        const vn = t => { let d = new Date(t); return `${hiPad(d.getDate())}/${hiPad(d.getMonth() + 1)}/${d.getFullYear()}`; };
+        let msg = `File ${res.loai}: ${res.rows.length} ca (${res.loai === 'CLL3' ? 'Tg hoàn tất CLPS' : 'Thời gian đánh giá'} ${vn(Math.min(...ts))} → ${vn(Math.max(...ts))}).`
+            + (res.errors.length ? `\n\n${res.errors.length} dòng lỗi (bỏ qua):\n${res.errors.slice(0, 6).join('\n')}` : '')
+            + `\n\nĐội trưởng / Đối tác lấy theo Nhân viên ↔ Mobinet ở tab Nhân Sự. Ca đã có: cập nhật thông tin gốc, giữ Nguyên nhân / Giải pháp / Bài học.`
+            + (isPartnerMgrUi() ? `\nChỉ lưu ca thuộc Đối tác ${currentUser.doiTac}.` : '') + '\n\nNhập vào hệ thống?';
+        if (!confirm(msg)) return;
+        let tot = { inserted: 0, updated: 0, scopeSkipped: 0, mapped: 0, unmapped: 0 }, miss = new Map();
+        for (let i = 0; i < res.rows.length; i += 200) {
+            let r;
+            try { r = await (await apiFetch('api/clcs/import', { method: 'POST', body: JSON.stringify({ rows: res.rows.slice(i, i + 200) }) })).json(); }
+            catch (e) { r = { error: 'Lỗi kết nối' }; }
+            if (!r.success) { alert(`Đợt ${i / 200 + 1} lỗi: ${r.error || 'Nhập thất bại'}${i ? `\n(${i} dòng đầu đã nhập xong)` : ''}`); break; }
+            Object.keys(tot).forEach(k => tot[k] += r[k] || 0);
+            (r.unmappedList || []).forEach(x => { let k = x.nhanVien.toLowerCase(); if (!miss.has(k)) miss.set(k, Object.assign({}, x, { count: 0 })); miss.get(k).count += x.count; });
+        }
+        let ml = [...miss.values()].sort((a, b) => b.count - a.count);
+        alert(`Đã nhập ${res.loai}: ${tot.inserted} ca mới, ${tot.updated} cập nhật` + (tot.scopeSkipped ? `, ${tot.scopeSkipped} ca thuộc Đối tác khác (bỏ qua)` : '') + '.'
+            + `\nMap được Nhân Sự: ${tot.mapped} · Chưa map: ${tot.unmapped}`
+            + (ml.length ? `\n\nMobinet chưa có trong Nhân Sự (ca để Chưa map):\n${ml.slice(0, 12).map(x => `• ${x.nhanVien} (${x.doiTacQuanLy || '—'}) · ${x.count} ca`).join('\n')}${ml.length > 12 ? '\n…' : ''}` : ''));
+        clcsLoaded = false;
+        if (document.getElementById('clcs-tab').classList.contains('active')) clcsFetch(true);
+    }
+    async function clcsFetch(force) {
+        if (clcsLoaded && !force) { clcsApply(); return; }
+        let lbl = document.getElementById('clcsLoaded');
+        lbl.textContent = 'Đang tải…';
+        try {
+            let j = await (await apiFetch('api/clcs/data', { method: 'GET' })).json();
+            if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
+            clcsData = j.data || []; clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true;
+            let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${clcsData.length.toLocaleString('vi-VN')} ca`;
+            clcsFillFilters(); clcsApply();
+        } catch (e) { console.error('Lỗi tải CLL3 & CSAT:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
+    }
+    function clcsDefaultDates() {
+        let to = new Date(), from = new Date(); from.setDate(from.getDate() - 30);
+        document.getElementById('clcsFrom').value = lichIso(from); document.getElementById('clcsTo').value = lichIso(to);
+    }
+    function clcsFillFilters() {
+        let selP = document.getElementById('clcsDoiTac'), cur = selP.value;
+        let parts = [...new Set(clcsData.map(r => r.doiTacQuanLy).filter(Boolean))].sort();
+        selP.innerHTML = '<option value="">Tất cả Đối tác</option>' + parts.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        if (parts.includes(cur)) selP.value = cur;
+        clcsFillTeams();
+        document.getElementById('clcsMapGroup').classList.toggle('d-none', !isSuperAdmin());
+    }
+    function clcsFillTeams() {
+        let p = document.getElementById('clcsDoiTac').value, sel = document.getElementById('clcsDoiTruong'), cur = sel.value;
+        let teams = [...new Set(clcsData.filter(r => !p || r.doiTacQuanLy === p).map(r => r.doiTruong).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+        sel.innerHTML = '<option value="">Tất cả Đội trưởng</option>' + teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (teams.includes(cur)) sel.value = cur;
+    }
+    function clcsOnPartner() { clcsFillTeams(); clcsApply(); }
+    function clcsReset() {
+        ['clcsLoai', 'clcsDoiTac', 'clcsXuLy', 'clcsSearch', 'clcsMap'].forEach(id => document.getElementById(id).value = '');
+        clcsFillTeams(); document.getElementById('clcsDoiTruong').value = ''; clcsDefaultDates(); clcsApply();
+    }
+    function clcsApply() {
+        const v = id => document.getElementById(id).value;
+        let from = v('clcsFrom') ? new Date(v('clcsFrom') + 'T00:00:00') : null, to = v('clcsTo') ? new Date(v('clcsTo') + 'T23:59:59') : null;
+        let loai = v('clcsLoai'), p = v('clcsDoiTac'), t = v('clcsDoiTruong'), xl = v('clcsXuLy'), q = hiNorm(v('clcsSearch')), un = isSuperAdmin() && v('clcsMap') === '__UNMAPPED__';
+        clcsFiltered = clcsData.filter(r => {
+            let d = clcsParseTime(r.thoiGian);
+            if ((from && (!d || d < from)) || (to && (!d || d > to))) return false;
+            if (loai && r.loai !== loai) return false;
+            if (p && r.doiTacQuanLy !== p) return false;
+            if (t && r.doiTruong !== t) return false;
+            if (un && r.doiTruong) return false;
+            if (xl === 'da' && !clcsDone(r)) return false;
+            if (xl === 'chua' && clcsDone(r)) return false;
+            if (q && !hiNorm([r.soHopDong, r.nhanVien, r.khachHang].join(' ')).includes(q)) return false;
+            return true;
+        }).sort((a, b) => (clcsParseTime(b.thoiGian) || 0) - (clcsParseTime(a.thoiGian) || 0));
+        clcsPage = 1; clcsRender();
+    }
+    function clcsRender() {
+        let f = clcsFiltered, fmt = n => n.toLocaleString('vi-VN');
+        document.getElementById('clcsKpiTotal').textContent = fmt(f.length);
+        document.getElementById('clcsKpiCll').textContent = fmt(f.filter(r => r.loai === 'CLL3').length);
+        document.getElementById('clcsKpiCsat').textContent = fmt(f.filter(r => r.loai === 'CSAT').length);
+        let done = f.filter(clcsDone).length;
+        document.getElementById('clcsKpiDone').textContent = fmt(done);
+        document.getElementById('clcsKpiTodo').textContent = fmt(f.length - done);
+        document.getElementById('clcsCount').textContent = `· ${fmt(f.length)} ca`;
+        let pages = Math.max(1, Math.ceil(f.length / CLCS_PAGE)); if (clcsPage > pages) clcsPage = pages;
+        let rows = f.slice((clcsPage - 1) * CLCS_PAGE, clcsPage * CLCS_PAGE);
+        const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
+        const note = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
+        let tb = document.getElementById('clcsTable');
+        tb.innerHTML = `<thead><tr><th>Loại</th><th>Số HĐ</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Nguyên nhân</th><th>Giải pháp</th><th>Bài học kinh nghiệm</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+            (rows.length ? rows.map(r => {
+                let info = r.loai === 'CLL3'
+                    ? `<b>Lặp ${r.soLanLap ?? '?'} lần</b>${r.nhom ? ` · ${escapeHtml(r.nhom)}` : ''}${r.moTa ? `<div class="clcs-sub">${escapeHtml(cut(r.moTa, 90))}</div>` : ''}`
+                    : `<b class="${Number(r.diem) <= 2 ? 'clcs-bad' : ''}">CSAT ${r.diem ?? '?'}</b>${r.nhom ? `<div class="clcs-sub">${escapeHtml(cut(r.nhom, 90))}</div>` : ''}`;
+                let team = r.doiTruong ? escapeHtml(r.doiTruong) : '<span class="bt-unmapped-chip">Chưa map</span>';
+                return `<tr class="${clcsDone(r) ? 'is-done' : ''}">
+                    <td><span class="clcs-chip ${r.loai === 'CLL3' ? 'is-cll' : 'is-csat'}">${r.loai}</span></td>
+                    <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}</td>
+                    <td class="mono small text-nowrap">${escapeHtml(r.thoiGian)}</td>
+                    <td><span class="mono small">${escapeHtml(r.nhanVien || '')}</span><div class="clcs-sub">${team} · ${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
+                    <td class="small">${info}</td>
+                    <td class="small">${note(r.nguyenNhan)}</td><td class="small">${note(r.giaiPhap)}</td><td class="small">${note(r.baiHoc)}</td>
+                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn clcs-open" onclick="clcsOpen(${r.id})"><i class="bi ${clcsDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${clcsDone(r) ? 'Xem' : 'Xử lý'}</button>${isSuperAdmin() ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá ${escapeHtml(r.loai + ' ' + r.soHopDong)}" onclick="clcsDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="9" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : 'Chưa có dữ liệu CLL3 / CSAT — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+        document.getElementById('clcsPager').innerHTML = pages > 1
+            ? `<span class="small" style="color:var(--slate);">Trang ${clcsPage}/${pages}</span><div class="d-flex gap-2">
+                <button class="filter-reset-btn" ${clcsPage <= 1 ? 'disabled' : ''} onclick="clcsPage--; clcsRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
+                <button class="filter-reset-btn" ${clcsPage >= pages ? 'disabled' : ''} onclick="clcsPage++; clcsRender();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
+    }
+    // Ai được ghi ca này (Worker là nơi kiểm thật): Admin / SA mọi ca; Đối tác: ca Đối tác mình; Đội trưởng: đúng đội mình
+    function clcsCanEditRow(r) {
+        if (!clcsCan.note || !currentUser) return false;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
+        if (r.doiTacQuanLy !== currentUser.doiTac) return false;
+        return !(currentUser.doiTruong || '').trim() || r.doiTruong === currentUser.doiTruong;
+    }
+    async function clcsOpen(id) {
+        let r = clcsData.find(x => x.id === id); if (!r) return;
+        clcsEditing = r;
+        let can = clcsCanEditRow(r);
+        document.getElementById('clcsMTitle').textContent = `${r.loai} · ${r.soHopDong}`;
+        document.getElementById('clcsMSub').textContent = `${r.loai === 'CLL3' ? 'Tg hoàn tất CLPS' : 'Thời gian đánh giá'}: ${r.thoiGian}`;
+        const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
+        document.getElementById('clcsMInfo').innerHTML = kv('Nhân viên', r.nhanVien) + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy)
+            + (r.loai === 'CLL3' ? kv('Khách hàng', r.khachHang) + kv('Số lần lặp', r.soLanLap) + kv('Phần tử lỗi', r.nhom) + kv('Nguyên nhân · Hướng xử lý (cấp 1)', r.moTa)
+                : kv('Điểm CSAT', r.diem) + kv('Loại đánh giá', r.nhom) + kv('Đối tượng mời · Kênh', r.moTa));
+        document.getElementById('clcsMNote').textContent = r.ghiChu || '';
+        document.getElementById('clcsMNoteWrap').classList.toggle('d-none', !r.ghiChu);
+        [['clcsNN', 'nguyenNhan'], ['clcsGP', 'giaiPhap'], ['clcsBH', 'baiHoc']].forEach(([el, f]) => { let t = document.getElementById(el); t.value = r[f] || ''; t.readOnly = !can; });
+        document.getElementById('clcsMSave').classList.toggle('d-none', !can);
+        document.getElementById('clcsMRo').classList.toggle('d-none', can);
+        document.getElementById('clcsMBy').textContent = r.xuLyBy ? `Cập nhật gần nhất: ${r.xuLyBy} · ${r.xuLyAt || ''}` : '';
+        document.getElementById('clcsMErr').textContent = '';
+        let raw = document.getElementById('clcsMRaw'); raw.innerHTML = '<div class="small" style="color:var(--slate);">Đang tải…</div>';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).show();
+        try {
+            let j = await (await apiFetch('api/clcs/detail?id=' + id, { method: 'GET' })).json();
+            let o = (j && j.row && j.row.raw) || {};
+            raw.innerHTML = Object.keys(o).length ? `<dl class="clcs-raw">${Object.entries(o).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd>`).join('')}</dl>` : '<div class="small" style="color:var(--slate);">Không có thông tin gốc.</div>';
+        } catch (e) { raw.innerHTML = '<div class="small" style="color:var(--red);">Không tải được thông tin gốc.</div>'; }
+    }
+    async function clcsSave() {
+        let r = clcsEditing; if (!r) return;
+        let btn = document.getElementById('clcsMSave'), err = document.getElementById('clcsMErr');
+        let body = { id: r.id, nguyenNhan: document.getElementById('clcsNN').value.trim(), giaiPhap: document.getElementById('clcsGP').value.trim(), baiHoc: document.getElementById('clcsBH').value.trim() };
+        btn.disabled = true; err.textContent = '';
+        try {
+            let j = await (await apiFetch('api/clcs/note', { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
+            Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: body.baiHoc, xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).hide();
+            let page = clcsPage; clcsApply(); clcsPage = Math.min(page, Math.max(1, Math.ceil(clcsFiltered.length / CLCS_PAGE))); clcsRender();
+        } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
+        finally { btn.disabled = false; }
+    }
+    async function clcsDelete(id) {
+        let r = clcsData.find(x => x.id === id); if (!r) return;
+        if (await deleteRowConfirmed('api/clcs/delete', id, `${r.loai} ${r.soHopDong} (${r.thoiGian})`)) {
+            clcsData = clcsData.filter(x => x.id !== id); clcsApply();
+        }
+    }
+    function clcsExport() {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let aoa = [['Loại', 'Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', 'Số lần lặp', 'Điểm CSAT', 'Phần tử lỗi / Loại đánh giá', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân', 'Giải pháp', 'Bài học kinh nghiệm', 'Người cập nhật', 'Lúc']]
+            .concat(clcsFiltered.map(r => [r.loai, r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', r.soLanLap ?? '', r.diem ?? '',
+                r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', r.xuLyBy || '', r.xuLyAt || '']));
+        let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
+        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 40, 40, 40, 12, 18].map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, 'CLL3 & CSAT');
+        XLSX.writeFile(wb, `CLL3_CSAT_${lichIso(new Date())}.xlsx`);
+    }
+    clcsDefaultDates();
+    document.getElementById('clcs-tab').addEventListener('shown.bs.tab', () => clcsFetch(false));
+
     function rowActBtns(editFn, delFn, id, label) {
         let l = escapeHtml(label || '');
         return `<button type="button" class="row-act" title="Sửa" aria-label="Sửa ${l}" onclick="${editFn}(${id})"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>` +
