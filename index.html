@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" integrity="sha384-Ay26V7L8bsJTsX9Sxclnvsn+hkdiwRnrjZJXqKmkIDobPgIIWBOVguEcQQLDuhfN" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js" integrity="sha384-y49Zu59jZHJL/PLKgZPv3k2WI9c0Yp3pWB76V8OBVCb0QBKS8l4Ff3YslzHVX76Y" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
@@ -984,6 +984,96 @@ input, textarea { caret-color: var(--brand); }
 .clcs-raw dt { font-weight: 600; color: var(--slate); }
 .clcs-raw dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 @media (max-width: 575px) { .clcs-raw { grid-template-columns: 1fr; } .clcs-raw dd { margin-bottom: 6px; } }
+
+/* =====================================================================
+   GIÁNG SINH (02/12/2026, html.theme-xmas — tự bật 01/12 → 31/12 qua SEASONAL_THEMES)
+   Theo mẫu Christmas dashboard: menu xanh thông + chữ vàng kim, nền kem ấm, đỏ Noel cho điểm nhấn,
+   tiêu đề chữ có chân, dải chúc mừng xanh có tuyết rơi nhẹ. Màu trạng thái (đạt / cảnh báo / lỗi) giữ nguyên.
+   ===================================================================== */
+html.theme-xmas {
+    --ink: #1D2B24; --surface: #FAF5EC; --card: #FFFDF8;
+    --brand: #1E5B41; --brand-dark: #154330; --brand-soft: #E6F0E9;
+    --slate: #59615B; --slate-soft: #626A63; --line: #EFE6D6;
+    --gold: #C9A14A; --noel: #B3262E;
+    --grad: linear-gradient(128deg, #B3262E 0%, #C8402F 55%, #D98B3A 100%);
+    --shadow-sm: 0 1px 2px rgba(60, 40, 20, 0.05), 0 6px 20px rgba(60, 40, 20, 0.06);
+}
+.theme-xmas ::selection { background: #F3E3B8; }
+.theme-xmas .app-title h1, .theme-xmas .hi-report-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; letter-spacing: -0.01em; color: #1D3A2D; }
+/* Menu trái xanh thông */
+.theme-xmas .app-side { background: linear-gradient(180deg, #123B2B 0%, #0F3225 100%); box-shadow: none; }
+.theme-xmas .app-brand-text b, .theme-xmas .app-brand-text strong { color: #FBF3E0; }
+.theme-xmas .app-brand-text span { color: #CDBB8A; }
+.theme-xmas .app-logo { background: #B3262E; color: #F3D98B; box-shadow: 0 6px 16px rgba(179, 38, 46, 0.35); }
+.theme-xmas .app-side .seg-tabs .nav-link { color: #DCE6DF; }
+.theme-xmas .app-side .seg-tabs .nav-link i { color: #D9B65C !important; }
+.theme-xmas .app-side .seg-tabs .nav-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.theme-xmas .app-side .seg-tabs .nav-link.active { background: rgba(217, 182, 92, 0.18); color: #F6DE97; }
+.theme-xmas .app-side .seg-tabs .nav-link.active i { color: #F6DE97 !important; }
+.theme-xmas .app-side .seg-tabs .nav-link:focus-visible { outline-color: #F6DE97; }
+.theme-xmas .app-user { background: rgba(255, 255, 255, 0.06); }
+.theme-xmas .app-user-name strong { color: #FBF3E0; }
+.theme-xmas .app-user .ops-pill { background: rgba(255, 255, 255, 0.08); border-color: rgba(246, 222, 151, 0.35); color: #F1E6C8; }
+.theme-xmas .app-avatar { background: #B3262E; color: #F6DE97; }
+.theme-xmas .app-side-close { color: #FBF3E0; }
+/* Dây đèn nhỏ dưới logo */
+.theme-xmas .app-brand { position: relative; padding-bottom: 14px; }
+.theme-xmas .app-brand::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 8px;
+    background: radial-gradient(circle, #E05A4F 2.6px, transparent 3px) 0 50% / 24px 8px repeat-x,
+                radial-gradient(circle, #F3D98B 2.6px, transparent 3px) 8px 50% / 24px 8px repeat-x,
+                radial-gradient(circle, #7FC89A 2.6px, transparent 3px) 16px 50% / 24px 8px repeat-x; opacity: .9; }
+/* Thanh trên */
+.theme-xmas .app-top { background: rgba(250, 245, 236, 0.92); }
+.theme-xmas .q4-countdown-pill { background: #FFF4DC; border-color: #EBD49A; color: #7A5812; }
+.theme-xmas .ops-btn.is-primary { box-shadow: 0 4px 12px rgba(30, 91, 65, 0.25); }
+/* Dải chúc mừng: xanh thông, chữ vàng kim, tuyết rơi */
+.theme-xmas .sx-banner { position: relative; overflow: hidden; background: linear-gradient(115deg, #123B2B 0%, #1E5B41 62%, #2C6E4E 100%);
+    border: 0; border-radius: var(--radius); color: #F3EEDF; padding: 16px 16px 16px 20px; box-shadow: 0 10px 26px rgba(18, 59, 43, 0.25); }
+.theme-xmas .sx-banner::before { content: ""; position: absolute; inset: -40px 0 0 0; pointer-events: none; opacity: .55;
+    background-image: radial-gradient(circle, rgba(255,255,255,.9) 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.6) 1px, transparent 1.4px);
+    background-size: 46px 46px, 29px 29px; background-position: 0 0, 13px 17px; animation: sxSnow 14s linear infinite; }
+@keyframes sxSnow { to { background-position: 0 46px, 13px 75px; } }
+@media (prefers-reduced-motion: reduce) { .theme-xmas .sx-banner::before { animation: none; } }
+.theme-xmas .sx-banner > * { position: relative; }
+.theme-xmas .sx-banner-flower { width: 44px; height: 44px; color: #7FC89A; }
+.theme-xmas .sx-banner-text strong { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 700; color: #F6DE97; margin-right: 10px; line-height: 1.1; }
+.theme-xmas .sx-banner-text { font-size: 14px; }
+.theme-xmas .sx-banner-close { color: #F3EEDF; }
+.theme-xmas .sx-banner-close:hover { background: rgba(255, 255, 255, 0.1); }
+.theme-xmas .sx-banner-close:focus-visible { outline-color: #F6DE97; }
+.sx-xmas-extra { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sx-xmas-count { display: grid; place-items: center; min-width: 96px; padding: 8px 12px; border-radius: 14px; background: #FFFDF8; color: #1D3A2D; text-align: center; line-height: 1.15; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.sx-xmas-big { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 800; color: #B3262E; }
+.sx-xmas-count span { font-size: 11.5px; font-weight: 600; color: #4A564E; }
+.theme-xmas .sx-q4, .theme-xmas .sx-q4-top { color: #F3EEDF; }
+.theme-xmas .sx-q4 b, .theme-xmas .sx-q4-top b { color: #F6DE97; }
+.theme-xmas .sx-q4-track { background: rgba(255, 255, 255, 0.18); }
+.theme-xmas .sx-q4-fill { background: linear-gradient(90deg, #D9B65C, #F6DE97); }
+/* Thẻ, KPI, nút chọn */
+.theme-xmas .stat-strip > .stat-item:first-child { box-shadow: 0 10px 26px rgba(179, 38, 46, 0.25); }
+.theme-xmas .stat-item.accent-brand::after { background: #E6F0E9; color: var(--brand); }
+.theme-xmas .hi-seg { background: #F1EADB; }
+.theme-xmas .hi-seg button.active { box-shadow: 0 3px 10px rgba(30, 91, 65, 0.28); }
+.theme-xmas .filter-strip select, .theme-xmas .filter-strip input:not([type=checkbox]):not([type=radio]) { background-color: #F7F1E5; }
+.theme-xmas .filter-strip select:hover, .theme-xmas .filter-strip input:not([type=checkbox]):not([type=radio]):hover { background-color: #F2EAD9; }
+.theme-xmas .filter-strip select:focus, .theme-xmas .filter-strip input:focus { border-color: #9CC3AC; box-shadow: 0 0 0 3px rgba(30, 91, 65, 0.15); }
+.theme-xmas .table thead th { background-color: #F7F1E5 !important; }
+.theme-xmas .hi-card-title i, .theme-xmas .hi-card-title .bi { color: var(--noel); }
+.theme-xmas .dl-ico { background: #FBE9E7; color: var(--noel); }
+.theme-xmas .dl-primary { box-shadow: 0 4px 12px rgba(30, 91, 65, 0.22); }
+.theme-xmas .clcs-chip.is-cll { background: #E6F0E9; color: #154330; }
+/* Màn đăng nhập */
+.theme-xmas #loginOverlay { background: radial-gradient(ellipse at 50% 0%, rgba(217, 182, 92, 0.22) 0%, rgba(18, 59, 43, 0) 58%), linear-gradient(180deg, #0E2F22 0%, #123B2B 60%, #0B261B 100%); }
+.theme-xmas #loginOverlay > div[style*="border-top"] { border-top-color: #B3262E !important; }
+.theme-xmas .sx-login-wish { color: #F6DE97; }
+.theme-xmas .sx-login-wish svg { color: #7FC89A; }
+@media (max-width: 576px) {
+    .theme-xmas .sx-banner { flex-wrap: wrap; padding-right: 52px; }
+    .theme-xmas .sx-banner-close { position: absolute; top: 10px; right: 10px; margin: 0; }
+    .theme-xmas .sx-banner-text strong { font-size: 23px; }
+    .sx-xmas-extra { width: 100%; }
+    .sx-xmas-extra .sx-q4 { flex: 1; min-width: 160px; }
+}
 </style>
 </head>
 <body>
@@ -999,6 +1089,12 @@ input, textarea { caret-color: var(--brand); }
         <ellipse cx="0" cy="-6" rx="3.6" ry="5.6" transform="rotate(288)"/>
       </g>
       <circle r="2.6" fill="#FFD27A"/>
+    </symbol>
+    <symbol id="sx-tree" viewBox="0 0 24 24">
+        <path d="M12 2.2l1 2 2.2.3-1.6 1.5.4 2.2L12 7.1l-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#E7C46A"/>
+        <path d="M12 7.5l4.6 5.3h-2.3l3.9 4.6H5.8l3.9-4.6H7.4z" fill="currentColor"/>
+        <rect x="10.8" y="17.4" width="2.4" height="3.4" rx=".6" fill="#8B5A2B"/>
+        <circle cx="10.2" cy="12.6" r=".9" fill="#E05A4F"/><circle cx="13.9" cy="15.2" r=".9" fill="#E7C46A"/><circle cx="12.2" cy="10.4" r=".8" fill="#fff"/>
     </symbol>
     <symbol id="sx-flag" viewBox="0 0 24 24">
       <path d="M5 21V3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
@@ -1209,7 +1305,7 @@ input, textarea { caret-color: var(--brand); }
                         <option value="Suy hao">Suy hao</option>
                         <option value="Không tín hiệu">Không tín hiệu</option>
                         <option value="Rớt kết nối">Rớt kết nối</option>
-                        <option value="Vùng phủ không đảm bảo">Vùng phủ không đảm bảo</option>
+                        <option value="Đóng CL chưa XL">Đóng CL chưa XL</option>
                     </select>
                 </div>
                 <div class="col-md-2 f-group">
@@ -1383,7 +1479,7 @@ input, textarea { caret-color: var(--brand); }
                                 <option value="Suy hao">Suy hao</option>
                                 <option value="Không tín hiệu">Không tín hiệu</option>
                                 <option value="Rớt kết nối">Rớt kết nối</option>
-                                <option value="Vùng phủ không đảm bảo">Vùng phủ không đảm bảo</option>
+                                <option value="Đóng CL chưa XL">Đóng CL chưa XL</option>
                             </select>
                             <button id="btnApplyBatchTpkt" class="btn btn-sm fw-bold text-nowrap" style="background:var(--brand); color:#fff;" onclick="applyBatchTpkt()">Áp dụng Hàng Loạt TPKT</button>
                         </div>
@@ -2851,7 +2947,7 @@ input, textarea { caret-color: var(--brand); }
     function getImportMaxRows() {
         return (currentUser && currentUser.role === 'superadmin') ? 1000 : 300;
     }
-    const IMPORT_VALID_TPKT = ["Bảo trì ok", "Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"];
+    const IMPORT_VALID_TPKT = ["Bảo trì ok", "Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"];
     const IMPORT_VALID_XLLAI = ["", "Chuyển KTV XL lại", "Đã xử lý lại", "Checklist Onsite"];
 
     function downloadImportTemplate() {
@@ -2874,7 +2970,7 @@ input, textarea { caret-color: var(--brand); }
         };
 
         addSample("Bảo trì ok", "");
-        ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"].forEach(tpkt => {
+        ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"].forEach(tpkt => {
             ["Chuyển KTV XL lại", "Đã xử lý lại", "Checklist Onsite"].forEach(xl => {
                 addSample(tpkt, xl);
             });
@@ -3274,12 +3370,37 @@ input, textarea { caret-color: var(--brand); }
           title: 'Chúc mừng ngày Phụ nữ Việt Nam 20/10',
           msg: 'Gửi lời chúc sức khoẻ, hạnh phúc và thật nhiều niềm vui đến các chị em đang đồng hành cùng Hệ thống Chất Lượng Dịch Vụ.',
           login: 'Chúc mừng ngày Phụ nữ Việt Nam 20/10' },
-        { key: 've-dich', from: '10-22', to: '12-31', cls: 'theme-finish', icon: 'sx-flag', closeDays: 7,
+        { key: 've-dich', from: '10-22', to: '11-30', cls: 'theme-finish', icon: 'sx-flag', closeDays: 7,
           title: y => `Quyết tâm về đích ${y}`,
           msg: 'Mỗi ca xử lý hôm nay là một bước gần đích — cùng tăng tốc Quý 4!',
           login: y => `Quyết tâm về đích ${y}`,
           extra: sxQ4Progress },
+        // Giáng sinh (02/12/2026, theo mẫu Christmas dashboard anh Say gửi): xanh thông + đỏ + vàng kim, tuyết rơi nhẹ ở dải chúc mừng.
+        // Vẫn giữ tiến độ Quý 4 (mục tiêu về đích năm); sau 25/12 đếm ngày tới năm mới.
+        { key: 'giang-sinh', from: '12-01', to: '12-31', cls: 'theme-xmas', icon: 'sx-tree', closeDays: 7,
+          title: () => 'Giáng sinh an lành',
+          msg: 'Chúc anh chị em một mùa Giáng sinh ấm áp — cùng nhau về đích năm thật trọn vẹn!',
+          login: y => `Giáng sinh an lành · về đích ${y}`,
+          extra: sxXmasExtra },
     ];
+    // Đếm ngày tới Giáng sinh 25/12 (giờ VN); qua 25/12 thì đếm tới năm mới
+    function sxXmasInfo(now = new Date()) {
+        let vn = new Date(now.getTime() + 7 * 3600 * 1000), y = vn.getUTCFullYear();
+        let today = Date.UTC(y, vn.getUTCMonth(), vn.getUTCDate());
+        let xmas = Date.UTC(y, 11, 25), ny = Date.UTC(y + 1, 0, 1);
+        if (today <= xmas) return { kind: 'xmas', days: Math.round((xmas - today) / 86400000), year: y };
+        return { kind: 'newyear', days: Math.round((ny - today) / 86400000), year: y + 1 };
+    }
+    function sxXmasExtra() {
+        let x = sxXmasInfo(), wrap = document.createElement('div');
+        wrap.className = 'sx-xmas-extra';
+        let label = x.kind === 'xmas'
+            ? (x.days === 0 ? '<b class="sx-xmas-big">Giáng sinh</b><span>Hôm nay rồi!</span>' : `<b class="sx-xmas-big">${x.days}</b><span>ngày đến Giáng sinh</span>`)
+            : `<b class="sx-xmas-big">${x.days}</b><span>ngày đón năm mới ${x.year}</span>`;
+        wrap.innerHTML = `<div class="sx-xmas-count" role="note">${label}</div>`;
+        wrap.appendChild(sxQ4Progress());
+        return wrap;
+    }
     // Tiến độ thời gian Quý 4 (theo lịch, giờ VN): % quý đã qua + số ngày còn tới 31/12
     function sxQ4Info(now = new Date()) {
         let vn = new Date(now.getTime() + 7 * 3600 * 1000), y = vn.getUTCFullYear();
@@ -3332,7 +3453,7 @@ input, textarea { caret-color: var(--brand); }
         });
     })();
 
-    const APP_BUILD = "2026-12-02.1";
+    const APP_BUILD = "2026-12-02.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -5326,6 +5447,7 @@ input, textarea { caret-color: var(--brand); }
         Chart.defaults.elements.line.borderCapStyle = 'round';
         Chart.defaults.elements.arc.borderRadius = 4;
     }
+    const brandColor = () => (getComputedStyle(document.documentElement).getPropertyValue('--brand') || '').trim() || '#6A4DF4';
     const HI_COLOR_GOOD = '#23875B', HI_COLOR_MID = '#E3A23B', HI_COLOR_BAD = '#AC2B22';
     function hiRateColor(p) { return p === null ? '#C9CEC6' : (p >= 80 ? HI_COLOR_GOOD : (p >= 50 ? HI_COLOR_MID : HI_COLOR_BAD)); }
     function hiDestroyChart(name) { if (hiCharts[name]) { hiCharts[name].destroy(); delete hiCharts[name]; } }
@@ -5402,7 +5524,7 @@ input, textarea { caret-color: var(--brand); }
         hiFiltered.forEach(r => { let k = (r.tinhTrangKichHoat || '').trim() || '(trống)'; cnt.set(k, (cnt.get(k) || 0) + 1); });
         let entries = [...cnt.entries()].sort((a, b) => b[1] - a[1]);
         if (entries.length > 5) { let rest = entries.slice(4).reduce((a, e) => a + e[1], 0); entries = entries.slice(0, 4).concat([['Khác', rest]]); }
-        let palette = ['#23875B', '#6FC79C', '#6A4DF4', '#3CC3E8', '#CFCDE0'], pi = 0;
+        let palette = ['#23875B', '#6FC79C', brandColor(), '#3CC3E8', '#CFCDE0'], pi = 0;
         let colors = entries.map(([k]) => hiNorm(k) === 'chua kich hoat' ? HI_COLOR_BAD : palette[pi++ % palette.length]);
         hiDestroyChart('donut');
         hiCharts.donut = new Chart(document.getElementById('hiDonutStatus'), {
@@ -6316,7 +6438,7 @@ input, textarea { caret-color: var(--brand); }
             hiDestroyChart('nsBac');
             hiCharts.nsBac = new Chart(document.getElementById('nsBacChart'), {
                 type: 'bar',
-                data: { labels: bacs.map(b => 'Bậc ' + b), datasets: [{ data: vals, backgroundColor: '#6A4DF4', borderRadius: 6 }] },
+                data: { labels: bacs.map(b => 'Bậc ' + b), datasets: [{ data: vals, backgroundColor: brandColor(), borderRadius: 6 }] },
                 options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 18 } },
                     plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'end', font: { weight: '700', size: 11 } } },
                     scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grace: '12%', ticks: { precision: 0 }, grid: { color: '#F0EFF6' } } } },
@@ -6824,7 +6946,7 @@ input, textarea { caret-color: var(--brand); }
             hiCharts.iqcTrend = new Chart(document.getElementById('iqcTrendChart'), {
                 data: { labels: keys.map(k => { let d = new Date(k); return (byWeek ? 'Tuần ' : '') + `${hiPad(d.getDate())}/${hiPad(d.getMonth() + 1)}`; }),
                     datasets: [
-                        { type: 'line', label: 'Tỉ lệ đạt IQC (%)', data: st.map(x => x.iqcRate), yAxisID: 'y1', borderColor: '#6A4DF4', backgroundColor: '#6A4DF4', cubicInterpolationMode: 'monotone', pointRadius: 2.5, borderWidth: 2.5, spanGaps: true, order: 0 },
+                        { type: 'line', label: 'Tỉ lệ đạt IQC (%)', data: st.map(x => x.iqcRate), yAxisID: 'y1', borderColor: brandColor(), backgroundColor: brandColor(), cubicInterpolationMode: 'monotone', pointRadius: 2.5, borderWidth: 2.5, spanGaps: true, order: 0 },
                         { type: 'line', label: 'Tỉ lệ đạt Đầu Vào (%)', data: st.map(x => x.dvRate), yAxisID: 'y1', borderColor: '#12181B', backgroundColor: '#12181B', tension: 0.35, pointRadius: 2.5, borderWidth: 2, borderDash: [5, 4], spanGaps: true, order: 0 },
                         ...IQC_STATUS.map(([k, l, c]) => ({ type: 'bar', label: l, data: keys.map(key => bk.get(key).filter(r => iqcBucket(r) === k).length), backgroundColor: c, stack: 's', order: 1 }))
                     ] },
@@ -8303,7 +8425,7 @@ input, textarea { caret-color: var(--brand); }
     });
 
     // ---------- Bảo Trì: sửa đủ cột / xoá 1 ca ----------
-    const BT_TPKT_OPTS = ["Chưa kiểm tra", "Bảo trì ok", "Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"];
+    const BT_TPKT_OPTS = ["Chưa kiểm tra", "Bảo trì ok", "Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"];
     const BT_XLLAI_OPTS = ["", "Chuyển KTV XL lại", "Đã xử lý lại", "Checklist Onsite"];
     let btEditingId = null;
     function btOpenEdit(id) {
@@ -8416,8 +8538,8 @@ input, textarea { caret-color: var(--brand); }
             if (serverTpkt === "Bảo trì ok" && currentTpkt === "Bảo trì ok" && !row._modified) return;
 
             let isBaoTriOk = (currentTpkt === "Bảo trì ok");
-            let isLoi = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"].includes(currentTpkt);
-            let isServerLoi = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"].includes(serverTpkt);
+            let isLoi = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"].includes(currentTpkt);
+            let isServerLoi = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"].includes(serverTpkt);
 
             // Dòng đã bị "thao tác" (đã chọn TPKT Check riêng lẻ, dù đã Gửi hay chưa)
             // thì không còn được phép chọn để thao tác hàng loạt nữa.
@@ -8458,7 +8580,7 @@ input, textarea { caret-color: var(--brand); }
                         <option value="Suy hao">Suy hao</option>
                         <option value="Không tín hiệu">Không tín hiệu</option>
                         <option value="Rớt kết nối">Rớt kết nối</option>
-                        <option value="Vùng phủ không đảm bảo">Vùng phủ không đảm bảo</option>
+                        <option value="Đóng CL chưa XL">Đóng CL chưa XL</option>
                     </select>
                 `;
                 xllaiHtml = `<span class="small" style="color:var(--slate-soft);">--</span>`;
@@ -8579,7 +8701,7 @@ input, textarea { caret-color: var(--brand); }
     }
 
     // Danh sách các giá trị TPKT Check được coi là "lỗi" (cần xử lý lại)
-    const LOI_VALUES = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"];
+    const LOI_VALUES = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"];
 
     // Phân loại 1 dòng vào đúng 1 trong 3 nhóm SUM theo bảng logic nghiệp vụ:
     // CHUA_KIEM_TRA / CHUA_XU_LY / DA_HOAN_THANH
@@ -8895,7 +9017,7 @@ input, textarea { caret-color: var(--brand); }
         let xlLaiContainer = document.getElementById('batchXlLaiContainer');
         let btnApplyTpkt = document.getElementById('btnApplyBatchTpkt');
 
-        if (["Suy hao", "Không tín hiệu", "Rớt kết nối", "Vùng phủ không đảm bảo"].includes(batchTpkt)) {
+        if (["Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"].includes(batchTpkt)) {
             // Nhóm lỗi bắt buộc phải chọn thêm XL Lại (nhóm 2) rồi mới gửi được,
             // nên ẩn nút áp dụng của nhóm 1 để tránh gửi thiếu XL Lại.
             xlLaiContainer.classList.remove('d-none');
