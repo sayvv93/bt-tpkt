@@ -1074,6 +1074,18 @@ html.theme-xmas {
     .sx-xmas-extra { width: 100%; }
     .sx-xmas-extra .sx-q4 { flex: 1; min-width: 160px; }
 }
+
+/* ===== CLL3 / CSAT tách tab + RM đáng tiếc (03/12/2026) ===== */
+.clcs-kpi-text { font-size: 18px !important; line-height: 1.25; overflow-wrap: anywhere; }
+.rm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rm-top:empty { display: none; }
+.rm-top-label { font-size: 12px; font-weight: 600; color: var(--slate); margin-right: 4px; }
+.rm-top-chip { border: 0; border-radius: 999px; padding: 6px 12px; background: var(--card); box-shadow: var(--shadow-sm); font-size: 13px; color: var(--ink); cursor: pointer; }
+.rm-top-chip b { color: var(--brand); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.rm-top-chip:hover { background: var(--brand-soft); }
+.rm-top-chip:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+.rm-mapbox { background: #F7F6FC; border-radius: 12px; padding: 12px 14px; }
+.theme-xmas .rm-mapbox { background: #F7F1E5; }
 </style>
 </head>
 <body>
@@ -1163,8 +1175,18 @@ html.theme-xmas {
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="clcs-tab" data-bs-toggle="tab" data-bs-target="#clcsContent" type="button" role="tab">
-                <i class="bi bi-arrow-repeat me-1"></i> CLL3 &amp; CSAT
+            <button class="nav-link" id="cll3-tab" data-bs-toggle="tab" data-bs-target="#cll3Content" type="button" role="tab">
+                <i class="bi bi-arrow-repeat me-1"></i> CLL3
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="csat-tab" data-bs-toggle="tab" data-bs-target="#csatContent" type="button" role="tab">
+                <i class="bi bi-star-half me-1"></i> CSAT
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="rm-tab" data-bs-toggle="tab" data-bs-target="#rmContent" type="button" role="tab">
+                <i class="bi bi-door-open me-1"></i> RM đáng tiếc
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -2262,17 +2284,18 @@ html.theme-xmas {
         <!-- ===== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ===== -->
 
         <!-- ===== CLL3 & CSAT (02/12/2026) ===== -->
-        <div class="tab-pane fade" id="clcsContent" role="tabpanel">
+        <!-- CLL3 / CSAT (tách 03/12/2026): 1 khối giao diện #clcsInner, chuyển qua lại giữa 2 tab -->
+        <div class="tab-pane fade" id="csatContent" role="tabpanel"></div>
+        <div class="tab-pane fade" id="cll3Content" role="tabpanel">
+          <div id="clcsInner">
             <div class="filter-strip row g-2 mb-3 align-items-end">
                 <div class="col-md-3 f-group">
-                    <label>Thời gian (từ - đến) · mặc định 30 ngày</label>
+                    <label id="clcsTimeLabel">Thời gian (từ - đến) · mặc định 30 ngày</label>
                     <div class="d-flex gap-1">
                         <input type="date" id="clcsFrom" class="form-control form-control-sm" aria-label="Từ ngày" onchange="clcsApply()">
                         <input type="date" id="clcsTo" class="form-control form-control-sm" aria-label="Đến ngày" onchange="clcsApply()">
                     </div>
                 </div>
-                <div class="col-md-2 col-6 f-group"><label for="clcsLoai">Loại</label>
-                    <select id="clcsLoai" class="form-select form-select-sm" onchange="clcsApply()"><option value="">CLL3 + CSAT</option><option value="CLL3">CLL3</option><option value="CSAT">CSAT</option></select></div>
                 <div class="col-md-2 col-6 f-group"><label for="clcsDoiTac">Đối tác</label>
                     <select id="clcsDoiTac" class="form-select form-select-sm" onchange="clcsOnPartner()"><option value="">Tất cả Đối tác</option></select></div>
                 <div class="col-md-2 col-6 f-group"><label for="clcsDoiTruong">Đội trưởng</label>
@@ -2292,10 +2315,9 @@ html.theme-xmas {
             </div>
             <div class="stat-strip">
                 <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA</div><div class="stat-value" id="clcsKpiTotal">0</div></div>
-                <div class="stat-item accent-brand"><div class="stat-label">CLL3</div><div class="stat-value" id="clcsKpiCll">0</div></div>
-                <div class="stat-item accent-amber"><div class="stat-label">CSAT</div><div class="stat-value" id="clcsKpiCsat">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div></div>
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div></div>
+                <div class="stat-item accent-amber"><div class="stat-label" id="clcsKpiExtraLabel">PHẦN TỬ LỖI NHIỀU NHẤT</div><div class="stat-value" id="clcsKpiExtra">—</div></div>
             </div>
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
@@ -2304,6 +2326,48 @@ html.theme-xmas {
                 </div>
                 <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="clcsTable"></table></div>
                 <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="clcsPager"></div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ===== RM ĐÁNG TIẾC (03/12/2026) ===== -->
+        <div class="tab-pane fade" id="rmContent" role="tabpanel">
+            <div class="filter-strip row g-2 mb-3 align-items-end">
+                <div class="col-md-2 col-6 f-group"><label for="rmThang">Tháng rời mạng</label>
+                    <select id="rmThang" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả tháng</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="rmDoiTac">Đối tác</label>
+                    <select id="rmDoiTac" class="form-select form-select-sm" onchange="rmFillTeams(); rmApply()"><option value="">Tất cả Đối tác</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="rmDoiTruong">Đội trưởng</label>
+                    <select id="rmDoiTruong" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả Đội trưởng</option></select></div>
+                <div class="col-md-3 col-6 f-group"><label for="rmLoi">Nhóm lỗi</label>
+                    <select id="rmLoi" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả nhóm lỗi</option></select></div>
+                <div class="col-md-3 col-6 f-group"><label for="rmGT">Tâm sự đêm khuya</label>
+                    <select id="rmGT" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="chua">Chưa giải trình</option><option value="da">Đã giải trình</option></select></div>
+                <div class="col-md-3 f-group"><label for="rmSearch">Tìm Số HĐ / Phường / KTV / NV AU</label>
+                    <input type="search" id="rmSearch" name="q-rmSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAB1371" oninput="clearTimeout(window._rmT); window._rmT = setTimeout(rmApply, 250);"></div>
+                <div class="col-md-2 col-6 f-group d-none" id="rmMapGroup"><label for="rmMap">Map đội</label>
+                    <select id="rmMap" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="__UNMAPPED__">Chưa map</option><option value="__NOKTV__">Thiếu KTV AU</option></select></div>
+                <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
+                    <span class="small align-self-center me-auto" id="rmLoaded" style="color:var(--slate-soft);"></span>
+                    <button class="filter-reset-btn" onclick="rmReset()"><i class="bi bi-x-circle me-1"></i>Đặt lại</button>
+                    <button class="filter-reset-btn" onclick="rmFetch(true)"><i class="bi bi-arrow-clockwise me-1"></i>Tải lại</button>
+                    <button class="filter-reset-btn" onclick="rmExport()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Xuất Excel</button>
+                </div>
+            </div>
+            <div class="stat-strip" id="rmKpis">
+                <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA RM</div><div class="stat-value" id="rmKpiTotal">0</div></div>
+                <div class="stat-item accent-red"><div class="stat-label">CHƯA GIẢI TRÌNH</div><div class="stat-value" id="rmKpiTodo">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">ĐÃ GIẢI TRÌNH</div><div class="stat-value" id="rmKpiDone">0</div></div>
+            </div>
+            <div class="rm-top mb-3" id="rmKpiTop" aria-label="Nhóm lỗi nhiều nhất"></div>
+            <div class="table-panel">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
+                    <div class="fw-bold"><i class="bi bi-door-open me-2" style="color:var(--brand);"></i>Khách hàng rời mạng đáng tiếc <span class="small fw-normal" id="rmCount" style="color:var(--slate-soft);"></span></div>
+                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Ghi</b> ở cột Tâm sự đêm khuya để giải trình, rút kinh nghiệm.</div>
+                </div>
+                <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="rmTable"></table></div>
+                <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="rmPager"></div>
             </div>
         </div>
 
@@ -2340,6 +2404,17 @@ html.theme-xmas {
                     <div class="dl-actions">
                         <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
                             <input type="file" id="clcsImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="clcsImportFile(event)">
+                        </label>
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardRm" aria-labelledby="dlTRm">
+                    <div class="dl-ico"><i class="bi bi-door-open" aria-hidden="true"></i></div>
+                    <h2 id="dlTRm">RM đáng tiếc</h2>
+                    <p>File <b>lost-customer-ai-report</b> (khoá Số hợp đồng + Ngày rời mạng). Đội lấy theo <b>KTV AU</b> ↔ Mobinet; dòng thiếu KTV để SuperAdmin gán. Nhập lại không xoá Tâm sự đêm khuya đã ghi.</p>
+                    <p class="dl-scope d-none">Chỉ lưu dòng thuộc Đối tác của bạn.</p>
+                    <div class="dl-actions">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="rmImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="rmImportFile(event)">
                         </label>
                     </div>
                 </section>
@@ -2442,6 +2517,51 @@ html.theme-xmas {
                 <span class="small me-auto" id="clcsMErr" style="color:var(--red);" role="alert"></span>
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
                 <button type="button" class="btn text-white" style="background:var(--brand);" id="clcsMSave" onclick="clcsSave()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL: RM đáng tiếc — Tâm sự đêm khuya + gán KTV (SuperAdmin) -->
+<div class="modal fade" id="rmModal" tabindex="-1" aria-labelledby="rmMTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><h5 class="modal-title fw-bold mb-0" id="rmMTitle">RM</h5><div class="small" id="rmMSub" style="color:var(--slate);"></div></div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="bt-res-grid clcs-info mb-3" id="rmMInfo"></div>
+                <div class="mb-3"><div class="small fw-bold mb-1">Lỗi</div><div class="clcs-src-note" id="rmMLoi"></div></div>
+                <div class="rm-mapbox mb-3 d-none" id="rmMapBox">
+                    <div class="small fw-bold mb-2"><i class="bi bi-person-gear me-1" aria-hidden="true"></i>SuperAdmin · gán KTV AU / đội</div>
+                    <div class="d-flex flex-wrap gap-2 align-items-end">
+                        <div class="flex-grow-1"><label for="rmKtvInput" class="small">KTV AU (Mobinet)</label><input id="rmKtvInput" class="form-control form-control-sm" placeholder="VD: DNI02.HAULC1" autocomplete="off"></div>
+                        <button type="button" class="filter-reset-btn" id="rmKtvBtn" onclick="rmSetKtv()"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Map theo Nhân Sự</button>
+                    </div>
+                    <div class="d-none mt-2" id="rmManualBox">
+                        <div class="small mb-1" id="rmManualNote" style="color:var(--slate);">KTV này chưa có trong Nhân Sự — chọn tay Đối tác / Đội trưởng:</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-end">
+                            <div><label for="rmMapDt" class="small">Đối tác</label><select id="rmMapDt" class="form-select form-select-sm" onchange="rmFillMapTeams()"></select></div>
+                            <div><label for="rmMapTr" class="small">Đội trưởng</label><select id="rmMapTr" class="form-select form-select-sm"></select></div>
+                            <button type="button" class="filter-reset-btn" id="rmManualBtn" onclick="rmSetManual()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu chọn tay</button>
+                        </div>
+                    </div>
+                    <div class="small mt-2" id="rmMapMsg" role="status"></div>
+                </div>
+                <div class="clcs-fields">
+                    <label for="rmTamSu">Tâm sự đêm khuya <span class="fw-normal small" style="color:var(--slate);">— giải trình, rút kinh nghiệm</span></label>
+                    <textarea id="rmTamSu" class="form-control" rows="5" maxlength="2000" placeholder="VD: KH rời vì cước cao so với đối thủ, đội chưa tư vấn gói phù hợp. Rút kinh nghiệm: khi KH phàn nàn giá, báo ngay Sale để giữ chân…"></textarea>
+                </div>
+                <div class="small mt-2" id="rmMBy" style="color:var(--slate-soft);"></div>
+                <div class="small mt-2 d-none" id="rmMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được dòng này (ngoài đội / Đối tác của bạn, chưa gán đội, hoặc tài khoản chỉ xem).</div>
+                <details class="mt-3"><summary class="small fw-bold">Thông tin gốc trong file</summary><div id="rmMRaw" class="mt-2"></div></details>
+            </div>
+            <div class="modal-footer">
+                <span class="small me-auto" id="rmMErr" style="color:var(--red);" role="alert"></span>
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn text-white" style="background:var(--brand);" id="rmSave" onclick="rmSave()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu</button>
             </div>
         </div>
     </div>
@@ -3453,7 +3573,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-02.2";
+    const APP_BUILD = "2026-12-03.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -3578,8 +3698,9 @@ html.theme-xmas {
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', clcs: 'clcs-tab' };
-    const userPerm = tab => (currentUser && currentUser.perms && currentUser.perms[tab]) || '';
+    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab' };
+    // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
+    const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ''; };
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
     function isRestrictedRole(tab = 'bt') {
         if (!currentUser) return true;
@@ -3887,7 +4008,7 @@ html.theme-xmas {
         document.getElementById('rkn-tab').classList.toggle('d-none', isHr);
         document.getElementById('iqc-tab').classList.toggle('d-none', isHr);
         document.getElementById('prepaid-tab').classList.toggle('d-none', isHr);
-        document.getElementById('clcs-tab').classList.toggle('d-none', isRestrictedUi);
+        ['cll3-tab', 'csat-tab', 'rm-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi));
         applyTabPerms();
         dlInit();
         if (isHr) {
@@ -6534,7 +6655,8 @@ html.theme-xmas {
             await nsFetchData(true);
             if (r.btRemapped > 0) await refreshData();   // ca Bảo Trì Chưa map vừa được gắn đội
             if (iqcLoadedFor) await iqcFetchData(true);   // IQC ghép đội lúc đọc → tải lại để ca Chưa map nhận đội mới
-            if (clcsLoaded) await clcsFetch(true);        // ca CLL3 / CSAT Chưa map vừa được gắn đội
+            clcsCache = { CLL3: null, CSAT: null }; if (clcsLoaded) await clcsFetch(true);   // ca CLL3 / CSAT Chưa map vừa được gắn đội
+            if (rmLoaded) await rmFetch(true);            // dòng RM Chưa map vừa được gắn đội
         } catch (e) { console.error("Lỗi lưu Nhân sự:", e); alert("Lỗi kết nối, vui lòng thử lại!"); }
         finally { btn.disabled = false; }
     }
@@ -7910,7 +8032,7 @@ html.theme-xmas {
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['clcs', 'CLL3 & CSAT']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['petonly', 'cus', 'Tài khoản DVKH theo Đối tác: không thấy Bảo Trì / HI FPT, chủ yếu xem.'],
@@ -8118,7 +8240,8 @@ html.theme-xmas {
         const show = {
             dlCardBtNew: (sa || partner) && edit('bt'),
             dlCardBtCheck: ops && edit('bt'),
-            dlCardClcs: (sa || role === 'admin' || partner) && edit('clcs'),
+            dlCardClcs: (sa || role === 'admin' || partner) && (edit('cll3') || edit('csat')),
+            dlCardRm: (sa || role === 'admin' || partner) && edit('rm'),
             dlCardNs: (sa || role === 'admin' || role === 'hr' || partner) && edit('ns'),
             dlCardPp: (sa || partner) && edit('prepaid'),
         };
@@ -8138,6 +8261,24 @@ html.theme-xmas {
     // ================== CLL3 & CSAT (02/12/2026) ==================
     // Một bảng dataCLCS, cột loai = CLL3 / CSAT. Khoá: CLL3 = Số HĐ + Tg hoàn tất CLPS; CSAT = Số HĐ + Thời gian đánh giá.
     let clcsData = [], clcsFiltered = [], clcsLoaded = false, clcsCan = { note: false, import: false }, clcsPage = 1, clcsEditing = null;
+    // Tách 2 tab (03/12/2026): 1 khối giao diện #clcsInner chuyển giữa #cll3Content / #csatContent; dữ liệu mỗi loại gọi route riêng
+    let clcsLoai = 'CLL3', clcsCache = { CLL3: null, CSAT: null };
+    const clcsApi = (loai, act) => `api/${loai === 'CSAT' ? 'csat' : 'cll3'}/${act}`;
+    function clcsActivate(loai) {
+        let pane = document.getElementById(loai === 'CSAT' ? 'csatContent' : 'cll3Content'), inner = document.getElementById('clcsInner');
+        if (inner.parentElement !== pane) pane.appendChild(inner);
+        if (clcsLoai !== loai) {
+            if (clcsLoaded) clcsCache[clcsLoai] = { data: clcsData, can: clcsCan };
+            clcsLoai = loai; clcsLoaded = false;
+            ['clcsDoiTac', 'clcsDoiTruong', 'clcsXuLy', 'clcsSearch', 'clcsMap'].forEach(id => document.getElementById(id).value = '');
+            let c = clcsCache[loai];
+            if (c) { clcsData = c.data; clcsCan = c.can; clcsLoaded = true; clcsFillFilters(); }
+            else { clcsData = []; }
+        }
+        document.getElementById('clcsTimeLabel').textContent = `${loai === 'CSAT' ? 'Thời gian đánh giá' : 'Tg hoàn tất CLPS'} (từ - đến) · mặc định 30 ngày`;
+        document.getElementById('clcsKpiExtraLabel').textContent = loai === 'CSAT' ? 'CA CSAT 1 ĐIỂM' : 'PHẦN TỬ LỖI NHIỀU NHẤT';
+        clcsFetch(false);
+    }
     const CLCS_PAGE = 50;
     const clcsDone = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim() && String(r.baiHoc || '').trim());
     function clcsParseTime(v) {
@@ -8201,7 +8342,7 @@ html.theme-xmas {
         let tot = { inserted: 0, updated: 0, scopeSkipped: 0, mapped: 0, unmapped: 0 }, miss = new Map();
         for (let i = 0; i < res.rows.length; i += 200) {
             let r;
-            try { r = await (await apiFetch('api/clcs/import', { method: 'POST', body: JSON.stringify({ rows: res.rows.slice(i, i + 200) }) })).json(); }
+            try { r = await (await apiFetch(clcsApi(res.loai, 'import'), { method: 'POST', body: JSON.stringify({ rows: res.rows.slice(i, i + 200) }) })).json(); }
             catch (e) { r = { error: 'Lỗi kết nối' }; }
             if (!r.success) { alert(`Đợt ${i / 200 + 1} lỗi: ${r.error || 'Nhập thất bại'}${i ? `\n(${i} dòng đầu đã nhập xong)` : ''}`); break; }
             Object.keys(tot).forEach(k => tot[k] += r[k] || 0);
@@ -8211,17 +8352,18 @@ html.theme-xmas {
         alert(`Đã nhập ${res.loai}: ${tot.inserted} ca mới, ${tot.updated} cập nhật` + (tot.scopeSkipped ? `, ${tot.scopeSkipped} ca thuộc Đối tác khác (bỏ qua)` : '') + '.'
             + `\nMap được Nhân Sự: ${tot.mapped} · Chưa map: ${tot.unmapped}`
             + (ml.length ? `\n\nMobinet chưa có trong Nhân Sự (ca để Chưa map):\n${ml.slice(0, 12).map(x => `• ${x.nhanVien} (${x.doiTacQuanLy || '—'}) · ${x.count} ca`).join('\n')}${ml.length > 12 ? '\n…' : ''}` : ''));
-        clcsLoaded = false;
-        if (document.getElementById('clcs-tab').classList.contains('active')) clcsFetch(true);
+        clcsCache[res.loai] = null;
+        if (clcsLoai === res.loai) { clcsLoaded = false; if (document.getElementById(res.loai === 'CSAT' ? 'csat-tab' : 'cll3-tab').classList.contains('active')) clcsFetch(true); }
     }
     async function clcsFetch(force) {
         if (clcsLoaded && !force) { clcsApply(); return; }
         let lbl = document.getElementById('clcsLoaded');
         lbl.textContent = 'Đang tải…';
         try {
-            let j = await (await apiFetch('api/clcs/data', { method: 'GET' })).json();
+            let loai = clcsLoai, j = await (await apiFetch(clcsApi(loai, 'data'), { method: 'GET' })).json();
+            if (loai !== clcsLoai) return;   // đã chuyển tab trong lúc tải
             if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
-            clcsData = j.data || []; clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true;
+            clcsData = j.data || []; clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true; clcsCache[loai] = { data: clcsData, can: clcsCan };
             let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${clcsData.length.toLocaleString('vi-VN')} ca`;
             clcsFillFilters(); clcsApply();
         } catch (e) { console.error('Lỗi tải CLL3 & CSAT:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
@@ -8246,13 +8388,13 @@ html.theme-xmas {
     }
     function clcsOnPartner() { clcsFillTeams(); clcsApply(); }
     function clcsReset() {
-        ['clcsLoai', 'clcsDoiTac', 'clcsXuLy', 'clcsSearch', 'clcsMap'].forEach(id => document.getElementById(id).value = '');
+        ['clcsDoiTac', 'clcsXuLy', 'clcsSearch', 'clcsMap'].forEach(id => document.getElementById(id).value = '');
         clcsFillTeams(); document.getElementById('clcsDoiTruong').value = ''; clcsDefaultDates(); clcsApply();
     }
     function clcsApply() {
         const v = id => document.getElementById(id).value;
         let from = v('clcsFrom') ? new Date(v('clcsFrom') + 'T00:00:00') : null, to = v('clcsTo') ? new Date(v('clcsTo') + 'T23:59:59') : null;
-        let loai = v('clcsLoai'), p = v('clcsDoiTac'), t = v('clcsDoiTruong'), xl = v('clcsXuLy'), q = hiNorm(v('clcsSearch')), un = isSuperAdmin() && v('clcsMap') === '__UNMAPPED__';
+        let loai = clcsLoai, p = v('clcsDoiTac'), t = v('clcsDoiTruong'), xl = v('clcsXuLy'), q = hiNorm(v('clcsSearch')), un = isSuperAdmin() && v('clcsMap') === '__UNMAPPED__';
         clcsFiltered = clcsData.filter(r => {
             let d = clcsParseTime(r.thoiGian);
             if ((from && (!d || d < from)) || (to && (!d || d > to))) return false;
@@ -8270,8 +8412,10 @@ html.theme-xmas {
     function clcsRender() {
         let f = clcsFiltered, fmt = n => n.toLocaleString('vi-VN');
         document.getElementById('clcsKpiTotal').textContent = fmt(f.length);
-        document.getElementById('clcsKpiCll').textContent = fmt(f.filter(r => r.loai === 'CLL3').length);
-        document.getElementById('clcsKpiCsat').textContent = fmt(f.filter(r => r.loai === 'CSAT').length);
+        let extra = '—';
+        if (clcsLoai === 'CSAT') extra = fmt(f.filter(r => Number(r.diem) === 1).length);
+        else { let cnt = new Map(); f.forEach(r => { if (r.nhom) cnt.set(r.nhom, (cnt.get(r.nhom) || 0) + 1); }); let top = [...cnt].sort((a, b) => b[1] - a[1])[0]; if (top) extra = top[0]; }
+        let ex = document.getElementById('clcsKpiExtra'); ex.textContent = extra; ex.classList.toggle('clcs-kpi-text', clcsLoai === 'CLL3');
         let done = f.filter(clcsDone).length;
         document.getElementById('clcsKpiDone').textContent = fmt(done);
         document.getElementById('clcsKpiTodo').textContent = fmt(f.length - done);
@@ -8281,14 +8425,13 @@ html.theme-xmas {
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
         const note = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
         let tb = document.getElementById('clcsTable');
-        tb.innerHTML = `<thead><tr><th>Loại</th><th>Số HĐ</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Nguyên nhân</th><th>Giải pháp</th><th>Bài học kinh nghiệm</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Nguyên nhân</th><th>Giải pháp</th><th>Bài học kinh nghiệm</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
             (rows.length ? rows.map(r => {
                 let info = r.loai === 'CLL3'
                     ? `<b>Lặp ${r.soLanLap ?? '?'} lần</b>${r.nhom ? ` · ${escapeHtml(r.nhom)}` : ''}${r.moTa ? `<div class="clcs-sub">${escapeHtml(cut(r.moTa, 90))}</div>` : ''}`
                     : `<b class="${Number(r.diem) <= 2 ? 'clcs-bad' : ''}">CSAT ${r.diem ?? '?'}</b>${r.nhom ? `<div class="clcs-sub">${escapeHtml(cut(r.nhom, 90))}</div>` : ''}`;
                 let team = r.doiTruong ? escapeHtml(r.doiTruong) : '<span class="bt-unmapped-chip">Chưa map</span>';
                 return `<tr class="${clcsDone(r) ? 'is-done' : ''}">
-                    <td><span class="clcs-chip ${r.loai === 'CLL3' ? 'is-cll' : 'is-csat'}">${r.loai}</span></td>
                     <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}</td>
                     <td class="mono small text-nowrap">${escapeHtml(r.thoiGian)}</td>
                     <td><span class="mono small">${escapeHtml(r.nhanVien || '')}</span><div class="clcs-sub">${team} · ${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
@@ -8296,7 +8439,7 @@ html.theme-xmas {
                     <td class="small">${note(r.nguyenNhan)}</td><td class="small">${note(r.giaiPhap)}</td><td class="small">${note(r.baiHoc)}</td>
                     <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn clcs-open" onclick="clcsOpen(${r.id})"><i class="bi ${clcsDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${clcsDone(r) ? 'Xem' : 'Xử lý'}</button>${isSuperAdmin() ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá ${escapeHtml(r.loai + ' ' + r.soHopDong)}" onclick="clcsDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
-            }).join('') : `<tr><td colspan="9" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : 'Chưa có dữ liệu CLL3 / CSAT — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+            }).join('') : `<tr><td colspan="8" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : `Chưa có dữ liệu ${clcsLoai} — nhập file ở tab Dữ liệu.`}</td></tr>`) + '</tbody>';
         document.getElementById('clcsPager').innerHTML = pages > 1
             ? `<span class="small" style="color:var(--slate);">Trang ${clcsPage}/${pages}</span><div class="d-flex gap-2">
                 <button class="filter-reset-btn" ${clcsPage <= 1 ? 'disabled' : ''} onclick="clcsPage--; clcsRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
@@ -8329,7 +8472,7 @@ html.theme-xmas {
         let raw = document.getElementById('clcsMRaw'); raw.innerHTML = '<div class="small" style="color:var(--slate);">Đang tải…</div>';
         bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).show();
         try {
-            let j = await (await apiFetch('api/clcs/detail?id=' + id, { method: 'GET' })).json();
+            let j = await (await apiFetch(clcsApi(r.loai, 'detail') + '?id=' + id, { method: 'GET' })).json();
             let o = (j && j.row && j.row.raw) || {};
             raw.innerHTML = Object.keys(o).length ? `<dl class="clcs-raw">${Object.entries(o).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd>`).join('')}</dl>` : '<div class="small" style="color:var(--slate);">Không có thông tin gốc.</div>';
         } catch (e) { raw.innerHTML = '<div class="small" style="color:var(--red);">Không tải được thông tin gốc.</div>'; }
@@ -8340,7 +8483,7 @@ html.theme-xmas {
         let body = { id: r.id, nguyenNhan: document.getElementById('clcsNN').value.trim(), giaiPhap: document.getElementById('clcsGP').value.trim(), baiHoc: document.getElementById('clcsBH').value.trim() };
         btn.disabled = true; err.textContent = '';
         try {
-            let j = await (await apiFetch('api/clcs/note', { method: 'POST', body: JSON.stringify(body) })).json();
+            let j = await (await apiFetch(clcsApi(r.loai, 'note'), { method: 'POST', body: JSON.stringify(body) })).json();
             if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
             Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: body.baiHoc, xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt });
             bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).hide();
@@ -8350,7 +8493,7 @@ html.theme-xmas {
     }
     async function clcsDelete(id) {
         let r = clcsData.find(x => x.id === id); if (!r) return;
-        if (await deleteRowConfirmed('api/clcs/delete', id, `${r.loai} ${r.soHopDong} (${r.thoiGian})`)) {
+        if (await deleteRowConfirmed(clcsApi(r.loai, 'delete'), id, `${r.loai} ${r.soHopDong} (${r.thoiGian})`)) {
             clcsData = clcsData.filter(x => x.id !== id); clcsApply();
         }
     }
@@ -8361,11 +8504,289 @@ html.theme-xmas {
                 r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', r.xuLyBy || '', r.xuLyAt || '']));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
         ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 40, 40, 40, 12, 18].map(w => ({ wch: w }));
-        XLSX.utils.book_append_sheet(wb, ws, 'CLL3 & CSAT');
-        XLSX.writeFile(wb, `CLL3_CSAT_${lichIso(new Date())}.xlsx`);
+        XLSX.utils.book_append_sheet(wb, ws, clcsLoai);
+        XLSX.writeFile(wb, `${clcsLoai}_${lichIso(new Date())}.xlsx`);
     }
     clcsDefaultDates();
-    document.getElementById('clcs-tab').addEventListener('shown.bs.tab', () => clcsFetch(false));
+
+    // ================== RM ĐÁNG TIẾC (03/12/2026) ==================
+    // Khoá Số hợp đồng + Ngày rời mạng; đội theo KTV AU = Mobinet; cột "Tâm sự đêm khuya" do đội ghi.
+    const RM_LOI = [['CLDV', 'Chất lượng dịch vụ'], ['CLPV', 'Chất lượng phục vụ'], ['CUOC', 'Cước'], ['KH', 'Từ phía khách hàng'], ['KHAC', 'KH không chia sẻ'],
+        ['CSAT', 'CSAT 1-2'], ['TREHEN', 'Trễ hẹn HTKT'], ['CL30', 'Checklist lặp 30N'], ['CL3_90', 'Checklist lặp 3 trong 90N'], ['SR', 'SR khiếu nại'], ['SUCO', 'Sự cố 90N']];
+    const RM_LOI_LABEL = Object.fromEntries(RM_LOI);
+    let rmData = [], rmFiltered = [], rmLoaded = false, rmCan = { note: false, import: false, map: false }, rmPage = 1, rmEditing = null;
+    const rmMonth = d => { let m = String(d || '').match(/^\d{2}\/(\d{2})\/(\d{4})/); return m ? `${m[1]}/${m[2]}` : ''; };
+    const rmMonthKey = t => { let m = String(t || '').match(/^(\d{2})\/(\d{4})$/); return m ? +m[2] * 100 + +m[1] : 0; };
+    // Ô ngày Excel đọc dạng số serial rồi đổi bằng SSF (không qua Date → tránh lệch 1 ngày do múi giờ)
+    function rmDate(v) {
+        if (typeof v === 'number' && v > 20000 && v < 80000) { let d = XLSX.SSF.parse_date_code(v); if (d) return `${hiPad(d.d)}/${hiPad(d.m)}/${d.y}`; }
+        if (v instanceof Date && !isNaN(v)) return `${hiPad(v.getDate())}/${hiPad(v.getMonth() + 1)}/${v.getFullYear()}`;
+        let t = clcsNormTime(v); return t ? t.slice(0, 10) : '';
+    }
+    // Đọc file lost-customer-ai-report → dòng gửi Worker (gộp 5 cột lý do + 6 chỉ số thành 1 cột Lỗi)
+    function rmParseSheet(sh) {
+        let rows = XLSX.utils.sheet_to_json(sh, { defval: '', raw: true });
+        if (!rows.length) return { rows: [], errors: ['File không có dữ liệu'] };
+        let heads = Object.keys(rows[0]), H = {};
+        const key = h => hiNorm(String(h).replace(/\s+/g, ' ')).replace(/[^a-z0-9]/g, '');
+        heads.forEach(h => { H[key(h)] = h; });
+        const col = n => H[key(n)] || null;
+        if (!col('Ngày rời mạng') || !col('KTV AU') || !col('Số hợp đồng')) return { rows: [], errors: ['Không nhận ra file: cần cột "Số hợp đồng", "Ngày rời mạng", "KTV AU"'] };
+        const g = (r, n) => { let h = col(n); if (!h) return ''; let v = r[h]; return /^ngay/.test(key(h)) ? (rmDate(v) || String(v ?? '').trim()) : String(v ?? '').normalize('NFC').trim(); };
+        const num = (r, n) => { let v = parseInt(String(g(r, n)).replace(/[^\d-]/g, ''), 10); return Number.isFinite(v) ? v : 0; };
+        const REASONS = [['CLDV', 'Chất lượng dịch vụ'], ['CLPV', 'Chất lượng phục vụ'], ['CUOC', 'Cước'], ['KH', 'Từ phía khách hàng'], ['KHAC', 'KH không chia sẽ thông tin']];
+        const COUNTS = [['CSAT', 'CSAT 1-2 (trong 60N)', 'CSAT 1-2'], ['TREHEN', 'Trễ hẹn HTKT', 'Trễ hẹn HTKT'], ['CL30', 'Checklist lặp trong 30N', 'Checklist lặp 30N'],
+            ['CL3_90', 'Checklist lặp 3 trong 90N', 'Checklist lặp 3 (90N)'], ['SR', 'SR Khiếu nại >2 trong 30N', 'SR khiếu nại'], ['SUCO', 'Số lần ảnh hưởng sự cố 90N gần nhất', 'Sự cố 90N']];
+        let out = [], errors = [], seen = new Set();
+        rows.forEach((r, i) => {
+            let hd = g(r, 'Số hợp đồng'); if (!hd) return;
+            let ngay = rmDate(r[col('Ngày rời mạng')]);
+            if (!ngay) { errors.push(`Dòng ${i + 2} (${hd}): Ngày rời mạng "${g(r, 'Ngày rời mạng')}" không đọc được`); return; }
+            let k = hd + '|' + ngay; if (seen.has(k)) return; seen.add(k);
+            let parts = [], codes = [];
+            REASONS.forEach(([c, n]) => { let v = g(r, n); if (v && v !== '-') { parts.push(v); codes.push(c); } });
+            COUNTS.forEach(([c, n, lbl]) => { let v = num(r, n); if (v > 0) { parts.push(`${lbl}: ${v}`); codes.push(c); } });
+            let raw = {}; heads.forEach(h => { let v = r[h]; v = /^ngay/.test(key(h)) ? (rmDate(v) || String(v ?? '').trim()) : String(v ?? '').trim(); if (v && v !== '-' && v !== '0') raw[String(h).replace(/\s+/g, ' ').trim()] = v.slice(0, 1000); });
+            out.push({ soHopDong: hd, ngayRM: ngay, chiNhanh: g(r, 'Chi nhánh'), phuongXa: g(r, 'Phường/Xã'), nvAU: g(r, 'NV AU'), ktvAU: g(r, 'KTV AU'),
+                phanLoaiRM: g(r, 'Phân loại RM'), loi: parts.join(' · '), loiNhom: codes.join('|'), raw });
+        });
+        return { rows: out, errors };
+    }
+    async function rmImportFile(ev) {
+        let f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+        if (!f) return;
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong, thử lại sau giây lát.'); return; }
+        let res;
+        try { let wb = XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' }); res = rmParseSheet(wb.Sheets[wb.SheetNames[0]]); }
+        catch (e) { console.error('Lỗi đọc file RM:', e); alert('Không đọc được file Excel: ' + e.message); return; }
+        if (!res.rows.length) { alert(res.errors.join('\n') || 'File không có dòng hợp lệ'); return; }
+        let months = [...new Set(res.rows.map(r => rmMonth(r.ngayRM)))].sort((a, b) => rmMonthKey(a) - rmMonthKey(b));
+        let noKtv = res.rows.filter(r => !r.ktvAU).length;
+        let msg = `File RM đáng tiếc: ${res.rows.length} dòng (tháng ${months.join(', ')}).` + (noKtv ? `\n${noKtv} dòng thiếu KTV AU — SuperAdmin gán sau ở tab RM đáng tiếc.` : '')
+            + (res.errors.length ? `\n\n${res.errors.length} dòng lỗi (bỏ qua):\n${res.errors.slice(0, 6).join('\n')}` : '')
+            + `\n\nĐội trưởng / Đối tác lấy theo KTV AU ↔ Mobinet ở tab Nhân Sự. Dòng đã có: cập nhật thông tin, giữ Tâm sự đêm khuya.`
+            + (isPartnerMgrUi() ? `\nChỉ lưu dòng thuộc Đối tác ${currentUser.doiTac}.` : '') + '\n\nNhập vào hệ thống?';
+        if (!confirm(msg)) return;
+        let tot = { inserted: 0, updated: 0, scopeSkipped: 0, mapped: 0, unmapped: 0 }, miss = new Map();
+        for (let i = 0; i < res.rows.length; i += 200) {
+            let r;
+            try { r = await (await apiFetch('api/rm/import', { method: 'POST', body: JSON.stringify({ rows: res.rows.slice(i, i + 200) }) })).json(); }
+            catch (e) { r = { error: 'Lỗi kết nối' }; }
+            if (!r.success) { alert(`Đợt ${i / 200 + 1} lỗi: ${r.error || 'Nhập thất bại'}${i ? `\n(${i} dòng đầu đã nhập xong)` : ''}`); break; }
+            Object.keys(tot).forEach(k => tot[k] += r[k] || 0);
+            (r.unmappedList || []).forEach(x => { let k = String(x.ktvAU).toLowerCase(); if (!miss.has(k)) miss.set(k, Object.assign({}, x, { count: 0 })); miss.get(k).count += x.count; });
+        }
+        let ml = [...miss.values()].sort((a, b) => b.count - a.count);
+        alert(`Đã nhập RM đáng tiếc: ${tot.inserted} dòng mới, ${tot.updated} cập nhật` + (tot.scopeSkipped ? `, ${tot.scopeSkipped} dòng thuộc Đối tác khác (bỏ qua)` : '') + '.'
+            + `\nMap được đội: ${tot.mapped} · Chưa map: ${tot.unmapped}`
+            + (ml.length ? `\n\nKTV AU chưa map:\n${ml.slice(0, 12).map(x => `• ${x.ktvAU} (${x.doiTacQuanLy || '—'}) · ${x.count} dòng`).join('\n')}${ml.length > 12 ? '\n…' : ''}` : ''));
+        rmLoaded = false;
+        if (document.getElementById('rm-tab').classList.contains('active')) rmFetch(true);
+    }
+    async function rmFetch(force) {
+        if (rmLoaded && !force) { rmApply(); return; }
+        let lbl = document.getElementById('rmLoaded'); lbl.textContent = 'Đang tải…';
+        try {
+            let j = await (await apiFetch('api/rm/data', { method: 'GET' })).json();
+            if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
+            let first = !rmLoaded && !rmData.length;
+            rmData = j.data || []; rmCan = { note: !!j.canNote, import: !!j.canImport, map: !!j.canMap }; rmLoaded = true;
+            let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${rmData.length.toLocaleString('vi-VN')} dòng`;
+            rmFillFilters(first || force === 'first'); rmApply();
+        } catch (e) { console.error('Lỗi tải RM đáng tiếc:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
+    }
+    function rmFillFilters(pickLatest) {
+        let selM = document.getElementById('rmThang'), curM = selM.value;
+        let months = [...new Set(rmData.map(r => rmMonth(r.ngayRM)).filter(Boolean))].sort((a, b) => rmMonthKey(b) - rmMonthKey(a));
+        selM.innerHTML = '<option value="">Tất cả tháng</option>' + months.map(m => `<option value="${m}">Tháng ${m}</option>`).join('');
+        selM.value = pickLatest ? (months[0] || '') : (months.includes(curM) ? curM : curM === '' ? '' : (months[0] || ''));
+        let selP = document.getElementById('rmDoiTac'), cur = selP.value;
+        let parts = [...new Set(rmData.map(r => r.doiTacQuanLy).filter(Boolean))].sort();
+        selP.innerHTML = '<option value="">Tất cả Đối tác</option>' + parts.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        if (parts.includes(cur)) selP.value = cur;
+        rmFillTeams();
+        let selL = document.getElementById('rmLoi'), curL = selL.value;
+        selL.innerHTML = '<option value="">Tất cả nhóm lỗi</option>' + RM_LOI.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+        selL.value = curL;
+        document.getElementById('rmMapGroup').classList.toggle('d-none', !rmCan.map);
+    }
+    function rmFillTeams() {
+        let p = document.getElementById('rmDoiTac').value, sel = document.getElementById('rmDoiTruong'), cur = sel.value;
+        let teams = [...new Set(rmData.filter(r => !p || r.doiTacQuanLy === p).map(r => r.doiTruong).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+        sel.innerHTML = '<option value="">Tất cả Đội trưởng</option>' + teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (teams.includes(cur)) sel.value = cur;
+    }
+    function rmReset() {
+        ['rmDoiTac', 'rmLoi', 'rmGT', 'rmSearch', 'rmMap'].forEach(id => document.getElementById(id).value = '');
+        rmFillFilters(true); document.getElementById('rmDoiTruong').value = ''; rmApply();
+    }
+    function rmApply() {
+        const v = id => document.getElementById(id).value;
+        let m = v('rmThang'), p = v('rmDoiTac'), t = v('rmDoiTruong'), loi = v('rmLoi'), gt = v('rmGT'), q = hiNorm(v('rmSearch')), mp = rmCan.map ? v('rmMap') : '';
+        rmFiltered = rmData.filter(r => {
+            if (m && rmMonth(r.ngayRM) !== m) return false;
+            if (p && r.doiTacQuanLy !== p) return false;
+            if (t && r.doiTruong !== t) return false;
+            if (loi && !String(r.loiNhom || '').split('|').includes(loi)) return false;
+            if (gt === 'da' && !String(r.tamSu || '').trim()) return false;
+            if (gt === 'chua' && String(r.tamSu || '').trim()) return false;
+            if (mp === '__UNMAPPED__' && r.doiTruong) return false;
+            if (mp === '__NOKTV__' && String(r.ktvAU || '').trim()) return false;
+            if (q && !hiNorm([r.soHopDong, r.phuongXa, r.ktvAU, r.nvAU].join(' ')).includes(q)) return false;
+            return true;
+        }).sort((a, b) => (clcsParseTime(b.ngayRM) || 0) - (clcsParseTime(a.ngayRM) || 0) || b.id - a.id);
+        rmPage = 1; rmRender();
+    }
+    function rmRender() {
+        let f = rmFiltered, fmt = n => n.toLocaleString('vi-VN');
+        let done = f.filter(r => String(r.tamSu || '').trim()).length;
+        document.getElementById('rmKpiTotal').textContent = fmt(f.length);
+        document.getElementById('rmKpiDone').textContent = fmt(done);
+        document.getElementById('rmKpiTodo').textContent = fmt(f.length - done);
+        let cnt = new Map(); f.forEach(r => String(r.loiNhom || '').split('|').filter(Boolean).forEach(c => cnt.set(c, (cnt.get(c) || 0) + 1)));
+        let top = [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 3);
+        document.getElementById('rmKpiTop').innerHTML = top.length ? `<span class="rm-top-label">Nhóm lỗi nhiều nhất</span>` + top.map(([c, n]) =>
+            `<button type="button" class="rm-top-chip" onclick="document.getElementById('rmLoi').value='${c}'; rmApply();"><b>${fmt(n)}</b> ${escapeHtml(RM_LOI_LABEL[c] || c)}</button>`).join('') : '';
+        document.getElementById('rmCount').textContent = `· ${fmt(f.length)} dòng`;
+        let pages = Math.max(1, Math.ceil(f.length / CLCS_PAGE)); if (rmPage > pages) rmPage = pages;
+        let rows = f.slice((rmPage - 1) * CLCS_PAGE, rmPage * CLCS_PAGE);
+        const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
+        let tb = document.getElementById('rmTable');
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Lỗi</th><th>Tâm sự đêm khuya</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+            (rows.length ? rows.map(r => {
+                let ktv = r.ktvAU ? `<span class="mono small">${escapeHtml(r.ktvAU)}</span>${r.ktvTay ? ' <span class="clcs-sub" title="SuperAdmin gán">(gán)</span>' : ''}`
+                    : (rmCan.map ? `<button type="button" class="filter-reset-btn rm-map-btn" onclick="rmOpen(${r.id})"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Gán KTV</button>` : '<span class="clcs-empty">Thiếu</span>');
+                let team = r.doiTruong ? escapeHtml(r.doiTruong) + (r.mapTay ? ' <span class="clcs-sub">(chọn tay)</span>' : '') : '<span class="bt-unmapped-chip">Chưa map</span>';
+                let ts = String(r.tamSu || '').trim();
+                return `<tr>
+                    <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span><div class="clcs-sub">${escapeHtml(r.ngayRM)}</div></td>
+                    <td class="small">${escapeHtml(r.phuongXa || '')}</td>
+                    <td class="small">${escapeHtml(r.nvAU || '')}</td>
+                    <td>${ktv}</td>
+                    <td class="small">${team}<div class="clcs-sub">${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
+                    <td class="mono small text-nowrap">${escapeHtml(rmMonth(r.ngayRM))}</td>
+                    <td class="small"><div class="clcs-note">${escapeHtml(cut(r.loi, 160)) || '<span class="clcs-empty">—</span>'}</div></td>
+                    <td class="small">${ts ? `<div class="clcs-note">${escapeHtml(cut(ts, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>'}</td>
+                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="rmOpen(${r.id})"><i class="bi ${ts ? 'bi-chat-square-text' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${ts ? 'Xem' : 'Ghi'}</button>${rmCan.map ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá RM ${escapeHtml(r.soHopDong)}" onclick="rmDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="9" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+        document.getElementById('rmPager').innerHTML = pages > 1
+            ? `<span class="small" style="color:var(--slate);">Trang ${rmPage}/${pages}</span><div class="d-flex gap-2">
+                <button class="filter-reset-btn" ${rmPage <= 1 ? 'disabled' : ''} onclick="rmPage--; rmRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
+                <button class="filter-reset-btn" ${rmPage >= pages ? 'disabled' : ''} onclick="rmPage++; rmRender();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
+    }
+    function rmPaintModal(r) {
+        let can = rmCanEditRowSafe(r);
+        document.getElementById('rmMTitle').textContent = `RM · ${r.soHopDong}`;
+        document.getElementById('rmMSub').textContent = `Ngày rời mạng ${r.ngayRM} · ${r.phanLoaiRM || ''}`;
+        const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
+        document.getElementById('rmMInfo').innerHTML = kv('Phường/Xã', r.phuongXa) + kv('Chi nhánh', r.chiNhanh) + kv('NV AU', r.nvAU) + kv('KTV AU', r.ktvAU || 'Thiếu')
+            + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy || '—') + kv('Tháng RM', rmMonth(r.ngayRM));
+        document.getElementById('rmMLoi').textContent = r.loi || '—';
+        let t = document.getElementById('rmTamSu'); t.readOnly = !can;
+        document.getElementById('rmSave').classList.toggle('d-none', !can);
+        document.getElementById('rmMRo').classList.toggle('d-none', can);
+        document.getElementById('rmMBy').textContent = r.tamSuBy ? `Cập nhật gần nhất: ${r.tamSuBy} · ${r.tamSuAt || ''}` : '';
+    }
+    // Quyền ghi Tâm sự (Worker là nơi kiểm thật): dòng phải có Đối tác; Admin / SA mọi dòng; Đối tác: dòng Đối tác mình; Đội trưởng: đúng đội
+    function rmCanEditRowSafe(r) {
+        if (!rmCan.note || !currentUser || !r.doiTacQuanLy) return false;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
+        if (r.doiTacQuanLy !== currentUser.doiTac) return false;
+        return !(currentUser.doiTruong || '').trim() || r.doiTruong === currentUser.doiTruong;
+    }
+    async function rmOpen(id) {
+        let r = rmData.find(x => x.id === id); if (!r) return;
+        rmEditing = r;
+        document.getElementById('rmTamSu').value = r.tamSu || '';
+        document.getElementById('rmMErr').textContent = '';
+        rmPaintModal(r);
+        let box = document.getElementById('rmMapBox');
+        box.classList.toggle('d-none', !rmCan.map);
+        if (rmCan.map) {
+            document.getElementById('rmKtvInput').value = r.ktvAU || '';
+            document.getElementById('rmMapMsg').textContent = '';
+            document.getElementById('rmManualBox').classList.toggle('d-none', !(r.ktvAU && !r.doiTruong) && !r.mapTay);
+            if (!document.getElementById('rmManualBox').classList.contains('d-none')) await rmFillMapPartners(r);
+        }
+        let raw = document.getElementById('rmMRaw'); raw.innerHTML = '<div class="small" style="color:var(--slate);">Đang tải…</div>';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('rmModal')).show();
+        try {
+            let j = await (await apiFetch('api/rm/detail?id=' + id, { method: 'GET' })).json();
+            let o = (j && j.row && j.row.raw) || {};
+            raw.innerHTML = Object.keys(o).length ? `<dl class="clcs-raw">${Object.entries(o).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd>`).join('')}</dl>` : '<div class="small" style="color:var(--slate);">Không có thông tin gốc.</div>';
+        } catch (e) { raw.innerHTML = '<div class="small" style="color:var(--red);">Không tải được thông tin gốc.</div>'; }
+    }
+    // SA chọn tay: danh sách Đối tác / Đội trưởng lấy từ Nhân Sự
+    async function rmFillMapPartners(r) {
+        try { await nsFetchData(false); } catch (e) { }
+        let rows = (typeof nsData !== 'undefined' && nsData) || [], sel = document.getElementById('rmMapDt');
+        let parts = [...new Set(rows.map(x => String(x.doiTacQuanLy || '').trim()).filter(Boolean))].sort();
+        sel.innerHTML = '<option value="">— Chọn Đối tác —</option>' + parts.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        if (r && parts.includes(r.doiTacQuanLy)) sel.value = r.doiTacQuanLy;
+        rmFillMapTeams(r && r.doiTruong);
+    }
+    function rmFillMapTeams(want) {
+        let p = document.getElementById('rmMapDt').value, rows = (typeof nsData !== 'undefined' && nsData) || [], sel = document.getElementById('rmMapTr');
+        let teams = [...new Set(rows.filter(x => String(x.doiTacQuanLy || '').trim() === p).map(x => String(x.doiTruong || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+        sel.innerHTML = '<option value="">— Chọn Đội trưởng —</option>' + teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (typeof want === 'string' && teams.includes(want)) sel.value = want;
+    }
+    async function rmPostKtv(body) {
+        let msg = document.getElementById('rmMapMsg'), r = rmEditing;
+        msg.style.color = 'var(--slate)'; msg.textContent = 'Đang lưu…';
+        try {
+            let j = await (await apiFetch('api/rm/ktv', { method: 'POST', body: JSON.stringify(Object.assign({ id: r.id }, body)) })).json();
+            if (!j.success) { msg.style.color = 'var(--red)'; msg.textContent = j.error || 'Không lưu được'; return null; }
+            Object.assign(r, { ktvAU: j.ktvAU, ktvTay: 1, doiTacQuanLy: j.doiTacQuanLy, doiTruong: j.doiTruong, mapTay: j.mapTay });
+            rmPaintModal(r); rmFillFilters(false); rmApply();
+            return j;
+        } catch (e) { msg.style.color = 'var(--red)'; msg.textContent = 'Lỗi kết nối, thử lại'; return null; }
+    }
+    async function rmSetKtv() {
+        let v = document.getElementById('rmKtvInput').value.trim(), msg = document.getElementById('rmMapMsg');
+        if (!v) { msg.style.color = 'var(--red)'; msg.textContent = 'Nhập KTV AU (Mobinet)'; return; }
+        let j = await rmPostKtv({ ktvAU: v }); if (!j) return;
+        let manual = document.getElementById('rmManualBox');
+        if (j.mapped) { manual.classList.add('d-none'); msg.style.color = 'var(--good)'; msg.textContent = `Đã map: ${j.doiTruong} · ${j.doiTacQuanLy}`; }
+        else { manual.classList.remove('d-none'); msg.textContent = ''; await rmFillMapPartners(rmEditing); }
+    }
+    async function rmSetManual() {
+        let dt = document.getElementById('rmMapDt').value, tr = document.getElementById('rmMapTr').value, msg = document.getElementById('rmMapMsg');
+        if (!dt || !tr) { msg.style.color = 'var(--red)'; msg.textContent = 'Chọn Đối tác và Đội trưởng'; return; }
+        let j = await rmPostKtv({ ktvAU: document.getElementById('rmKtvInput').value.trim(), doiTacQuanLy: dt, doiTruong: tr });
+        if (j) { msg.style.color = 'var(--good)'; msg.textContent = `Đã gán tay: ${tr} · ${dt}`; }
+    }
+    async function rmSave() {
+        let r = rmEditing; if (!r) return;
+        let btn = document.getElementById('rmSave'), err = document.getElementById('rmMErr'), tamSu = document.getElementById('rmTamSu').value.trim();
+        btn.disabled = true; err.textContent = '';
+        try {
+            let j = await (await apiFetch('api/rm/note', { method: 'POST', body: JSON.stringify({ id: r.id, tamSu }) })).json();
+            if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
+            Object.assign(r, { tamSu, tamSuBy: j.tamSuBy, tamSuAt: j.tamSuAt });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('rmModal')).hide();
+            let page = rmPage; rmApply(); rmPage = Math.min(page, Math.max(1, Math.ceil(rmFiltered.length / CLCS_PAGE))); rmRender();
+        } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
+        finally { btn.disabled = false; }
+    }
+    async function rmDelete(id) {
+        let r = rmData.find(x => x.id === id); if (!r) return;
+        if (await deleteRowConfirmed('api/rm/delete', id, `RM ${r.soHopDong} (${r.ngayRM})`)) { rmData = rmData.filter(x => x.id !== id); rmApply(); }
+    }
+    function rmExport() {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Tâm sự đêm khuya', 'Người cập nhật', 'Lúc']]
+            .concat(rmFiltered.map(r => [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.chiNhanh || '', r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map',
+                r.doiTacQuanLy || '', r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.tamSuBy || '', r.tamSuAt || '']));
+        let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
+        ws['!cols'] = [13, 12, 9, 9, 20, 12, 16, 18, 9, 10, 50, 60, 12, 18].map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, 'RM dang tiec');
+        XLSX.writeFile(wb, `RM_dang_tiec_${lichIso(new Date())}.xlsx`);
+    }
+    document.getElementById('rm-tab').addEventListener('shown.bs.tab', () => rmFetch(false));
+    document.getElementById('cll3-tab').addEventListener('shown.bs.tab', () => clcsActivate('CLL3'));
+    document.getElementById('csat-tab').addEventListener('shown.bs.tab', () => clcsActivate('CSAT'));
 
     function rowActBtns(editFn, delFn, id, label) {
         let l = escapeHtml(label || '');
