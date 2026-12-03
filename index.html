@@ -217,6 +217,11 @@
         .severity-dot.is-high { color: var(--red); }
         .severity-dot.is-watch::before { background: var(--amber); }
         .severity-dot.is-watch { color: var(--amber); }
+        .severity-dot.is-ok::before { background: var(--good, #23875B); }
+        .severity-dot.is-ok { color: var(--good, #23875B); }
+        /* Báo cáo CLL3 / CSAT / RM (03/12/2026) */
+        .rpt-spot-btn { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; text-decoration: underline dotted; cursor: pointer; }
+        .rpt .hi-chart-box.is-trend { height: 220px; }
 
         .chart-panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
         .chart-panel h5 { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
@@ -2319,6 +2324,7 @@ html.theme-xmas {
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div></div>
                 <div class="stat-item accent-amber"><div class="stat-label" id="clcsKpiExtraLabel">PHẦN TỬ LỖI NHIỀU NHẤT</div><div class="stat-value" id="clcsKpiExtra">—</div></div>
             </div>
+            <div class="mb-4 rpt" id="clcsRpt"></div>
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-arrow-repeat me-2" style="color:var(--brand);"></i>Danh sách ca <span class="small fw-normal" id="clcsCount" style="color:var(--slate-soft);"></span></div>
@@ -2344,6 +2350,12 @@ html.theme-xmas {
                     <select id="rmLoi" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả nhóm lỗi</option></select></div>
                 <div class="col-md-3 col-6 f-group"><label for="rmGT">Tâm sự đêm khuya</label>
                     <select id="rmGT" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="chua">Chưa giải trình</option><option value="da">Đã giải trình</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="rmPhuong">Phường/Xã</label>
+                    <select id="rmPhuong" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả Phường/Xã</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="rmNvAU">NV AU</label>
+                    <select id="rmNvAU" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả NV AU</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="rmTuoi">Thời gian dùng (1 tháng = 30 ngày)</label>
+                    <select id="rmTuoi" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="lt6">Dưới 6 tháng</option><option value="6_12">6 – dưới 12 tháng</option><option value="12_24">12 – dưới 24 tháng</option><option value="ge24">Từ 24 tháng</option></select></div>
                 <div class="col-md-3 f-group"><label for="rmSearch">Tìm Số HĐ / Phường / KTV / NV AU</label>
                     <input type="search" id="rmSearch" name="q-rmSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAB1371" oninput="clearTimeout(window._rmT); window._rmT = setTimeout(rmApply, 250);"></div>
                 <div class="col-md-2 col-6 f-group d-none" id="rmMapGroup"><label for="rmMap">Map đội</label>
@@ -2361,6 +2373,7 @@ html.theme-xmas {
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ GIẢI TRÌNH</div><div class="stat-value" id="rmKpiDone">0</div></div>
             </div>
             <div class="rm-top mb-3" id="rmKpiTop" aria-label="Nhóm lỗi nhiều nhất"></div>
+            <div class="mb-4 rpt" id="rmRpt"></div>
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-door-open me-2" style="color:var(--brand);"></i>Khách hàng rời mạng đáng tiếc <span class="small fw-normal" id="rmCount" style="color:var(--slate-soft);"></span></div>
@@ -3573,7 +3586,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-03.1";
+    const APP_BUILD = "2026-12-03.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -8407,7 +8420,7 @@ html.theme-xmas {
             if (q && !hiNorm([r.soHopDong, r.nhanVien, r.khachHang].join(' ')).includes(q)) return false;
             return true;
         }).sort((a, b) => (clcsParseTime(b.thoiGian) || 0) - (clcsParseTime(a.thoiGian) || 0));
-        clcsPage = 1; clcsRender();
+        clcsPage = 1; clcsRender(); clcsRptRender();
     }
     function clcsRender() {
         let f = clcsFiltered, fmt = n => n.toLocaleString('vi-VN');
@@ -8608,6 +8621,12 @@ html.theme-xmas {
         let selL = document.getElementById('rmLoi'), curL = selL.value;
         selL.innerHTML = '<option value="">Tất cả nhóm lỗi</option>' + RM_LOI.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
         selL.value = curL;
+        [['rmPhuong', 'phuongXa', 'Tất cả Phường/Xã'], ['rmNvAU', 'nvAU', 'Tất cả NV AU']].forEach(([id, f, all]) => {
+            let sel = document.getElementById(id), cur = sel.value;
+            let vals = [...new Set(rmData.map(r => String(r[f] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+            sel.innerHTML = `<option value="">${all}</option>` + vals.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+            if (vals.includes(cur)) sel.value = cur;
+        });
         document.getElementById('rmMapGroup').classList.toggle('d-none', !rmCan.map);
     }
     function rmFillTeams() {
@@ -8617,14 +8636,19 @@ html.theme-xmas {
         if (teams.includes(cur)) sel.value = cur;
     }
     function rmReset() {
-        ['rmDoiTac', 'rmLoi', 'rmGT', 'rmSearch', 'rmMap'].forEach(id => document.getElementById(id).value = '');
+        ['rmDoiTac', 'rmLoi', 'rmGT', 'rmSearch', 'rmMap', 'rmPhuong', 'rmNvAU', 'rmTuoi'].forEach(id => document.getElementById(id).value = '');
         rmFillFilters(true); document.getElementById('rmDoiTruong').value = ''; rmApply();
     }
-    function rmApply() {
+    // Lọc dữ liệu RM theo bộ lọc; skipMonth = bỏ qua Tháng (dùng cho biểu đồ xu hướng theo tháng)
+    function rmFilterRows(skipMonth) {
         const v = id => document.getElementById(id).value;
-        let m = v('rmThang'), p = v('rmDoiTac'), t = v('rmDoiTruong'), loi = v('rmLoi'), gt = v('rmGT'), q = hiNorm(v('rmSearch')), mp = rmCan.map ? v('rmMap') : '';
-        rmFiltered = rmData.filter(r => {
+        let m = skipMonth ? '' : v('rmThang'), p = v('rmDoiTac'), t = v('rmDoiTruong'), loi = v('rmLoi'), gt = v('rmGT'), q = hiNorm(v('rmSearch')), mp = rmCan.map ? v('rmMap') : '';
+        let ph = v('rmPhuong'), nv = v('rmNvAU'), tu = v('rmTuoi');
+        return rmData.filter(r => {
             if (m && rmMonth(r.ngayRM) !== m) return false;
+            if (ph && String(r.phuongXa || '').trim() !== ph) return false;
+            if (nv && String(r.nvAU || '').trim() !== nv) return false;
+            if (tu && rmTuoi(r) !== tu) return false;
             if (p && r.doiTacQuanLy !== p) return false;
             if (t && r.doiTruong !== t) return false;
             if (loi && !String(r.loiNhom || '').split('|').includes(loi)) return false;
@@ -8634,8 +8658,11 @@ html.theme-xmas {
             if (mp === '__NOKTV__' && String(r.ktvAU || '').trim()) return false;
             if (q && !hiNorm([r.soHopDong, r.phuongXa, r.ktvAU, r.nvAU].join(' ')).includes(q)) return false;
             return true;
-        }).sort((a, b) => (clcsParseTime(b.ngayRM) || 0) - (clcsParseTime(a.ngayRM) || 0) || b.id - a.id);
-        rmPage = 1; rmRender();
+        });
+    }
+    function rmApply() {
+        rmFiltered = rmFilterRows(false).sort((a, b) => (clcsParseTime(b.ngayRM) || 0) - (clcsParseTime(a.ngayRM) || 0) || b.id - a.id);
+        rmPage = 1; rmRender(); rmRptRender();
     }
     function rmRender() {
         let f = rmFiltered, fmt = n => n.toLocaleString('vi-VN');
@@ -8652,7 +8679,7 @@ html.theme-xmas {
         let rows = f.slice((rmPage - 1) * CLCS_PAGE, rmPage * CLCS_PAGE);
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
         let tb = document.getElementById('rmTable');
-        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Lỗi</th><th>Tâm sự đêm khuya</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Thời gian dùng</th><th>Lỗi</th><th>Tâm sự đêm khuya</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
             (rows.length ? rows.map(r => {
                 let ktv = r.ktvAU ? `<span class="mono small">${escapeHtml(r.ktvAU)}</span>${r.ktvTay ? ' <span class="clcs-sub" title="SuperAdmin gán">(gán)</span>' : ''}`
                     : (rmCan.map ? `<button type="button" class="filter-reset-btn rm-map-btn" onclick="rmOpen(${r.id})"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Gán KTV</button>` : '<span class="clcs-empty">Thiếu</span>');
@@ -8665,11 +8692,12 @@ html.theme-xmas {
                     <td>${ktv}</td>
                     <td class="small">${team}<div class="clcs-sub">${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
                     <td class="mono small text-nowrap">${escapeHtml(rmMonth(r.ngayRM))}</td>
+                    <td class="small text-nowrap">${rmUseText(r) ? `<b>${escapeHtml(rmUseText(r))}</b><div class="clcs-sub">${escapeHtml(String(r.soNgaySD))} ngày</div>` : '<span class="clcs-empty">—</span>'}</td>
                     <td class="small"><div class="clcs-note">${escapeHtml(cut(r.loi, 160)) || '<span class="clcs-empty">—</span>'}</div></td>
                     <td class="small">${ts ? `<div class="clcs-note">${escapeHtml(cut(ts, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>'}</td>
                     <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="rmOpen(${r.id})"><i class="bi ${ts ? 'bi-chat-square-text' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${ts ? 'Xem' : 'Ghi'}</button>${rmCan.map ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá RM ${escapeHtml(r.soHopDong)}" onclick="rmDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
-            }).join('') : `<tr><td colspan="9" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+            }).join('') : `<tr><td colspan="10" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
         document.getElementById('rmPager').innerHTML = pages > 1
             ? `<span class="small" style="color:var(--slate);">Trang ${rmPage}/${pages}</span><div class="d-flex gap-2">
                 <button class="filter-reset-btn" ${rmPage <= 1 ? 'disabled' : ''} onclick="rmPage--; rmRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
@@ -8681,7 +8709,8 @@ html.theme-xmas {
         document.getElementById('rmMSub').textContent = `Ngày rời mạng ${r.ngayRM} · ${r.phanLoaiRM || ''}`;
         const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
         document.getElementById('rmMInfo').innerHTML = kv('Phường/Xã', r.phuongXa) + kv('Chi nhánh', r.chiNhanh) + kv('NV AU', r.nvAU) + kv('KTV AU', r.ktvAU || 'Thiếu')
-            + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy || '—') + kv('Tháng RM', rmMonth(r.ngayRM));
+            + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy || '—') + kv('Tháng RM', rmMonth(r.ngayRM))
+            + kv('Số ngày sử dụng', r.soNgaySD ?? '') + kv('Thời gian dùng', rmUseText(r));
         document.getElementById('rmMLoi').textContent = r.loi || '—';
         let t = document.getElementById('rmTamSu'); t.readOnly = !can;
         document.getElementById('rmSave').classList.toggle('d-none', !can);
@@ -8776,14 +8805,328 @@ html.theme-xmas {
     }
     function rmExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Tâm sự đêm khuya', 'Người cập nhật', 'Lúc']]
-            .concat(rmFiltered.map(r => [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.chiNhanh || '', r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map',
+        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Tâm sự đêm khuya', 'Người cập nhật', 'Lúc']]
+            .concat(rmFiltered.map(r => [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.soNgaySD ?? '', rmUse(r) === null ? '' : Math.round(rmUse(r) * 10) / 10, r.chiNhanh || '', r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map',
                 r.doiTacQuanLy || '', r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.tamSuBy || '', r.tamSuAt || '']));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [13, 12, 9, 9, 20, 12, 16, 18, 9, 10, 50, 60, 12, 18].map(w => ({ wch: w }));
+        ws['!cols'] = [13, 12, 9, 10, 12, 9, 20, 12, 16, 18, 9, 10, 50, 60, 12, 18].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, 'RM dang tiec');
         XLSX.writeFile(wb, `RM_dang_tiec_${lichIso(new Date())}.xlsx`);
     }
+    // ================== BÁO CÁO CLL3 / CSAT / RM (03/12/2026) ==================
+    // Module chung: rptMount dựng khung, rptRender vẽ theo cfg. cfg: { title, rows, trendRows, done(r), date(r), gaugeSub, doneLbl, todoLbl,
+    //   donutTitle, donutKeys(r) → [nhãn], trendMonth, spot(ctx) → html, drill(field, key), scope, extra: rm }
+    const RPT_PAL = ['#6A4DF4', '#E3A23B', '#2F80ED', '#23875B', '#C2416B', '#0E9AA7', '#9AA0B4'];
+    const rptGroup = {};
+    const rptLevel = d => d <= 3 ? ['is-ok', 'Trong hạn'] : d <= 7 ? ['is-watch', 'Cần nhắc'] : ['is-high', 'Quá hạn'];
+    const rptDays = d => { if (!d) return 0; let a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), n = new Date(); n = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return Math.max(0, Math.round((n - a) / 86400000)); };
+    function rptCollapsed(p) { try { return localStorage.getItem('tpkt_rpt_collapse_' + p) === '1'; } catch (e) { return false; } }
+    function rptMount(p, opt) {
+        let el = document.getElementById(p); if (!el || el.dataset.ready) return; el.dataset.ready = '1';
+        const card = (cls, title, body) => `<div class="${cls}"><div class="hi-card"><div class="hi-card-title">${title}</div>${body}</div></div>`;
+        el.innerHTML = `<div class="hi-report-head"><div><span class="hi-report-title" id="${p}Title"><i class="bi bi-speedometer2 me-2" style="color:var(--brand);"></i>Báo cáo</span>
+                <span class="hi-scope-chip" id="${p}Scope">Toàn bộ phạm vi</span></div>
+            <div class="d-flex flex-wrap gap-2"><button type="button" class="filter-reset-btn" id="${p}Export"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo tổng hợp</button>
+                <button type="button" class="filter-reset-btn" id="${p}Toggle" aria-expanded="true"><i class="bi bi-chevron-up me-1" aria-hidden="true"></i>Thu gọn báo cáo</button></div></div>
+            <div id="${p}Body">
+              <div class="row g-3 mb-3">
+                ${card('col-lg-4 col-md-6', `<i class="bi bi-check2-circle me-1"></i><span id="${p}GaugeTitle">Tỉ lệ xử lý</span>`, `<div class="hi-gauge"><canvas id="${p}Gauge"></canvas>
+                    <div class="hi-gauge-center"><div class="big" id="${p}GaugeVal">--</div><div class="sub" id="${p}GaugeSub"></div></div></div>
+                    <div class="hi-gauge-foot"><span><span id="${p}DoneLbl">Đã</span> <b id="${p}GDone">0</b></span><span><span id="${p}TodoLbl">Chưa</span> <b id="${p}GTodo" style="color:var(--red);">0</b></span><span>Tổng <b id="${p}GTotal">0</b></span></div>`)}
+                ${card('col-lg-4 col-md-6', `<i class="bi bi-pie-chart me-1"></i><span id="${p}DonutTitle">Cơ cấu</span>`, `<div class="hi-chart-box" style="height:200px;"><canvas id="${p}Donut"></canvas></div><div class="small mt-1" id="${p}DonutFoot" style="color:var(--slate);"></div>`)}
+                ${card('col-lg-4 col-md-12', `<i class="bi bi-lightning-charge me-1"></i>Điểm nhấn`, `<div id="${p}Spot"></div>`)}
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-lg-6"><div class="hi-card">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><div class="hi-card-title mb-0" id="${p}RankTitle">Theo Đội trưởng</div>
+                        <div class="hi-seg" id="${p}GroupSeg" role="group" aria-label="Nhóm theo"><button type="button" data-group="doiTacQuanLy">Theo Đối tác</button><button type="button" data-group="doiTruong" class="active">Theo Đội trưởng</button></div></div>
+                    <div class="hi-rank-scroll is-full"><div id="${p}RankBox" style="position:relative;height:160px;"><canvas id="${p}Rank"></canvas></div></div>
+                    <div class="small mt-1" style="color:var(--slate-soft);">Không tính ca Chưa map · bấm 1 cột để lọc bảng</div></div></div>
+                <div class="col-lg-6"><div class="hi-card"><div class="hi-card-title"><i class="bi bi-graph-up me-1"></i><span id="${p}TrendTitle">Xu hướng</span></div>
+                    <div class="hi-chart-box is-trend"><canvas id="${p}Trend"></canvas></div></div></div>
+              </div>
+              ${opt.extra ? `<div class="row g-3 mb-3">
+                <div class="col-lg-6"><div class="hi-card"><div class="hi-card-title"><i class="bi bi-geo-alt me-1"></i>Top 10 Phường/Xã nhiều ca RM</div>
+                    <div id="${p}WardBox" style="position:relative;height:160px;"><canvas id="${p}Ward"></canvas></div></div></div>
+                <div class="col-lg-6"><div class="hi-card"><div class="hi-card-title"><i class="bi bi-hourglass me-1"></i>Thời gian khách hàng đã dùng (1 tháng = 30 ngày)</div>
+                    <div class="hi-chart-box is-trend"><canvas id="${p}Age"></canvas></div><div class="small mt-1" id="${p}AgeFoot" style="color:var(--slate);"></div></div></div>
+              </div>` : ''}
+              <div class="alert-console">
+                <div class="alert-console-head"><span><i class="bi bi-hourglass-split me-2"></i><span id="${p}AlertTitle">Cảnh báo Đội trưởng còn tồn</span></span><span class="count-pill" id="${p}AlertBadge">0 đội trưởng</span></div>
+                <div class="table-responsive mb-0"><table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Đội trưởng</th><th>Đối tác</th><th class="text-center" id="${p}AlertCol">Số ca chưa xử lý</th><th class="text-center">Tồn lâu nhất (ngày)</th><th class="text-center">Mức độ</th></tr></thead>
+                    <tbody id="${p}Alert"></tbody></table></div>
+                <div class="small px-3 py-2" style="color:var(--slate-soft);">Mức độ theo ca tồn lâu nhất: ≤ 3 ngày Trong hạn · 4–7 ngày Cần nhắc · trên 7 ngày Quá hạn</div>
+              </div>
+            </div>`;
+        document.getElementById(p + 'Toggle').addEventListener('click', () => {
+            let c = !rptCollapsed(p);
+            try { localStorage.setItem('tpkt_rpt_collapse_' + p, c ? '1' : '0'); } catch (e) { }
+            rptApplyCollapse(p); if (!c) opt.refresh();
+        });
+        document.getElementById(p + 'Export').addEventListener('click', () => rptExport(opt.cfg()));
+        document.querySelectorAll(`#${p}GroupSeg button`).forEach(b => b.addEventListener('click', () => {
+            rptGroup[p] = b.dataset.group;
+            document.querySelectorAll(`#${p}GroupSeg button`).forEach(x => x.classList.toggle('active', x === b));
+            opt.refresh();
+        }));
+        rptApplyCollapse(p);
+    }
+    function rptApplyCollapse(p) {
+        let c = rptCollapsed(p), btn = document.getElementById(p + 'Toggle');
+        document.getElementById(p + 'Body').classList.toggle('d-none', c);
+        btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+        btn.innerHTML = c ? '<i class="bi bi-chevron-down me-1" aria-hidden="true"></i>Mở báo cáo' : '<i class="bi bi-chevron-up me-1" aria-hidden="true"></i>Thu gọn báo cáo';
+    }
+    // Gom nhóm theo field (bỏ Chưa map: Đội trưởng trống / Đối tác trống)
+    function rptGroups(rows, field, cfg) {
+        let m = new Map();
+        rows.forEach(r => {
+            let k = String(r[field] || '').trim(); if (!k || (field === 'doiTruong' && !String(r.doiTruong || '').trim())) return;
+            if (!m.has(k)) m.set(k, { key: k, doiTac: r.doiTacQuanLy || '', total: 0, done: 0, oldest: 0 });
+            let g = m.get(k); g.total++;
+            if (cfg.done(r)) g.done++; else g.oldest = Math.max(g.oldest, rptDays(cfg.date(r)));
+        });
+        return [...m.values()].map(g => Object.assign(g, { todo: g.total - g.done, rate: g.total ? g.done / g.total * 100 : null }))
+            .sort((a, b) => b.total - a.total || a.key.localeCompare(b.key, 'vi'));
+    }
+    function rptCount(rows, keysFn) {
+        let m = new Map(); rows.forEach(r => keysFn(r).forEach(k => { if (k) m.set(k, (m.get(k) || 0) + 1); }));
+        return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'vi'));
+    }
+    function rptRender(p, cfg) {
+        document.getElementById(p + 'Title').innerHTML = `<i class="bi bi-speedometer2 me-2" style="color:var(--brand);"></i>${escapeHtml(cfg.title)}`;
+        document.getElementById(p + 'Scope').textContent = cfg.scope || 'Toàn bộ phạm vi';
+        if (rptCollapsed(p) || typeof Chart === 'undefined') return;
+        let rows = cfg.rows, fmt = n => n.toLocaleString('vi-VN');
+        let done = rows.filter(cfg.done).length, rate = rows.length ? done / rows.length * 100 : null;
+        // 1) Đồng hồ
+        document.getElementById(p + 'GaugeTitle').textContent = cfg.gaugeTitle;
+        hiGauge(p + 'Gauge', p + 'Gauge', rate);
+        let gv = document.getElementById(p + 'GaugeVal'); gv.textContent = rate === null ? '--' : rate.toFixed(1) + '%'; gv.style.color = hiRateColor(rate);
+        document.getElementById(p + 'GaugeSub').textContent = cfg.gaugeSub;
+        document.getElementById(p + 'DoneLbl').textContent = cfg.doneLbl; document.getElementById(p + 'TodoLbl').textContent = cfg.todoLbl;
+        document.getElementById(p + 'GDone').textContent = fmt(done); document.getElementById(p + 'GTodo').textContent = fmt(rows.length - done); document.getElementById(p + 'GTotal').textContent = fmt(rows.length);
+        // 2) Cơ cấu (top 6 + Khác)
+        document.getElementById(p + 'DonutTitle').textContent = cfg.donutTitle;
+        let cnt = rptCount(rows, cfg.donutKeys), top = cnt.slice(0, 6), rest = cnt.slice(6).reduce((s, x) => s + x[1], 0);
+        if (rest) top.push(['Khác', rest]);
+        hiDestroyChart(p + 'Donut');
+        hiCharts[p + 'Donut'] = new Chart(document.getElementById(p + 'Donut'), {
+            type: 'doughnut',
+            data: { labels: top.map(x => x[0]), datasets: [{ data: top.map(x => x[1]), backgroundColor: top.map((x, i) => x[0] === 'Khác' ? '#C9CEC6' : RPT_PAL[i % RPT_PAL.length]), borderWidth: 2, borderColor: '#fff' }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '58%',
+                plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 }, generateLabels: ch => Chart.overrides.doughnut.plugins.legend.labels.generateLabels(ch).map(l => Object.assign(l, { text: String(l.text).length > 24 ? String(l.text).slice(0, 23) + '…' : l.text })) } },
+                    datalabels: { color: '#fff', font: { weight: '700', size: 11 }, formatter: v => v } } },
+            plugins: [ChartDataLabels]
+        });
+        document.getElementById(p + 'DonutFoot').innerHTML = cfg.donutFoot ? cfg.donutFoot(rows) : '';
+        // 3) Xếp hạng (không tính Chưa map, không thanh kéo)
+        let field = rptGroup[p] || 'doiTruong', groups = rptGroups(rows, field, cfg);
+        document.getElementById(p + 'RankTitle').textContent = `${field === 'doiTruong' ? 'Theo Đội trưởng' : 'Theo Đối tác'} · ${cfg.doneLbl} / ${cfg.todoLbl}`;
+        let box = document.getElementById(p + 'RankBox'); box.style.height = Math.max(160, groups.length * 30 + 60) + 'px';
+        hiDestroyChart(p + 'Rank');
+        hiCharts[p + 'Rank'] = new Chart(document.getElementById(p + 'Rank'), {
+            type: 'bar',
+            data: { labels: groups.map(g => g.key), datasets: [
+                { label: cfg.doneLbl, data: groups.map(g => g.done), backgroundColor: HI_COLOR_GOOD, stack: 's' },
+                { label: cfg.todoLbl, data: groups.map(g => g.todo), backgroundColor: HI_COLOR_BAD, stack: 's' }] },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true, ticks: { font: { size: 11.5 } } } },
+                plugins: { legend: { position: 'top', align: 'end' }, tooltip: { callbacks: { footer: it => { let g = groups[it[0].dataIndex]; return `Tỉ lệ ${g.rate === null ? '--' : g.rate.toFixed(1) + '%'} · ${g.total} ca`; } } },
+                    datalabels: { color: '#fff', font: { weight: '700', size: 10.5 }, formatter: v => v || '' } },
+                onClick: (e, els) => { if (els.length) cfg.drill(field, groups[els[0].index]); },
+                onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; } },
+            plugins: [ChartDataLabels]
+        });
+        // 4) Xu hướng: theo ngày (≤ 62 ngày) hoặc theo tháng
+        let tr = cfg.trendRows || rows, ds = tr.map(r => cfg.date(r)).filter(Boolean);
+        let byMonth = cfg.trendMonth || (ds.length && (Math.max(...ds) - Math.min(...ds)) / 86400000 > 62);
+        let keyOf = d => byMonth ? `${hiPad(d.getMonth() + 1)}/${d.getFullYear()}` : `${hiPad(d.getDate())}/${hiPad(d.getMonth() + 1)}`;
+        let labels = [];
+        if (ds.length) {
+            let a = new Date(Math.min(...ds)), b = new Date(Math.max(...ds));
+            let c = byMonth ? new Date(a.getFullYear(), a.getMonth(), 1) : new Date(a.getFullYear(), a.getMonth(), a.getDate());
+            while (c <= b && labels.length < 400) { labels.push(keyOf(c)); byMonth ? c.setMonth(c.getMonth() + 1) : c.setDate(c.getDate() + 1); }
+        }
+        let tD = Object.fromEntries(labels.map(l => [l, 0])), tT = Object.fromEntries(labels.map(l => [l, 0]));
+        tr.forEach(r => { let d = cfg.date(r); if (!d) return; let k = keyOf(d); if (!(k in tD)) return; cfg.done(r) ? tD[k]++ : tT[k]++; });
+        document.getElementById(p + 'TrendTitle').textContent = `Xu hướng ${byMonth ? 'theo tháng' : 'theo ngày'}${cfg.trendNote ? ' · ' + cfg.trendNote : ''}`;
+        hiDestroyChart(p + 'Trend');
+        hiCharts[p + 'Trend'] = new Chart(document.getElementById(p + 'Trend'), {
+            type: 'bar',
+            data: { labels, datasets: [{ label: cfg.doneLbl, data: labels.map(l => tD[l]), backgroundColor: HI_COLOR_GOOD, stack: 's', maxBarThickness: 56 }, { label: cfg.todoLbl, data: labels.map(l => tT[l]), backgroundColor: HI_COLOR_BAD, stack: 's', maxBarThickness: 56 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, font: { size: 10.5 } } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
+                plugins: { legend: { position: 'top', align: 'end' } } }
+        });
+        // 5) Điểm nhấn
+        document.getElementById(p + 'Spot').innerHTML = cfg.spot({ rows, groups: rptGroups(rows, 'doiTruong', cfg), fmt });
+        // 6) Cảnh báo Đội trưởng tồn
+        let al = rptGroups(rows, 'doiTruong', cfg).filter(g => g.todo > 0).sort((a, b) => b.todo - a.todo || b.oldest - a.oldest || a.key.localeCompare(b.key, 'vi'));
+        document.getElementById(p + 'AlertTitle').textContent = cfg.alertTitle;
+        document.getElementById(p + 'AlertCol').textContent = `Số ca ${cfg.todoLbl.toLowerCase()}`;
+        document.getElementById(p + 'AlertBadge').textContent = al.length + ' đội trưởng';
+        document.getElementById(p + 'Alert').innerHTML = al.length ? al.map(g => { let [c, t] = rptLevel(g.oldest);
+            return `<tr><td class="fw-bold">${escapeHtml(g.key)}</td><td>${escapeHtml(g.doiTac)}</td><td class="text-center fw-bold" style="color:var(--red);">${fmt(g.todo)}</td><td class="text-center mono">${g.oldest} ngày</td><td class="text-center"><span class="severity-dot ${c}">${t}</span></td></tr>`; }).join('')
+            : `<tr class="rpt-empty"><td colspan="5" class="text-center py-3" style="color:var(--slate);">Không có Đội trưởng nào còn tồn.</td></tr>`;
+        // 7) Riêng RM
+        if (cfg.extra) cfg.extra(p, rows);
+    }
+    const rptSpotLi = (icon, name, sub, val, color, onclick) => `<li><span class="hi-spot-medal" aria-hidden="true">${icon}</span><span class="hi-spot-name">${onclick ? `<button type="button" class="rpt-spot-btn" onclick="${onclick}">${escapeHtml(name)}</button>` : escapeHtml(name)}<small>${escapeHtml(sub)}</small></span><span class="hi-spot-val" style="color:${color};">${val}</span></li>`;
+    // Excel tổng hợp: Tổng quan, Theo Đối tác, Theo Đội trưởng, sheet riêng theo tab, Danh sách
+    function rptExport(cfg) {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let rows = cfg.rows; if (!rows.length) { alert('Không có dữ liệu trong phạm vi đang lọc.'); return; }
+        const now = new Date(), stamp = `${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}`;
+        const head = name => [[`${cfg.title.toUpperCase()} — ${name.toUpperCase()}`], [`Phạm vi lọc: ${cfg.scope || 'Toàn bộ phạm vi'}`], [`Xuất lúc ${stamp} bởi ${currentUser ? currentUser.username : ''}`], []];
+        const pctCols = (ws, aoa, cols) => { for (let r = 4; r < aoa.length; r++) cols.forEach(c => { let cell = ws[XLSX.utils.encode_cell({ r, c })]; if (cell && cell.t === 'n') cell.z = '0.0%'; }); };
+        let wb = XLSX.utils.book_new(), done = rows.filter(cfg.done).length;
+        const add = (name, aoa, widths, pct) => { let ws = XLSX.utils.aoa_to_sheet(aoa); if (pct) pctCols(ws, aoa, pct); ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name); };
+        let al = rptGroups(rows, 'doiTruong', cfg).filter(g => g.todo > 0);
+        let ov = head('Tổng quan').concat([['Chỉ số', 'Giá trị'], ['Tổng ca', rows.length], [cfg.doneLbl, done], [cfg.todoLbl, rows.length - done], [cfg.gaugeTitle, rows.length ? done / rows.length : ''],
+            ['Ca Chưa map', rows.filter(r => !String(r.doiTruong || '').trim()).length], ['Đội trưởng còn tồn', al.length],
+            ['Đội trưởng Quá hạn (> 7 ngày)', al.filter(g => g.oldest > 7).length]].concat(cfg.overviewMore ? cfg.overviewMore(rows) : []));
+        add('Tổng quan', ov, [34, 16], [1]);
+        [['Theo Đối tác', 'doiTacQuanLy', ['Đối tác']], ['Theo Đội trưởng', 'doiTruong', ['Đội trưởng', 'Đối tác']]].forEach(([name, f, lb]) => {
+            let gs = rptGroups(rows, f, cfg).sort((a, b) => a.key.localeCompare(b.key, 'vi'));
+            let aoa = head(name).concat([[...lb, 'Tổng ca', cfg.doneLbl, cfg.todoLbl, 'Tỉ lệ', 'Tồn lâu nhất (ngày)', 'Mức độ']],
+                gs.map(g => [g.key, ...(f === 'doiTruong' ? [g.doiTac] : []), g.total, g.done, g.todo, g.total ? g.done / g.total : '', g.todo ? g.oldest : '', g.todo ? rptLevel(g.oldest)[1] : '']));
+            let un = rows.filter(r => !String(r[f] || '').trim() || (f === 'doiTruong' && !String(r.doiTruong || '').trim()));
+            if (un.length) { let d = un.filter(cfg.done).length; aoa.push(['Chưa map', ...(f === 'doiTruong' ? [''] : []), un.length, d, un.length - d, d / un.length, '', '']); }
+            aoa.push(['TỔNG', ...(f === 'doiTruong' ? [''] : []), rows.length, done, rows.length - done, done / rows.length, '', '']);
+            add(name, aoa, [...lb.map(l => l === 'Đối tác' ? 14 : 24), 10, 12, 12, 9, 18, 12], [lb.length + 3]);
+        });
+        (cfg.sheets || []).forEach(([name, header, data, widths]) => add(name, head(name).concat([header], data), widths));
+        let ls = cfg.list(rows); add('Danh sách', ls.aoa, ls.widths);
+        XLSX.writeFile(wb, `${cfg.file}_${lichIso(now)}.xlsx`);
+    }
+
+    // ---- CLL3 / CSAT ----
+    function clcsScopeText() {
+        let parts = [], v = id => document.getElementById(id).value, vn = d => d.split('-').reverse().join('/');
+        if (v('clcsFrom') || v('clcsTo')) parts.push(`${v('clcsFrom') ? vn(v('clcsFrom')) : '…'} → ${v('clcsTo') ? vn(v('clcsTo')) : '…'}`);
+        ['clcsDoiTac', 'clcsDoiTruong'].forEach(id => { if (v(id)) parts.push(v(id)); });
+        if (v('clcsXuLy')) parts.push(v('clcsXuLy') === 'da' ? 'Đã xử lý' : 'Chưa xử lý');
+        if (v('clcsMap')) parts.push('Chưa map');
+        if (v('clcsSearch').trim()) parts.push(`Tìm "${v('clcsSearch').trim()}"`);
+        return parts.length ? parts.join(' · ') : 'Toàn bộ phạm vi';
+    }
+    function clcsRptDrill(field, g) {
+        if (field === 'doiTacQuanLy') { document.getElementById('clcsDoiTac').value = g.key; clcsFillTeams(); document.getElementById('clcsDoiTruong').value = ''; }
+        else { document.getElementById('clcsDoiTac').value = g.doiTac; clcsFillTeams(); document.getElementById('clcsDoiTruong').value = g.key; }
+        clcsApply(); document.getElementById('clcsTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function clcsRptCfg() {
+        let csat = clcsLoai === 'CSAT';
+        return {
+            title: `Báo cáo ${clcsLoai}`, rows: clcsFiltered, done: clcsDone, date: r => clcsParseTime(r.thoiGian), scope: clcsScopeText(),
+            gaugeTitle: 'Tỉ lệ đã xử lý', gaugeSub: 'đủ Nguyên nhân + Giải pháp + Bài học', doneLbl: 'Đã xử lý', todoLbl: 'Chưa xử lý',
+            donutTitle: csat ? 'Cơ cấu theo Loại đánh giá' : 'Cơ cấu theo Phần tử lỗi', donutKeys: r => [String(r.nhom || '').trim() || '(trống)'],
+            donutFoot: csat ? rows => { let a = rows.filter(r => Number(r.diem) === 1).length, b = rows.filter(r => Number(r.diem) === 2).length; return `CSAT 1 điểm: <b>${a}</b> · CSAT 2 điểm: <b>${b}</b>`; } : null,
+            alertTitle: `Cảnh báo Đội trưởng — ca ${clcsLoai} chưa xử lý`,
+            drill: clcsRptDrill,
+            spot: ({ rows, groups, fmt }) => {
+                const empty = '<li class="small" style="color:var(--slate-soft);">Chưa có dữ liệu</li>';
+                let most = groups[0], low = groups.filter(g => g.total >= 3).sort((a, b) => a.rate - b.rate || b.total - a.total)[0];
+                let staff = rptCount(csat ? rows.filter(r => Number(r.diem) === 1) : rows, r => [String(r.nhanVien || '').trim()])[0];
+                let un = rows.filter(r => !String(r.doiTruong || '').trim()).length;
+                return `<ul class="hi-spot-list">
+                    ${most ? rptSpotLi('📌', most.key, `${most.doiTac} · ${most.todo} chưa xử lý`, fmt(most.total) + ' ca', HI_COLOR_BAD) : empty}
+                    ${low ? rptSpotLi('📉', low.key, `Tỉ lệ xử lý thấp nhất (≥ 3 ca) · ${low.done}/${low.total}`, low.rate.toFixed(1) + '%', hiRateColor(low.rate)) : ''}
+                    ${staff ? rptSpotLi(csat ? '😟' : '🔁', staff[0], csat ? 'Nhân viên nhiều CSAT 1 nhất' : 'Nhân viên nhiều ca CLL3 nhất', fmt(staff[1]) + ' ca', HI_COLOR_BAD) : ''}
+                    ${un ? rptSpotLi('❓', 'Ca Chưa map', isSuperAdmin() ? 'Bấm để lọc, thêm nhân sự ở tab Nhân Sự' : 'Chờ SuperAdmin map nhân sự', fmt(un) + ' ca', 'var(--amber)', isSuperAdmin() ? "document.getElementById('clcsMap').value='__UNMAPPED__'; clcsApply();" : '') : ''}
+                </ul>`;
+            },
+            sheets: [[csat ? 'Loại đánh giá' : 'Phần tử lỗi', [csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Số ca', 'Đã xử lý', 'Chưa xử lý'],
+                rptCount(clcsFiltered, r => [String(r.nhom || '').trim() || '(trống)']).map(([k, n]) => { let d = clcsFiltered.filter(r => (String(r.nhom || '').trim() || '(trống)') === k && clcsDone(r)).length; return [k, n, d, n - d]; }), [36, 10, 10, 10]]],
+            list: rows => ({ aoa: [['Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', csat ? 'Điểm CSAT' : 'Số lần lặp', csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân', 'Giải pháp', 'Bài học kinh nghiệm', 'Trạng thái', 'Tồn (ngày)']]
+                .concat(rows.map(r => [r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', (csat ? r.diem : r.soLanLap) ?? '', r.nhom || '', r.moTa || '', r.ghiChu || '',
+                    r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', clcsDone(r) ? 'Đã xử lý' : 'Chưa xử lý', clcsDone(r) ? '' : rptDays(clcsParseTime(r.thoiGian))])), widths: [13, 19, 22, 18, 18, 9, 9, 28, 36, 40, 40, 40, 40, 11, 9] }),
+            file: `BaoCao_${clcsLoai}`
+        };
+    }
+    function clcsRptRender() { rptMount('clcsRpt', { cfg: clcsRptCfg, refresh: clcsRptRender }); rptRender('clcsRpt', clcsRptCfg()); }
+
+    // ---- RM đáng tiếc ----
+    // Thời gian KH đã dùng = Số ngày sử dụng DV / 30 (1 tháng = 30 ngày), hiển thị 1 số lẻ
+    const RM_TUOI = [['lt6', 'Dưới 6 tháng'], ['6_12', '6 – dưới 12 tháng'], ['12_24', '12 – dưới 24 tháng'], ['ge24', 'Từ 24 tháng']];
+    const rmUse = r => (r.soNgaySD === null || r.soNgaySD === undefined || r.soNgaySD === '' || !Number.isFinite(Number(r.soNgaySD))) ? null : Number(r.soNgaySD) / 30;
+    const rmUseText = r => { let m = rmUse(r); return m === null ? '' : m.toFixed(1).replace('.', ',') + ' tháng'; };
+    const rmTuoi = r => { let m = rmUse(r); return m === null ? '' : m < 6 ? 'lt6' : m < 12 ? '6_12' : m < 24 ? '12_24' : 'ge24'; };
+    const rmDone = r => !!String(r.tamSu || '').trim();
+    function rmScopeText() {
+        let parts = [], v = id => document.getElementById(id).value;
+        if (v('rmThang')) parts.push('Tháng ' + v('rmThang'));
+        ['rmDoiTac', 'rmDoiTruong', 'rmPhuong', 'rmNvAU'].forEach(id => { if (v(id)) parts.push(v(id)); });
+        if (v('rmLoi')) parts.push(RM_LOI_LABEL[v('rmLoi')] || v('rmLoi'));
+        if (v('rmTuoi')) parts.push((RM_TUOI.find(x => x[0] === v('rmTuoi')) || [, ''])[1]);
+        if (v('rmGT')) parts.push(v('rmGT') === 'da' ? 'Đã giải trình' : 'Chưa giải trình');
+        if (v('rmMap')) parts.push(v('rmMap') === '__NOKTV__' ? 'Thiếu KTV AU' : 'Chưa map');
+        if (v('rmSearch').trim()) parts.push(`Tìm "${v('rmSearch').trim()}"`);
+        return parts.length ? parts.join(' · ') : 'Toàn bộ phạm vi';
+    }
+    function rmRptDrill(field, g) {
+        if (field === 'doiTacQuanLy') { document.getElementById('rmDoiTac').value = g.key; rmFillTeams(); document.getElementById('rmDoiTruong').value = ''; }
+        else { document.getElementById('rmDoiTac').value = g.doiTac; rmFillTeams(); document.getElementById('rmDoiTruong').value = g.key; }
+        rmApply(); document.getElementById('rmTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const rmLoiKeys = r => String(r.loiNhom || '').split('|').filter(Boolean).map(c => RM_LOI_LABEL[c] || c);
+    function rmRptCfg() {
+        let rows = rmFiltered;
+        return {
+            title: 'Báo cáo RM đáng tiếc', rows, trendRows: rmFilterRows(true), trendMonth: true, trendNote: 'mọi tháng theo bộ lọc khác',
+            done: rmDone, date: r => clcsParseTime(r.ngayRM), scope: rmScopeText(),
+            gaugeTitle: 'Tỉ lệ đã giải trình', gaugeSub: 'ca có Tâm sự đêm khuya / tổng ca RM', doneLbl: 'Đã giải trình', todoLbl: 'Chưa giải trình',
+            donutTitle: 'Cơ cấu theo Nhóm lỗi', donutKeys: rmLoiKeys, donutFoot: rows => `1 ca có thể thuộc nhiều nhóm lỗi · ${rows.filter(r => !rmLoiKeys(r).length).length} ca không ghi lỗi`,
+            alertTitle: 'Cảnh báo Đội trưởng — ca RM chưa giải trình', drill: rmRptDrill,
+            spot: ({ rows, fmt }) => {
+                const empty = '<li class="small" style="color:var(--slate-soft);">Chưa có dữ liệu</li>';
+                let loi = rptCount(rows, rmLoiKeys)[0], ward = rptCount(rows, r => [String(r.phuongXa || '').trim()])[0], ktv = rptCount(rows, r => [String(r.ktvAU || '').trim()])[0];
+                let un = rows.filter(r => !String(r.doiTruong || '').trim()).length, noK = rows.filter(r => !String(r.ktvAU || '').trim()).length;
+                return `<ul class="hi-spot-list">
+                    ${loi ? rptSpotLi('⚠️', loi[0], 'Nhóm lỗi nhiều nhất', fmt(loi[1]) + ' ca', HI_COLOR_BAD) : empty}
+                    ${ward ? rptSpotLi('📍', ward[0], 'Phường/Xã nhiều ca RM nhất', fmt(ward[1]) + ' ca', HI_COLOR_BAD, `document.getElementById('rmPhuong').value=${escapeHtml(JSON.stringify(ward[0]))}; rmApply();`) : ''}
+                    ${ktv ? rptSpotLi('🔧', ktv[0], 'KTV AU nhiều ca RM nhất', fmt(ktv[1]) + ' ca', HI_COLOR_BAD) : ''}
+                    ${un || noK ? rptSpotLi('❓', 'Chưa map / thiếu KTV AU', rmCan.map ? 'Bấm để lọc, gán KTV AU' : 'Chờ SuperAdmin gán', `${fmt(un)} · ${fmt(noK)}`, 'var(--amber)', rmCan.map ? "document.getElementById('rmMap').value='__UNMAPPED__'; rmApply();" : '') : ''}
+                </ul>`;
+            },
+            extra: (p, rows) => {
+                let wards = rptCount(rows, r => [String(r.phuongXa || '').trim()]).slice(0, 10);
+                document.getElementById(p + 'WardBox').style.height = Math.max(160, wards.length * 28 + 50) + 'px';
+                hiDestroyChart(p + 'Ward');
+                hiCharts[p + 'Ward'] = new Chart(document.getElementById(p + 'Ward'), {
+                    type: 'bar', data: { labels: wards.map(x => x[0]), datasets: [{ label: 'Ca RM', data: wards.map(x => x[1]), backgroundColor: brandColor() }] },
+                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 24 } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { font: { size: 11.5 } } } },
+                        plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'end', font: { weight: '700', size: 11 } } },
+                        onClick: (e, els) => { if (els.length) { document.getElementById('rmPhuong').value = wards[els[0].index][0]; rmApply(); } } },
+                    plugins: [ChartDataLabels]
+                });
+                let age = RM_TUOI.map(([k]) => rows.filter(r => rmTuoi(r) === k).length), none = rows.filter(r => !rmTuoi(r)).length;
+                hiDestroyChart(p + 'Age');
+                hiCharts[p + 'Age'] = new Chart(document.getElementById(p + 'Age'), {
+                    type: 'bar', data: { labels: RM_TUOI.map(x => x[1]), datasets: [{ label: 'Ca RM', data: age, backgroundColor: ['#C2416B', '#E3A23B', '#2F80ED', '#23875B'] }] },
+                    options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 18 } }, scales: { y: { beginAtZero: true, grace: '12%', ticks: { precision: 0 } }, x: { ticks: { font: { size: 10.5 } } } },
+                        plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'end', font: { weight: '700', size: 11 } } },
+                        onClick: (e, els) => { if (els.length) { document.getElementById('rmTuoi').value = RM_TUOI[els[0].index][0]; rmApply(); } } },
+                    plugins: [ChartDataLabels]
+                });
+                let ms = rows.map(rmUse).filter(m => m !== null), avg = ms.length ? ms.reduce((a, b) => a + b, 0) / ms.length : null;
+                document.getElementById(p + 'AgeFoot').textContent = (avg === null ? 'Chưa có số ngày sử dụng' : `Trung bình ${avg.toFixed(1).replace('.', ',')} tháng`) + (none ? ` · ${none} ca không có số ngày` : '');
+            },
+            overviewMore: rows => { let ms = rows.map(rmUse).filter(m => m !== null); return [['Thời gian dùng trung bình (tháng)', ms.length ? Math.round(ms.reduce((a, b) => a + b, 0) / ms.length * 10) / 10 : '']]; },
+            sheets: [
+                ['Nhóm lỗi', ['Nhóm lỗi', 'Số ca', 'Đã giải trình', 'Chưa giải trình'], rptCount(rows, rmLoiKeys).map(([k, n]) => { let d = rows.filter(r => rmLoiKeys(r).includes(k) && rmDone(r)).length; return [k, n, d, n - d]; }), [28, 10, 14, 14]],
+                ['Phường - Xã', ['Phường/Xã', 'Số ca', 'Đã giải trình', 'Chưa giải trình'], rptCount(rows, r => [String(r.phuongXa || '').trim() || '(trống)']).map(([k, n]) => { let d = rows.filter(r => (String(r.phuongXa || '').trim() || '(trống)') === k && rmDone(r)).length; return [k, n, d, n - d]; }), [28, 10, 14, 14]],
+                ['Thời gian dùng', ['Thời gian KH đã dùng (1 tháng = 30 ngày)', 'Số ca'], RM_TUOI.map(([k, l]) => [l, rows.filter(r => rmTuoi(r) === k).length]).concat([['Không có số ngày', rows.filter(r => !rmTuoi(r)).length]]), [40, 10]]
+            ],
+            list: rows => ({ aoa: [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Tâm sự đêm khuya', 'Trạng thái', 'Tồn (ngày)']]
+                .concat(rows.map(r => { let m = rmUse(r); return [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.soNgaySD ?? '', m === null ? '' : Math.round(m * 10) / 10, r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '',
+                    r.phanLoaiRM || '', r.loi || '', r.tamSu || '', rmDone(r) ? 'Đã giải trình' : 'Chưa giải trình', rmDone(r) ? '' : rptDays(clcsParseTime(r.ngayRM))]; })), widths: [13, 12, 9, 10, 12, 20, 12, 16, 18, 9, 10, 50, 60, 14, 9] }),
+            file: 'BaoCao_RM_dang_tiec'
+        };
+    }
+    function rmRptRender() { rptMount('rmRpt', { cfg: rmRptCfg, refresh: rmRptRender, extra: true }); rptRender('rmRpt', rmRptCfg()); }
+
     document.getElementById('rm-tab').addEventListener('shown.bs.tab', () => rmFetch(false));
     document.getElementById('cll3-tab').addEventListener('shown.bs.tab', () => clcsActivate('CLL3'));
     document.getElementById('csat-tab').addEventListener('shown.bs.tab', () => clcsActivate('CSAT'));
