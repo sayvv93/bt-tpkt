@@ -222,6 +222,32 @@
         /* Báo cáo CLL3 / CSAT / RM (03/12/2026) */
         .rpt-spot-btn { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; text-decoration: underline dotted; cursor: pointer; }
         .rpt .hi-chart-box.is-trend { height: 220px; }
+        /* Thu hồi (07/12/2026) */
+        .th-kpis .stat-value { font-variant-numeric: tabular-nums; }
+        .th-target { position: relative; height: 6px; border-radius: 999px; background: #EFEDF8; margin-top: 8px; overflow: hidden; }
+        .th-target span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--good, #23875B); }
+        .th-target i { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--ink, #1E1B39); }
+        .th-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; margin: 1px 2px 1px 0; }
+        .th-tag.t-ibb { background: #EAE6FE; color: #4B33C7; } .th-tag.t-ktv { background: #E4F1FB; color: #1D5F8F; }
+        .th-tag.t-ra { background: #FDEFD9; color: #8A4B00; } .th-tag.t-fcam { background: #E8F4EE; color: #1B6E47; }
+        .th-tag.t-ok { background: #E3F3EA; color: #1B6E47; } .th-tag.t-lech { background: #FBE7E4; color: #9A2A21; } .th-tag.t-na { background: #EFEFF3; color: #555; }
+        .th-dev { display: inline-block; font-size: 11.5px; padding: 1px 6px; border-radius: 6px; margin: 1px 3px 1px 0; background: #F3F1FB; }
+        .th-dev.s-nk { background: #E3F3EA; color: #1B6E47; } .th-dev.s-cnk { background: #E4F1FB; color: #1D5F8F; } .th-dev.s-ktc { background: #FBE7E4; color: #9A2A21; } .th-dev.s-chua { background: #FDEFD9; color: #8A4B00; }
+        .th-assign { display: inline-flex; align-items: center; gap: 6px; }
+        .th-img { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: #F3F1FB; }
+        .th-img-wrap { position: relative; } .th-img-wrap .row-act { position: absolute; top: 2px; right: 2px; background: #fff; }
+        .th-img-add { width: 76px; height: 76px; border-radius: 10px; border: 2px dashed var(--line); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--slate); }
+        #thMEval button.active { background: var(--brand); color: #fff; }
+        .pc-table th { font-size: 12px; white-space: nowrap; } .pc-table td { font-size: 13px; }
+        .th-ck { width: 16px; height: 16px; accent-color: var(--brand); vertical-align: -3px; margin: 0 6px 0 0; }
+        .pc-table td.pc-merge { background: #FAF9FE; font-weight: 600; vertical-align: middle; }
+        .pc-inh { font-size: 11px; color: var(--amber, #B26B00); margin-left: 4px; }
+        @media (max-width: 767.98px) {
+            .pc-table thead { display: none; }
+            .pc-table tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 4px; }
+            .pc-table td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 3px 8px; text-align: right; }
+            .pc-table td::before { content: attr(data-label); font-weight: 600; color: var(--slate); text-align: left; }
+        }
 
         .chart-panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
         .chart-panel h5 { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
@@ -1192,6 +1218,11 @@ html.theme-xmas {
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="rm-tab" data-bs-toggle="tab" data-bs-target="#rmContent" type="button" role="tab">
                 <i class="bi bi-door-open me-1"></i> RM đáng tiếc
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="th-tab" data-bs-toggle="tab" data-bs-target="#thContent" type="button" role="tab">
+                <i class="bi bi-recycle me-1"></i> Thu hồi
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -2384,6 +2415,129 @@ html.theme-xmas {
             </div>
         </div>
 
+        <!-- ===== THU HỒI + PHÂN CÔNG ĐẦU MỤC (07/12/2026) ===== -->
+        <div class="tab-pane fade" id="thContent" role="tabpanel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div class="hi-seg" id="thSeg" role="group" aria-label="Phần của tab Thu hồi">
+                    <button type="button" data-view="thu" class="active"><i class="bi bi-recycle me-1" aria-hidden="true"></i>Thu hồi thiết bị</button>
+                    <button type="button" data-view="pc"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>Phân công đầu mục</button>
+                </div>
+                <span class="small" id="thLoaded" style="color:var(--slate-soft);"></span>
+            </div>
+
+            <div id="thViewThu">
+                <div class="filter-strip row g-2 mb-3 align-items-end">
+                    <div class="col-md-2 col-6 f-group"><label for="thKy">Tháng tạo HĐ</label>
+                        <select id="thKy" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả tháng</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thDoiTac">Đối tác</label>
+                        <select id="thDoiTac" class="form-select form-select-sm" onchange="thFillTeams(); thApply()"><option value="">Tất cả Đối tác</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thDoiTruong">Đội trưởng</label>
+                        <select id="thDoiTruong" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả Đội trưởng</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thLo">Lô</label>
+                        <select id="thLo" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả lô</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thNguoi">Người thu</label>
+                        <select id="thNguoi" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thDvkh">DVKH</label>
+                        <select id="thDvkh" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả DVKH</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thLyDo">Lý do thu hồi</label>
+                        <select id="thLyDo" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả lý do</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thEval">Đánh dấu</label>
+                        <select id="thEval" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option><option value="none">Chưa đánh dấu</option><option value="DA_THU">✅ Đã thu – chưa NK</option><option value="KH_MANG">🚫 KH mang đi</option><option value="CHUA_THU">❌ Chưa thu</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thNhom">Nhóm HĐ</label>
+                        <select id="thNhom" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả nhóm</option><option value="open">🚚 Cần đi thu</option><option value="wait">⏳ Chờ chuyển kho</option><option value="done">✅ Xong theo file</option><option value="kho">📦 Kho lưu trữ</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thKhop">Khớp phân công</label>
+                        <select id="thKhop" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option><option value="OK">✅ Khớp</option><option value="LECH">⚠️ Lệch</option><option value="NA">❓ Chưa xác định</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="thQuick">Lọc nhanh</label>
+                        <select id="thQuick" class="form-select form-select-sm" onchange="thApply()"><option value="">—</option><option value="rasoat">🔍 Đội trưởng rà soát</option><option value="fcam">📷 Có FCAM</option><option value="chuamap">❓ Chưa map</option><option value="chuadanh">Chưa đánh dấu</option></select></div>
+                    <div class="col-md-3 f-group"><label for="thSearch">Tìm SHD / tên KH / MAC</label>
+                        <input type="search" id="thSearch" name="q-thSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNFD05420" oninput="clearTimeout(window._thT); window._thT = setTimeout(thApply, 250);"></div>
+                    <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
+                        <button class="filter-reset-btn" onclick="thReset()"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Đặt lại</button>
+                        <button class="filter-reset-btn" onclick="thFetch(true)"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Tải lại</button>
+                        <span class="th-assign d-none" id="thAssignWrap">
+                            <label class="small mb-0 me-1"><input type="checkbox" id="thAssignLech" class="th-ck">Chỉ dòng lệch</label>
+                            <button class="filter-reset-btn" id="thAssignBtn" onclick="thExportAssign()" title="File TemplateAssign để nhập vào hệ thống thu hồi"><i class="bi bi-person-check me-1" aria-hidden="true"></i>Xuất file gán</button>
+                        </span>
+                        <button class="filter-reset-btn" id="thExportBtn" onclick="thExportReport()"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo</button>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div class="hi-seg" id="thTier" role="group" aria-label="Tầng thiết bị">
+                        <button type="button" data-tier="all" class="active">Tất cả thiết bị</button>
+                        <button type="button" data-tier="mac">Có MAC (full)</button>
+                        <button type="button" data-tier="macnofcam">Có MAC trừ FCAM</button>
+                    </div>
+                    <span class="hi-scope-chip" id="thScope">Toàn bộ phạm vi</span>
+                </div>
+                <div class="stat-strip th-kpis">
+                    <div class="stat-item accent-neutral"><div class="stat-label">TỔNG THIẾT BỊ</div><div class="stat-value" id="thKpiTotal">0</div></div>
+                    <div class="stat-item accent-brand"><div class="stat-label">ĐÃ NHẬP KHO</div><div class="stat-value" id="thKpiNk">0</div></div>
+                    <div class="stat-item accent-neutral"><div class="stat-label">TỈ LỆ NHẬP KHO · MỤC TIÊU 50%</div><div class="stat-value" id="thKpiRate">--</div>
+                        <div class="th-target" aria-hidden="true"><span id="thKpiBar"></span><i></i></div></div>
+                    <div class="stat-item accent-red"><div class="stat-label">CẦN THU THÊM ĐỂ ĐẠT 50%</div><div class="stat-value" id="thKpiNeed">0</div></div>
+                    <div class="stat-item accent-amber"><div class="stat-label">KHÔNG THÀNH CÔNG</div><div class="stat-value" id="thKpiKtc">0</div></div>
+                    <div class="stat-item accent-neutral"><div class="stat-label">KHỚP PHÂN CÔNG</div><div class="stat-value" id="thKpiKhop">--</div></div>
+                </div>
+
+                <div class="row g-3 mb-3 mt-1">
+                    <div class="col-lg-7"><div class="hi-card">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><div class="hi-card-title mb-0" id="thRankTitle">Theo Đội trưởng</div>
+                            <div class="hi-seg" id="thGroupSeg" role="group" aria-label="Nhóm theo">
+                                <button type="button" data-group="doiTacQuanLy">Đối tác</button><button type="button" data-group="doiTruong" class="active">Đội trưởng</button><button type="button" data-group="lo">Lô</button><button type="button" data-group="nguoiThu">Người thu</button><button type="button" data-group="truongBay">DVKH</button>
+                            </div></div>
+                        <div class="hi-rank-scroll is-full"><div id="thRankBox" style="position:relative;height:160px;"><canvas id="thRank"></canvas></div></div>
+                        <div class="small mt-1" style="color:var(--slate-soft);">Không tính HĐ Chưa map · bấm 1 cột để lọc danh sách</div>
+                    </div></div>
+                    <div class="col-lg-5"><div class="alert-console h-100">
+                        <div class="alert-console-head"><span><i class="bi bi-hourglass-split me-2" aria-hidden="true"></i>Đội trưởng còn HĐ cần đi thu</span><span class="count-pill" id="thAlertBadge">0 đội trưởng</span></div>
+                        <div class="table-responsive mb-0"><table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>Đội trưởng</th><th class="text-center">Cần đi thu</th><th class="text-center">Rà soát</th><th class="text-center">Tồn lâu nhất</th></tr></thead>
+                            <tbody id="thAlert"></tbody></table></div>
+                    </div></div>
+                </div>
+
+                <div class="hi-card mb-3"><div class="hi-card-title"><i class="bi bi-graph-up me-1" aria-hidden="true"></i><span id="thTrendTitle">Xu hướng theo ngày tạo HĐ</span></div>
+                    <div class="hi-chart-box" style="height:220px;"><canvas id="thTrend"></canvas></div></div>
+                <div class="table-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
+                        <div class="fw-bold"><i class="bi bi-recycle me-2" style="color:var(--brand);" aria-hidden="true"></i>Hợp đồng thu hồi <span class="small fw-normal" id="thCount" style="color:var(--slate-soft);"></span></div>
+                        <div class="small" style="color:var(--slate-soft);">Người thu: IBB của lô; thu 1 phần, có FCAM hoặc đã đánh dấu Đã thu / KH mang đi → KTV.</div>
+                    </div>
+                    <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="thTable"></table></div>
+                    <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="thPager"></div>
+                </div>
+            </div>
+
+            <div id="thViewPc" class="d-none">
+                <div class="filter-strip row g-2 mb-3 align-items-end">
+                    <div class="col-md-2 col-6 f-group"><label for="pcKy">Tháng phân công</label>
+                        <input type="month" id="pcKy" class="form-control form-control-sm" onchange="pcFetch()"></div>
+                    <div class="col-md-2 col-6 f-group"><label for="pcDoiTac">Đối tác</label>
+                        <select id="pcDoiTac" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả Đối tác</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="pcDoiTruong">Đội trưởng</label>
+                        <select id="pcDoiTruong" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả Đội trưởng</option></select></div>
+                    <div class="col-md-3 col-6 f-group"><label for="pcSearch">Tìm lô / tên / phường</label>
+                        <input type="search" id="pcSearch" name="q-pcSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: Tam Hiep-001" oninput="clearTimeout(window._pcT); window._pcT = setTimeout(pcApply, 250);"></div>
+                    <div class="col-md-2 col-6 f-group d-flex align-items-end"><label class="small mb-1"><input type="checkbox" id="pcChua" class="th-ck" onchange="pcApply()">Chưa phân công</label></div>
+                    <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
+                        <button class="filter-reset-btn d-none" id="pcCopyBtn" onclick="pcCopyPrev()"><i class="bi bi-files me-1" aria-hidden="true"></i>Chép từ tháng trước</button>
+                        <button class="filter-reset-btn" id="pcExportBtn" onclick="pcExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Xuất Excel</button>
+                    </div>
+                </div>
+                <div class="stat-strip">
+                    <div class="stat-item accent-neutral"><div class="stat-label">SỐ LÔ</div><div class="stat-value" id="pcKpiLo">0</div></div>
+                    <div class="stat-item accent-brand"><div class="stat-label">ĐÃ PHÂN CÔNG</div><div class="stat-value" id="pcKpiDone">0</div></div>
+                    <div class="stat-item accent-red"><div class="stat-label">CHƯA PHÂN CÔNG</div><div class="stat-value" id="pcKpiTodo">0</div></div>
+                    <div class="stat-item accent-amber"><div class="stat-label">KHÔNG CÓ IBB · GIAO KTV</div><div class="stat-value" id="pcKpiNoIbb">0</div></div>
+                </div>
+                <div class="small mb-2" id="pcNote" style="color:var(--slate);"></div>
+                <div class="table-panel">
+                    <div class="table-responsive"><table class="table align-middle mb-0 pc-table" id="pcTable"></table></div>
+                </div>
+            </div>
+        </div>
+
         <!-- ===== DỮ LIỆU: nơi nhập file cho mọi tab (02/12/2026) ===== -->
         <div class="tab-pane fade" id="dataContent" role="tabpanel">
             <p class="small mb-3" style="color:var(--slate);" id="dlIntro">Chọn đúng loại dữ liệu rồi tải file Excel lên. Ca / nhân sự / site đã có sẽ được cập nhật theo quy tắc của từng loại.</p>
@@ -2428,6 +2582,20 @@ html.theme-xmas {
                     <div class="dl-actions">
                         <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
                             <input type="file" id="rmImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="rmImportFile(event)">
+                        </label>
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardTh" aria-labelledby="dlTTh">
+                    <div class="dl-ico"><i class="bi bi-recycle" aria-hidden="true"></i></div>
+                    <h2 id="dlTTh">Thu hồi thiết bị</h2>
+                    <p><b>PhanLoAU</b> (sheet Danh sách lô) theo tháng: tập điểm → lô, nhập lại = thay cả tháng. <b>Báo cáo chi tiết thu hồi</b>: nhập = cập nhật, không xoá; bỏ "Đổi thiết bị tại nhà".</p>
+                    <div class="dl-actions flex-wrap">
+                        <input type="month" id="thLoKy" class="form-control form-control-sm" style="max-width:150px;" aria-label="Tháng của file PhanLoAU">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>PhanLoAU
+                            <input type="file" id="thLoInput" accept=".xlsx,.xls" class="d-none" onchange="thImportLo(event)">
+                        </label>
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Báo cáo chi tiết thu hồi
+                            <input type="file" id="thImportInput" accept=".xlsx,.xls" class="d-none" onchange="thImportFile(event)">
                         </label>
                     </div>
                 </section>
@@ -2537,6 +2705,76 @@ html.theme-xmas {
 
 
 <!-- MODAL: RM đáng tiếc — Tâm sự đêm khuya + gán KTV (SuperAdmin) -->
+<div class="modal fade" id="thModal" tabindex="-1" aria-labelledby="thMTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><h5 class="modal-title fw-bold mb-0" id="thMTitle">HĐ</h5><div class="small" id="thMSub" style="color:var(--slate);"></div></div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div id="thMTags" class="mb-2"></div>
+                <div class="bt-res-grid clcs-info mb-3" id="thMInfo"></div>
+                <div class="small fw-bold mb-1">Thiết bị</div>
+                <div class="table-responsive mb-3"><table class="table table-sm align-middle mb-0" id="thMItems"></table></div>
+                <div class="th-write">
+                    <div class="small fw-bold mb-1">Đánh dấu (1 trong 3) · Đã thu / KH mang đi cần ít nhất 1 ảnh</div>
+                    <div class="d-flex flex-wrap gap-2 mb-3" id="thMEval">
+                        <button type="button" class="filter-reset-btn" data-ev="DA_THU">✅ Đã thu – chưa nhập kho</button>
+                        <button type="button" class="filter-reset-btn" data-ev="KH_MANG">🚫 KH mang đi</button>
+                        <button type="button" class="filter-reset-btn" data-ev="CHUA_THU">❌ Chưa thu</button>
+                        <button type="button" class="filter-reset-btn" data-ev="">Bỏ đánh dấu</button>
+                    </div>
+                </div>
+                <div class="small fw-bold mb-1">Ảnh thu hồi (tối đa 3)</div>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3" id="thMImgs"></div>
+                <label class="small fw-bold mb-1" for="thMNote">Ghi chú</label>
+                <textarea id="thMNote" class="form-control form-control-sm mb-1" rows="2" maxlength="1000"></textarea>
+                <div class="d-flex justify-content-between align-items-center mb-3"><span class="small" id="thMNoteBy" style="color:var(--slate-soft);"></span>
+                    <button type="button" class="filter-reset-btn th-write" id="thMNoteSave" onclick="thSaveNote()">Lưu ghi chú</button></div>
+                <div class="th-admin d-none border-top pt-3">
+                    <div class="d-flex flex-wrap gap-2 align-items-end">
+                        <button type="button" class="filter-reset-btn" id="thMKho" onclick="thToggleKho()">📦 Chuyển kho lưu trữ</button>
+                        <span class="th-sa d-none d-flex flex-wrap gap-2 align-items-end">
+                            <input type="text" id="thMTs" class="form-control form-control-sm" style="max-width:260px;" aria-label="Thông số thi công">
+                            <button type="button" class="filter-reset-btn" onclick="thSaveTs()">Sửa thông số</button>
+                            <button type="button" class="row-act is-del" title="Xoá HĐ" aria-label="Xoá HĐ thu hồi" onclick="thDelete()"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="small mt-2" id="thMErr" style="color:var(--red);" role="alert"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="pcModal" tabindex="-1" aria-labelledby="pcMTitle">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><h5 class="modal-title fw-bold mb-0" id="pcMTitle">Phân công lô</h5><div class="small" id="pcMSub" style="color:var(--slate);"></div></div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-2">
+                    <div class="col-12"><label class="small fw-bold" for="pcE_ktv">Nhân sự KTV (Mobinet)</label>
+                        <input type="text" id="pcE_ktv" class="form-control form-control-sm" list="pcKtvList" autocomplete="off" oninput="pcKtvChanged()">
+                        <datalist id="pcKtvList"></datalist>
+                        <div class="small mt-1" id="pcE_team" style="color:var(--slate);"></div></div>
+                    <div class="col-12"><label class="small fw-bold" for="pcE_ibb">IBB (người đi thu; trống = giao KTV)</label><input type="text" id="pcE_ibb" class="form-control form-control-sm" list="pcIbbList" autocomplete="off"><datalist id="pcIbbList"></datalist></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_gdXa">GĐ Xã/Phường</label><input type="text" id="pcE_gdXa" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_truongBay">Trưởng bầy DVKH</label><input type="text" id="pcE_truongBay" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_nvvp">NVVP DVKH quản lý khu vực</label><input type="text" id="pcE_nvvp" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_auNvvp">AU NVVP DVKH quản lý</label><input type="text" id="pcE_auNvvp" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <datalist id="pcNameList"></datalist>
+                    <div class="col-12"><label class="small fw-bold" for="pcE_dauMuc">Đầu mục PC chăm</label><input type="text" id="pcE_dauMuc" class="form-control form-control-sm" list="pcDauMucList" autocomplete="off"><datalist id="pcDauMucList"></datalist></div>
+                </div>
+                <div class="small mt-2" style="color:var(--slate-soft);">Tên GĐ Xã / Trưởng bầy / NVVP / AU NVVP trùng tên đăng nhập của tài khoản DVKH / GĐ Xã thì người đó thấy HĐ của lô này.</div>
+                <div class="small mt-2" id="pcE_err" style="color:var(--red);" role="alert"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Đóng</button><button type="button" class="btn btn-sm btn-primary" id="pcE_save" onclick="pcSave()">Lưu phân công</button></div>
+        </div>
+    </div>
+</div>
 <div class="modal fade" id="rmModal" tabindex="-1" aria-labelledby="rmMTitle">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -3586,7 +3824,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-03.2";
+    const APP_BUILD = "2026-12-07.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -3711,15 +3949,17 @@ html.theme-xmas {
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab' };
+    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab' };
     // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
     const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ''; };
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
     function isRestrictedRole(tab = 'bt') {
         if (!currentUser) return true;
         if (userPerm(tab) === 'off') return true;
-        return (currentUser.role === 'petonly' || currentUser.role === 'hr') && userPerm(tab) !== 'view';
+        return (currentUser.role === 'petonly' || currentUser.role === 'hr' || isThOnlyRole()) && userPerm(tab) !== 'view';
     }
+    // DVKH / GĐ Xã/Phường (07/12/2026): chỉ tab Thu hồi (theo tên trong Phân công đầu mục), Log, Phân tích SHD
+    const isThOnlyRole = () => !!currentUser && (currentUser.role === 'dvkh' || currentUser.role === 'gdxa');
 
     // Lưu bản sao dataBT vào localStorage để mở trang nhanh. Sự cố 06/11/2026: dữ liệu vượt hạn mức (~5MB,
     // Ghi chú dài từ file gốc) → setItem ném QuotaExceededError → refreshData nhảy vào catch, bỏ qua bước vẽ
@@ -3980,14 +4220,15 @@ html.theme-xmas {
         if (!currentUser) return;
         document.getElementById('lblCurrentUsername').innerText = currentUser.username;
         // Role "petonly" trong DB hiển thị là "cus"
-        document.getElementById('lblCurrentRole').innerText = `Role: ${currentUser.role === 'petonly' ? 'cus' : currentUser.role === 'viewer' ? 'Chỉ xem' : currentUser.role}`;
+        document.getElementById('lblCurrentRole').innerText = `Role: ${({ petonly: 'cus', viewer: 'Chỉ xem', dvkh: 'DVKH', gdxa: 'GĐ Xã/Phường' })[currentUser.role] || currentUser.role}`;
         // Tài khoản Chỉ xem: thấy mọi tab, mọi nút ghi bị ẩn / khoá (Worker cũng chặn mọi lệnh ghi)
         let isViewer = currentUser.role === 'viewer';
         document.body.classList.toggle('ro-mode', isViewer);
         document.getElementById('lblReadOnly').classList.toggle('d-none', !isViewer);
         if (isViewer) roLockControls();
         
-        let dtLabel = currentUser.role === 'hr' ? "Tất cả (HR)"
+        let dtLabel = isThOnlyRole() ? "Theo Phân công đầu mục"
+            : currentUser.role === 'hr' ? "Tất cả (HR)"
             : currentUser.role === 'viewer' ? "Tất cả (Chỉ xem)"
             : currentUser.role === 'petonly'
             ? (currentUser.doiTac && currentUser.doiTac !== "ALL" ? `${currentUser.doiTac} (tài khoản cus)` : "Chưa gắn đối tác")
@@ -4021,7 +4262,11 @@ html.theme-xmas {
         document.getElementById('rkn-tab').classList.toggle('d-none', isHr);
         document.getElementById('iqc-tab').classList.toggle('d-none', isHr);
         document.getElementById('prepaid-tab').classList.toggle('d-none', isHr);
-        ['cll3-tab', 'csat-tab', 'rm-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi));
+        ['cll3-tab', 'csat-tab', 'rm-tab', 'th-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi));
+        if (isThOnlyRole()) {
+            // DVKH / GĐ Xã: ẩn mọi tab trừ Thu hồi, Log, Phân tích SHD (applyTabPerms vẫn mở lại tab được "Cho xem")
+            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab'].includes(b.id)));
+        }
         applyTabPerms();
         dlInit();
         if (isHr) {
@@ -8045,7 +8290,7 @@ html.theme-xmas {
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['petonly', 'cus', 'Tài khoản DVKH theo Đối tác: không thấy Bảo Trì / HI FPT, chủ yếu xem.'],
@@ -8053,6 +8298,8 @@ html.theme-xmas {
         ['viewer', 'Chỉ xem', 'Xem mọi tab, không ghi gì, dữ liệu nhạy cảm bị che.'],
         ['admin', 'Admin', 'Thấy tất cả, nhập / sửa / xoá dữ liệu vận hành.'],
         ['superadmin', 'SuperAdmin', 'Toàn quyền, quản lý tài khoản. Cấp vai trò này cần mã xác nhận.'],
+        ['dvkh', 'DVKH', 'Chỉ tab Thu hồi: thấy lô có tên đăng nhập này ở cột Trưởng bầy / NVVP / AU NVVP DVKH của Phân công đầu mục.'],
+        ['gdxa', 'GĐ Xã/Phường', 'Chỉ tab Thu hồi: thấy lô có tên đăng nhập này ở cột GĐ Xã/Phường của Phân công đầu mục.'],
     ];
     const UA_LEVEL = { edit: 'Sửa', view: 'Xem', none: 'Không thấy' };
     let uaData = { accounts: [], partners: [], teams: [], tabDefaults: {}, me: '' }, uaEditing = null, uaPwUser = null;
@@ -8249,16 +8496,18 @@ html.theme-xmas {
     function dlInit() {
         let u = currentUser || {}, role = u.role, sa = role === 'superadmin', partner = isPartnerMgrUi();
         const edit = tab => userPerm(tab) !== 'off' && userPerm(tab) !== 'ro' && userPerm(tab) !== 'view';
-        const ops = role !== 'viewer' && role !== 'petonly' && role !== 'hr';
+        const ops = role !== 'viewer' && role !== 'petonly' && role !== 'hr' && !isThOnlyRole();
         const show = {
             dlCardBtNew: (sa || partner) && edit('bt'),
             dlCardBtCheck: ops && edit('bt'),
             dlCardClcs: (sa || role === 'admin' || partner) && (edit('cll3') || edit('csat')),
             dlCardRm: (sa || role === 'admin' || partner) && edit('rm'),
+            dlCardTh: (sa || role === 'admin') && edit('th'),
             dlCardNs: (sa || role === 'admin' || role === 'hr' || partner) && edit('ns'),
             dlCardPp: (sa || partner) && edit('prepaid'),
         };
         Object.entries(show).forEach(([id, on]) => document.getElementById(id).classList.toggle('d-none', !on));
+        let lk = document.getElementById('thLoKy'); if (lk && !lk.value) { let d = new Date(); lk.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
         document.querySelectorAll('#dataContent .dl-scope').forEach(el => el.classList.toggle('d-none', !partner));
         document.getElementById('data-tab').classList.toggle('d-none', !Object.values(show).some(Boolean));
     }
@@ -9130,6 +9379,574 @@ html.theme-xmas {
     document.getElementById('rm-tab').addEventListener('shown.bs.tab', () => rmFetch(false));
     document.getElementById('cll3-tab').addEventListener('shown.bs.tab', () => clcsActivate('CLL3'));
     document.getElementById('csat-tab').addEventListener('shown.bs.tab', () => clcsActivate('CSAT'));
+
+    // ================== THU HỒI + PHÂN CÔNG ĐẦU MỤC (07/12/2026) ==================
+    // Worker đã map liên hoàn (lô → phân công → KTV → Nhân Sự) và chọn người thu theo luật; giao diện tính trạng thái thiết bị, báo cáo, file gán.
+    let thData = [], thFiltered = [], thLoaded = false, thCan = {}, thPage = 1, thTier = 'all', thGroup = 'doiTruong', thCur = null, thImgUrls = [];
+    const TH_RULE = { IBB: ['t-ibb', 'IBB'], KTV: ['t-ktv', 'KTV · lô không có IBB'], ANOM: ['t-ra', '🔍 Đội trưởng rà soát'], FCAM: ['t-fcam', '📷 FCAM → KTV'], EVAL: ['t-ktv', 'Đã đánh dấu → KTV'] };
+    const TH_KHOP = { OK: ['t-ok', '✅ Khớp'], LECH: ['t-lech', '⚠️ Lệch'], NA: ['t-na', '❓ Chưa xác định'] };
+    const TH_EV = { DA_THU: '✅ Đã thu – chưa NK', KH_MANG: '🚫 KH mang đi', CHUA_THU: '❌ Chưa thu' };
+    const TH_PHASE = { open: '🚚 Cần đi thu', wait: '⏳ Chờ chuyển kho', done: '✅ Xong theo file', kho: '📦 Kho lưu trữ' };
+    const TH_ST = { nk: 'Đã nhập kho', cnk: 'Đã thu – chưa NK', ktc: 'Không thành công', chua: 'Chưa thu' };
+    const TH_FCAM_RE = /f\s*-?\s*cam|camera/i;
+    const thTag = (c, t) => `<span class="th-tag ${c}">${escapeHtml(t)}</span>`;
+    function thSt(it, h) {
+        let tt = String(it.tinhTrang || '');
+        if (tt === 'Đã nhập kho') return 'nk';
+        if (/Đã TH/i.test(tt) || h.eval === 'DA_THU') return 'cnk';
+        if (/không thành công/i.test(tt) || h.eval === 'KH_MANG') return 'ktc';
+        return 'chua';
+    }
+    function thPhase(h) {
+        if (h.khoAt) return 'kho';
+        let its = h.items || [];
+        if (its.length && its.every(it => it.tinhTrang === 'Đã nhập kho' || /Đã TH/i.test(it.tinhTrang || ''))) return 'done';
+        if (h.eval === 'DA_THU' || h.eval === 'KH_MANG') return 'wait';
+        return 'open';
+    }
+    const thLow = v => String(v ?? '').replace(/\s+/g, '').toLowerCase();
+    const thIsFcamHd = h => /f\s*-?\s*cam/i.test(`${h.thongSo || ''} ${h.lo || ''}`);
+    const thHasFcam = h => thIsFcamHd(h) || (h.items || []).some(it => TH_FCAM_RE.test(it.thietBi || ''));
+    // Tầng thiết bị: all = mọi thiết bị · mac = có MAC · macnofcam = có MAC, bỏ camera và HĐ điểm FCAM
+    function thTierItems(h, tier) {
+        let its = h.items || [], t = tier || thTier;
+        if (t === 'all') return its;
+        its = its.filter(it => String(it.mac || '').trim());
+        if (t === 'macnofcam') { if (thIsFcamHd(h)) return []; its = its.filter(it => !TH_FCAM_RE.test(it.thietBi || '')); }
+        return its;
+    }
+    function thStats(list, tier) {
+        let c = { tot: 0, nk: 0, cnk: 0, ktc: 0, chua: 0 };
+        list.forEach(h => thTierItems(h, tier).forEach(it => { c.tot++; c[thSt(it, h)]++; }));
+        c.rate = c.tot ? c.nk / c.tot * 100 : null; c.need = Math.max(0, Math.ceil(c.tot * 0.5) - c.nk);
+        return c;
+    }
+    const thRateColor = p => p === null ? '#C9CEC6' : p >= 50 ? HI_COLOR_GOOD : p >= 35 ? HI_COLOR_MID : HI_COLOR_BAD;
+    const thDays = h => { let d = clcsParseTime(h.ngayTao); return d ? rptDays(d) : 0; };
+    async function thFetch(force) {
+        if (thLoaded && !force) { thApply(); return; }
+        let lbl = document.getElementById('thLoaded'); lbl.textContent = 'Đang tải…';
+        try {
+            let j = await (await apiFetch('api/th/data', { method: 'GET' })).json();
+            if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
+            thData = j.data || []; thCan = j; thLoaded = true;
+            let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${thData.length.toLocaleString('vi-VN')} HĐ`;
+            document.getElementById('thAssignWrap').classList.toggle('d-none', !j.canEditPc);
+            thFillFilters(); thApply();
+            if (thCur) { let h = thData.find(x => x.id === thCur.id); if (h) { thCur = h; thPaintModal(); } }
+        } catch (e) { console.error('Lỗi tải Thu hồi:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
+    }
+    function thFillSel(id, vals, all, label) {
+        let sel = document.getElementById(id), cur = sel.value;
+        sel.innerHTML = `<option value="">${all}</option>` + vals.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(label ? label(v) : v)}</option>`).join('');
+        if (vals.includes(cur)) sel.value = cur;
+    }
+    const thUniq = (f, list) => [...new Set((list || thData).map(f).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'vi'));
+    function thFillFilters() {
+        thFillSel('thKy', thUniq(h => h.ky).reverse(), 'Tất cả tháng', k => `Tháng ${k.slice(5)}/${k.slice(0, 4)}`);
+        thFillSel('thDoiTac', thUniq(h => h.doiTacQuanLy), 'Tất cả Đối tác');
+        thFillTeams();
+        thFillSel('thLo', thUniq(h => h.lo), 'Tất cả lô');
+        thFillSel('thNguoi', thUniq(h => h.nguoiThu), 'Tất cả');
+        thFillSel('thDvkh', [...new Set(thData.flatMap(h => [h.truongBay, h.nvvp, h.auNvvp]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')), 'Tất cả DVKH');
+        thFillSel('thLyDo', thUniq(h => h.lyDo), 'Tất cả lý do');
+        let q = document.getElementById('thQuick'), cm = q.querySelector('option[value=chuamap]');
+        if (cm) cm.hidden = !thCan.canImport;
+    }
+    function thFillTeams() {
+        let p = document.getElementById('thDoiTac').value;
+        thFillSel('thDoiTruong', thUniq(h => h.doiTruong, thData.filter(h => !p || h.doiTacQuanLy === p)), 'Tất cả Đội trưởng');
+    }
+    function thReset() {
+        ['thKy', 'thDoiTac', 'thLo', 'thNguoi', 'thDvkh', 'thLyDo', 'thEval', 'thNhom', 'thKhop', 'thQuick', 'thSearch'].forEach(id => document.getElementById(id).value = '');
+        thFillTeams(); document.getElementById('thDoiTruong').value = ''; thApply();
+    }
+    function thScopeText() {
+        let v = id => document.getElementById(id).value, parts = [];
+        if (v('thKy')) parts.push(`Tháng ${v('thKy').slice(5)}/${v('thKy').slice(0, 4)}`);
+        ['thDoiTac', 'thDoiTruong', 'thLo', 'thNguoi', 'thDvkh', 'thLyDo'].forEach(id => { if (v(id)) parts.push(v(id)); });
+        if (v('thEval')) parts.push(v('thEval') === 'none' ? 'Chưa đánh dấu' : TH_EV[v('thEval')]);
+        if (v('thNhom')) parts.push(TH_PHASE[v('thNhom')]);
+        if (v('thKhop')) parts.push(TH_KHOP[v('thKhop')][1]);
+        let q = document.getElementById('thQuick'); if (v('thQuick')) parts.push(q.options[q.selectedIndex].text);
+        if (v('thSearch').trim()) parts.push(`Tìm "${v('thSearch').trim()}"`);
+        return parts.length ? parts.join(' · ') : 'Toàn bộ phạm vi';
+    }
+    function thApply() {
+        const v = id => document.getElementById(id).value;
+        let ky = v('thKy'), dt = v('thDoiTac'), tr = v('thDoiTruong'), lo = v('thLo'), ng = v('thNguoi'), nh = v('thNhom'), kh = v('thKhop'), qk = v('thQuick'), q = hiNorm(v('thSearch'));
+        let dv = thLow(v('thDvkh')), ld = v('thLyDo'), ev = v('thEval');
+        thFiltered = thData.filter(h => {
+            if (ky && h.ky !== ky) return false;
+            if (dt && h.doiTacQuanLy !== dt) return false;
+            if (tr && h.doiTruong !== tr) return false;
+            if (lo && h.lo !== lo) return false;
+            if (ng && h.nguoiThu !== ng) return false;
+            if (dv && ![h.truongBay, h.nvvp, h.auNvvp].some(x => x && thLow(x) === dv)) return false;
+            if (ld && h.lyDo !== ld) return false;
+            if (ev === 'none' ? !!h.eval : (ev && h.eval !== ev)) return false;
+            if (nh && thPhase(h) !== nh) return false;
+            if (kh && h.khop !== kh) return false;
+            if (qk === 'rasoat' && !h.raSoat) return false;
+            if (qk === 'fcam' && !thHasFcam(h)) return false;
+            if (qk === 'chuamap' && !h.chuaMap) return false;
+            if (qk === 'chuadanh' && h.eval) return false;
+            if (q && !hiNorm([h.soHopDong, h.tenKH, h.thongSo, ...(h.items || []).map(i => i.mac)].join(' ')).includes(q)) return false;
+            return true;
+        }).sort((a, b) => (clcsParseTime(b.ngayTao) || 0) - (clcsParseTime(a.ngayTao) || 0) || b.id - a.id);
+        thPage = 1; thRender(); thRenderReport();
+    }
+    function thRender() {
+        let f = thFiltered, fmt = n => n.toLocaleString('vi-VN');
+        document.getElementById('thCount').textContent = `· ${fmt(f.length)} HĐ`;
+        let pages = Math.max(1, Math.ceil(f.length / CLCS_PAGE)); if (thPage > pages) thPage = pages;
+        let rows = f.slice((thPage - 1) * CLCS_PAGE, thPage * CLCS_PAGE);
+        let tb = document.getElementById('thTable');
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Ngày tạo</th><th>Lô</th><th>Người thu</th><th>Đội trưởng · Đối tác</th><th>Thiết bị</th><th>Đánh dấu</th><th>Khớp</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+            (rows.length ? rows.map(h => {
+                let rule = TH_RULE[h.rule], khop = TH_KHOP[h.khop] || TH_KHOP.NA;
+                let team = h.doiTruong || h.doiTacQuanLy ? `${escapeHtml(h.doiTruong || '—')}<div class="clcs-sub">${escapeHtml(h.doiTacQuanLy || '—')}</div>` : `<span class="bt-unmapped-chip">Chưa map</span><div class="clcs-sub">${escapeHtml(h.chuaMap)}</div>`;
+                let devs = (h.items || []).map(it => { let s = thSt(it, h); return `<span class="th-dev s-${s}" title="${escapeHtml(TH_ST[s] + (it.mac ? ' · MAC ' + it.mac : ''))}">${escapeHtml(String(it.thietBi || '').slice(0, 26))}${it.mac ? ' 📡' : ''}</span>`; }).join('');
+                return `<tr>
+                    <td><span class="mono fw-bold">${escapeHtml(h.soHopDong)}</span><div class="clcs-sub">${escapeHtml(h.tenKH || '')}</div></td>
+                    <td class="mono small text-nowrap">${escapeHtml(String(h.ngayTao || '').slice(0, 10))}<div class="clcs-sub">${thDays(h)} ngày</div></td>
+                    <td class="small">${escapeHtml(h.lo || '—')}<div class="clcs-sub">${escapeHtml(h.phuongXa || '')}</div></td>
+                    <td class="small"><span class="mono">${escapeHtml(h.nguoiThu || '—')}</span><div>${rule ? thTag(rule[0], rule[1]) : ''}</div></td>
+                    <td class="small">${team}</td>
+                    <td class="small">${devs}</td>
+                    <td class="small">${h.eval ? escapeHtml(TH_EV[h.eval] || h.eval) : '<span class="clcs-empty">Chưa</span>'}<div class="clcs-sub">${escapeHtml(TH_PHASE[thPhase(h)])}</div></td>
+                    <td class="small">${thTag(khop[0], khop[1])}${h.khop === 'LECH' ? `<div class="clcs-sub">file: ${escapeHtml(h.nhanVien || '(trống)')}</div>` : ''}</td>
+                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="thOpen(${h.id})"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Mở</button></td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="9" class="text-center py-4" style="color:var(--slate);">${thData.length ? 'Không có HĐ nào khớp bộ lọc.' : 'Chưa có dữ liệu thu hồi — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+        document.getElementById('thPager').innerHTML = pages > 1
+            ? `<span class="small" style="color:var(--slate);">Trang ${thPage}/${pages}</span><div class="d-flex gap-2">
+                <button class="filter-reset-btn" ${thPage <= 1 ? 'disabled' : ''} onclick="thPage--; thRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
+                <button class="filter-reset-btn" ${thPage >= pages ? 'disabled' : ''} onclick="thPage++; thRender();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
+    }
+    const TH_GROUP_LABEL = { doiTacQuanLy: 'Theo Đối tác', doiTruong: 'Theo Đội trưởng', lo: 'Theo Lô', nguoiThu: 'Theo Người thu', truongBay: 'Theo DVKH (Trưởng bầy)' };
+    function thGroups(list, field, tier) {
+        let m = new Map();
+        list.forEach(h => { let k = String(h[field] || '').trim(); if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(h); });
+        return [...m].map(([k, hs]) => Object.assign({ key: k, hds: hs, doiTac: hs[0].doiTacQuanLy || '' }, thStats(hs, tier))).filter(g => g.tot > 0)
+            .sort((a, b) => b.tot - a.tot || a.key.localeCompare(b.key, 'vi'));
+    }
+    function thRenderReport() {
+        let f = thFiltered, s = thStats(f), fmt = n => n.toLocaleString('vi-VN');
+        document.getElementById('thScope').textContent = thScopeText();
+        document.getElementById('thKpiTotal').textContent = fmt(s.tot);
+        document.getElementById('thKpiNk').textContent = fmt(s.nk);
+        let rt = document.getElementById('thKpiRate'); rt.textContent = s.rate === null ? '--' : s.rate.toFixed(1) + '%'; rt.style.color = thRateColor(s.rate);
+        let bar = document.getElementById('thKpiBar'); bar.style.width = Math.min(100, s.rate || 0) + '%'; bar.style.background = thRateColor(s.rate);
+        document.getElementById('thKpiNeed').textContent = s.need ? fmt(s.need) : (s.tot ? '✅ Đạt' : '0');
+        document.getElementById('thKpiKtc').textContent = fmt(s.ktc);
+        let kn = f.filter(h => h.khop === 'OK').length, kl = f.filter(h => h.khop === 'LECH').length;
+        document.getElementById('thKpiKhop').textContent = kn + kl ? (kn / (kn + kl) * 100).toFixed(1) + '%' : '--';
+        // Xếp hạng (không Chưa map, không thanh kéo)
+        let groups = thGroups(f, thGroup);
+        document.getElementById('thRankTitle').textContent = `${TH_GROUP_LABEL[thGroup]} · trạng thái thiết bị`;
+        document.getElementById('thRankBox').style.height = Math.max(160, groups.length * 30 + 60) + 'px';
+        if (typeof Chart !== 'undefined') {
+            hiDestroyChart('thRank');
+            const ds = (k, lbl, col) => ({ label: lbl, data: groups.map(g => g[k]), backgroundColor: col, stack: 's' });
+            hiCharts.thRank = new Chart(document.getElementById('thRank'), {
+                type: 'bar',
+                data: { labels: groups.map(g => g.key), datasets: [ds('nk', 'Đã nhập kho', HI_COLOR_GOOD), ds('cnk', 'Đã thu – chưa NK', '#2F80ED'), ds('ktc', 'Không thành công', HI_COLOR_BAD), ds('chua', 'Chưa thu', HI_COLOR_MID)] },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                    scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true, ticks: { font: { size: 11.5 } } } },
+                    plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, font: { size: 11 } } },
+                        tooltip: { callbacks: { footer: it => { let g = groups[it[0].dataIndex]; return `Tỉ lệ nhập kho ${g.rate === null ? '--' : g.rate.toFixed(1) + '%'} · cần thêm ${g.need}`; } } },
+                        datalabels: { color: '#fff', font: { weight: '700', size: 10 }, formatter: v => v || '' } },
+                    onClick: (e, els) => { if (els.length) thDrill(groups[els[0].index]); },
+                    onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; } },
+                plugins: [ChartDataLabels]
+            });
+        }
+        // Xu hướng theo ngày tạo HĐ (quá 62 ngày → theo tháng): thiết bị đã nhập kho / còn lại
+        if (typeof Chart !== 'undefined') {
+            let ds = f.map(h => clcsParseTime(h.ngayTao)).filter(Boolean), byM = ds.length && (Math.max(...ds) - Math.min(...ds)) / 86400000 > 62;
+            let keyOf = d => byM ? `${hiPad(d.getMonth() + 1)}/${d.getFullYear()}` : `${hiPad(d.getDate())}/${hiPad(d.getMonth() + 1)}`, labels = [];
+            if (ds.length) {
+                let a = new Date(Math.min(...ds)), b = new Date(Math.max(...ds)), c = byM ? new Date(a.getFullYear(), a.getMonth(), 1) : new Date(a.getFullYear(), a.getMonth(), a.getDate());
+                while (c <= b && labels.length < 400) { labels.push(keyOf(c)); byM ? c.setMonth(c.getMonth() + 1) : c.setDate(c.getDate() + 1); }
+            }
+            let nk = Object.fromEntries(labels.map(l => [l, 0])), rest = Object.fromEntries(labels.map(l => [l, 0]));
+            f.forEach(h => { let d = clcsParseTime(h.ngayTao); if (!d) return; let k = keyOf(d); if (!(k in nk)) return; thTierItems(h).forEach(it => thSt(it, h) === 'nk' ? nk[k]++ : rest[k]++); });
+            document.getElementById('thTrendTitle').textContent = `Xu hướng theo ${byM ? 'tháng' : 'ngày'} tạo HĐ · thiết bị`;
+            hiDestroyChart('thTrend');
+            hiCharts.thTrend = new Chart(document.getElementById('thTrend'), {
+                type: 'bar',
+                data: { labels, datasets: [{ label: 'Đã nhập kho', data: labels.map(l => nk[l]), backgroundColor: HI_COLOR_GOOD, stack: 's', maxBarThickness: 48 }, { label: 'Chưa nhập kho', data: labels.map(l => rest[l]), backgroundColor: HI_COLOR_MID, stack: 's', maxBarThickness: 48 }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, font: { size: 10.5 } } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
+                    plugins: { legend: { position: 'top', align: 'end' } } }
+            });
+        }
+        // Đội trưởng còn HĐ cần đi thu
+        let al = [...new Set(f.map(h => h.doiTruong).filter(Boolean))].map(t => {
+            let hs = f.filter(h => h.doiTruong === t), open = hs.filter(h => thPhase(h) === 'open');
+            return { t, dt: hs[0].doiTacQuanLy, open: open.length, ra: hs.filter(h => h.raSoat).length, old: Math.max(0, ...open.map(thDays)) };
+        }).filter(x => x.open || x.ra).sort((a, b) => b.open - a.open || b.old - a.old);
+        document.getElementById('thAlertBadge').textContent = al.length + ' đội trưởng';
+        document.getElementById('thAlert').innerHTML = al.length ? al.map(x => { let [c, t] = rptLevel(x.old);
+            return `<tr><td class="fw-bold">${escapeHtml(x.t)}<div class="clcs-sub">${escapeHtml(x.dt)}</div></td><td class="text-center fw-bold" style="color:var(--red);">${fmt(x.open)}</td><td class="text-center">${x.ra || ''}</td><td class="text-center"><span class="severity-dot ${c}">${x.old} ngày</span></td></tr>`; }).join('')
+            : '<tr><td colspan="4" class="text-center py-3" style="color:var(--slate);">Không có đội nào còn HĐ cần đi thu.</td></tr>';
+    }
+    function thDrill(g) {
+        let set = (id, v) => { document.getElementById(id).value = v; };
+        if (thGroup === 'doiTacQuanLy') { set('thDoiTac', g.key); thFillTeams(); }
+        else if (thGroup === 'doiTruong') { set('thDoiTac', g.doiTac); thFillTeams(); set('thDoiTruong', g.key); }
+        else if (thGroup === 'lo') set('thLo', g.key);
+        else if (thGroup === 'nguoiThu') set('thNguoi', g.key);
+        else set('thSearch', '');
+        thApply(); document.getElementById('thTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // ---- Hộp chi tiết HĐ ----
+    function thOpen(id) {
+        let h = thData.find(x => x.id === id); if (!h) return;
+        thCur = h; document.getElementById('thMErr').textContent = '';
+        document.getElementById('thMNote').value = h.note || '';
+        thPaintModal(); thLoadImgs();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('thModal')).show();
+    }
+    function thPaintModal() {
+        let h = thCur; if (!h) return;
+        document.getElementById('thMTitle').textContent = `HĐ ${h.soHopDong}`;
+        document.getElementById('thMSub').textContent = `${h.tenKH || ''} · tạo ${h.ngayTao || ''} · ${h.lyDo || ''}`;
+        let rule = TH_RULE[h.rule], khop = TH_KHOP[h.khop] || TH_KHOP.NA;
+        document.getElementById('thMTags').innerHTML = (rule ? thTag(rule[0], rule[1]) : '') + thTag(khop[0], khop[1]) + thTag('t-na', TH_PHASE[thPhase(h)]) + (h.chuaMap ? thTag('t-lech', 'Chưa map: ' + h.chuaMap) : '');
+        const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
+        document.getElementById('thMInfo').innerHTML = kv('Người thu (theo luật)', h.nguoiThu) + kv('Nhân viên trong file', h.nhanVien) + kv('Lô', h.lo) + kv('Phường/Xã', h.phuongXa)
+            + kv('Tập điểm', h.tapDiem) + kv('Thông số', h.thongSo) + kv('KTV', h.ktv) + kv('IBB', h.ibb) + kv('Đội trưởng', h.doiTruong) + kv('Đối tác', h.doiTacQuanLy)
+            + kv('GĐ Xã/Phường', h.gdXa) + kv('Trưởng bầy DVKH', h.truongBay) + kv('NVVP DVKH', h.nvvp) + kv('AU NVVP DVKH', h.auNvvp) + kv('Đầu mục', h.dauMuc)
+            + kv('Phân công tháng', h.pcKy ? `${h.pcKy.slice(5)}/${h.pcKy.slice(0, 4)}` : '') + kv('Chi nhánh (file)', h.chiNhanh);
+        document.getElementById('thMItems').innerHTML = '<thead><tr><th>Thiết bị</th><th>MAC</th><th>Tình trạng (file)</th><th>Trạng thái</th><th>Ngày nhập kho</th></tr></thead><tbody>' +
+            (h.items || []).map(it => { let s = thSt(it, h); return `<tr><td>${escapeHtml(it.thietBi || '')}</td><td class="mono small">${escapeHtml(it.mac || '')}</td><td class="small">${escapeHtml(it.tinhTrang || '')}${it.lyDoKtc ? `<div class="clcs-sub">${escapeHtml(it.lyDoKtc)}</div>` : ''}</td><td><span class="th-dev s-${s}">${TH_ST[s]}</span></td><td class="mono small">${escapeHtml(it.ngayNhapKho || '')}</td></tr>`; }).join('') + '</tbody>';
+        document.querySelectorAll('#thMEval button').forEach(b => b.classList.toggle('active', (b.dataset.ev || '') === (h.eval || '') && !!h.eval));
+        let w = !!thCan.canWrite;
+        document.querySelectorAll('#thModal .th-write').forEach(el => el.classList.toggle('d-none', !w));
+        document.getElementById('thMNote').readOnly = !w;
+        document.getElementById('thMNoteBy').textContent = h.noteBy ? `Ghi chú: ${h.noteBy} · ${h.noteAt || ''}` : (h.evalBy ? `Đánh dấu: ${h.evalBy} · ${h.evalAt || ''}` : '');
+        document.querySelector('#thModal .th-admin').classList.toggle('d-none', !thCan.canKho);
+        document.querySelector('#thModal .th-sa').classList.toggle('d-none', !thCan.canDelete);
+        document.getElementById('thMKho').textContent = h.khoAt ? '↩ Trả về khỏi Kho lưu trữ' : '📦 Chuyển kho lưu trữ';
+        document.getElementById('thMTs').value = h.thongSo || '';
+    }
+    async function thPost(path, body) {
+        let err = document.getElementById('thMErr'); err.textContent = '';
+        try {
+            let j = await (await apiFetch(path, { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!j.success) { err.textContent = j.error || 'Không thực hiện được'; return null; }
+            return j;
+        } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; return null; }
+    }
+    document.getElementById('thMEval').addEventListener('click', async e => {
+        let b = e.target.closest('button[data-ev]'); if (!b || !thCur) return;
+        if (await thPost('api/th/eval', { id: thCur.id, eval: b.dataset.ev })) thFetch(true);
+    });
+    async function thSaveNote() { if (thCur && await thPost('api/th/note', { id: thCur.id, note: document.getElementById('thMNote').value.trim() })) thFetch(true); }
+    async function thToggleKho() { if (thCur && await thPost('api/th/kho', { id: thCur.id, on: !thCur.khoAt })) thFetch(true); }
+    async function thSaveTs() { if (thCur && await thPost('api/th/update', { id: thCur.id, thongSo: document.getElementById('thMTs').value.trim() })) thFetch(true); }
+    async function thDelete() {
+        let h = thCur; if (!h) return;
+        if (await deleteRowConfirmed('api/th/delete', h.id, `HĐ thu hồi ${h.soHopDong}`)) {
+            thCur = null; bootstrap.Modal.getOrCreateInstance(document.getElementById('thModal')).hide(); thFetch(true);
+        }
+    }
+    function thRevokeImgs() { thImgUrls.forEach(u => URL.revokeObjectURL(u)); thImgUrls = []; }
+    async function thLoadImgs() {
+        let h = thCur, box = document.getElementById('thMImgs'); thRevokeImgs();
+        box.innerHTML = '<span class="small" style="color:var(--slate);">Đang tải ảnh…</span>';
+        let imgs = [];
+        try { let j = await (await apiFetch('api/th/images?id=' + h.id, { method: 'GET' })).json(); imgs = (j && j.images) || []; } catch (e) { }
+        if (thCur !== h) return;
+        let html = '';
+        for (let im of imgs) {
+            let url = '';
+            try { let r = await apiFetch('api/th/image?id=' + im.id, { method: 'GET' }); if (r.ok) { url = URL.createObjectURL(await r.blob()); thImgUrls.push(url); } } catch (e) { }
+            let canDel = thCan.canWrite && (thCan.canKho || im.uploadedBy === thCan.me);
+            html += `<span class="th-img-wrap">${url ? `<img class="th-img" src="${url}" alt="Ảnh thu hồi ${escapeHtml(h.soHopDong)}">` : '<span class="th-img d-inline-block"></span>'}${canDel ? `<button type="button" class="row-act is-del" title="Xoá ảnh" aria-label="Xoá ảnh" onclick="thDelImg(${im.id})"><i class="bi bi-x" aria-hidden="true"></i></button>` : ''}</span>`;
+        }
+        if (thCan.canWrite && imgs.length < 3) html += `<label class="th-img-add" title="Thêm ảnh"><i class="bi bi-camera" aria-hidden="true"></i><input type="file" accept="image/*" class="d-none" onchange="thUploadImg(this)"></label>`;
+        box.innerHTML = html || '<span class="small" style="color:var(--slate);">Chưa có ảnh.</span>';
+    }
+    async function thUploadImg(input) {
+        let f = input.files && input.files[0]; input.value = ''; if (!f || !thCur) return;
+        try { let c = await prepaidCompress(f); if (await thPost('api/th/image/upload', { id: thCur.id, mime: c.mime, data: c.data })) { thCur.imgCount++; thLoadImgs(); } }
+        catch (e) { document.getElementById('thMErr').textContent = e.message; }
+    }
+    async function thDelImg(id) { if (await deleteRowConfirmed('api/th/image/delete', id, 'ảnh thu hồi')) { thCur.imgCount = Math.max(0, thCur.imgCount - 1); thLoadImgs(); } }
+    document.getElementById('thModal').addEventListener('hidden.bs.modal', () => { thCur = null; thRevokeImgs(); });
+    // ---- File gán (TemplateAssign) cho hệ thống thu hồi: thiết bị có MAC chưa thu hồi, Account = người thu theo luật ----
+    function thExportAssign() {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let lech = document.getElementById('thAssignLech').checked, skip = 0, aoa = [['STT', 'Số hợp đồng', 'Vật tư thu hồi', 'Tỉnh thành', 'Chi nhánh thu hồi', 'Đối tác', 'Account thu hồi', 'Mã nhân viên']];
+        thFiltered.forEach(h => {
+            if (lech && h.khop !== 'LECH') return;
+            let its = (h.items || []).filter(it => String(it.mac || '').trim() && (it.tinhTrang === 'Chưa thu hồi' || /không thành công/i.test(it.tinhTrang || '')));
+            if (!its.length) return;
+            if (!h.nguoiThu) { skip++; return; }
+            its.forEach(it => aoa.push([aoa.length, h.soHopDong, it.thietBi || '', 'Đồng Nai', '', '', h.nguoiThu, '']));
+        });
+        if (aoa.length === 1) { alert('Không có thiết bị nào cần gán trong phạm vi đang lọc.' + (skip ? `\n${skip} HĐ chưa xác định người thu (Chưa map).` : '')); return; }
+        let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
+        ws['!cols'] = [6, 14, 30, 12, 16, 14, 18, 14].map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, 'Template phân công');
+        XLSX.writeFile(wb, `TemplateAssign_${lichIso(new Date())}.xlsx`);
+        if (skip) setTimeout(() => alert(`Đã xuất ${aoa.length - 1} thiết bị.\nBỏ ${skip} HĐ chưa xác định người thu (Chưa map) — xem lọc nhanh "Chưa map".`), 50);
+    }
+    // ---- Excel báo cáo ----
+    function thExportReport() {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let f = thFiltered; if (!f.length) { alert('Không có dữ liệu trong phạm vi đang lọc.'); return; }
+        const now = new Date(), stamp = `${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}`;
+        const tierName = { all: 'Tất cả thiết bị', mac: 'Thiết bị có MAC (full)', macnofcam: 'Thiết bị có MAC trừ FCAM' };
+        const head = n => [[`BÁO CÁO THU HỒI THIẾT BỊ — ${n.toUpperCase()}`], [`Phạm vi lọc: ${thScopeText()} · Tầng: ${tierName[thTier]}`], [`Xuất lúc ${stamp} bởi ${currentUser ? currentUser.username : ''} · Mục tiêu tỉ lệ nhập kho 50%`], []];
+        const SH = ['Tổng TB', 'Đã nhập kho', 'Đã thu – chưa NK', 'Không thành công', 'Chưa thu', 'Tỉ lệ nhập kho', 'Cần thu thêm để đạt 50%'];
+        const sv = s => [s.tot, s.nk, s.cnk, s.ktc, s.chua, s.tot ? s.nk / s.tot : '', s.need];
+        let wb = XLSX.utils.book_new();
+        const add = (name, aoa, widths, pctCol) => {
+            let ws = XLSX.utils.aoa_to_sheet(aoa);
+            if (pctCol !== undefined) for (let r = 4; r < aoa.length; r++) { let c = ws[XLSX.utils.encode_cell({ r, c: pctCol })]; if (c && c.t === 'n') c.z = '0.0%'; }
+            ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name);
+        };
+        let kn = f.filter(h => h.khop === 'OK').length, kl = f.filter(h => h.khop === 'LECH').length;
+        add('Tổng quan', head('Tổng quan').concat([['Tầng', ...SH]], ['all', 'mac', 'macnofcam'].map(t => [tierName[t], ...sv(thStats(f, t))]), [[]],
+            [['Chỉ số HĐ', 'Số HĐ']], [['Tổng HĐ', f.length], ...Object.entries(TH_PHASE).map(([k, l]) => [l, f.filter(h => thPhase(h) === k).length]),
+                ['Đội trưởng rà soát (thu 1 phần)', f.filter(h => h.raSoat).length], ['Có FCAM', f.filter(thHasFcam).length], ['Chưa map', f.filter(h => h.chuaMap).length],
+                ['Khớp phân công', kn], ['Lệch phân công', kl], ['Tỉ lệ khớp', kn + kl ? kn / (kn + kl) : '']]), [34, 10, 12, 16, 16, 10, 14, 22], 6);
+        [['Theo Đối tác', 'doiTacQuanLy', 'Đối tác'], ['Theo Đội trưởng', 'doiTruong', 'Đội trưởng'], ['Theo Lô', 'lo', 'Lô'], ['Theo Người thu', 'nguoiThu', 'Người thu']].forEach(([n, fd, lb]) => {
+            let gs = thGroups(f, fd).sort((a, b) => a.key.localeCompare(b.key, 'vi')), un = f.filter(h => !String(h[fd] || '').trim());
+            let aoa = head(n).concat([[lb, 'Số HĐ', ...SH]], gs.map(g => [g.key, g.hds.length, ...sv(g)]));
+            if (un.length) aoa.push(['Chưa map', un.length, ...sv(thStats(un))]);
+            aoa.push(['TỔNG', f.length, ...sv(thStats(f))]);
+            add(n, aoa, [26, 8, 10, 12, 16, 16, 10, 14, 22], 7);
+        });
+        const det = rowsOf => rowsOf.map(([h, it]) => [h.soHopDong, h.tenKH || '', h.ngayTao || '', h.lo || '', h.phuongXa || '', h.doiTacQuanLy || '', h.doiTruong || '', h.ktv || '', h.ibb || '',
+            h.nguoiThu || '', (TH_RULE[h.rule] || ['', ''])[1], (TH_KHOP[h.khop] || TH_KHOP.NA)[1], h.nhanVien || '', it.thietBi || '', it.mac || '', it.tinhTrang || '', TH_ST[thSt(it, h)], TH_EV[h.eval] || '', h.chuaMap || '', h.note || '']);
+        const DH = ['Số HĐ', 'Tên KH', 'Ngày tạo', 'Lô', 'Phường/Xã', 'Đối tác', 'Đội trưởng', 'KTV', 'IBB', 'Người thu', 'Luật', 'Khớp', 'Nhân viên (file)', 'Thiết bị', 'MAC', 'Tình trạng (file)', 'Trạng thái', 'Đánh dấu', 'Chưa map', 'Ghi chú'];
+        const DW = [12, 20, 16, 24, 18, 9, 16, 16, 16, 16, 18, 12, 16, 26, 14, 18, 14, 16, 20, 30];
+        let pairs = []; f.forEach(h => thTierItems(h).forEach(it => pairs.push([h, it])));
+        add('Chi tiết thiết bị', [DH].concat(det(pairs)), DW);
+        add('Chưa thu hồi', [DH].concat(det(pairs.filter(([h, it]) => ['chua', 'ktc'].includes(thSt(it, h))))), DW);
+        add('Thu 1 phần', [['Số HĐ', 'Tên KH', 'Lô', 'Đội trưởng', 'Đối tác', 'KTV', 'Thiết bị đã về', 'Thiết bị còn thiếu', 'Tồn (ngày)']].concat(f.filter(h => h.raSoat).map(h => [h.soHopDong, h.tenKH || '', h.lo || '', h.doiTruong || '', h.doiTacQuanLy || '', h.ktv || '',
+            (h.items || []).filter(it => ['nk', 'cnk'].includes(thSt(it, h))).map(it => it.thietBi).join(', '), (h.items || []).filter(it => !['nk', 'cnk'].includes(thSt(it, h))).map(it => it.thietBi + (it.mac ? ` (${it.mac})` : '')).join(', '), thDays(h)])), [12, 20, 24, 16, 9, 16, 30, 36, 9]);
+        XLSX.writeFile(wb, `BaoCao_ThuHoi_${lichIso(now)}.xlsx`);
+    }
+    // ---- Nhập 2 file (tab Dữ liệu) ----
+    const thHn = v => hiNorm(String(v ?? '').replace(/\s+/g, ' ')).replace(/[^a-z0-9]/g, '');
+    function thDateText(v) {
+        if (typeof v === 'number' && v > 20000 && v < 80000) { let d = XLSX.SSF.parse_date_code(v); if (d) return `${hiPad(d.d)}/${hiPad(d.m)}/${d.y} ${hiPad(d.H)}:${hiPad(d.M)}`; }
+        if (v instanceof Date && !isNaN(v)) return `${hiPad(v.getDate())}/${hiPad(v.getMonth() + 1)}/${v.getFullYear()} ${hiPad(v.getHours())}:${hiPad(v.getMinutes())}`;
+        let m = String(v ?? '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{1,2}):(\d{2}))?/);
+        return m ? `${hiPad(m[1])}/${hiPad(m[2])}/${m[3]}${m[4] !== undefined ? ` ${hiPad(m[4])}:${m[5]}` : ''}` : '';
+    }
+    // Tìm sheet + dòng tiêu đề có đủ các cột cần
+    function thFindSheet(wb, need) {
+        for (let name of wb.SheetNames) {
+            let aoa = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: true, defval: '' });
+            for (let i = 0; i < Math.min(15, aoa.length); i++) {
+                let keys = aoa[i].map(thHn);
+                if (need.every(n => keys.includes(thHn(n)))) return { rows: aoa.slice(i + 1), col: n => keys.indexOf(thHn(n)) };
+            }
+        }
+        return null;
+    }
+    async function thReadWb(ev) {
+        let f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+        if (!f) return null;
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong, thử lại sau giây lát.'); return null; }
+        try { return XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' }); }
+        catch (e) { console.error('Lỗi đọc file:', e); alert('Không đọc được file Excel: ' + e.message); return null; }
+    }
+    async function thImportLo(ev) {
+        let ky = document.getElementById('thLoKy').value, wb = await thReadWb(ev); if (!wb) return;
+        if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(ky)) { alert('Chọn tháng của file PhanLoAU trước.'); return; }
+        let F = thFindSheet(wb, ['Mã lô', 'Danh sách mã tập điểm']);
+        if (!F) { alert('Không nhận ra file: cần sheet "Danh sách lô" có cột Mã lô + Danh sách mã tập điểm (file BaoCao_PhanLoAU).'); return; }
+        const g = (r, n) => { let i = F.col(n); return i < 0 ? '' : String(r[i] ?? '').normalize('NFC').trim(); };
+        let lots = F.rows.map(r => ({ lo: g(r, 'Mã lô'), chiNhanh: g(r, 'Chi nhánh inside'), phuongXa: g(r, 'Phường/Xã'), soTapDiem: parseInt(g(r, 'Số lượng tập điểm'), 10) || 0, soAU: parseInt(g(r, 'Số lượng AU'), 10) || 0, tapDiem: g(r, 'Danh sách mã tập điểm') }))
+            .filter(l => l.lo);
+        let nTap = lots.reduce((s, l) => s + l.tapDiem.split(',').filter(x => x.trim()).length, 0);
+        if (!lots.length) { alert('File không có lô nào.'); return; }
+        if (!confirm(`PhanLoAU tháng ${ky.slice(5)}/${ky.slice(0, 4)}: ${lots.length} lô · ${nTap.toLocaleString('vi-VN')} tập điểm.\n\nThay toàn bộ lô của tháng này (phân công đầu mục giữ nguyên)?`)) return;
+        for (let i = 0; i < lots.length; i += 40) {
+            let r;
+            try { r = await (await apiFetch('api/th/import-lo', { method: 'POST', body: JSON.stringify({ ky, lots: lots.slice(i, i + 40), replace: i === 0 }) })).json(); } catch (e) { r = { error: 'Lỗi kết nối' }; }
+            if (!r.success) { alert(`Đợt ${i / 40 + 1} lỗi: ${r.error || 'Nhập thất bại'}${i ? `\n(${i} lô đầu đã nhập — nhập lại cả file để đủ)` : ''}`); return; }
+        }
+        alert(`Đã nhập PhanLoAU tháng ${ky.slice(5)}/${ky.slice(0, 4)}: ${lots.length} lô.`);
+        thLoaded = false; pcLoaded = false;
+    }
+    async function thImportFile(ev) {
+        let wb = await thReadWb(ev); if (!wb) return;
+        let F = thFindSheet(wb, ['Số hợp đồng', 'Thiết bị thu hồi']);
+        if (!F) { alert('Không nhận ra file: cần "Báo cáo chi tiết thu hồi" (cột Số hợp đồng, Thiết bị thu hồi).'); return; }
+        const g = (r, n) => { let i = F.col(n); return i < 0 ? '' : String(r[i] ?? '').normalize('NFC').trim(); };
+        const gd = (r, n) => { let i = F.col(n); return i < 0 ? '' : thDateText(r[i]); };
+        let by = new Map(), swap = new Set(), bad = [];
+        F.rows.forEach((r, i) => {
+            let hd = g(r, 'Số hợp đồng').toUpperCase(); if (!hd) return;
+            if (/doi\s*thiet\s*bi/.test(hiNorm(g(r, 'Lý do thu hồi')))) { swap.add(hd); return; }
+            if (!by.has(hd)) {
+                let nt = gd(r, 'Ngày tạo');
+                if (!nt) { bad.push(`Dòng ${i + 2} (${hd}): Ngày tạo "${g(r, 'Ngày tạo')}" không đọc được`); return; }
+                by.set(hd, { soHopDong: hd, tenKH: g(r, 'Tên khách hàng'), thongSo: g(r, 'Thông số thi công'), lyDo: g(r, 'Lý do thu hồi'), nhanVien: g(r, 'Nhân viên'), chiNhanh: g(r, 'Chi nhánh'), doiTacFile: g(r, 'Đối tác'), ngayTao: nt, items: [] });
+            }
+            let h = by.get(hd);
+            if (!h.thongSo) h.thongSo = g(r, 'Thông số thi công');
+            h.items.push({ thietBi: g(r, 'Thiết bị thu hồi'), mac: g(r, 'MAC'), tinhTrang: g(r, 'Tình trạng thu hồi'), lyDoKtc: g(r, 'Lý do thu hồi không thành công/Chưa thu hồi'), ttThietBi: g(r, 'Tình trạng thiết bị'),
+                nguoiThuHoi: g(r, 'Người thu hồi'), ngayCapNhat: gd(r, 'Ngày cập nhật'), ngayThuHoi: gd(r, 'Ngày thu hồi'), ngayNhapKho: gd(r, 'Ngày nhập kho'), soLuong: parseInt(g(r, 'Số lượng'), 10) || 1 });
+        });
+        let hds = [...by.values()], nIt = hds.reduce((s, h) => s + h.items.length, 0);
+        if (!hds.length) { alert((swap.size ? `Cả ${swap.size} HĐ trong file là "Đổi thiết bị tại nhà" — không phải thu hồi, không nhập.` : 'File không có dòng hợp lệ.') + (bad.length ? '\n' + bad.slice(0, 5).join('\n') : '')); return; }
+        if (!confirm(`Báo cáo chi tiết thu hồi: ${hds.length} HĐ · ${nIt} thiết bị.` + (swap.size ? `\nBỏ qua ${swap.size} HĐ "Đổi thiết bị tại nhà".` : '')
+            + (bad.length ? `\n\n${bad.length} dòng lỗi (bỏ qua):\n${bad.slice(0, 5).join('\n')}` : '') + `\n\nNhập = cập nhật (ô trống giữ cũ; giữ đánh dấu, ghi chú, ảnh). Nhập vào hệ thống?`)) return;
+        let tot = { inserted: 0, updated: 0, itemsNew: 0 };
+        for (let i = 0; i < hds.length; i += 200) {
+            let r;
+            try { r = await (await apiFetch('api/th/import', { method: 'POST', body: JSON.stringify({ hds: hds.slice(i, i + 200) }) })).json(); } catch (e) { r = { error: 'Lỗi kết nối' }; }
+            if (!r.success) { alert(`Đợt ${i / 200 + 1} lỗi: ${r.error || 'Nhập thất bại'}${i ? `\n(${i} HĐ đầu đã nhập xong)` : ''}`); break; }
+            Object.keys(tot).forEach(k => tot[k] += r[k] || 0);
+        }
+        alert(`Đã nhập thu hồi: ${tot.inserted} HĐ mới, ${tot.updated} cập nhật, ${tot.itemsNew} thiết bị mới.`);
+        thLoaded = false; if (document.getElementById('th-tab').classList.contains('active')) thFetch(true);
+    }
+    // ---- Phân công đầu mục ----
+    let pcData = { lots: [], ktvs: [], kys: [], canCopy: false }, pcFiltered = [], pcLoaded = false, pcCurLo = null;
+    const PC_COLS = [['doiTacQuanLy', 'Đối tác'], ['gdXa', 'GĐ Xã/Phường'], ['truongBay', 'Trưởng bầy DVKH'], ['nvvp', 'NVVP DVKH quản lý khu vực'], ['auNvvp', 'AU NVVP DVKH quản lý'],
+        ['doiTruong', 'Đội trưởng'], ['lo', 'Lô'], ['ktv', 'Nhân sự KTV'], ['ibb', 'IBB'], ['dauMuc', 'Đầu mục PC chăm']];
+    const pcKyNow = () => { let d = new Date(); return `${d.getFullYear()}-${hiPad(d.getMonth() + 1)}`; };
+    const pcKyLabel = k => k ? `T${k.slice(5)}/${k.slice(0, 4)}` : '';
+    const pcVal = (l, f) => f === 'dauMuc' ? ((l.pc && l.pc.dauMuc) || '') : (l[f] || '');
+    async function pcFetch() {
+        let inp = document.getElementById('pcKy'); if (!inp.value) inp.value = pcKyNow();
+        let ky = inp.value;
+        try {
+            let j = await (await apiFetch('api/th/phancong?ky=' + encodeURIComponent(ky), { method: 'GET' })).json();
+            if (!j.success) { document.getElementById('pcNote').textContent = j.error || 'Không tải được phân công'; return; }
+            pcData = j; pcLoaded = true;
+            document.getElementById('pcNote').textContent = j.lots.length ? (j.loKy && j.loKy !== ky ? `Chưa nhập PhanLoAU ${pcKyLabel(ky)} — đang dùng danh sách lô ${pcKyLabel(j.loKy)}.` : '') : 'Chưa có danh sách lô — SuperAdmin / Admin nhập file PhanLoAU ở tab Dữ liệu.';
+            document.getElementById('pcCopyBtn').classList.toggle('d-none', !j.canCopy);
+            thFillSel('pcDoiTac', thUniq(l => l.doiTacQuanLy, j.lots), 'Tất cả Đối tác');
+            thFillSel('pcDoiTruong', thUniq(l => l.doiTruong, j.lots), 'Tất cả Đội trưởng');
+            pcApply();
+        } catch (e) { console.error('Lỗi tải phân công:', e); document.getElementById('pcNote').textContent = 'Lỗi kết nối — thử lại'; }
+    }
+    function pcApply() {
+        const v = id => document.getElementById(id).value;
+        let dt = v('pcDoiTac'), tr = v('pcDoiTruong'), q = hiNorm(v('pcSearch')), chua = document.getElementById('pcChua').checked;
+        pcFiltered = (pcData.lots || []).filter(l => {
+            if (dt && l.doiTacQuanLy !== dt) return false;
+            if (tr && l.doiTruong !== tr) return false;
+            if (chua && l.pc && l.pc.ktv) return false;
+            if (q && !hiNorm([l.lo, l.phuongXa, l.gdXa, l.truongBay, l.nvvp, l.auNvvp, l.ktv, l.ibb].join(' ')).includes(q)) return false;
+            return true;
+        }).sort((a, b) => { for (let f of ['doiTacQuanLy', 'gdXa', 'truongBay', 'nvvp', 'lo']) { let c = (a[f] || '￿').localeCompare(b[f] || '￿', 'vi'); if (c) return c; } return 0; });
+        pcRender();
+    }
+    function pcRender() {
+        let f = pcFiltered, fmt = n => n.toLocaleString('vi-VN'), done = f.filter(l => l.pc && l.pc.ktv);
+        document.getElementById('pcKpiLo').textContent = fmt(f.length);
+        document.getElementById('pcKpiDone').textContent = fmt(done.length);
+        document.getElementById('pcKpiTodo').textContent = fmt(f.length - done.length);
+        document.getElementById('pcKpiNoIbb').textContent = fmt(done.filter(l => !l.pc.ibb).length);
+        let merge = window.matchMedia('(min-width: 768px)').matches, MERGE = ['doiTacQuanLy', 'gdXa', 'truongBay'];
+        let span = f.map(() => ({}));
+        if (merge) MERGE.forEach((fd, ci) => {
+            for (let i = 0; i < f.length;) {
+                let j = i + 1;
+                while (j < f.length && MERGE.slice(0, ci + 1).every(x => pcVal(f[j], x) === pcVal(f[i], x)) && pcVal(f[i], fd)) j++;
+                span[i][fd] = j - i; for (let k = i + 1; k < j; k++) span[k][fd] = 0;
+                i = j;
+            }
+        });
+        const canEdit = l => l.canEdit && pcData.canCopy;
+        const cell = (l, fd) => {
+            let v = pcVal(l, fd);
+            if (fd === 'doiTacQuanLy') return v ? escapeHtml(v) : (l.pc && l.pc.ktv ? '<span class="bt-unmapped-chip">KTV chưa có trong Nhân Sự</span>' : '<span class="clcs-empty">Chưa phân công</span>');
+            if (fd === 'lo') return `<b class="text-nowrap">${escapeHtml(v)}</b>${l.inherited ? `<span class="pc-inh">theo ${pcKyLabel(l.pc.ky)}</span>` : ''}<div class="clcs-sub">${escapeHtml(l.phuongXa || '')}</div>`;
+            if (fd === 'ktv') return v ? `<span class="mono small">${escapeHtml(v)}</span>${l.ktvMissing ? ' <span title="KTV chưa có trong Nhân Sự">⚠️</span>' : ''}` : '<span class="clcs-empty">—</span>';
+            if (fd === 'ibb') return v ? `<span class="mono small">${escapeHtml(v)}</span>` : (l.pc && l.pc.ktv ? '<span class="clcs-sub">— giao KTV</span>' : '<span class="clcs-empty">—</span>');
+            return v ? escapeHtml(v) : '<span class="clcs-empty">—</span>';
+        };
+        document.getElementById('pcTable').innerHTML = `<thead><tr>${PC_COLS.map(c => `<th>${c[1]}</th>`).join('')}<th class="text-end">Thao tác</th></tr></thead><tbody>` +
+            (f.length ? f.map((l, i) => `<tr>${PC_COLS.map(([fd, lb]) => {
+                let sp = span[i][fd]; if (sp === 0) return '';
+                return `<td data-label="${lb}"${sp > 1 ? ` rowspan="${sp}" class="pc-merge"` : (MERGE.includes(fd) && merge ? ' class="pc-merge"' : '')}>${cell(l, fd)}</td>`;
+            }).join('')}<td class="text-end" data-label="Thao tác">${canEdit(l) ? `<button type="button" class="row-act pc-edit" title="Sửa phân công" aria-label="Sửa phân công lô ${escapeHtml(l.lo)}" onclick='pcOpen(${JSON.stringify(l.lo).replace(/'/g, "&#39;")})'><i class="bi bi-pencil-square" aria-hidden="true"></i></button>` : ''}</td></tr>`).join('')
+                : `<tr><td colspan="11" class="text-center py-4" style="color:var(--slate);">${(pcData.lots || []).length ? 'Không có lô nào khớp bộ lọc.' : 'Chưa có danh sách lô cho tháng này.'}</td></tr>`) + '</tbody>';
+    }
+    function pcOpen(lo) {
+        let l = (pcData.lots || []).find(x => x.lo === lo); if (!l) return;
+        pcCurLo = l; let pc = l.pc || {};
+        document.getElementById('pcMTitle').textContent = l.lo;
+        document.getElementById('pcMSub').textContent = `${pcKyLabel(document.getElementById('pcKy').value)} · ${l.phuongXa || ''}` + (l.inherited ? ` · đang theo phân công ${pcKyLabel(pc.ky)}` : '');
+        ['gdXa', 'truongBay', 'nvvp', 'auNvvp', 'ktv', 'ibb', 'dauMuc'].forEach(f => document.getElementById('pcE_' + f).value = pc[f] || '');
+        const opts = vals => [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')).map(v => `<option value="${escapeHtml(v)}">`).join('');
+        let L = pcData.lots || [];
+        document.getElementById('pcKtvList').innerHTML = (pcData.ktvs || []).map(k => `<option value="${escapeHtml(k.mobinet)}">${escapeHtml([k.ten, k.doiTruong, k.doiTacQuanLy].filter(Boolean).join(' · '))}</option>`).join('');
+        document.getElementById('pcIbbList').innerHTML = opts(L.map(x => x.ibb));
+        document.getElementById('pcNameList').innerHTML = opts(L.flatMap(x => [x.gdXa, x.truongBay, x.nvvp, x.auNvvp]));
+        document.getElementById('pcDauMucList').innerHTML = opts(['Thu hồi thiết bị', 'Thu hồi thiết bị & Công nợ cuối tháng', ...L.map(x => x.pc && x.pc.dauMuc)]);
+        document.getElementById('pcE_err').textContent = '';
+        pcKtvChanged();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('pcModal')).show();
+    }
+    const pcFindKtv = v => (pcData.ktvs || []).find(k => String(k.mobinet).toLowerCase().replace(/\s+/g, '') === String(v || '').toLowerCase().replace(/\s+/g, ''));
+    function pcKtvChanged() {
+        let v = document.getElementById('pcE_ktv').value.trim(), k = pcFindKtv(v), el = document.getElementById('pcE_team');
+        el.innerHTML = !v ? 'Chọn KTV — Đội trưởng, Đối tác lấy theo tab Nhân Sự.' : k ? `Đội trưởng <b>${escapeHtml(k.doiTruong || '—')}</b> · Đối tác <b>${escapeHtml(k.doiTacQuanLy || '—')}</b>` : '<span style="color:var(--amber);">⚠️ KTV chưa có trong Nhân Sự — HĐ của lô sẽ để Chưa map.</span>';
+    }
+    async function pcSave() {
+        let l = pcCurLo; if (!l) return;
+        let body = { ky: document.getElementById('pcKy').value, lo: l.lo }, err = document.getElementById('pcE_err'), btn = document.getElementById('pcE_save');
+        ['gdXa', 'truongBay', 'nvvp', 'auNvvp', 'ktv', 'ibb', 'dauMuc'].forEach(f => body[f] = document.getElementById('pcE_' + f).value.trim());
+        let k = pcFindKtv(body.ktv); if (k) body.ktv = k.mobinet;
+        btn.disabled = true; err.textContent = '';
+        try {
+            let j = await (await apiFetch('api/th/phancong/save', { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('pcModal')).hide();
+            thLoaded = false; pcFetch();
+        } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
+        finally { btn.disabled = false; }
+    }
+    async function pcCopyPrev() {
+        let to = document.getElementById('pcKy').value; if (!to) return;
+        let d = new Date(+to.slice(0, 4), +to.slice(5) - 2, 1), from = `${d.getFullYear()}-${hiPad(d.getMonth() + 1)}`;
+        if (!confirm(`Chép phân công ${pcKyLabel(from)} sang ${pcKyLabel(to)}?\nChỉ thêm lô chưa có phân công riêng ở ${pcKyLabel(to)}, không ghi đè.`)) return;
+        try {
+            let j = await (await apiFetch('api/th/phancong/copy', { method: 'POST', body: JSON.stringify({ from, to }) })).json();
+            alert(j.success ? `Đã chép ${j.copied} lô từ ${pcKyLabel(from)}.` : (j.error || 'Không chép được'));
+            thLoaded = false; pcFetch();
+        } catch (e) { alert('Lỗi kết nối, thử lại'); }
+    }
+    function pcExport() {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let aoa = [PC_COLS.map(c => c[1]).concat(['Phường/Xã', 'Phân công tháng'])].concat(pcFiltered.map(l => PC_COLS.map(([fd]) => pcVal(l, fd)).concat([l.phuongXa || '', l.pc ? pcKyLabel(l.pc.ky) : ''])));
+        let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
+        ws['!cols'] = [10, 14, 16, 18, 14, 20, 26, 18, 16, 30, 24, 12].map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, 'Phân công đầu mục');
+        XLSX.writeFile(wb, `PhanCong_DauMuc_${document.getElementById('pcKy').value || pcKyNow()}.xlsx`);
+    }
+    // ---- Chuyển phần / tầng / nhóm ----
+    document.getElementById('thSeg').addEventListener('click', e => {
+        let b = e.target.closest('button[data-view]'); if (!b) return;
+        document.querySelectorAll('#thSeg button').forEach(x => x.classList.toggle('active', x === b));
+        let pc = b.dataset.view === 'pc';
+        document.getElementById('thViewThu').classList.toggle('d-none', pc);
+        document.getElementById('thViewPc').classList.toggle('d-none', !pc);
+        if (pc) pcFetch(); else thFetch(false);
+    });
+    document.getElementById('thTier').addEventListener('click', e => {
+        let b = e.target.closest('button[data-tier]'); if (!b) return;
+        thTier = b.dataset.tier; document.querySelectorAll('#thTier button').forEach(x => x.classList.toggle('active', x === b)); thRenderReport();
+    });
+    document.getElementById('thGroupSeg').addEventListener('click', e => {
+        let b = e.target.closest('button[data-group]'); if (!b) return;
+        thGroup = b.dataset.group; document.querySelectorAll('#thGroupSeg button').forEach(x => x.classList.toggle('active', x === b)); thRenderReport();
+    });
+    document.getElementById('th-tab').addEventListener('shown.bs.tab', () => { if (document.getElementById('thViewPc').classList.contains('d-none')) thFetch(false); else pcFetch(); });
 
     function rowActBtns(editFn, delFn, id, label) {
         let l = escapeHtml(label || '');
