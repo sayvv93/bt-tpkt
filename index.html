@@ -224,7 +224,7 @@
         .rpt .hi-chart-box.is-trend { height: 220px; }
         /* Thu hồi (07/12/2026) */
         .th-kpis .stat-value { font-variant-numeric: tabular-nums; }
-        .th-target { position: relative; height: 6px; border-radius: 999px; background: #EFEDF8; margin-top: 8px; overflow: hidden; }
+        .th-target { position: relative; height: 6px; border-radius: 999px; background: #EFEDF8; margin-top: 8px; }
         .th-target span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--good, #23875B); }
         .th-target i { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--ink, #1E1B39); }
         .th-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; margin: 1px 2px 1px 0; }
@@ -239,6 +239,38 @@
         .th-img-add { width: 76px; height: 76px; border-radius: 10px; border: 2px dashed var(--line); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--slate); }
         #thMEval button.active { background: var(--brand); color: #fff; }
         .pc-table th { font-size: 12px; white-space: nowrap; } .pc-table td { font-size: 13px; }
+        .pc-bulk { position: sticky; top: 8px; z-index: 6; background: var(--card); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 12px 14px; margin-bottom: 12px; border: 2px solid var(--brand); }
+        .bgd-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; border-bottom: 2px solid var(--ink, #1E1B39); padding-bottom: 10px; margin-bottom: 14px; }
+        .bgd-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700; color: var(--ink, #1E1B39); letter-spacing: .01em; }
+        .bgd-sub, .bgd-meta { font-size: 12.5px; color: var(--slate); } .bgd-meta { text-align: right; }
+        .bgd-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .bgd-kpi { background: var(--card); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 12px 14px; }
+        .bgd-kpi span { display: block; font-size: 12px; color: var(--slate); } .bgd-kpi b { font-size: 26px; font-variant-numeric: tabular-nums; }
+        .bgd-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .bgd-block { background: var(--card); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 12px 14px; border-top: 4px solid #6A4DF4; }
+        .bgd-block.is-ktv { border-top-color: #2F80ED; }
+        .bgd-block h3, .bgd-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; } .bgd-block h3 small, .bgd-card h3 small { font-weight: 400; color: var(--slate); font-size: 12px; margin-left: 6px; }
+        .bgd-block dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+        .bgd-block dt { font-size: 11.5px; color: var(--slate); font-weight: 500; } .bgd-block dd { font-size: 20px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+        .bgd-card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 12px 14px; margin-bottom: 12px; }
+        .bgd-card ul { margin: 0; padding-left: 18px; } .bgd-card li { margin: 3px 0; font-size: 13.5px; }
+        .bgd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .bgd-table th { font-size: 11.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: .02em; border-bottom: 2px solid var(--line); padding: 6px 8px; white-space: nowrap; text-align: right; }
+        .bgd-table th:nth-child(-n+3) { text-align: left; }
+        .bgd-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+        .bgd-table td.t { text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
+        .bgd-rate { font-weight: 700; } .bgd-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #EFEDF8; margin-left: 6px; vertical-align: middle; position: relative; overflow: hidden; }
+        .bgd-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+        @media (max-width: 767.98px) { .bgd-meta { text-align: left; } .bgd-kpis { grid-template-columns: 1fr 1fr; } .bgd-split { grid-template-columns: 1fr; } .bgd-block dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media print {
+            @page { size: A4 landscape; margin: 10mm; }
+            body.bgd-printing * { visibility: hidden !important; }
+            body.bgd-printing #bgdReport, body.bgd-printing #bgdReport * { visibility: visible !important; }
+            body.bgd-printing #bgdReport { position: absolute; left: 0; top: 0; width: 100%; }
+            body.bgd-printing .no-print { display: none !important; }
+            #bgdReport .bgd-card, #bgdReport .bgd-kpi, #bgdReport .bgd-block { box-shadow: none; border: 1px solid #ccc; }
+            #bgdReport tr, #bgdReport .bgd-block { break-inside: avoid; }
+        }
         .th-ck { width: 16px; height: 16px; accent-color: var(--brand); vertical-align: -3px; margin: 0 6px 0 0; }
         .pc-table td.pc-merge { background: #FAF9FE; font-weight: 600; vertical-align: middle; }
         .pc-inh { font-size: 11px; color: var(--amber, #B26B00); margin-left: 4px; }
@@ -2421,6 +2453,7 @@ html.theme-xmas {
                 <div class="hi-seg" id="thSeg" role="group" aria-label="Phần của tab Thu hồi">
                     <button type="button" data-view="thu" class="active"><i class="bi bi-recycle me-1" aria-hidden="true"></i>Thu hồi thiết bị</button>
                     <button type="button" data-view="pc"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>Phân công đầu mục</button>
+                    <button type="button" data-view="bgd"><i class="bi bi-clipboard-data me-1" aria-hidden="true"></i>Báo cáo BGĐ</button>
                 </div>
                 <span class="small" id="thLoaded" style="color:var(--slate-soft);"></span>
             </div>
@@ -2509,6 +2542,41 @@ html.theme-xmas {
                 </div>
             </div>
 
+            <div id="thViewBgd" class="d-none">
+              <div id="bgdReport">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+                    <div class="hi-seg" id="bgdTier" role="group" aria-label="Tầng thiết bị của báo cáo">
+                        <button type="button" data-tier="all">Tất cả thiết bị</button><button type="button" data-tier="mac" class="active">Có MAC (full)</button><button type="button" data-tier="macnofcam">Có MAC trừ FCAM</button>
+                    </div>
+                    <div class="d-flex gap-2"><button class="filter-reset-btn" id="bgdPrint" onclick="bgdPrint()"><i class="bi bi-printer me-1" aria-hidden="true"></i>In / PDF</button>
+                        <button class="filter-reset-btn" id="bgdExcel" onclick="bgdExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Excel</button></div>
+                </div>
+                <div class="bgd-head">
+                    <div><div class="bgd-title">BÁO CÁO THU HỒI THIẾT BỊ</div><div class="bgd-sub" id="bgdScope"></div></div>
+                    <div class="bgd-meta" id="bgdMeta"></div>
+                </div>
+                <div class="bgd-kpis">
+                    <div class="bgd-kpi"><span>Tổng thiết bị</span><b id="bgdKTot">0</b></div>
+                    <div class="bgd-kpi"><span>Đã nhập kho</span><b id="bgdKNk">0</b></div>
+                    <div class="bgd-kpi"><span>Tỉ lệ nhập kho · mục tiêu 50%</span><b id="bgdKRate">--</b><div class="th-target"><span id="bgdKBar"></span><i></i></div></div>
+                    <div class="bgd-kpi"><span>Cần thu thêm để đạt 50%</span><b id="bgdKNeed">0</b></div>
+                </div>
+                <div class="bgd-split">
+                    <section class="bgd-block is-ibb"><h3>Phần IBB <small>GĐ Xã/Phường chịu trách nhiệm</small></h3>
+                        <dl><div><dt>HĐ</dt><dd id="bgdIbbHd">0</dd></div><div><dt>Thiết bị</dt><dd id="bgdIbbTot">0</dd></div><div><dt>Đã nhập kho</dt><dd id="bgdIbbNk">0</dd></div>
+                            <div><dt>Tỉ lệ</dt><dd id="bgdIbbRate">--</dd></div><div><dt>Cần thu thêm</dt><dd id="bgdIbbNeed">0</dd></div><div><dt>HĐ quá 7 ngày</dt><dd id="bgdIbbOld">0</dd></div></dl></section>
+                    <section class="bgd-block is-ktv"><h3>Phần KTV <small>Đội trưởng chịu trách nhiệm</small></h3>
+                        <dl><div><dt>HĐ</dt><dd id="bgdKtvHd">0</dd></div><div><dt>Thiết bị</dt><dd id="bgdKtvTot">0</dd></div><div><dt>Đã nhập kho</dt><dd id="bgdKtvNk">0</dd></div>
+                            <div><dt>Tỉ lệ</dt><dd id="bgdKtvRate">--</dd></div><div><dt>Cần thu thêm</dt><dd id="bgdKtvNeed">0</dd></div><div><dt>HĐ quá 7 ngày</dt><dd id="bgdKtvOld">0</dd></div></dl></section>
+                </div>
+                <section class="bgd-card"><h3>Nhận định</h3><ul id="bgdNhanDinh"></ul></section>
+                <section class="bgd-card"><h3>Xếp hạng GĐ Xã/Phường <small>phần IBB</small></h3><div class="table-responsive"><table class="bgd-table" id="bgdGd"></table></div></section>
+                <section class="bgd-card"><h3>Xếp hạng IBB</h3><div class="table-responsive"><table class="bgd-table" id="bgdIbbTable"></table></div></section>
+                <section class="bgd-card"><h3>Phần KTV theo Đội trưởng</h3><div class="table-responsive"><table class="bgd-table" id="bgdKtvTable"></table></div></section>
+                <div class="small mt-2" style="color:var(--slate-soft);">Tỉ lệ = thiết bị đã nhập kho / tổng thiết bị của tầng đang chọn · Màu: ≥ 50% xanh · 35–50% cam · &lt; 35% đỏ · HĐ quá 7 ngày = HĐ cần đi thu, tạo trên 7 ngày.</div>
+              </div>
+            </div>
+
             <div id="thViewPc" class="d-none">
                 <div class="filter-strip row g-2 mb-3 align-items-end">
                     <div class="col-md-2 col-6 f-group"><label for="pcKy">Tháng phân công</label>
@@ -2521,6 +2589,11 @@ html.theme-xmas {
                         <input type="search" id="pcSearch" name="q-pcSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: Tam Hiep-001" oninput="clearTimeout(window._pcT); window._pcT = setTimeout(pcApply, 250);"></div>
                     <div class="col-md-2 col-6 f-group d-flex align-items-end"><label class="small mb-1"><input type="checkbox" id="pcChua" class="th-ck" onchange="pcApply()">Chưa phân công</label></div>
                     <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
+                        <span class="th-assign d-none" id="pcImportWrap">
+                            <label class="small mb-0"><input type="checkbox" id="pcImportOverwrite" class="th-ck">Ghi đè</label>
+                            <label class="filter-reset-btn mb-0" id="pcImportBtn" title="File Danh sách lô: KTV Chính → KTV, NS DVKH → NVVP DVKH, NS địa bàn 2 (IBB.xxx) → IBB"><i class="bi bi-upload me-1" aria-hidden="true"></i>Nhập Danh sách lô
+                                <input type="file" id="pcImportInput" accept=".xlsx,.xls" class="d-none" onchange="pcImportFile(event)"></label>
+                        </span>
                         <button class="filter-reset-btn d-none" id="pcCopyBtn" onclick="pcCopyPrev()"><i class="bi bi-files me-1" aria-hidden="true"></i>Chép từ tháng trước</button>
                         <button class="filter-reset-btn" id="pcExportBtn" onclick="pcExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Xuất Excel</button>
                     </div>
@@ -2532,6 +2605,29 @@ html.theme-xmas {
                     <div class="stat-item accent-amber"><div class="stat-label">KHÔNG CÓ IBB · GIAO KTV</div><div class="stat-value" id="pcKpiNoIbb">0</div></div>
                 </div>
                 <div class="small mb-2" id="pcNote" style="color:var(--slate);"></div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2 d-none" id="pcSelRow"><label class="small mb-0"><input type="checkbox" id="pcCkAll" class="th-ck" onchange="pcSelectAll(this.checked)">Chọn tất cả lô theo bộ lọc</label>
+                    <span class="small" style="color:var(--slate-soft);">Tick nhiều lô rồi gán 1 lần ở thanh gán nhanh.</span></div>
+                <div class="pc-bulk d-none" id="pcBulk" role="region" aria-label="Gán nhanh cho các lô đã chọn">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <b><i class="bi bi-lightning-charge me-1" aria-hidden="true"></i>Gán nhanh · <span id="pcBulkCount">0 lô</span></b>
+                        <span class="small" style="color:var(--slate);">Ô để "Giữ nguyên" không đổi · "— Xoá —" xoá giá trị cũ</span>
+                    </div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_dt">Đối tác (lọc KTV)</label><select id="pcB_dt" class="form-select form-select-sm" onchange="pcBulkFillKtv(true)"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_tr">Đội trưởng (lọc KTV)</label><select id="pcB_tr" class="form-select form-select-sm" onchange="pcBulkFillKtv(false)"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_ktv">Nhân sự KTV</label><select id="pcB_ktv" class="form-select form-select-sm"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_ibb">IBB</label><input type="text" id="pcB_ibb" class="form-control form-control-sm" list="pcIbbList" autocomplete="off" placeholder="Giữ nguyên">
+                            <label class="small mb-0"><input type="checkbox" id="pcB_ibbClear" class="th-ck">Xoá IBB</label></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_gdXa">GĐ Xã/Phường</label><select id="pcB_gdXa" class="form-select form-select-sm pc-people" data-role="gdxa"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_truongBay">Trưởng bầy DVKH</label><select id="pcB_truongBay" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_nvvp">NVVP DVKH</label><select id="pcB_nvvp" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_auNvvp">AU NVVP DVKH</label><select id="pcB_auNvvp" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_dauMuc">Đầu mục PC chăm</label><input type="text" id="pcB_dauMuc" class="form-control form-control-sm" list="pcDauMucList" autocomplete="off" placeholder="Giữ nguyên"></div>
+                        <div class="col-md col-12 d-flex gap-2 justify-content-end">
+                            <button type="button" class="filter-reset-btn" onclick="pcSelectAll(false)">Bỏ chọn</button>
+                            <button type="button" class="btn btn-sm btn-primary" id="pcB_apply" onclick="pcBulkApply()">Áp dụng</button></div>
+                    </div>
+                </div>
                 <div class="table-panel">
                     <div class="table-responsive"><table class="table align-middle mb-0 pc-table" id="pcTable"></table></div>
                 </div>
@@ -2838,8 +2934,9 @@ html.theme-xmas {
   <div style="width: 100%; max-width: 380px; background: #ffffff; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); padding: 26px; border-top: 3px solid var(--amber);">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h5 class="fw-bold m-0" style="color:var(--ink);"><i class="bi bi-key-fill me-2" style="color:var(--amber);"></i>Đổi Mật Khẩu</h5>
-      <button type="button" class="btn-close" onclick="closeChangePasswordModal()"></button>
+      <button type="button" class="btn-close" onclick="closeChangePasswordModal()" aria-label="Đóng"></button>
     </div>
+    <div class="alert alert-warning py-2 small mb-3 d-none" id="cpForcedNote">Bạn đang dùng <b>mật khẩu tạm</b>. Đổi mật khẩu mới để tiếp tục sử dụng hệ thống.</div>
 
 
     <!-- Form riêng + ô tên đăng nhập ẩn: không có thì Chrome tự điền tên đăng nhập vào ô chữ khác
@@ -2859,7 +2956,7 @@ html.theme-xmas {
     <div id="changePassMessage" class="alert py-2 small mb-3 d-none"></div>
 
     <div class="d-flex justify-content-end gap-2">
-      <button type="button" class="btn btn-sm px-3" style="background:var(--surface); color:var(--slate); border:1px solid var(--line);" onclick="closeChangePasswordModal()">Hủy</button>
+      <button type="button" class="btn btn-sm px-3" id="cpCancelBtn" style="background:var(--surface); color:var(--slate); border:1px solid var(--line);" onclick="closeChangePasswordModal()">Hủy</button>
       <button type="submit" class="btn btn-sm px-3 fw-bold" style="background:var(--ink); color:#fff;">Xác nhận đổi</button>
     </div>
     </form>
@@ -3199,6 +3296,9 @@ html.theme-xmas {
         let headers = Object.assign({ "Content-Type": "application/json", "X-TPKT": "1" }, options.headers || {});
         if (sessionToken) headers["Authorization"] = "Bearer " + sessionToken;
         let response = await fetch(WEB_APP_URL + path, Object.assign({}, options, { headers, credentials: CRED_MODE }));
+        if (response.status === 403 && path !== "api/change-password") {
+            try { let j = await response.clone().json(); if (j && j.mustChange) openChangePasswordModal(true); } catch (e) { }
+        }
         if (response.status === 401 && path !== "api/login") {
             alert("Phiên đăng nhập đã hết hạn hoặc không hợp lệ, vui lòng đăng nhập lại.");
             handleLogout();
@@ -3824,7 +3924,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-07.1";
+    const APP_BUILD = "2026-12-08.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4217,6 +4317,7 @@ html.theme-xmas {
         // Đội trưởng không thấy ca Chưa map (Đội trưởng trống) → ẩn bộ lọc Map nhân sự
         document.getElementById('filterMapGroup').classList.toggle('d-none', !!isDoiTruongLocked());
         let cpu = document.getElementById('cpUsername'); if (cpu && currentUser) cpu.value = currentUser.username || '';
+        if (currentUser && currentUser.mustChange) setTimeout(() => openChangePasswordModal(true), 0);
         if (!currentUser) return;
         document.getElementById('lblCurrentUsername').innerText = currentUser.username;
         // Role "petonly" trong DB hiển thị là "cus"
@@ -9495,6 +9596,7 @@ html.theme-xmas {
             return true;
         }).sort((a, b) => (clcsParseTime(b.ngayTao) || 0) - (clcsParseTime(a.ngayTao) || 0) || b.id - a.id);
         thPage = 1; thRender(); thRenderReport();
+        if (!document.getElementById('thViewBgd').classList.contains('d-none')) bgdRender();
     }
     function thRender() {
         let f = thFiltered, fmt = n => n.toLocaleString('vi-VN');
@@ -9827,6 +9929,10 @@ html.theme-xmas {
             pcData = j; pcLoaded = true;
             document.getElementById('pcNote').textContent = j.lots.length ? (j.loKy && j.loKy !== ky ? `Chưa nhập PhanLoAU ${pcKyLabel(ky)} — đang dùng danh sách lô ${pcKyLabel(j.loKy)}.` : '') : 'Chưa có danh sách lô — SuperAdmin / Admin nhập file PhanLoAU ở tab Dữ liệu.';
             document.getElementById('pcCopyBtn').classList.toggle('d-none', !j.canCopy);
+            document.getElementById('pcImportWrap').classList.toggle('d-none', !j.canImport);
+            document.getElementById('pcSelRow').classList.toggle('d-none', !j.canCopy);
+            let have = new Set(j.lots.map(l => l.lo)); pcSel = new Set([...pcSel].filter(lo => have.has(lo)));
+            pcBulkFillSelects(); pcBulkShow();
             thFillSel('pcDoiTac', thUniq(l => l.doiTacQuanLy, j.lots), 'Tất cả Đối tác');
             thFillSel('pcDoiTruong', thUniq(l => l.doiTruong, j.lots), 'Tất cả Đội trưởng');
             pcApply();
@@ -9873,7 +9979,7 @@ html.theme-xmas {
             (f.length ? f.map((l, i) => `<tr>${PC_COLS.map(([fd, lb]) => {
                 let sp = span[i][fd]; if (sp === 0) return '';
                 return `<td data-label="${lb}"${sp > 1 ? ` rowspan="${sp}" class="pc-merge"` : (MERGE.includes(fd) && merge ? ' class="pc-merge"' : '')}>${cell(l, fd)}</td>`;
-            }).join('')}<td class="text-end" data-label="Thao tác">${canEdit(l) ? `<button type="button" class="row-act pc-edit" title="Sửa phân công" aria-label="Sửa phân công lô ${escapeHtml(l.lo)}" onclick='pcOpen(${JSON.stringify(l.lo).replace(/'/g, "&#39;")})'><i class="bi bi-pencil-square" aria-hidden="true"></i></button>` : ''}</td></tr>`).join('')
+            }).join('')}<td class="text-end text-nowrap" data-label="Thao tác">${canEdit(l) ? `<input type="checkbox" class="th-ck pc-ck" data-lo="${escapeHtml(l.lo)}" aria-label="Chọn lô ${escapeHtml(l.lo)}"${pcSel.has(l.lo) ? ' checked' : ''} onchange="pcToggleLo(this)">` : ''}${canEdit(l) ? `<button type="button" class="row-act pc-edit" title="Sửa phân công" aria-label="Sửa phân công lô ${escapeHtml(l.lo)}" onclick='pcOpen(${JSON.stringify(l.lo).replace(/'/g, "&#39;")})'><i class="bi bi-pencil-square" aria-hidden="true"></i></button>` : ''}</td></tr>`).join('')
                 : `<tr><td colspan="11" class="text-center py-4" style="color:var(--slate);">${(pcData.lots || []).length ? 'Không có lô nào khớp bộ lọc.' : 'Chưa có danh sách lô cho tháng này.'}</td></tr>`) + '</tbody>';
     }
     function pcOpen(lo) {
@@ -9886,7 +9992,7 @@ html.theme-xmas {
         let L = pcData.lots || [];
         document.getElementById('pcKtvList').innerHTML = (pcData.ktvs || []).map(k => `<option value="${escapeHtml(k.mobinet)}">${escapeHtml([k.ten, k.doiTruong, k.doiTacQuanLy].filter(Boolean).join(' · '))}</option>`).join('');
         document.getElementById('pcIbbList').innerHTML = opts(L.map(x => x.ibb));
-        document.getElementById('pcNameList').innerHTML = opts(L.flatMap(x => [x.gdXa, x.truongBay, x.nvvp, x.auNvvp]));
+        document.getElementById('pcNameList').innerHTML = opts(L.flatMap(x => [x.gdXa, x.truongBay, x.nvvp, x.auNvvp]).concat((pcData.people || {}).gdxa || [], (pcData.people || {}).dvkh || []));
         document.getElementById('pcDauMucList').innerHTML = opts(['Thu hồi thiết bị', 'Thu hồi thiết bị & Công nợ cuối tháng', ...L.map(x => x.pc && x.pc.dauMuc)]);
         document.getElementById('pcE_err').textContent = '';
         pcKtvChanged();
@@ -9929,14 +10035,196 @@ html.theme-xmas {
         XLSX.utils.book_append_sheet(wb, ws, 'Phân công đầu mục');
         XLSX.writeFile(wb, `PhanCong_DauMuc_${document.getElementById('pcKy').value || pcKyNow()}.xlsx`);
     }
+    // ---- Gán nhanh nhiều lô (08/12/2026) ----
+    let pcSel = new Set();
+    function pcSelectAll(on) {
+        pcSel = new Set(on ? pcFiltered.filter(l => l.canEdit).map(l => l.lo) : []);
+        document.getElementById('pcCkAll').checked = !!on && pcSel.size > 0;
+        document.querySelectorAll('#pcTable .pc-ck').forEach(c => c.checked = pcSel.has(c.dataset.lo));
+        pcBulkShow();
+    }
+    function pcToggleLo(cb) { cb.checked ? pcSel.add(cb.dataset.lo) : pcSel.delete(cb.dataset.lo); if (!cb.checked) document.getElementById('pcCkAll').checked = false; pcBulkShow(); }
+    function pcBulkShow() {
+        document.getElementById('pcBulk').classList.toggle('d-none', !pcSel.size);
+        document.getElementById('pcBulkCount').textContent = `${pcSel.size} lô đã chọn`;
+    }
+    const pcOpt = (v, t, sel) => `<option value="${escapeHtml(v)}"${sel ? ' selected' : ''}>${escapeHtml(t)}</option>`;
+    function pcPeopleOptions(sel) {
+        let role = sel.dataset.role, cur = sel.value, ppl = ((pcData.people || {})[role]) || [];
+        sel.innerHTML = pcOpt('', 'Giữ nguyên') + pcOpt('__CLEAR__', '— Xoá —') + ppl.map(u => pcOpt(u, u)).join('') + (pcData.canAddPeople ? pcOpt('__NEW__', '+ Tạo người mới…') : '');
+        if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+    function pcBulkFillSelects() {
+        let k = pcData.ktvs || [], dts = [...new Set(k.map(x => x.doiTacQuanLy).filter(Boolean))].sort();
+        let sd = document.getElementById('pcB_dt'), cur = sd.value;
+        sd.innerHTML = pcOpt('', 'Tất cả Đối tác') + dts.map(d => pcOpt(d, d)).join(''); if (dts.includes(cur)) sd.value = cur;
+        pcBulkFillKtv(false);
+        document.querySelectorAll('#pcBulk .pc-people').forEach(pcPeopleOptions);
+    }
+    function pcBulkFillKtv(resetTeam) {
+        let k = pcData.ktvs || [], dt = document.getElementById('pcB_dt').value, st = document.getElementById('pcB_tr');
+        if (resetTeam) st.value = '';
+        let curT = st.value, teams = [...new Set(k.filter(x => !dt || x.doiTacQuanLy === dt).map(x => x.doiTruong).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+        st.innerHTML = pcOpt('', 'Tất cả Đội trưởng') + teams.map(t => pcOpt(t, t)).join(''); if (teams.includes(curT)) st.value = curT;
+        let tr = st.value, sk = document.getElementById('pcB_ktv'), curK = sk.value;
+        let list = k.filter(x => (!dt || x.doiTacQuanLy === dt) && (!tr || x.doiTruong === tr));
+        sk.innerHTML = pcOpt('', 'Giữ nguyên') + pcOpt('__CLEAR__', '— Xoá —') + list.map(x => pcOpt(x.mobinet, [x.mobinet, x.ten, x.doiTruong].filter(Boolean).join(' · '))).join('');
+        if ([...sk.options].some(o => o.value === curK)) sk.value = curK;
+    }
+    // "+ Tạo người mới" (SuperAdmin): tạo tài khoản GĐ Xã / DVKH, mật khẩu tạm hiện 1 lần
+    document.addEventListener('change', async e => {
+        let sel = e.target.closest && e.target.closest('.pc-people'); if (!sel || sel.value !== '__NEW__') return;
+        sel.value = '';
+        let role = sel.dataset.role, name = (prompt(`Tên đăng nhập ${role === 'gdxa' ? 'GĐ Xã/Phường' : 'DVKH'} mới (trùng tên dùng trong phân công, VD LINHCTT5):`) || '').trim();
+        if (!name) return;
+        try {
+            let j = await (await apiFetch('api/th/people/add', { method: 'POST', body: JSON.stringify({ role, username: name }) })).json();
+            if (!j.success) { alert(j.error || 'Không tạo được tài khoản'); return; }
+            pcData.people = pcData.people || { gdxa: [], dvkh: [] };
+            pcData.people[role] = [...new Set([...(pcData.people[role] || []), j.username])].sort((a, b) => a.localeCompare(b));
+            document.querySelectorAll('#pcBulk .pc-people').forEach(pcPeopleOptions);
+            sel.value = j.username;
+            alert(`Đã tạo tài khoản ${j.username} (${role === 'gdxa' ? 'GĐ Xã/Phường' : 'DVKH'}).\n\nMật khẩu tạm: ${j.tempPassword}\n\nGửi riêng cho người đó — mật khẩu chỉ hiện 1 lần này, đăng nhập lần đầu sẽ phải đổi.`);
+        } catch (err) { alert('Lỗi kết nối, thử lại'); }
+    });
+    async function pcBulkSend(rows, overwrite) {
+        let ky = document.getElementById('pcKy').value, up = 0, skip = [];
+        for (let i = 0; i < rows.length; i += 300) {
+            let j;
+            try { j = await (await apiFetch('api/th/phancong/bulk', { method: 'POST', body: JSON.stringify({ ky, overwrite, rows: rows.slice(i, i + 300) }) })).json(); } catch (e) { j = { error: 'Lỗi kết nối' }; }
+            if (!j.success) { alert(j.error || 'Không gán được'); break; }
+            up += j.updated || 0; skip = skip.concat(j.skipped || []);
+        }
+        alert(`Đã cập nhật ${up} lô.` + (skip.length ? `\n\nBỏ qua ${skip.length} lô:\n${skip.slice(0, 10).map(x => `• ${x.lo}: ${x.reason}`).join('\n')}${skip.length > 10 ? '\n…' : ''}` : ''));
+        thLoaded = false;
+    }
+    async function pcBulkApply() {
+        if (!pcSel.size) return;
+        let f = {}, v = id => document.getElementById(id).value;
+        let k = v('pcB_ktv'); if (k) f.ktv = k === '__CLEAR__' ? '' : k;
+        ['gdXa', 'truongBay', 'nvvp', 'auNvvp'].forEach(n => { let x = v('pcB_' + n); if (x && x !== '__NEW__') f[n] = x === '__CLEAR__' ? '' : x; });
+        if (document.getElementById('pcB_ibbClear').checked) f.ibb = ''; else if (v('pcB_ibb').trim()) f.ibb = v('pcB_ibb').trim();
+        if (v('pcB_dauMuc').trim()) f.dauMuc = v('pcB_dauMuc').trim();
+        if (!Object.keys(f).length) { alert('Chọn ít nhất 1 ô để gán.'); return; }
+        let btn = document.getElementById('pcB_apply'); btn.disabled = true;
+        try { await pcBulkSend([...pcSel].map(lo => Object.assign({ lo }, f)), true); }
+        finally { btn.disabled = false; }
+        ['pcB_ktv', 'pcB_gdXa', 'pcB_truongBay', 'pcB_nvvp', 'pcB_auNvvp', 'pcB_ibb', 'pcB_dauMuc'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('pcB_ibbClear').checked = false;
+        pcSelectAll(false); pcFetch();
+    }
+    // Nhập file Danh sách lô: KTV Chính → KTV · NS DVKH → NVVP DVKH · NS địa bàn 2 (IBB.xxx) → IBB
+    async function pcImportFile(ev) {
+        let wb = await thReadWb(ev); if (!wb) return;
+        let F = thFindSheet(wb, ['Lô', 'KTV Chính']);
+        if (!F) { alert('Không nhận ra file: cần file Danh sách lô (cột Lô, KTV Chính, NS DVKH, NS địa bàn 2).'); return; }
+        const g = (r, n) => { let i = F.col(n); return i < 0 ? '' : String(r[i] ?? '').normalize('NFC').trim(); };
+        let ky = document.getElementById('pcKy').value, have = new Set((pcData.lots || []).map(l => l.lo)), out = [], miss = [], noNs = 0;
+        F.rows.forEach(r => {
+            let lo = g(r, 'Lô'); if (!lo) return;
+            if (!have.has(lo)) { miss.push(lo); return; }
+            let row = { lo }, ktv = g(r, 'KTV Chính'), dv = g(r, 'NS DVKH'), ibb = g(r, 'NS địa bàn 2').split(/[,;]/).map(x => x.trim()).find(x => /^IBB\./i.test(x));
+            if (ktv) { row.ktv = ktv; if (!pcFindKtv(ktv)) noNs++; }
+            if (dv) row.nvvp = dv;
+            if (ibb) row.ibb = ibb;
+            if (Object.keys(row).length > 1) out.push(row);
+        });
+        let over = document.getElementById('pcImportOverwrite').checked;
+        if (!out.length) { alert('Không có lô nào trong file khớp danh sách lô tháng này.' + (miss.length ? `\n${miss.length} lô không có trong PhanLoAU ${pcKyLabel(ky)}.` : '')); return; }
+        if (!confirm(`Danh sách lô → phân công ${pcKyLabel(ky)}: ${out.length} lô (${over ? 'GHI ĐÈ giá trị đang có' : 'chỉ điền ô đang trống'}).`
+            + `\nKTV Chính → Nhân sự KTV · NS DVKH → NVVP DVKH · NS địa bàn 2 dạng IBB.xxx → IBB.`
+            + (noNs ? `\n${noNs} KTV chưa có trong Nhân Sự (HĐ của lô đó sẽ để Chưa map).` : '')
+            + (miss.length ? `\n\nBỏ qua ${miss.length} lô không có trong PhanLoAU ${pcKyLabel(ky)}: ${miss.slice(0, 5).join(', ')}${miss.length > 5 ? '…' : ''}` : '') + '\n\nNhập?')) return;
+        await pcBulkSend(out, over); pcFetch();
+    }
+    // ---- Báo cáo BGĐ: phần IBB (GĐ Xã/Phường chịu trách nhiệm) · phần KTV (Đội trưởng) ----
+    let bgdTier = 'mac', bgdLast = null;
+    const BGD_TIER = { all: 'tất cả thiết bị', mac: 'thiết bị có MAC', macnofcam: 'thiết bị có MAC trừ FCAM' };
+    const bgdPct = r => r === null ? '--' : r.toFixed(1) + '%';
+    const bgdRateCell = r => `<span class="bgd-rate" style="color:${thRateColor(r)};">${bgdPct(r)}</span><span class="bgd-bar" aria-hidden="true"><i style="width:${Math.min(100, r || 0)}%;background:${thRateColor(r)};"></i></span>`;
+    const bgdOld = hs => hs.filter(h => thPhase(h) === 'open' && thDays(h) > 7).length;
+    const bgdKhop = hs => { let a = hs.filter(h => h.khop === 'OK').length, b = hs.filter(h => h.khop === 'LECH').length; return a + b ? a / (a + b) * 100 : null; };
+    function bgdGroup(hs, key) {
+        let m = new Map(); hs.forEach(h => { let k = key(h); if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(h); });
+        return [...m].map(([k, list]) => Object.assign({ key: k, hds: list, old: bgdOld(list), khop: bgdKhop(list), lots: new Set(list.map(h => h.lo)).size, ibbs: new Set(list.map(h => h.ibb).filter(Boolean)) }, thStats(list, bgdTier)))
+            .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.tot - a.tot || a.key.localeCompare(b.key, 'vi'));
+    }
+    function bgdCompute() {
+        let f = thFiltered, ibb = f.filter(h => h.phan === 'IBB'), ktv = f.filter(h => h.phan === 'KTV');
+        let s = thStats(f, bgdTier), si = thStats(ibb, bgdTier), sk = thStats(ktv, bgdTier);
+        let gd = bgdGroup(ibb, h => h.chiuTrach), ib = bgdGroup(ibb, h => h.ibb), kt = bgdGroup(ktv, h => h.doiTruong || '(Chưa có Đội trưởng)');
+        ib.forEach(g => g.gd = [...new Set(g.hds.map(h => h.gdXa || '(Chưa có GĐ Xã)'))].join(', '));
+        kt.forEach(g => { g.dt = [...new Set(g.hds.map(h => h.doiTacQuanLy).filter(Boolean))].join(', '); g.ra = g.hds.filter(h => h.raSoat).length; });
+        let nd = [];
+        nd.push(`Tỉ lệ nhập kho chung ${bgdPct(s.rate)} (${s.nk}/${s.tot} ${BGD_TIER[bgdTier]}) — ${s.tot ? (s.need ? `cần thu thêm ${s.need} thiết bị để đạt mục tiêu 50%` : 'đã đạt mục tiêu 50%') : 'chưa có dữ liệu'}.`);
+        if (si.tot || sk.tot) nd.push(`Phần IBB (GĐ Xã/Phường chịu trách nhiệm) đạt ${bgdPct(si.rate)} trên ${ibb.length} HĐ; phần KTV (Đội trưởng) đạt ${bgdPct(sk.rate)} trên ${ktv.length} HĐ.`);
+        let gl = gd.filter(g => g.tot).sort((a, b) => a.rate - b.rate || b.need - a.need)[0];
+        if (gl) nd.push(`GĐ Xã/Phường ${gd.filter(g => g.tot).length > 1 ? 'thấp nhất' : 'phụ trách'}: ${gl.key} — ${bgdPct(gl.rate)}${gl.need ? `, cần thu thêm ${gl.need} thiết bị` : ', đã đạt mục tiêu'}.`);
+        let in1 = ib.filter(g => g.need).sort((a, b) => b.need - a.need)[0];
+        if (in1) nd.push(`IBB cần thu thêm nhiều nhất: ${in1.key} (${in1.need} thiết bị, GĐ Xã/Phường ${in1.gd}).`);
+        let old = bgdOld(f); if (old) nd.push(`${old} HĐ cần đi thu đã quá 7 ngày — cần đôn đốc.`);
+        let kh = bgdKhop(f); if (kh !== null && kh < 80) nd.push(`Tỉ lệ khớp phân công ${bgdPct(kh)} — nên xuất file gán và nhập lại hệ thống thu hồi.`);
+        return { f, ibb, ktv, s, si, sk, gd, ib, kt, nd };
+    }
+    function bgdRender() {
+        let R = bgdLast = bgdCompute(), fmt = n => n.toLocaleString('vi-VN'), now = new Date();
+        let set = (id, v) => { document.getElementById(id).textContent = v; };
+        set('bgdScope', `Phạm vi: ${thScopeText()} · Tầng: ${BGD_TIER[bgdTier]}`);
+        document.getElementById('bgdMeta').innerHTML = `Ngày lập ${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}<br>Người lập: ${escapeHtml(currentUser ? currentUser.username : '')}`;
+        set('bgdKTot', fmt(R.s.tot)); set('bgdKNk', fmt(R.s.nk)); set('bgdKNeed', fmt(R.s.need));
+        let kr = document.getElementById('bgdKRate'); kr.textContent = bgdPct(R.s.rate); kr.style.color = thRateColor(R.s.rate);
+        let kb = document.getElementById('bgdKBar'); kb.style.width = Math.min(100, R.s.rate || 0) + '%'; kb.style.background = thRateColor(R.s.rate);
+        [['Ibb', R.ibb, R.si], ['Ktv', R.ktv, R.sk]].forEach(([p, hs, st]) => {
+            set(`bgd${p}Hd`, fmt(hs.length)); set(`bgd${p}Tot`, fmt(st.tot)); set(`bgd${p}Nk`, fmt(st.nk)); set(`bgd${p}Need`, fmt(st.need)); set(`bgd${p}Old`, fmt(bgdOld(hs)));
+            let el = document.getElementById(`bgd${p}Rate`); el.textContent = bgdPct(st.rate); el.style.color = thRateColor(st.rate);
+        });
+        document.getElementById('bgdNhanDinh').innerHTML = R.nd.map(x => `<li>${escapeHtml(x)}</li>`).join('');
+        const medal = (i, g) => g.tot && i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1);
+        const empty = n => `<tr><td class="t" colspan="${n}" style="color:var(--slate);">Chưa có dữ liệu trong phạm vi.</td></tr>`;
+        document.getElementById('bgdGd').innerHTML = '<thead><tr><th>Hạng</th><th>GĐ Xã/Phường</th><th>Số lô</th><th>Số IBB</th><th>HĐ giao IBB</th><th>Tổng TB</th><th>Đã NK</th><th>Tỉ lệ</th><th>Cần thêm</th><th>HĐ quá 7 ngày</th><th>Tỉ lệ khớp</th></tr></thead><tbody>'
+            + (R.gd.length ? R.gd.map((g, i) => `<tr><td class="t">${medal(i, g)}</td><td class="t fw-bold">${escapeHtml(g.key)}</td><td>${g.lots}</td><td>${g.ibbs.size}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.old || ''}</td><td>${bgdPct(g.khop)}</td></tr>`).join('') : empty(11)) + '</tbody>';
+        document.getElementById('bgdIbbTable').innerHTML = '<thead><tr><th>Hạng</th><th>IBB</th><th>GĐ Xã/Phường</th><th>Số lô</th><th>HĐ</th><th>Tổng TB</th><th>Đã NK</th><th>Tỉ lệ</th><th>Cần thêm</th><th>HĐ quá 7 ngày</th><th>Tỉ lệ khớp</th></tr></thead><tbody>'
+            + (R.ib.length ? R.ib.map((g, i) => `<tr><td class="t">${medal(i, g)}</td><td class="t fw-bold mono">${escapeHtml(g.key)}</td><td class="t">${escapeHtml(g.gd)}</td><td>${g.lots}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.old || ''}</td><td>${bgdPct(g.khop)}</td></tr>`).join('') : empty(11)) + '</tbody>';
+        document.getElementById('bgdKtvTable').innerHTML = '<thead><tr><th>Đội trưởng</th><th>Đối tác</th><th>HĐ</th><th>Tổng TB</th><th>Đã NK</th><th>Tỉ lệ</th><th>Cần thêm</th><th>HĐ rà soát</th></tr></thead><tbody>'
+            + (R.kt.length ? R.kt.map(g => `<tr><td class="t fw-bold">${escapeHtml(g.key)}</td><td class="t">${escapeHtml(g.dt)}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.ra || ''}</td></tr>`).join('') : empty(8)) + '</tbody>';
+    }
+    function bgdPrint() {
+        document.body.classList.add('bgd-printing');
+        const done = () => { document.body.classList.remove('bgd-printing'); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print(); setTimeout(done, 1500);
+    }
+    function bgdExport() {
+        if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
+        let R = bgdLast || bgdCompute(), now = new Date(), stamp = `${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}`;
+        const head = n => [[`BÁO CÁO THU HỒI THIẾT BỊ — ${n.toUpperCase()}`], [`Phạm vi: ${thScopeText()} · Tầng: ${BGD_TIER[bgdTier]}`], [`Lập lúc ${stamp} bởi ${currentUser ? currentUser.username : ''} · mục tiêu tỉ lệ nhập kho 50%`], []];
+        const r = x => x === null ? '' : x / 100;
+        let wb = XLSX.utils.book_new();
+        const add = (name, aoa, widths, pct) => { let ws = XLSX.utils.aoa_to_sheet(aoa); for (let i = 4; i < aoa.length; i++) (pct || []).forEach(c => { let cell = ws[XLSX.utils.encode_cell({ r: i, c })]; if (cell && cell.t === 'n') cell.z = '0.0%'; }); ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name); };
+        add('Tổng quan BGĐ', head('Tổng quan').concat([['Khối', 'HĐ', 'Tổng TB', 'Đã nhập kho', 'Tỉ lệ', 'Cần thu thêm để đạt 50%', 'HĐ quá 7 ngày']],
+            [['Toàn bộ', R.f.length, R.s.tot, R.s.nk, r(R.s.rate), R.s.need, bgdOld(R.f)], ['Phần IBB (GĐ Xã/Phường chịu trách nhiệm)', R.ibb.length, R.si.tot, R.si.nk, r(R.si.rate), R.si.need, bgdOld(R.ibb)],
+             ['Phần KTV (Đội trưởng chịu trách nhiệm)', R.ktv.length, R.sk.tot, R.sk.nk, r(R.sk.rate), R.sk.need, bgdOld(R.ktv)]], [[], ['Nhận định']], R.nd.map(x => ['• ' + x])), [44, 8, 10, 12, 9, 24, 14], [4]);
+        add('GĐ Xã-Phường', head('Xếp hạng GĐ Xã/Phường').concat([['Hạng', 'GĐ Xã/Phường', 'Số lô', 'Số IBB', 'HĐ giao IBB', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ quá 7 ngày', 'Tỉ lệ khớp']],
+            R.gd.map((g, i) => [i + 1, g.key, g.lots, g.ibbs.size, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.old, r(g.khop)])), [6, 22, 7, 7, 11, 8, 8, 8, 9, 13, 10], [7, 10]);
+        add('IBB', head('Xếp hạng IBB').concat([['Hạng', 'IBB', 'GĐ Xã/Phường', 'Số lô', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ quá 7 ngày', 'Tỉ lệ khớp']],
+            R.ib.map((g, i) => [i + 1, g.key, g.gd, g.lots, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.old, r(g.khop)])), [6, 18, 22, 7, 7, 8, 8, 8, 9, 13, 10], [7, 10]);
+        add('KTV theo Đội trưởng', head('Phần KTV theo Đội trưởng').concat([['Đội trưởng', 'Đối tác', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ rà soát']],
+            R.kt.map(g => [g.key, g.dt, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.ra])), [24, 12, 7, 8, 8, 8, 9, 11], [5]);
+        XLSX.writeFile(wb, `BaoCao_BGD_ThuHoi_${lichIso(now)}.xlsx`);
+    }
+    document.getElementById('bgdTier').addEventListener('click', e => {
+        let b = e.target.closest('button[data-tier]'); if (!b) return;
+        bgdTier = b.dataset.tier; document.querySelectorAll('#bgdTier button').forEach(x => x.classList.toggle('active', x === b)); bgdRender();
+    });
     // ---- Chuyển phần / tầng / nhóm ----
     document.getElementById('thSeg').addEventListener('click', e => {
         let b = e.target.closest('button[data-view]'); if (!b) return;
         document.querySelectorAll('#thSeg button').forEach(x => x.classList.toggle('active', x === b));
-        let pc = b.dataset.view === 'pc';
-        document.getElementById('thViewThu').classList.toggle('d-none', pc);
-        document.getElementById('thViewPc').classList.toggle('d-none', !pc);
-        if (pc) pcFetch(); else thFetch(false);
+        let v = b.dataset.view;
+        document.getElementById('thViewThu').classList.toggle('d-none', v !== 'thu');
+        document.getElementById('thViewPc').classList.toggle('d-none', v !== 'pc');
+        document.getElementById('thViewBgd').classList.toggle('d-none', v !== 'bgd');
+        if (v === 'pc') pcFetch(); else thFetch(false);
     });
     document.getElementById('thTier').addEventListener('click', e => {
         let b = e.target.closest('button[data-tier]'); if (!b) return;
@@ -10738,7 +11026,14 @@ html.theme-xmas {
         filterData();
     }
 
-    function openChangePasswordModal() {
+    // forced (08/12/2026): tài khoản đang dùng mật khẩu tạm — không đóng được tới khi đổi xong
+    let cpForced = false;
+    function openChangePasswordModal(forced) {
+        cpForced = forced === true;
+        document.getElementById('cpForcedNote').classList.toggle('d-none', !cpForced);
+        document.querySelector('#changePasswordModal .btn-close').classList.toggle('d-none', cpForced);
+        document.getElementById('cpCancelBtn').classList.toggle('d-none', cpForced);
+        if (cpForced && document.getElementById('changePasswordModal').style.display === 'flex') return;
         document.getElementById('txtCurrentPassword').value = "";
         document.getElementById('txtNewPassword').value = "";
         let msgBox = document.getElementById('changePassMessage');
@@ -10748,6 +11043,7 @@ html.theme-xmas {
     }
 
     function closeChangePasswordModal() {
+        if (cpForced) return;
         document.getElementById('changePasswordModal').style.display = 'none';
     }
 
@@ -10788,6 +11084,17 @@ html.theme-xmas {
                 msgBox.className = "alert alert-success py-2 small mb-3";
                 msgBox.innerText = "Đổi mật khẩu thành công!";
                 msgBox.classList.remove('d-none');
+                if (cpForced) {
+                    // Bỏ cờ bắt đổi, mở khoá hộp rồi tải lại dữ liệu tab đang mở
+                    cpForced = false; currentUser.mustChange = false;
+                    localStorage.setItem('tpkt_current_user', JSON.stringify(currentUser));
+                    document.querySelector('#changePasswordModal .btn-close').classList.remove('d-none');
+                    document.getElementById('cpCancelBtn').classList.remove('d-none');
+                    setTimeout(() => {
+                        if (!isRestrictedRole()) refreshData();
+                        let act = document.querySelector('#mainTabs .nav-link.active'); if (act) act.dispatchEvent(new Event('shown.bs.tab'));
+                    }, 1600);
+                }
                 setTimeout(() => {
                     closeChangePasswordModal();
                 }, 1500);
