@@ -258,7 +258,8 @@
         .bgd-table th { font-size: 11.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: .02em; border-bottom: 2px solid var(--line); padding: 6px 8px; white-space: nowrap; text-align: right; }
         .bgd-table th.t { text-align: left; } .bgd-table td { white-space: nowrap; } .bgd-table td.t { white-space: normal; }
         .bgd-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-        .bgd-table td.t { text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
+        .bgd-table td.t { text-align: left; }
+        .bgd-lo { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline dotted; cursor: pointer; text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
         .bgd-rate { font-weight: 700; display: inline-block; min-width: 46px; text-align: right; } .bgd-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #EFEDF8; margin-right: 6px; vertical-align: middle; position: relative; overflow: hidden; }
         .bgd-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
         @media (max-width: 767.98px) { .bgd-meta { text-align: left; } .bgd-kpis { grid-template-columns: 1fr 1fr; } .bgd-split { grid-template-columns: 1fr; } .bgd-block dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -270,6 +271,7 @@
             body.bgd-printing .no-print { display: none !important; }
             #bgdReport .bgd-card, #bgdReport .bgd-kpi, #bgdReport .bgd-block { box-shadow: none; border: 1px solid #ccc; }
             #bgdReport tr, #bgdReport .bgd-block { break-inside: avoid; }
+            #bgdReport tr.bgd-noprint { display: none !important; }
         }
         .th-ck { width: 16px; height: 16px; accent-color: var(--brand); vertical-align: -3px; margin: 0 6px 0 0; }
         .pc-table td.pc-merge { background: #FAF9FE; font-weight: 600; vertical-align: middle; }
@@ -2558,8 +2560,12 @@ html.theme-xmas {
             <div id="thViewBgd" class="d-none">
               <div id="bgdReport">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                    <label class="small fw-bold mb-0" for="bgdKy">Tháng tạo HĐ</label>
+                    <select id="bgdKy" class="form-select form-select-sm" style="width:auto;" onchange="bgdRender()"></select>
                     <div class="hi-seg" id="bgdTier" role="group" aria-label="Tầng thiết bị của báo cáo">
                         <button type="button" data-tier="all">Tất cả thiết bị</button><button type="button" data-tier="mac" class="active">Có MAC (full)</button><button type="button" data-tier="macnofcam">Có MAC trừ FCAM</button>
+                    </div>
                     </div>
                     <div class="d-flex gap-2"><button class="filter-reset-btn" id="bgdPrint" onclick="bgdPrint()"><i class="bi bi-printer me-1" aria-hidden="true"></i>In / PDF</button>
                         <button class="filter-reset-btn" id="bgdExcel" onclick="bgdExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Excel</button></div>
@@ -2585,7 +2591,10 @@ html.theme-xmas {
                 <section class="bgd-card"><h3>Nhận định</h3><ul id="bgdNhanDinh"></ul></section>
                 <section class="bgd-card"><h3>Xếp hạng GĐ Xã/Phường <small>phần IBB</small></h3><div class="table-responsive"><table class="bgd-table" id="bgdGd"></table></div></section>
                 <section class="bgd-card"><h3>Xếp hạng IBB</h3><div class="table-responsive"><table class="bgd-table" id="bgdIbbTable"></table></div></section>
-                <section class="bgd-card"><h3>Phần KTV theo Đội trưởng</h3><div class="table-responsive"><table class="bgd-table" id="bgdKtvTable"></table></div></section>
+                <section class="bgd-card"><h3>Phần KTV theo Đội trưởng <small>lô không có IBB</small></h3><div class="table-responsive"><table class="bgd-table" id="bgdKtvTable"></table></div></section>
+                <section class="bgd-card"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><h3 class="mb-2">Theo Lô <small>tỉ lệ thấp trước · bấm lô để rà soát &amp; phân lại · bản in: 20 lô thấp nhất</small></h3>
+                    <label class="small mb-2 no-print"><input type="checkbox" id="bgdLoLech" class="th-ck" onchange="bgdRender()">Chỉ lô có HĐ lệch phân công</label></div>
+                    <div class="table-responsive"><table class="bgd-table" id="bgdLoTable"></table></div></section>
                 <div class="small mt-2" style="color:var(--slate-soft);">Tỉ lệ = thiết bị đã nhập kho / tổng thiết bị của tầng đang chọn · Màu: ≥ 50% xanh · 35–50% cam · &lt; 35% đỏ · HĐ quá 7 ngày = HĐ cần đi thu, tạo trên 7 ngày.</div>
               </div>
             </div>
@@ -2830,7 +2839,8 @@ html.theme-xmas {
                 <div class="small fw-bold mb-1">Thiết bị</div>
                 <div class="table-responsive mb-3"><table class="table table-sm align-middle mb-0" id="thMItems"></table></div>
                 <div class="th-write">
-                    <div class="small fw-bold mb-1">Đánh dấu (1 trong 3) · Đã thu / KH mang đi cần ít nhất 1 ảnh</div>
+                    <div class="small mb-3 d-none" id="thMEvalDone" style="color:#1B6E47;"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Thiết bị đã về đủ theo file — không cần đánh dấu.</div>
+                    <div class="small fw-bold mb-1" id="thMEvalLbl">Đánh dấu (1 trong 3) · Đã thu / KH mang đi cần ít nhất 1 ảnh</div>
                     <div class="d-flex flex-wrap gap-2 mb-3" id="thMEval">
                         <button type="button" class="filter-reset-btn" data-ev="DA_THU">✅ Đã thu – chưa nhập kho</button>
                         <button type="button" class="filter-reset-btn" data-ev="KH_MANG">🚫 KH mang đi</button>
@@ -3940,7 +3950,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-08.3";
+    const APP_BUILD = "2026-12-08.4";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -9522,6 +9532,8 @@ html.theme-xmas {
         return 'open';
     }
     const thLow = v => String(v ?? '').replace(/\s+/g, '').toLowerCase();
+    // HĐ đã về đủ theo file (mọi thiết bị đã nhập kho / đã TH) → không cần đánh dấu "1 trong 3"
+    const thIsBack = h => (h.items || []).length > 0 && h.items.every(it => it.tinhTrang === 'Đã nhập kho' || /Đã TH/i.test(it.tinhTrang || ''));
     const thIsFcamHd = h => /f\s*-?\s*cam/i.test(`${h.thongSo || ''} ${h.lo || ''}`);
     const thHasFcam = h => thIsFcamHd(h) || (h.items || []).some(it => TH_FCAM_RE.test(it.thietBi || ''));
     // Tầng thiết bị: all = mọi thiết bị · mac = có MAC · macnofcam = có MAC, bỏ camera và HĐ điểm FCAM
@@ -9603,13 +9615,13 @@ html.theme-xmas {
             if (ng && h.nguoiThu !== ng) return false;
             if (dv && ![h.truongBay, h.nvvp, h.auNvvp].some(x => x && thLow(x) === dv)) return false;
             if (ld && h.lyDo !== ld) return false;
-            if (ev === 'none' ? !!h.eval : (ev && h.eval !== ev)) return false;
+            if (ev === 'none' ? (!!h.eval || thIsBack(h)) : (ev && h.eval !== ev)) return false;
             if (nh && thPhase(h) !== nh) return false;
             if (kh && h.khop !== kh) return false;
             if (qk === 'rasoat' && !h.raSoat) return false;
             if (qk === 'fcam' && !thHasFcam(h)) return false;
             if (qk === 'chuamap' && !h.chuaMap) return false;
-            if (qk === 'chuadanh' && h.eval) return false;
+            if (qk === 'chuadanh' && (h.eval || thIsBack(h))) return false;
             if (q && !hiNorm([h.soHopDong, h.tenKH, h.thongSo, ...(h.items || []).map(i => i.mac)].join(' ')).includes(q)) return false;
             return true;
         }).sort((a, b) => (clcsParseTime(b.ngayTao) || 0) - (clcsParseTime(a.ngayTao) || 0) || b.id - a.id);
@@ -9634,7 +9646,7 @@ html.theme-xmas {
                     <td class="small"><span class="mono">${escapeHtml(h.nguoiThu || '—')}</span><div>${rule ? thTag(rule[0], rule[1]) : ''}</div></td>
                     <td class="small">${team}</td>
                     <td class="small">${devs}</td>
-                    <td class="small">${h.eval ? escapeHtml(TH_EV[h.eval] || h.eval) : '<span class="clcs-empty">Chưa</span>'}<div class="clcs-sub">${escapeHtml(TH_PHASE[thPhase(h)])}</div></td>
+                    <td class="small">${h.eval ? escapeHtml(TH_EV[h.eval] || h.eval) : thIsBack(h) ? '<span style="color:#1B6E47;">Không cần</span>' : '<span class="clcs-empty">Chưa</span>'}<div class="clcs-sub">${escapeHtml(TH_PHASE[thPhase(h)])}</div></td>
                     <td class="small">${thTag(khop[0], khop[1])}${h.khop === 'LECH' ? `<div class="clcs-sub">file: ${escapeHtml(h.nhanVien || '(trống)')}</div>` : ''}</td>
                     <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="thOpen(${h.id})"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Mở</button></td>
                 </tr>`;
@@ -9752,6 +9764,10 @@ html.theme-xmas {
         document.getElementById('thMItems').innerHTML = '<thead><tr><th>Thiết bị</th><th>MAC</th><th>Tình trạng (file)</th><th>Trạng thái</th><th>Ngày nhập kho</th></tr></thead><tbody>' +
             (h.items || []).map(it => { let s = thSt(it, h); return `<tr><td>${escapeHtml(it.thietBi || '')}</td><td class="mono small">${escapeHtml(it.mac || '')}</td><td class="small">${escapeHtml(it.tinhTrang || '')}${it.lyDoKtc ? `<div class="clcs-sub">${escapeHtml(it.lyDoKtc)}</div>` : ''}</td><td><span class="th-dev s-${s}">${TH_ST[s]}</span></td><td class="mono small">${escapeHtml(it.ngayNhapKho || '')}</td></tr>`; }).join('') + '</tbody>';
         document.querySelectorAll('#thMEval button').forEach(b => b.classList.toggle('active', (b.dataset.ev || '') === (h.eval || '') && !!h.eval));
+        let back = thIsBack(h) && !h.eval;
+        document.getElementById('thMEvalDone').classList.toggle('d-none', !back);
+        document.getElementById('thMEvalLbl').classList.toggle('d-none', back);
+        document.getElementById('thMEval').classList.toggle('d-none', back);
         let w = !!thCan.canWrite;
         document.querySelectorAll('#thModal .th-write').forEach(el => el.classList.toggle('d-none', !w));
         document.getElementById('thMNote').readOnly = !w;
@@ -10223,11 +10239,35 @@ html.theme-xmas {
         return [...m].map(([k, list]) => Object.assign({ key: k, hds: list, old: bgdOld(list), khop: bgdKhop(list), lots: new Set(list.map(h => h.lo)).size, ibbs: new Set(list.map(h => h.ibb).filter(Boolean)) }, thStats(list, bgdTier)))
             .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.tot - a.tot || a.key.localeCompare(b.key, 'vi'));
     }
+    // Lọc tháng riêng của BGĐ + phân công của tháng (đếm lô theo phân công, kể cả lô chưa có HĐ)
+    let bgdKyInit = false, bgdPcCache = {};
+    const bgdKyLabel = k => k ? `Tháng ${k.slice(5)}/${k.slice(0, 4)}` : 'Tất cả tháng';
+    function bgdFillKy() {
+        let sel = document.getElementById('bgdKy'), cur = sel.value, kys = thUniq(h => h.ky).reverse();
+        sel.innerHTML = pcOpt('', 'Tất cả tháng') + kys.map(k => pcOpt(k, bgdKyLabel(k))).join('');
+        if (!bgdKyInit && kys.length) { sel.value = kys[0]; bgdKyInit = true; } else if (kys.includes(cur) || cur === '') sel.value = cur;
+    }
+    async function bgdLoadPc(ky) {
+        if (bgdPcCache[ky]) return bgdPcCache[ky];
+        try { let j = await (await apiFetch('api/th/phancong?ky=' + encodeURIComponent(ky), { method: 'GET' })).json(); bgdPcCache[ky] = j.success ? (j.lots || []) : []; }
+        catch (e) { bgdPcCache[ky] = []; }
+        return bgdPcCache[ky];
+    }
     function bgdCompute() {
-        let f = thFiltered, ibb = f.filter(h => h.phan === 'IBB'), ktv = f.filter(h => h.phan === 'KTV');
+        let ky = document.getElementById('bgdKy').value, f = thData.filter(h => !ky || h.ky === ky), ibb = f.filter(h => h.phan === 'IBB'), ktv = f.filter(h => h.phan === 'KTV');
+        let pcl = bgdPcCache[ky || pcKyNow()] || null;
         let s = thStats(f, bgdTier), si = thStats(ibb, bgdTier), sk = thStats(ktv, bgdTier);
         let gd = bgdGroup(ibb, h => h.chiuTrach), ib = bgdGroup(ibb, h => h.ibb), kt = bgdGroup(ktv, h => h.doiTruong || '(Chưa có Đội trưởng)');
         ib.forEach(g => g.gd = [...new Set(g.hds.map(h => h.gdXa || '(Chưa có GĐ Xã)'))].join(', '));
+        // Số lô / số IBB theo phân công của tháng (lô làm tâm); chưa tải được phân công thì đếm theo HĐ
+        if (pcl && pcl.length) {
+            let withIbb = pcl.filter(l => l.ibb);
+            gd.forEach(g => { let ls = withIbb.filter(l => g.key === '(Chưa có GĐ Xã)' ? !l.gdXa : thLow(l.gdXa) === thLow(g.key)); if (ls.length) { g.lots = ls.length; g.ibbs = new Set(ls.map(l => thLow(l.ibb))); } });
+            ib.forEach(g => { let n = withIbb.filter(l => thLow(l.ibb) === thLow(g.key)).length; if (n) g.lots = n; });
+        }
+        // Theo Lô: mọi lô có HĐ trong tháng
+        let lo = bgdGroup(f, h => h.lo).map(g => { let h0 = g.hds[0]; return Object.assign(g, { px: h0.phuongXa || '', gdx: h0.gdXa || '', ibbx: h0.ibb || '', dtr: h0.doiTruong || '', lech: g.hds.filter(h => h.khop === 'LECH').length, ra: g.hds.filter(h => h.raSoat).length }); })
+            .sort((a, b) => (a.rate ?? 101) - (b.rate ?? 101) || b.tot - a.tot || a.key.localeCompare(b.key, 'vi'));
         kt.forEach(g => { g.dt = [...new Set(g.hds.map(h => h.doiTacQuanLy).filter(Boolean))].join(', '); g.ra = g.hds.filter(h => h.raSoat).length; });
         let nd = [];
         nd.push(`Tỉ lệ nhập kho chung ${bgdPct(s.rate)} (${s.nk}/${s.tot} ${BGD_TIER[bgdTier]}) — ${s.tot ? (s.need ? `cần thu thêm ${s.need} thiết bị để đạt mục tiêu 50%` : 'đã đạt mục tiêu 50%') : 'chưa có dữ liệu'}.`);
@@ -10238,12 +10278,21 @@ html.theme-xmas {
         if (in1) nd.push(`IBB cần thu thêm nhiều nhất: ${in1.key} (${in1.need} thiết bị, GĐ Xã/Phường ${in1.gd}).`);
         let old = bgdOld(f); if (old) nd.push(`${old} HĐ cần đi thu đã quá 7 ngày — cần đôn đốc.`);
         let kh = bgdKhop(f); if (kh !== null && kh < 80) nd.push(`Tỉ lệ khớp phân công ${bgdPct(kh)} — nên xuất file gán và nhập lại hệ thống thu hồi.`);
-        return { f, ibb, ktv, s, si, sk, gd, ib, kt, nd };
+        let low = lo.filter(g => g.tot && g.rate < 35);
+        if (low.length) nd.push(`${low.length} lô dưới 35% — ưu tiên rà soát: ${low.slice(0, 3).map(g => `${g.key} (${bgdPct(g.rate)})`).join(', ')}.`);
+        return { ky, f, ibb, ktv, s, si, sk, gd, ib, kt, lo, nd };
     }
-    function bgdRender() {
+    let bgdSeq = 0;
+    async function bgdRender() {
+        bgdFillKy();
+        let ky = document.getElementById('bgdKy').value, seq = ++bgdSeq;
+        if (!bgdPcCache[ky || pcKyNow()]) { bgdPaint(); await bgdLoadPc(ky || pcKyNow()); if (seq !== bgdSeq) return; }
+        bgdPaint();
+    }
+    function bgdPaint() {
         let R = bgdLast = bgdCompute(), fmt = n => n.toLocaleString('vi-VN'), now = new Date();
         let set = (id, v) => { document.getElementById(id).textContent = v; };
-        set('bgdScope', `Phạm vi: ${thScopeText()} · Tầng: ${BGD_TIER[bgdTier]}`);
+        set('bgdScope', `Phạm vi: ${bgdKyLabel(R.ky)} · toàn bộ HĐ trong phạm vi tài khoản · Tầng: ${BGD_TIER[bgdTier]}`);
         document.getElementById('bgdMeta').innerHTML = `Ngày lập ${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}<br>Người lập: ${escapeHtml(currentUser ? currentUser.username : '')}`;
         set('bgdKTot', fmt(R.s.tot)); set('bgdKNk', fmt(R.s.nk)); set('bgdKNeed', fmt(R.s.need));
         let kr = document.getElementById('bgdKRate'); kr.textContent = bgdPct(R.s.rate); kr.style.color = thRateColor(R.s.rate);
@@ -10261,6 +10310,16 @@ html.theme-xmas {
             + (R.ib.length ? R.ib.map((g, i) => `<tr><td class="t">${medal(i, g)}</td><td class="t fw-bold mono">${escapeHtml(g.key)}</td><td class="t">${escapeHtml(g.gd)}</td><td>${g.lots}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.old || ''}</td><td>${bgdPct(g.khop)}</td></tr>`).join('') : empty(11)) + '</tbody>';
         document.getElementById('bgdKtvTable').innerHTML = bgdHead(['t:Đội trưởng', 't:Đối tác', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ rà soát'])
             + (R.kt.length ? R.kt.map(g => `<tr><td class="t fw-bold">${escapeHtml(g.key)}</td><td class="t">${escapeHtml(g.dt)}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.ra || ''}</td></tr>`).join('') : empty(8)) + '</tbody>';
+        let lech = document.getElementById('bgdLoLech').checked, los = lech ? R.lo.filter(g => g.lech) : R.lo;
+        document.getElementById('bgdLoTable').innerHTML = bgdHead(['t:Lô', 't:Phường/Xã', 't:GĐ Xã/Phường', 't:IBB', 't:Đội trưởng', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ lệch', 'HĐ rà soát'])
+            + (los.length ? los.map((g, i) => `<tr${i >= 20 ? ' class="bgd-noprint"' : ''}><td class="t"><button type="button" class="bgd-lo" data-lo="${escapeHtml(g.key)}" onclick="bgdOpenLo(this.dataset.lo)">${escapeHtml(g.key)}</button></td><td class="t small">${escapeHtml(g.px)}</td><td class="t">${escapeHtml(g.gdx || '—')}</td><td class="t mono small">${escapeHtml(g.ibbx || '— KTV')}</td><td class="t">${escapeHtml(g.dtr || '—')}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.lech ? `<b style="color:var(--red);">${g.lech}</b>` : ''}</td><td>${g.ra || ''}</td></tr>`).join('') : empty(12)) + '</tbody>';
+    }
+    // Bấm lô → phần Phân công đầu mục, đúng tháng của báo cáo, tìm sẵn lô để rà soát / phân lại
+    function bgdOpenLo(lo) {
+        document.getElementById('pcKy').value = document.getElementById('bgdKy').value || pcKyNow();
+        document.getElementById('pcSearch').value = lo; document.getElementById('pcChua').checked = false;
+        ['pcDoiTac', 'pcDoiTruong'].forEach(id => document.getElementById(id).value = '');
+        document.querySelector('#thSeg button[data-view=pc]').click();
     }
     function bgdPrint() {
         document.body.classList.add('bgd-printing');
@@ -10271,7 +10330,7 @@ html.theme-xmas {
     function bgdExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
         let R = bgdLast || bgdCompute(), now = new Date(), stamp = `${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}`;
-        const head = n => [[`BÁO CÁO THU HỒI THIẾT BỊ — ${n.toUpperCase()}`], [`Phạm vi: ${thScopeText()} · Tầng: ${BGD_TIER[bgdTier]}`], [`Lập lúc ${stamp} bởi ${currentUser ? currentUser.username : ''} · mục tiêu tỉ lệ nhập kho 50%`], []];
+        const head = n => [[`BÁO CÁO THU HỒI THIẾT BỊ — ${n.toUpperCase()}`], [`Phạm vi: ${bgdKyLabel(R.ky)} · Tầng: ${BGD_TIER[bgdTier]}`], [`Lập lúc ${stamp} bởi ${currentUser ? currentUser.username : ''} · mục tiêu tỉ lệ nhập kho 50%`], []];
         const r = x => x === null ? '' : x / 100;
         let wb = XLSX.utils.book_new();
         const add = (name, aoa, widths, pct) => { let ws = XLSX.utils.aoa_to_sheet(aoa); for (let i = 4; i < aoa.length; i++) (pct || []).forEach(c => { let cell = ws[XLSX.utils.encode_cell({ r: i, c })]; if (cell && cell.t === 'n') cell.z = '0.0%'; }); ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name); };
@@ -10284,6 +10343,8 @@ html.theme-xmas {
             R.ib.map((g, i) => [i + 1, g.key, g.gd, g.lots, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.old, r(g.khop)])), [6, 18, 22, 7, 7, 8, 8, 8, 9, 13, 10], [7, 10]);
         add('KTV theo Đội trưởng', head('Phần KTV theo Đội trưởng').concat([['Đội trưởng', 'Đối tác', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ rà soát']],
             R.kt.map(g => [g.key, g.dt, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.ra])), [24, 12, 7, 8, 8, 8, 9, 11], [5]);
+        add('Theo Lô', head('Theo Lô').concat([['Lô', 'Phường/Xã', 'GĐ Xã/Phường', 'IBB', 'Đội trưởng', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ lệch', 'HĐ rà soát']],
+            R.lo.map(g => [g.key, g.px, g.gdx, g.ibbx, g.dtr, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.lech, g.ra])), [26, 22, 16, 18, 18, 7, 8, 8, 8, 9, 9, 10], [8]);
         XLSX.writeFile(wb, `BaoCao_BGD_ThuHoi_${lichIso(now)}.xlsx`);
     }
     document.getElementById('bgdTier').addEventListener('click', e => {
