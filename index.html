@@ -273,6 +273,14 @@
         }
         .th-ck { width: 16px; height: 16px; accent-color: var(--brand); vertical-align: -3px; margin: 0 6px 0 0; }
         .pc-table td.pc-merge { background: #FAF9FE; font-weight: 600; vertical-align: middle; }
+        .pc-table tr.pc-grp td { padding: 7px 10px; border-bottom: 1px solid var(--line); }
+        .pc-table tr.pc-g1 td { background: #EEEAFD; font-size: 14px; } .pc-table tr.pc-g2 td { background: #F5F3FE; padding-left: 26px; } .pc-table tr.pc-g3 td { background: #FBFAFF; padding-left: 44px; }
+        .pc-tog { border: 0; background: none; padding: 0 6px 0 0; font-weight: 700; color: var(--ink); cursor: pointer; text-align: left; }
+        .pc-grp-lv { font-size: 11px; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: .03em; margin-right: 6px; }
+        .pc-grp-ct { font-size: 12px; color: var(--slate); margin-left: 8px; font-weight: 400; } .pc-grp-ct b { color: var(--ink); }
+        .pc-table tr.pc-lot td:nth-child(2) { padding-left: 14px; }
+        .pc-ibb-name { color: var(--slate); min-height: 1em; }
+        @media (max-width: 767.98px) { .pc-table tr.pc-grp { display: block; padding: 0; } .pc-table tr.pc-grp td { display: block; text-align: left; } .pc-table tr.pc-grp td::before { content: none; } .pc-table tr.pc-g2 td { padding-left: 16px; } .pc-table tr.pc-g3 td { padding-left: 26px; } }
         .pc-inh { font-size: 11px; color: var(--amber, #B26B00); margin-left: 4px; }
         @media (max-width: 767.98px) {
             .pc-table thead { display: none; }
@@ -2590,9 +2598,11 @@ html.theme-xmas {
                     <div class="col-md-2 col-6 f-group d-flex align-items-end"><label class="small mb-1"><input type="checkbox" id="pcChua" class="th-ck" onchange="pcApply()">Chưa phân công</label></div>
                     <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
                         <span class="th-assign d-none" id="pcImportWrap">
-                            <label class="small mb-0"><input type="checkbox" id="pcImportOverwrite" class="th-ck">Ghi đè</label>
+                            <label class="small mb-0 text-nowrap"><input type="checkbox" id="pcImportOverwrite" class="th-ck">Ghi đè</label>
                             <label class="filter-reset-btn mb-0" id="pcImportBtn" title="File Danh sách lô: KTV Chính → KTV, NS DVKH → NVVP DVKH, NS địa bàn 2 (IBB.xxx) → IBB"><i class="bi bi-upload me-1" aria-hidden="true"></i>Nhập Danh sách lô
                                 <input type="file" id="pcImportInput" accept=".xlsx,.xls" class="d-none" onchange="pcImportFile(event)"></label>
+                            <label class="filter-reset-btn mb-0" id="pcIbbImportBtn" title="File Danh sách nhân sự: lấy người có chức danh CB Chăm sóc & PT khách hàng (chỉ Inside Account, họ tên, Đối tác, tình trạng)"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Nhập DS IBB
+                                <input type="file" id="pcIbbImportInput" accept=".xlsx,.xls" class="d-none" onchange="pcIbbImportFile(event)"></label>
                         </span>
                         <button class="filter-reset-btn d-none" id="pcCopyBtn" onclick="pcCopyPrev()"><i class="bi bi-files me-1" aria-hidden="true"></i>Chép từ tháng trước</button>
                         <button class="filter-reset-btn" id="pcExportBtn" onclick="pcExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Xuất Excel</button>
@@ -2616,12 +2626,13 @@ html.theme-xmas {
                         <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_dt">Đối tác (lọc KTV)</label><select id="pcB_dt" class="form-select form-select-sm" onchange="pcBulkFillKtv(true)"></select></div>
                         <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_tr">Đội trưởng (lọc KTV)</label><select id="pcB_tr" class="form-select form-select-sm" onchange="pcBulkFillKtv(false)"></select></div>
                         <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_ktv">Nhân sự KTV</label><select id="pcB_ktv" class="form-select form-select-sm"></select></div>
-                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_ibb">IBB</label><input type="text" id="pcB_ibb" class="form-control form-control-sm" list="pcIbbList" autocomplete="off" placeholder="Giữ nguyên">
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_ibb">IBB</label><input type="text" id="pcB_ibb" class="form-control form-control-sm" list="pcIbbList" autocomplete="off" placeholder="Giữ nguyên" oninput="pcIbbHint('pcB_ibb', 'pcB_ibbName')">
+                            <div class="small pc-ibb-name" id="pcB_ibbName"></div>
                             <label class="small mb-0"><input type="checkbox" id="pcB_ibbClear" class="th-ck">Xoá IBB</label></div>
                         <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_gdXa">GĐ Xã/Phường</label><select id="pcB_gdXa" class="form-select form-select-sm pc-people" data-role="gdxa"></select></div>
-                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_truongBay">Trưởng bầy DVKH</label><select id="pcB_truongBay" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
-                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_nvvp">NVVP DVKH</label><select id="pcB_nvvp" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
-                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_auNvvp">AU NVVP DVKH</label><select id="pcB_auNvvp" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_truongBay">Trưởng bầy</label><select id="pcB_truongBay" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_nvvp">NVVP</label><select id="pcB_nvvp" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
+                        <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_auNvvp">AU NVVP</label><select id="pcB_auNvvp" class="form-select form-select-sm pc-people" data-role="dvkh"></select></div>
                         <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_dauMuc">Đầu mục PC chăm</label><input type="text" id="pcB_dauMuc" class="form-control form-control-sm" list="pcDauMucList" autocomplete="off" placeholder="Giữ nguyên"></div>
                         <div class="col-md col-12 d-flex gap-2 justify-content-end">
                             <button type="button" class="filter-reset-btn" onclick="pcSelectAll(false)">Bỏ chọn</button>
@@ -2856,11 +2867,11 @@ html.theme-xmas {
                         <input type="text" id="pcE_ktv" class="form-control form-control-sm" list="pcKtvList" autocomplete="off" oninput="pcKtvChanged()">
                         <datalist id="pcKtvList"></datalist>
                         <div class="small mt-1" id="pcE_team" style="color:var(--slate);"></div></div>
-                    <div class="col-12"><label class="small fw-bold" for="pcE_ibb">IBB (người đi thu; trống = giao KTV)</label><input type="text" id="pcE_ibb" class="form-control form-control-sm" list="pcIbbList" autocomplete="off"><datalist id="pcIbbList"></datalist></div>
+                    <div class="col-12"><label class="small fw-bold" for="pcE_ibb">IBB (người đi thu; trống = giao KTV)</label><input type="text" id="pcE_ibb" class="form-control form-control-sm" list="pcIbbList" autocomplete="off" oninput="pcIbbHint('pcE_ibb', 'pcE_ibbName')"><datalist id="pcIbbList"></datalist><div class="small pc-ibb-name" id="pcE_ibbName"></div></div>
                     <div class="col-6"><label class="small fw-bold" for="pcE_gdXa">GĐ Xã/Phường</label><input type="text" id="pcE_gdXa" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
-                    <div class="col-6"><label class="small fw-bold" for="pcE_truongBay">Trưởng bầy DVKH</label><input type="text" id="pcE_truongBay" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
-                    <div class="col-6"><label class="small fw-bold" for="pcE_nvvp">NVVP DVKH quản lý khu vực</label><input type="text" id="pcE_nvvp" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
-                    <div class="col-6"><label class="small fw-bold" for="pcE_auNvvp">AU NVVP DVKH quản lý</label><input type="text" id="pcE_auNvvp" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_truongBay">Trưởng bầy</label><input type="text" id="pcE_truongBay" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_nvvp">NVVP (quản lý khu vực)</label><input type="text" id="pcE_nvvp" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
+                    <div class="col-6"><label class="small fw-bold" for="pcE_auNvvp">AU NVVP</label><input type="text" id="pcE_auNvvp" class="form-control form-control-sm" list="pcNameList" autocomplete="off"></div>
                     <datalist id="pcNameList"></datalist>
                     <div class="col-12"><label class="small fw-bold" for="pcE_dauMuc">Đầu mục PC chăm</label><input type="text" id="pcE_dauMuc" class="form-control form-control-sm" list="pcDauMucList" autocomplete="off"><datalist id="pcDauMucList"></datalist></div>
                 </div>
@@ -3924,7 +3935,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-08.1";
+    const APP_BUILD = "2026-12-08.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -9932,7 +9943,7 @@ html.theme-xmas {
             document.getElementById('pcImportWrap').classList.toggle('d-none', !j.canImport);
             document.getElementById('pcSelRow').classList.toggle('d-none', !j.canCopy);
             let have = new Set(j.lots.map(l => l.lo)); pcSel = new Set([...pcSel].filter(lo => have.has(lo)));
-            pcBulkFillSelects(); pcBulkShow();
+            pcBulkFillSelects(); pcBulkShow(); pcFillIbbList();
             thFillSel('pcDoiTac', thUniq(l => l.doiTacQuanLy, j.lots), 'Tất cả Đối tác');
             thFillSel('pcDoiTruong', thUniq(l => l.doiTruong, j.lots), 'Tất cả Đội trưởng');
             pcApply();
@@ -9950,37 +9961,79 @@ html.theme-xmas {
         }).sort((a, b) => { for (let f of ['doiTacQuanLy', 'gdXa', 'truongBay', 'nvvp', 'lo']) { let c = (a[f] || '￿').localeCompare(b[f] || '￿', 'vi'); if (c) return c; } return 0; });
         pcRender();
     }
+    // Bảng phân bậc (08/12/2026): Đối tác › GĐ Xã/Phường › Trưởng bầy › dòng lô; nhóm thu gọn / mở được
+    let pcCollapsed = new Set();
+    const pcIbbMap = () => new Map(((pcData.ibbs) || []).map(x => [thLow(x.insideAccount), x]));
+    function pcIbbHint(inId, outId) {
+        let v = document.getElementById(inId).value.trim(), el = document.getElementById(outId), list = pcData.ibbs || [];
+        if (!v || !list.length) { el.textContent = ''; return; }
+        let x = pcIbbMap().get(thLow(v));
+        el.innerHTML = x ? `${escapeHtml(x.hoTen || '')}${x.active ? '' : ' <span style="color:var(--amber);">⚠️ InActive</span>'}` : '<span style="color:var(--amber);">⚠️ Không có trong danh sách IBB</span>';
+    }
+    function pcFillIbbList() {
+        let seen = new Set(), html = '';
+        (pcData.ibbs || []).forEach(x => { seen.add(thLow(x.insideAccount)); html += `<option value="${escapeHtml(x.insideAccount)}">${escapeHtml([x.hoTen, x.doiTacFile, x.active ? '' : 'InActive'].filter(Boolean).join(' · '))}</option>`; });
+        (pcData.lots || []).forEach(l => { if (l.ibb && !seen.has(thLow(l.ibb))) { seen.add(thLow(l.ibb)); html += `<option value="${escapeHtml(l.ibb)}"></option>`; } });
+        document.getElementById('pcIbbList').innerHTML = html;
+    }
+    function pcToggleGroup(k) { pcCollapsed.has(k) ? pcCollapsed.delete(k) : pcCollapsed.add(k); pcRender(); }
     function pcRender() {
         let f = pcFiltered, fmt = n => n.toLocaleString('vi-VN'), done = f.filter(l => l.pc && l.pc.ktv);
         document.getElementById('pcKpiLo').textContent = fmt(f.length);
         document.getElementById('pcKpiDone').textContent = fmt(done.length);
         document.getElementById('pcKpiTodo').textContent = fmt(f.length - done.length);
         document.getElementById('pcKpiNoIbb').textContent = fmt(done.filter(l => !l.pc.ibb).length);
-        let merge = window.matchMedia('(min-width: 768px)').matches, MERGE = ['doiTacQuanLy', 'gdXa', 'truongBay'];
-        let span = f.map(() => ({}));
-        if (merge) MERGE.forEach((fd, ci) => {
-            for (let i = 0; i < f.length;) {
-                let j = i + 1;
-                while (j < f.length && MERGE.slice(0, ci + 1).every(x => pcVal(f[j], x) === pcVal(f[i], x)) && pcVal(f[i], fd)) j++;
-                span[i][fd] = j - i; for (let k = i + 1; k < j; k++) span[k][fd] = 0;
-                i = j;
+        const canEdit = l => l.canEdit && pcData.canCopy, ibM = pcIbbMap(), hasList = (pcData.ibbs || []).length > 0;
+        const thieu = l => !(l.pc && l.pc.ktv) || !l.gdXa || !l.nvvp;
+        const counts = ls => `<span class="pc-grp-ct"><b>${fmt(ls.length)}</b> lô · <b>${fmt(ls.filter(l => l.ibb).length)}</b> có IBB${ls.some(thieu) ? ` · <b style="color:var(--red);">${fmt(ls.filter(thieu).length)}</b> chưa đủ` : ''}</span>`;
+        const L = [['doiTacQuanLy', 'Đối tác', 'Chưa có Đối tác'], ['gdXa', 'GĐ Xã/Phường', 'Chưa có GĐ Xã/Phường'], ['truongBay', 'Trưởng bầy', 'Chưa có Trưởng bầy']];
+        const keyOf = (l, n) => L.slice(0, n + 1).map(([fd]) => l[fd] || '').join('\u0001');
+        let rows = [], open = [null, null, null];
+        f.forEach((l, i) => {
+            for (let n = 0; n < 3; n++) {
+                let k = keyOf(l, n);
+                if (i > 0 && keyOf(f[i - 1], n) === k) continue;
+                for (let m = n; m < 3; m++) open[m] = null;
+                let hiddenByParent = [...Array(n).keys()].some(p => pcCollapsed.has(keyOf(l, p)));
+                if (hiddenByParent) break;
+                let grp = f.filter(x => keyOf(x, n) === k), [fd, lv, none] = L[n], val = l[fd], col = pcCollapsed.has(k);
+                let extra = n === 2 ? (() => { let nv = [...new Set(grp.map(x => x.nvvp).filter(Boolean))]; return nv.length ? `<span class="pc-grp-ct">NVVP: ${escapeHtml(nv.join(', '))}</span>` : ''; })() : '';
+                rows.push(`<tr class="pc-grp pc-g${n + 1}"><td colspan="8"><button type="button" class="pc-tog" data-k="${escapeHtml(k)}" onclick="pcToggleGroup(this.dataset.k)" aria-expanded="${!col}">${col ? '▸' : '▾'} <span class="pc-grp-lv">${lv}</span>${val ? escapeHtml(val) : `<i style="color:var(--slate);">${none}</i>`}</button>${counts(grp)}${extra}</td></tr>`);
             }
+            if ([0, 1, 2].some(n => pcCollapsed.has(keyOf(l, n)))) return;
+            let ib = l.ibb ? ibM.get(thLow(l.ibb)) : null;
+            let ibbCell = l.ibb ? `<span class="mono small">${escapeHtml(l.ibb)}</span>${ib ? `<div class="clcs-sub">${escapeHtml(ib.hoTen || '')}</div>` : ''}${hasList && (!ib || !ib.active) ? ` <span title="${!ib ? 'Không có trong danh sách IBB' : 'Tài khoản InActive'}">⚠️</span>` : ''}`
+                : (l.pc && l.pc.ktv ? '<span class="clcs-sub">— giao KTV</span>' : '<span class="clcs-empty">—</span>');
+            let ktvCell = l.ktv ? `<span class="mono small">${escapeHtml(l.ktv)}</span>${l.ktvMissing ? ' <span title="KTV chưa có trong Nhân Sự">⚠️</span>' : ''}<div class="clcs-sub">${escapeHtml(l.doiTruong || '')}</div>` : '<span class="clcs-empty">—</span>';
+            const dash = v => v ? escapeHtml(v) : '<span class="clcs-empty">—</span>';
+            rows.push(`<tr class="pc-lot"><td data-label="Chọn">${canEdit(l) ? `<input type="checkbox" class="th-ck pc-ck" data-lo="${escapeHtml(l.lo)}" aria-label="Chọn lô ${escapeHtml(l.lo)}"${pcSel.has(l.lo) ? ' checked' : ''} onchange="pcToggleLo(this)">` : ''}</td>
+                <td data-label="Lô"><b class="text-nowrap">${escapeHtml(l.lo)}</b>${l.inherited ? `<span class="pc-inh">theo ${pcKyLabel(l.pc.ky)}</span>` : ''}<div class="clcs-sub">${escapeHtml(l.phuongXa || '')}</div></td>
+                <td data-label="NVVP">${dash(l.nvvp)}</td><td data-label="AU NVVP">${dash(l.auNvvp)}</td><td data-label="KTV · Đội trưởng">${ktvCell}</td><td data-label="IBB">${ibbCell}</td>
+                <td data-label="Đầu mục">${dash(l.pc && l.pc.dauMuc)}</td>
+                <td class="text-end" data-label="Sửa">${canEdit(l) ? `<button type="button" class="row-act pc-edit" title="Sửa phân công" aria-label="Sửa phân công lô ${escapeHtml(l.lo)}" onclick='pcOpen(${JSON.stringify(l.lo).replace(/'/g, "&#39;")})'><i class="bi bi-pencil-square" aria-hidden="true"></i></button>` : ''}</td></tr>`);
         });
-        const canEdit = l => l.canEdit && pcData.canCopy;
-        const cell = (l, fd) => {
-            let v = pcVal(l, fd);
-            if (fd === 'doiTacQuanLy') return v ? escapeHtml(v) : (l.pc && l.pc.ktv ? '<span class="bt-unmapped-chip">KTV chưa có trong Nhân Sự</span>' : '<span class="clcs-empty">Chưa phân công</span>');
-            if (fd === 'lo') return `<b class="text-nowrap">${escapeHtml(v)}</b>${l.inherited ? `<span class="pc-inh">theo ${pcKyLabel(l.pc.ky)}</span>` : ''}<div class="clcs-sub">${escapeHtml(l.phuongXa || '')}</div>`;
-            if (fd === 'ktv') return v ? `<span class="mono small">${escapeHtml(v)}</span>${l.ktvMissing ? ' <span title="KTV chưa có trong Nhân Sự">⚠️</span>' : ''}` : '<span class="clcs-empty">—</span>';
-            if (fd === 'ibb') return v ? `<span class="mono small">${escapeHtml(v)}</span>` : (l.pc && l.pc.ktv ? '<span class="clcs-sub">— giao KTV</span>' : '<span class="clcs-empty">—</span>');
-            return v ? escapeHtml(v) : '<span class="clcs-empty">—</span>';
-        };
-        document.getElementById('pcTable').innerHTML = `<thead><tr>${PC_COLS.map(c => `<th>${c[1]}</th>`).join('')}<th class="text-end">Thao tác</th></tr></thead><tbody>` +
-            (f.length ? f.map((l, i) => `<tr>${PC_COLS.map(([fd, lb]) => {
-                let sp = span[i][fd]; if (sp === 0) return '';
-                return `<td data-label="${lb}"${sp > 1 ? ` rowspan="${sp}" class="pc-merge"` : (MERGE.includes(fd) && merge ? ' class="pc-merge"' : '')}>${cell(l, fd)}</td>`;
-            }).join('')}<td class="text-end text-nowrap" data-label="Thao tác">${canEdit(l) ? `<input type="checkbox" class="th-ck pc-ck" data-lo="${escapeHtml(l.lo)}" aria-label="Chọn lô ${escapeHtml(l.lo)}"${pcSel.has(l.lo) ? ' checked' : ''} onchange="pcToggleLo(this)">` : ''}${canEdit(l) ? `<button type="button" class="row-act pc-edit" title="Sửa phân công" aria-label="Sửa phân công lô ${escapeHtml(l.lo)}" onclick='pcOpen(${JSON.stringify(l.lo).replace(/'/g, "&#39;")})'><i class="bi bi-pencil-square" aria-hidden="true"></i></button>` : ''}</td></tr>`).join('')
-                : `<tr><td colspan="11" class="text-center py-4" style="color:var(--slate);">${(pcData.lots || []).length ? 'Không có lô nào khớp bộ lọc.' : 'Chưa có danh sách lô cho tháng này.'}</td></tr>`) + '</tbody>';
+        document.getElementById('pcTable').innerHTML = `<thead><tr><th></th><th>Lô</th><th>NVVP</th><th>AU NVVP</th><th>KTV · Đội trưởng</th><th>IBB</th><th>Đầu mục PC chăm</th><th></th></tr></thead><tbody>`
+            + (f.length ? rows.join('') : `<tr><td colspan="8" class="text-center py-4" style="color:var(--slate);">${(pcData.lots || []).length ? 'Không có lô nào khớp bộ lọc.' : 'Chưa có danh sách lô cho tháng này.'}</td></tr>`) + '</tbody>';
+    }
+    // Nhập DS IBB từ file Danh sách nhân sự: chỉ đọc Inside Account, Họ tên, Đối tác, Tình trạng (KHÔNG đọc Password / CMND / SĐT / Email)
+    async function pcIbbImportFile(ev) {
+        let wb = await thReadWb(ev); if (!wb) return;
+        let F = thFindSheet(wb, ['Inside Account', 'Chức danh']);
+        if (!F) { alert('Không nhận ra file: cần file Danh sách nhân sự (cột Inside Account, Chức danh).'); return; }
+        const g = (r, n) => { let i = F.col(n); return i < 0 ? '' : String(r[i] ?? '').normalize('NFC').trim(); };
+        const want = hiNorm('CB Chăm sóc & PT khách hàng');
+        let rows = F.rows.filter(r => hiNorm(g(r, 'Chức danh')) === want && g(r, 'Inside Account'))
+            .map(r => ({ insideAccount: g(r, 'Inside Account'), hoTen: g(r, 'Họ Tên NV'), doiTacFile: g(r, 'Đối tác'), active: /inactive/i.test(g(r, 'Tình trạng Tài khoản')) ? 0 : 1 }));
+        if (!rows.length) { alert('File không có người nào chức danh "CB Chăm sóc & PT khách hàng".'); return; }
+        let pre = {}; rows.forEach(x => { let k = x.insideAccount.split('.')[0].toUpperCase() + '.'; pre[k] = (pre[k] || 0) + 1; });
+        let act = rows.filter(x => x.active).length;
+        if (!confirm(`Danh sách IBB (chức danh CB Chăm sóc & PT khách hàng): ${rows.length} người · ${act} Active · ${rows.length - act} InActive.\n${Object.entries(pre).map(([k, n]) => `${k}: ${n}`).join(' · ')}\n\nChỉ lưu Inside Account, họ tên, Đối tác, tình trạng (không lưu mật khẩu / CMND / SĐT / Email).\nThay toàn bộ danh sách IBB cũ?`)) return;
+        for (let i = 0; i < rows.length; i += 500) {
+            let j;
+            try { j = await (await apiFetch('api/th/ibb/import', { method: 'POST', body: JSON.stringify({ rows: rows.slice(i, i + 500), replace: i === 0 }) })).json(); } catch (e) { j = { error: 'Lỗi kết nối' }; }
+            if (!j.success) { alert(j.error || 'Không nhập được'); return; }
+        }
+        alert(`Đã nhập danh sách IBB: ${rows.length} người.`); pcFetch();
     }
     function pcOpen(lo) {
         let l = (pcData.lots || []).find(x => x.lo === lo); if (!l) return;
@@ -9991,11 +10044,11 @@ html.theme-xmas {
         const opts = vals => [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')).map(v => `<option value="${escapeHtml(v)}">`).join('');
         let L = pcData.lots || [];
         document.getElementById('pcKtvList').innerHTML = (pcData.ktvs || []).map(k => `<option value="${escapeHtml(k.mobinet)}">${escapeHtml([k.ten, k.doiTruong, k.doiTacQuanLy].filter(Boolean).join(' · '))}</option>`).join('');
-        document.getElementById('pcIbbList').innerHTML = opts(L.map(x => x.ibb));
+        pcFillIbbList();
         document.getElementById('pcNameList').innerHTML = opts(L.flatMap(x => [x.gdXa, x.truongBay, x.nvvp, x.auNvvp]).concat((pcData.people || {}).gdxa || [], (pcData.people || {}).dvkh || []));
         document.getElementById('pcDauMucList').innerHTML = opts(['Thu hồi thiết bị', 'Thu hồi thiết bị & Công nợ cuối tháng', ...L.map(x => x.pc && x.pc.dauMuc)]);
         document.getElementById('pcE_err').textContent = '';
-        pcKtvChanged();
+        pcKtvChanged(); pcIbbHint('pcE_ibb', 'pcE_ibbName');
         bootstrap.Modal.getOrCreateInstance(document.getElementById('pcModal')).show();
     }
     const pcFindKtv = v => (pcData.ktvs || []).find(k => String(k.mobinet).toLowerCase().replace(/\s+/g, '') === String(v || '').toLowerCase().replace(/\s+/g, ''));
@@ -10029,9 +10082,11 @@ html.theme-xmas {
     }
     function pcExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let aoa = [PC_COLS.map(c => c[1]).concat(['Phường/Xã', 'Phân công tháng'])].concat(pcFiltered.map(l => PC_COLS.map(([fd]) => pcVal(l, fd)).concat([l.phuongXa || '', l.pc ? pcKyLabel(l.pc.ky) : ''])));
+        let ibM = pcIbbMap();
+        let aoa = [PC_COLS.map(c => c[1]).concat(['Phường/Xã', 'Phân công tháng', 'Họ tên IBB'])].concat(pcFiltered.map(l => PC_COLS.map(([fd]) => pcVal(l, fd))
+            .concat([l.phuongXa || '', l.pc ? pcKyLabel(l.pc.ky) : '', l.ibb && ibM.get(thLow(l.ibb)) ? ibM.get(thLow(l.ibb)).hoTen : ''])));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [10, 14, 16, 18, 14, 20, 26, 18, 16, 30, 24, 12].map(w => ({ wch: w }));
+        ws['!cols'] = [10, 14, 16, 18, 14, 20, 26, 18, 16, 30, 24, 12, 22].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, 'Phân công đầu mục');
         XLSX.writeFile(wb, `PhanCong_DauMuc_${document.getElementById('pcKy').value || pcKyNow()}.xlsx`);
     }
