@@ -262,6 +262,28 @@
         .bgd-lo { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline dotted; cursor: pointer; text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
         .bgd-rate { font-weight: 700; display: inline-block; min-width: 46px; text-align: right; } .bgd-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #EFEDF8; margin-right: 6px; vertical-align: middle; position: relative; overflow: hidden; }
         .bgd-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+        .bgd-goal { background: var(--card); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 6px 12px; text-align: center; } .bgd-goal span { display: block; font-size: 12px; color: var(--slate); } .bgd-goal b { font-size: 20px; color: #1B6E47; }
+        .bgd-views { flex-wrap: wrap; }
+        .bgd-sts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .bgd-st { background: var(--card); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 9px 12px; --dot: #C9CEC6; }
+        .bgd-st span { display: block; font-size: 12px; color: var(--slate); } .bgd-st span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); margin-right: 6px; vertical-align: 1px; } .bgd-st b { font-size: 20px; font-variant-numeric: tabular-nums; } .bgd-st b small { font-size: 12px; font-weight: 500; color: var(--slate); }
+        .bgd-st.is-chua { --dot: #C0392B; } .bgd-st.is-ktc { --dot: #B9770E; } .bgd-st.is-cnk { --dot: #2F80ED; } .bgd-st.is-nk { --dot: #1B6E47; }
+        .bgd-kpis5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .bgd-kpi b small { font-size: 12px; font-weight: 500; color: var(--slate); }
+        .bgd-gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+        .bgd-gcard { text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 12px; font: inherit; color: inherit; }
+        button.bgd-gcard { cursor: pointer; } button.bgd-gcard:hover, button.bgd-gcard:focus-visible { border-color: var(--brand); }
+        .bgd-gname { font-weight: 700; font-size: 13.5px; overflow-wrap: anywhere; } .bgd-gline { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; } .bgd-gline .th-target { flex: 1; margin: 0; }
+        .bgd-gpct { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; } .bgd-gsub { font-size: 12px; color: var(--slate); }
+        #bgdTable > thead th { white-space: normal; line-height: 1.25; vertical-align: bottom; min-width: 52px; } #bgdTable > thead th.t { min-width: 0; }
+        .bgd-table th[data-k] { cursor: pointer; user-select: none; } .bgd-table th[data-k]:hover { color: var(--brand); }
+        .bgd-table tr.bgd-row { cursor: pointer; } .bgd-table tr.bgd-row:hover td { background: #F6F5FB; } .bgd-table tr.bgd-row.open td { background: #F1EEFC; }
+        .bgd-table tr.bgd-sub > td { background: #FBFAFE; padding: 8px 10px 10px 28px; white-space: normal; text-align: left; }
+        .bgd-hds { width: 100%; font-size: 12.5px; } .bgd-hds th, .bgd-hds td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; } .bgd-hds th { font-size: 12px; color: var(--slate); text-transform: uppercase; }
+        .bgd-shd { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline dotted; cursor: pointer; }
+        .bgd-lv { font-weight: 700; } .bgd-lv.hi { color: #C0392B; } .bgd-lv.mid { color: #B9770E; } .bgd-lv.lo { color: var(--slate); }
+        @media (max-width: 991.98px) { .bgd-sts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bgd-kpis5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 767.98px) { .bgd-sts, .bgd-kpis5 { grid-template-columns: 1fr 1fr; } .bgd-gcards { grid-template-columns: 1fr 1fr; } #bgdFilters.collapsed { display: none; } .bgd-kpi b small { display: block; margin-top: 2px; } }
+        @media (max-width: 420px) { .bgd-gcards { grid-template-columns: 1fr; } }
         @media (max-width: 767.98px) { .bgd-meta { text-align: left; } .bgd-kpis { grid-template-columns: 1fr 1fr; } .bgd-split { grid-template-columns: 1fr; } .bgd-block dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media print {
             @page { size: A4 landscape; margin: 10mm; }
@@ -271,7 +293,8 @@
             body.bgd-printing .no-print { display: none !important; }
             #bgdReport .bgd-card, #bgdReport .bgd-kpi, #bgdReport .bgd-block { box-shadow: none; border: 1px solid #ccc; }
             #bgdReport tr, #bgdReport .bgd-block { break-inside: avoid; }
-            #bgdReport tr.bgd-noprint { display: none !important; }
+            #bgdReport tr.bgd-noprint, #bgdReport tr.bgd-sub { display: none !important; }
+            #bgdReport .bgd-gcard { break-inside: avoid; }
         }
         .th-ck { width: 16px; height: 16px; accent-color: var(--brand); vertical-align: -3px; margin: 0 6px 0 0; }
         .pc-table td.pc-merge { background: #FAF9FE; font-weight: 600; vertical-align: middle; }
@@ -2559,43 +2582,54 @@ html.theme-xmas {
 
             <div id="thViewBgd" class="d-none">
               <div id="bgdReport">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 no-print">
+                    <div class="hi-seg bgd-views" id="bgdView" role="group" aria-label="Kiểu xem báo cáo">
+                        <button type="button" data-v="lo">Theo Lô</button><button type="button" data-v="gdxa">Theo GĐ Xã/Phường</button><button type="button" data-v="ibb" class="active">Theo IBB</button><button type="button" data-v="dvkh">Theo DVKH</button><button type="button" data-v="dt">Theo Đội trưởng</button><button type="button" data-v="doitac">Theo Đối tác</button><button type="button" data-v="partial">Thu 1 phần</button>
+                    </div>
                     <div class="d-flex flex-wrap align-items-center gap-2">
-                    <label class="small fw-bold mb-0" for="bgdKy">Tháng tạo HĐ</label>
-                    <select id="bgdKy" class="form-select form-select-sm" style="width:auto;" onchange="bgdRender()"></select>
-                    <div class="hi-seg" id="bgdTier" role="group" aria-label="Tầng thiết bị của báo cáo">
-                        <button type="button" data-tier="all">Tất cả thiết bị</button><button type="button" data-tier="mac" class="active">Có MAC (full)</button><button type="button" data-tier="macnofcam">Có MAC trừ FCAM</button>
+                        <label class="small mb-0 text-nowrap"><input type="checkbox" id="bgdMacNoFcam" class="th-ck" onchange="bgdPaint()">Chỉ TB có MAC (bỏ FCAM)</label>
+                        <button class="filter-reset-btn d-md-none" id="bgdFToggle" type="button" aria-expanded="true" aria-controls="bgdFilters" onclick="bgdToggleFilters()"><i class="bi bi-funnel me-1" aria-hidden="true"></i>Bộ lọc</button>
+                        <button class="filter-reset-btn" id="bgdPrint" onclick="bgdPrint()"><i class="bi bi-printer me-1" aria-hidden="true"></i>In / PDF</button>
+                        <button class="filter-reset-btn" id="bgdExcel" onclick="bgdExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Xuất Excel</button>
                     </div>
-                    </div>
-                    <div class="d-flex gap-2"><button class="filter-reset-btn" id="bgdPrint" onclick="bgdPrint()"><i class="bi bi-printer me-1" aria-hidden="true"></i>In / PDF</button>
-                        <button class="filter-reset-btn" id="bgdExcel" onclick="bgdExport()"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>Excel</button></div>
+                </div>
+                <div class="filter-strip row g-2 mb-3 align-items-end no-print" id="bgdFilters">
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdKy">Tháng tạo HĐ</label><select id="bgdKy" class="form-select form-select-sm" onchange="bgdRender()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFQ">Tìm</label><input type="search" id="bgdFQ" name="q-bgdFQ" autocomplete="off" class="form-control form-control-sm" placeholder="SHD / tên / MAC / thông số" oninput="clearTimeout(window._bgdT); window._bgdT = setTimeout(bgdPaint, 250);"></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFDoiTac">Đối tác</label><select id="bgdFDoiTac" class="form-select form-select-sm bgd-f" onchange="bgdPaint()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFDoiTruong">Đội trưởng</label><select id="bgdFDoiTruong" class="form-select form-select-sm bgd-f" onchange="bgdPaint()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFGd">GĐ Xã/Phường</label><select id="bgdFGd" class="form-select form-select-sm bgd-f" onchange="bgdPaint()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFDvkh">DVKH</label><select id="bgdFDvkh" class="form-select form-select-sm bgd-f" onchange="bgdPaint()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFIbb">IBB</label><select id="bgdFIbb" class="form-select form-select-sm bgd-f" onchange="bgdPaint()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFLo">Lô</label><select id="bgdFLo" class="form-select form-select-sm bgd-f" onchange="bgdPaint()"></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><label for="bgdFGroup">Nhóm HĐ</label><select id="bgdFGroup" class="form-select form-select-sm bgd-f" onchange="bgdPaint()">
+                        <option value="">Tất cả</option><option value="open">🚚 Cần đi thu</option><option value="wait">⏳ Chờ chuyển kho</option><option value="done">✅ Xong theo file</option><option value="kho">📦 Kho lưu trữ</option><option value="partial">🔍 Thu 1 phần</option><option value="chuamap">❓ Chưa map</option></select></div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 f-group"><button type="button" class="filter-reset-btn w-100" id="bgdFReset" onclick="bgdResetFilters()">Đặt lại</button></div>
                 </div>
                 <div class="bgd-head">
-                    <div><div class="bgd-title">BÁO CÁO THU HỒI THIẾT BỊ</div><div class="bgd-sub" id="bgdScope"></div></div>
-                    <div class="bgd-meta" id="bgdMeta"></div>
+                    <div><div class="bgd-title" id="bgdTitle">BÁO CÁO THU HỒI THIẾT BỊ</div><div class="bgd-sub" id="bgdScope"></div></div>
+                    <div class="d-flex align-items-end gap-3"><div class="bgd-meta" id="bgdMeta"></div><div class="bgd-goal"><span>Mục tiêu</span><b>50%</b></div></div>
                 </div>
-                <div class="bgd-kpis">
-                    <div class="bgd-kpi"><span>Tổng thiết bị</span><b id="bgdKTot">0</b></div>
+                <div class="bgd-sts">
+                    <div class="bgd-st is-chua"><span>Chưa thu hồi</span><b id="bgdS_chua">0</b></div>
+                    <div class="bgd-st is-ktc"><span>Không thành công</span><b id="bgdS_ktc">0</b></div>
+                    <div class="bgd-st is-cnk"><span>Đã TH – chưa nhập kho</span><b id="bgdS_cnk">0</b></div>
+                    <div class="bgd-st is-nk"><span>Đã nhập kho</span><b id="bgdS_nk">0</b></div>
+                    <div class="bgd-st"><span>Tổng thiết bị</span><b id="bgdS_tot">0</b></div>
+                    <div class="bgd-st"><span>Tỉ lệ nhập kho</span><b id="bgdS_rate">--</b></div>
+                </div>
+                <div class="bgd-kpis bgd-kpis5">
+                    <div class="bgd-kpi"><span>Tổng thiết bị · HĐ</span><b id="bgdKTot">0</b></div>
                     <div class="bgd-kpi"><span>Đã nhập kho</span><b id="bgdKNk">0</b></div>
                     <div class="bgd-kpi"><span>Tỉ lệ nhập kho · mục tiêu 50%</span><b id="bgdKRate">--</b><div class="th-target"><span id="bgdKBar"></span><i></i></div></div>
                     <div class="bgd-kpi"><span>Cần thu thêm để đạt 50%</span><b id="bgdKNeed">0</b></div>
+                    <div class="bgd-kpi"><span>Không thành công</span><b id="bgdKKtc">0</b></div>
                 </div>
-                <div class="bgd-split">
-                    <section class="bgd-block is-ibb"><h3>Phần IBB <small>GĐ Xã/Phường chịu trách nhiệm</small></h3>
-                        <dl><div><dt>HĐ</dt><dd id="bgdIbbHd">0</dd></div><div><dt>Thiết bị</dt><dd id="bgdIbbTot">0</dd></div><div><dt>Đã nhập kho</dt><dd id="bgdIbbNk">0</dd></div>
-                            <div><dt>Tỉ lệ</dt><dd id="bgdIbbRate">--</dd></div><div><dt>Cần thu thêm</dt><dd id="bgdIbbNeed">0</dd></div><div><dt>HĐ quá 7 ngày</dt><dd id="bgdIbbOld">0</dd></div></dl></section>
-                    <section class="bgd-block is-ktv"><h3>Phần KTV <small>Đội trưởng chịu trách nhiệm</small></h3>
-                        <dl><div><dt>HĐ</dt><dd id="bgdKtvHd">0</dd></div><div><dt>Thiết bị</dt><dd id="bgdKtvTot">0</dd></div><div><dt>Đã nhập kho</dt><dd id="bgdKtvNk">0</dd></div>
-                            <div><dt>Tỉ lệ</dt><dd id="bgdKtvRate">--</dd></div><div><dt>Cần thu thêm</dt><dd id="bgdKtvNeed">0</dd></div><div><dt>HĐ quá 7 ngày</dt><dd id="bgdKtvOld">0</dd></div></dl></section>
-                </div>
+                <section class="bgd-card"><h3 id="bgdCardsTitle">Tóm tắt</h3><div class="bgd-gcards" id="bgdCards"></div></section>
+                <section class="bgd-card"><h3 id="bgdTableTitle">Chi tiết</h3><div class="table-responsive"><table class="bgd-table" id="bgdTable"></table></div>
+                    <div class="small mt-1 no-print" style="color:var(--slate-soft);">Bấm 1 dòng để xem danh sách HĐ · bấm tiêu đề cột để sắp xếp · bản in: tối đa 40 dòng.</div></section>
                 <section class="bgd-card"><h3>Nhận định</h3><ul id="bgdNhanDinh"></ul></section>
-                <section class="bgd-card"><h3>Xếp hạng GĐ Xã/Phường <small>phần IBB</small></h3><div class="table-responsive"><table class="bgd-table" id="bgdGd"></table></div></section>
-                <section class="bgd-card"><h3>Xếp hạng IBB</h3><div class="table-responsive"><table class="bgd-table" id="bgdIbbTable"></table></div></section>
-                <section class="bgd-card"><h3>Phần KTV theo Đội trưởng <small>lô không có IBB</small></h3><div class="table-responsive"><table class="bgd-table" id="bgdKtvTable"></table></div></section>
-                <section class="bgd-card"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><h3 class="mb-2">Theo Lô <small>tỉ lệ thấp trước · bấm lô để rà soát &amp; phân lại · bản in: 20 lô thấp nhất</small></h3>
-                    <label class="small mb-2 no-print"><input type="checkbox" id="bgdLoLech" class="th-ck" onchange="bgdRender()">Chỉ lô có HĐ lệch phân công</label></div>
-                    <div class="table-responsive"><table class="bgd-table" id="bgdLoTable"></table></div></section>
-                <div class="small mt-2" style="color:var(--slate-soft);">Tỉ lệ = thiết bị đã nhập kho / tổng thiết bị của tầng đang chọn · Màu: ≥ 50% xanh · 35–50% cam · &lt; 35% đỏ · HĐ quá 7 ngày = HĐ cần đi thu, tạo trên 7 ngày.</div>
+                <div class="small mt-2" style="color:var(--slate-soft);">Tỉ lệ = thiết bị đã nhập kho / tổng thiết bị · Màu: ≥ 50% xanh · 35–50% cam · &lt; 35% đỏ · HĐ quá 7 ngày = HĐ cần đi thu, tạo trên 7 ngày · Thu 1 phần: tồn ≥ 7 ngày mức cao, 3–6 vừa, &lt; 3 mới.</div>
               </div>
             </div>
 
@@ -2634,7 +2668,7 @@ html.theme-xmas {
                 <div class="pc-bulk d-none" id="pcBulk" role="region" aria-label="Gán nhanh cho các lô đã chọn">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                         <b><i class="bi bi-lightning-charge me-1" aria-hidden="true"></i>Gán nhanh · <span id="pcBulkCount">0 lô</span></b>
-                        <span class="small" style="color:var(--slate);">Ô để "Giữ nguyên" không đổi · "— Xoá —" xoá giá trị cũ</span>
+                        <span class="small pc-bulk-hint" style="color:var(--slate);">Ô để "Giữ nguyên" không đổi · "— Xoá —" xoá giá trị cũ</span>
                     </div>
                     <div class="row g-2 align-items-end">
                         <div class="col-md-2 col-6"><label class="small fw-bold" for="pcB_dt">Đối tác (lọc KTV)</label><select id="pcB_dt" class="form-select form-select-sm" onchange="pcBulkFillKtv(true)"></select></div>
@@ -3950,7 +3984,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-08.4";
+    const APP_BUILD = "2026-12-08.5";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4389,7 +4423,9 @@ html.theme-xmas {
         document.getElementById('rkn-tab').classList.toggle('d-none', isHr);
         document.getElementById('iqc-tab').classList.toggle('d-none', isHr);
         document.getElementById('prepaid-tab').classList.toggle('d-none', isHr);
-        ['cll3-tab', 'csat-tab', 'rm-tab', 'th-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi));
+        ['cll3-tab', 'csat-tab', 'rm-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi));
+        // 08/12/2026: cus thấy Thu hồi theo Đối tác của mình (xem + gán IBB); HR vẫn không
+        document.getElementById('th-tab').classList.toggle('d-none', isHr);
         if (isThOnlyRole()) {
             // DVKH / GĐ Xã: ẩn mọi tab trừ Thu hồi, Log, Phân tích SHD (applyTabPerms vẫn mở lại tab được "Cho xem")
             document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab'].includes(b.id)));
@@ -9974,7 +10010,8 @@ html.theme-xmas {
             document.getElementById('pcNote').textContent = j.lots.length ? (j.loKy && j.loKy !== ky ? `Chưa nhập PhanLoAU ${pcKyLabel(ky)} — đang dùng danh sách lô ${pcKyLabel(j.loKy)}.` : '') : 'Chưa có danh sách lô — SuperAdmin / Admin nhập file PhanLoAU ở tab Dữ liệu.';
             document.getElementById('pcCopyBtn').classList.toggle('d-none', !j.canCopy);
             document.getElementById('pcImportWrap').classList.toggle('d-none', !j.canImport);
-            document.getElementById('pcSelRow').classList.toggle('d-none', !j.canCopy);
+            document.getElementById('pcSelRow').classList.toggle('d-none', !j.canCopy && !j.lots.some(l => l.canIbb));
+            pcBulkModeUi();
             let have = new Set(j.lots.map(l => l.lo)); pcSel = new Set([...pcSel].filter(lo => have.has(lo)));
             pcBulkFillSelects(); pcBulkShow(); pcFillIbbList();
             thFillSel('pcDoiTac', thUniq(l => l.doiTacQuanLy, j.lots), 'Tất cả Đối tác');
@@ -10009,6 +10046,14 @@ html.theme-xmas {
         (pcData.lots || []).forEach(l => { if (l.ibb && !seen.has(thLow(l.ibb))) { seen.add(thLow(l.ibb)); html += `<option value="${escapeHtml(l.ibb)}"></option>`; } });
         document.getElementById('pcIbbList').innerHTML = html;
     }
+    // 08/12/2026: Đội trưởng / GĐ Xã / DVKH / cus chỉ gán IBB (Worker trả canIbb từng lô; canCopy = toàn quyền sửa)
+    const pcIbbOnly = () => !pcData.canCopy;
+    const pcCanTouch = l => (l.canEdit && pcData.canCopy) || !!l.canIbb;
+    function pcBulkModeUi() {
+        let only = pcIbbOnly();
+        document.querySelectorAll('#pcBulk .row > div').forEach(d => { if (!d.querySelector('#pcB_ibb') && !d.querySelector('#pcB_apply')) d.classList.toggle('d-none', only); });
+        let hint = document.querySelector('#pcBulk .pc-bulk-hint'); if (hint) hint.textContent = only ? 'Bạn chỉ được gán IBB cho lô trong phạm vi của mình' : 'Ô để "Giữ nguyên" không đổi · "— Xoá —" xoá giá trị cũ';
+    }
     function pcToggleGroup(k) { pcCollapsed.has(k) ? pcCollapsed.delete(k) : pcCollapsed.add(k); pcRender(); }
     function pcRender() {
         let f = pcFiltered, fmt = n => n.toLocaleString('vi-VN'), done = f.filter(l => l.pc && l.pc.ktv);
@@ -10016,7 +10061,7 @@ html.theme-xmas {
         document.getElementById('pcKpiDone').textContent = fmt(done.length);
         document.getElementById('pcKpiTodo').textContent = fmt(f.length - done.length);
         document.getElementById('pcKpiNoIbb').textContent = fmt(done.filter(l => !l.pc.ibb).length);
-        const canEdit = l => l.canEdit && pcData.canCopy, ibM = pcIbbMap(), hasList = (pcData.ibbs || []).length > 0;
+        const canEdit = pcCanTouch, ibM = pcIbbMap(), hasList = (pcData.ibbs || []).length > 0;
         const thieu = l => !(l.pc && l.pc.ktv) || !l.gdXa || !l.nvvp;
         const counts = ls => `<span class="pc-grp-ct"><b>${fmt(ls.length)}</b> lô · <b>${fmt(ls.filter(l => l.ibb).length)}</b> có IBB${ls.some(thieu) ? ` · <b style="color:var(--red);">${fmt(ls.filter(thieu).length)}</b> chưa đủ` : ''}</span>`;
         const L = [['doiTacQuanLy', 'Đối tác', 'Chưa có Đối tác'], ['gdXa', 'GĐ Xã/Phường', 'Chưa có GĐ Xã/Phường'], ['truongBay', 'Trưởng bầy', 'Chưa có Trưởng bầy']];
@@ -10081,6 +10126,9 @@ html.theme-xmas {
         document.getElementById('pcNameList').innerHTML = opts(L.flatMap(x => [x.gdXa, x.truongBay, x.nvvp, x.auNvvp]).concat((pcData.people || {}).gdxa || [], (pcData.people || {}).dvkh || []));
         document.getElementById('pcDauMucList').innerHTML = opts(['Thu hồi thiết bị', 'Thu hồi thiết bị & Công nợ cuối tháng', ...L.map(x => x.pc && x.pc.dauMuc)]);
         document.getElementById('pcE_err').textContent = '';
+        let only = pcIbbOnly() || !(l.canEdit && pcData.canCopy);
+        ['gdXa', 'truongBay', 'nvvp', 'auNvvp', 'ktv', 'dauMuc'].forEach(f => document.getElementById('pcE_' + f).disabled = only);
+        document.getElementById('pcE_save').textContent = only ? 'Lưu IBB' : 'Lưu phân công';
         pcKtvChanged(); pcIbbHint('pcE_ibb', 'pcE_ibbName');
         bootstrap.Modal.getOrCreateInstance(document.getElementById('pcModal')).show();
     }
@@ -10092,8 +10140,11 @@ html.theme-xmas {
     async function pcSave() {
         let l = pcCurLo; if (!l) return;
         let body = { ky: document.getElementById('pcKy').value, lo: l.lo }, err = document.getElementById('pcE_err'), btn = document.getElementById('pcE_save');
-        ['gdXa', 'truongBay', 'nvvp', 'auNvvp', 'ktv', 'ibb', 'dauMuc'].forEach(f => body[f] = document.getElementById('pcE_' + f).value.trim());
-        let k = pcFindKtv(body.ktv); if (k) body.ktv = k.mobinet;
+        if (document.getElementById('pcE_ktv').disabled) body.ibb = document.getElementById('pcE_ibb').value.trim();
+        else {
+            ['gdXa', 'truongBay', 'nvvp', 'auNvvp', 'ktv', 'ibb', 'dauMuc'].forEach(f => body[f] = document.getElementById('pcE_' + f).value.trim());
+            let k = pcFindKtv(body.ktv); if (k) body.ktv = k.mobinet;
+        }
         btn.disabled = true; err.textContent = '';
         try {
             let j = await (await apiFetch('api/th/phancong/save', { method: 'POST', body: JSON.stringify(body) })).json();
@@ -10126,7 +10177,7 @@ html.theme-xmas {
     // ---- Gán nhanh nhiều lô (08/12/2026) ----
     let pcSel = new Set();
     function pcSelectAll(on) {
-        pcSel = new Set(on ? pcFiltered.filter(l => l.canEdit).map(l => l.lo) : []);
+        pcSel = new Set(on ? pcFiltered.filter(pcCanTouch).map(l => l.lo) : []);
         document.getElementById('pcCkAll').checked = !!on && pcSel.size > 0;
         document.querySelectorAll('#pcTable .pc-ck').forEach(c => c.checked = pcSel.has(c.dataset.lo));
         pcBulkShow();
@@ -10188,11 +10239,13 @@ html.theme-xmas {
     }
     async function pcBulkApply() {
         if (!pcSel.size) return;
-        let f = {}, v = id => document.getElementById(id).value;
-        let k = v('pcB_ktv'); if (k) f.ktv = k === '__CLEAR__' ? '' : k;
-        ['gdXa', 'truongBay', 'nvvp', 'auNvvp'].forEach(n => { let x = v('pcB_' + n); if (x && x !== '__NEW__') f[n] = x === '__CLEAR__' ? '' : x; });
+        let f = {}, v = id => document.getElementById(id).value, only = pcIbbOnly();
+        if (!only) {
+            let k = v('pcB_ktv'); if (k) f.ktv = k === '__CLEAR__' ? '' : k;
+            ['gdXa', 'truongBay', 'nvvp', 'auNvvp'].forEach(n => { let x = v('pcB_' + n); if (x && x !== '__NEW__') f[n] = x === '__CLEAR__' ? '' : x; });
+        }
         if (document.getElementById('pcB_ibbClear').checked) f.ibb = ''; else if (v('pcB_ibb').trim()) f.ibb = v('pcB_ibb').trim();
-        if (v('pcB_dauMuc').trim()) f.dauMuc = v('pcB_dauMuc').trim();
+        if (!only && v('pcB_dauMuc').trim()) f.dauMuc = v('pcB_dauMuc').trim();
         if (!Object.keys(f).length) { alert('Chọn ít nhất 1 ô để gán.'); return; }
         let btn = document.getElementById('pcB_apply'); btn.disabled = true;
         try { await pcBulkSend([...pcSel].map(lo => Object.assign({ lo }, f)), true); }
@@ -10225,21 +10278,37 @@ html.theme-xmas {
             + (miss.length ? `\n\nBỏ qua ${miss.length} lô không có trong PhanLoAU ${pcKyLabel(ky)}: ${miss.slice(0, 5).join(', ')}${miss.length > 5 ? '…' : ''}` : '') + '\n\nNhập?')) return;
         await pcBulkSend(out, over); pcFetch();
     }
-    // ---- Báo cáo BGĐ: phần IBB (GĐ Xã/Phường chịu trách nhiệm) · phần KTV (Đội trưởng) ----
-    let bgdTier = 'mac', bgdLast = null;
-    const BGD_TIER = { all: 'tất cả thiết bị', mac: 'thiết bị có MAC', macnofcam: 'thiết bị có MAC trừ FCAM' };
-    const bgdPct = r => r === null ? '--' : r.toFixed(1) + '%';
+    // ---- Báo cáo BGĐ nhiều lớp (08/12/2026): 7 kiểu xem · bộ lọc riêng · thẻ tóm tắt theo cấp trên · bảng chi tiết bấm mở HĐ ----
+    let bgdView = 'ibb', bgdSort = { k: 'rate', dir: -1 }, bgdOpenKey = null, bgdOpenN = 50, bgdLast = null;
+    const BGD_NONE = { lo: '(Chưa có lô)', gd: '(Chưa có GĐ Xã)', dt: '(Chưa có Đối tác)', tr: '(Chưa có Đội trưởng)', dvkh: '(Chưa có DVKH)', tb: '(Chưa có Trưởng bầy)' };
+    const bgdIsNone = k => /^\(Chưa có /.test(k) || k === 'Lô không có IBB' || k === 'Toàn chi nhánh';
+    const bgdDvkhOf = h => h.nvvp || h.truongBay || h.auNvvp || '';
+    // name: tiêu đề cột tên · key: gom dòng · card: gom thẻ tóm tắt (cấp trên) · cardF: bộ lọc khi bấm thẻ
+    const BGD_VIEWS = {
+        lo: { label: 'Theo Lô', name: 'Lô', key: h => h.lo || BGD_NONE.lo, card: h => h.gdXa || BGD_NONE.gd, cardT: 'GĐ Xã/Phường', cardF: 'bgdFGd' },
+        gdxa: { label: 'Theo GĐ Xã/Phường', name: 'GĐ Xã/Phường', key: h => h.gdXa || BGD_NONE.gd, card: h => h.doiTacQuanLy || BGD_NONE.dt, cardT: 'Đối tác', cardF: 'bgdFDoiTac' },
+        ibb: { label: 'Theo IBB', name: 'IBB', key: h => h.ibb || '', card: h => h.ibb ? (h.gdXa || BGD_NONE.gd) : 'Lô không có IBB', cardT: 'GĐ Xã/Phường', cardF: 'bgdFGd' },
+        dvkh: { label: 'Theo DVKH', name: 'DVKH', key: h => bgdDvkhOf(h) || BGD_NONE.dvkh, card: h => h.truongBay || BGD_NONE.tb, cardT: 'Trưởng bầy', cardF: 'bgdFDvkh' },
+        dt: { label: 'Theo Đội trưởng', name: 'Đội trưởng', key: h => h.doiTruong || BGD_NONE.tr, card: h => h.doiTacQuanLy || BGD_NONE.dt, cardT: 'Đối tác', cardF: 'bgdFDoiTac' },
+        doitac: { label: 'Theo Đối tác', name: 'Đối tác', key: h => h.doiTacQuanLy || BGD_NONE.dt, card: () => 'Toàn chi nhánh', cardT: 'toàn chi nhánh', cardF: '' },
+        partial: { label: 'Thu 1 phần', name: 'Số HĐ', key: h => h.soHopDong, card: h => h.doiTruong || BGD_NONE.tr, cardT: 'Đội trưởng', cardF: 'bgdFDoiTruong' },
+    };
+    const bgdTier = () => document.getElementById('bgdMacNoFcam').checked ? 'macnofcam' : 'all';
+    const bgdPct = r => r === null || r === undefined ? '--' : r.toFixed(1) + '%';
     const bgdRateCell = r => `<span class="bgd-bar" aria-hidden="true"><i style="width:${Math.min(100, r || 0)}%;background:${thRateColor(r)};"></i></span><span class="bgd-rate" style="color:${thRateColor(r)};">${bgdPct(r)}</span>`;
-    // Tiêu đề cột: t = chữ (canh trái), còn lại số (canh phải) — cùng phía với ô số liệu
-    const bgdHead = cols => '<thead><tr>' + cols.map(c => c.startsWith('t:') ? `<th class="t">${c.slice(2)}</th>` : `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
     const bgdOld = hs => hs.filter(h => thPhase(h) === 'open' && thDays(h) > 7).length;
     const bgdKhop = hs => { let a = hs.filter(h => h.khop === 'OK').length, b = hs.filter(h => h.khop === 'LECH').length; return a + b ? a / (a + b) * 100 : null; };
+    // Gom theo khoá không phân biệt hoa thường / khoảng trắng; tên hiển thị = cách viết gặp nhiều nhất
     function bgdGroup(hs, key) {
-        let m = new Map(); hs.forEach(h => { let k = key(h); if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(h); });
-        return [...m].map(([k, list]) => Object.assign({ key: k, hds: list, old: bgdOld(list), khop: bgdKhop(list), lots: new Set(list.map(h => h.lo)).size, ibbs: new Set(list.map(h => h.ibb).filter(Boolean)) }, thStats(list, bgdTier)))
-            .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.tot - a.tot || a.key.localeCompare(b.key, 'vi'));
+        let m = new Map();
+        hs.forEach(h => { let raw = key(h); if (!raw) return; let k = thLow(raw); if (!m.has(k)) m.set(k, { names: {}, hds: [] }); let g = m.get(k); g.names[raw] = (g.names[raw] || 0) + 1; g.hds.push(h); });
+        return [...m.values()].map(g => {
+            let name = Object.entries(g.names).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0], list = g.hds;
+            return Object.assign({ key: name, hds: list, old: bgdOld(list), khop: bgdKhop(list), lotSet: new Set(list.map(h => h.lo).filter(Boolean)), ibbSet: new Set(list.map(h => thLow(h.ibb)).filter(Boolean)),
+                trSet: new Set(list.map(h => h.doiTruong).filter(Boolean)) }, thStats(list, bgdTier()));
+        });
     }
-    // Lọc tháng riêng của BGĐ + phân công của tháng (đếm lô theo phân công, kể cả lô chưa có HĐ)
+    const bgdDefOrder = (a, b) => (bgdIsNone(a.key) - bgdIsNone(b.key)) || (b.rate ?? -1) - (a.rate ?? -1) || b.tot - a.tot || a.key.localeCompare(b.key, 'vi');
     let bgdKyInit = false, bgdPcCache = {};
     const bgdKyLabel = k => k ? `Tháng ${k.slice(5)}/${k.slice(0, 4)}` : 'Tất cả tháng';
     function bgdFillKy() {
@@ -10253,34 +10322,126 @@ html.theme-xmas {
         catch (e) { bgdPcCache[ky] = []; }
         return bgdPcCache[ky];
     }
+    // Danh sách lựa chọn không trùng hoa thường (giữ cách viết gặp nhiều nhất)
+    function bgdOpts(vals) {
+        let m = new Map(); vals.filter(Boolean).forEach(v => { let k = thLow(v); if (!m.has(k)) m.set(k, {}); m.get(k)[v] = (m.get(k)[v] || 0) + 1; });
+        return [...m.values()].map(o => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0]).sort((a, b) => a.localeCompare(b, 'vi'));
+    }
+    function bgdFillFilters(base) {
+        const fill = (id, vals, all) => { let sel = document.getElementById(id), cur = sel.value; sel.innerHTML = pcOpt('', all) + vals.map(v => pcOpt(v, v)).join(''); if (vals.some(v => thLow(v) === thLow(cur))) sel.value = vals.find(v => thLow(v) === thLow(cur)); };
+        let dt = document.getElementById('bgdFDoiTac').value;
+        fill('bgdFDoiTac', bgdOpts(base.map(h => h.doiTacQuanLy)), 'Tất cả');
+        fill('bgdFDoiTruong', bgdOpts(base.filter(h => !dt || h.doiTacQuanLy === dt).map(h => h.doiTruong)), 'Tất cả');
+        fill('bgdFGd', bgdOpts(base.map(h => h.gdXa)), 'Tất cả');
+        fill('bgdFDvkh', bgdOpts(base.flatMap(h => [h.truongBay, h.nvvp, h.auNvvp])), 'Tất cả');
+        fill('bgdFIbb', bgdOpts(base.map(h => h.ibb)), 'Tất cả');
+        fill('bgdFLo', bgdOpts(base.map(h => h.lo)), 'Tất cả');
+    }
+    function bgdFiltered() {
+        const v = id => document.getElementById(id).value;
+        let ky = v('bgdKy'), base = thData.filter(h => !ky || h.ky === ky);
+        bgdFillFilters(base);
+        let q = hiNorm(v('bgdFQ').trim()), dt = v('bgdFDoiTac'), tr = v('bgdFDoiTruong'), gd = thLow(v('bgdFGd')), dv = thLow(v('bgdFDvkh')), ib = thLow(v('bgdFIbb')), lo = v('bgdFLo'), grp = v('bgdFGroup'), tier = bgdTier();
+        let f = base.filter(h => {
+            if (dt && h.doiTacQuanLy !== dt) return false;
+            if (tr && h.doiTruong !== tr) return false;
+            if (gd && thLow(h.gdXa) !== gd) return false;
+            if (dv && ![h.truongBay, h.nvvp, h.auNvvp].some(x => x && thLow(x) === dv)) return false;
+            if (ib && thLow(h.ibb) !== ib) return false;
+            if (lo && h.lo !== lo) return false;
+            if (grp === 'partial' ? !h.raSoat : grp === 'chuamap' ? !h.chuaMap : grp && thPhase(h) !== grp) return false;
+            if (q && !hiNorm([h.soHopDong, h.tenKH, h.thongSo, h.tapDiem, h.nhanVien, h.nguoiThu, ...(h.items || []).flatMap(it => [it.mac, it.thietBi])].join(' ')).includes(q)) return false;
+            return tier === 'all' || thTierItems(h, tier).length > 0;
+        });
+        return { ky, f };
+    }
     function bgdCompute() {
-        let ky = document.getElementById('bgdKy').value, f = thData.filter(h => !ky || h.ky === ky), ibb = f.filter(h => h.phan === 'IBB'), ktv = f.filter(h => h.phan === 'KTV');
-        let pcl = bgdPcCache[ky || pcKyNow()] || null;
-        let s = thStats(f, bgdTier), si = thStats(ibb, bgdTier), sk = thStats(ktv, bgdTier);
-        let gd = bgdGroup(ibb, h => h.chiuTrach), ib = bgdGroup(ibb, h => h.ibb), kt = bgdGroup(ktv, h => h.doiTruong || '(Chưa có Đội trưởng)');
-        ib.forEach(g => g.gd = [...new Set(g.hds.map(h => h.gdXa || '(Chưa có GĐ Xã)'))].join(', '));
-        // Số lô / số IBB theo phân công của tháng (lô làm tâm); chưa tải được phân công thì đếm theo HĐ
-        if (pcl && pcl.length) {
-            let withIbb = pcl.filter(l => l.ibb);
-            gd.forEach(g => { let ls = withIbb.filter(l => g.key === '(Chưa có GĐ Xã)' ? !l.gdXa : thLow(l.gdXa) === thLow(g.key)); if (ls.length) { g.lots = ls.length; g.ibbs = new Set(ls.map(l => thLow(l.ibb))); } });
-            ib.forEach(g => { let n = withIbb.filter(l => thLow(l.ibb) === thLow(g.key)).length; if (n) g.lots = n; });
+        let { ky, f } = bgdFiltered(), V = BGD_VIEWS[bgdView], tier = bgdTier(), s = thStats(f, tier);
+        let src = bgdView === 'partial' ? f.filter(h => h.raSoat) : bgdView === 'ibb' ? f.filter(h => h.ibb) : f;
+        let rows = bgdGroup(src, V.key), cards = bgdGroup(bgdView === 'partial' ? src : f, V.card).sort(bgdDefOrder);
+        // Số lô theo phân công của tháng (lô làm tâm, kể cả lô chưa có HĐ) — chỉ khi không lọc thêm
+        let pcl = bgdPcCache[ky || pcKyNow()] || null, noExtra = ['bgdFQ', 'bgdFDoiTac', 'bgdFDoiTruong', 'bgdFGd', 'bgdFDvkh', 'bgdFIbb', 'bgdFLo', 'bgdFGroup'].every(id => !document.getElementById(id).value);
+        rows.forEach(g => { g.lots = g.lotSet.size; g.ibbs = g.ibbSet.size; });
+        if (pcl && pcl.length && noExtra) {
+            if (bgdView === 'gdxa') rows.forEach(g => { let ls = pcl.filter(l => !bgdIsNone(g.key) && thLow(l.gdXa) === thLow(g.key)); if (ls.length) { g.lots = ls.length; g.ibbs = new Set(ls.map(l => thLow(l.ibb)).filter(Boolean)).size; } });
+            if (bgdView === 'ibb') rows.forEach(g => { let n = pcl.filter(l => thLow(l.ibb) === thLow(g.key)).length; if (n) g.lots = n; });
         }
-        // Theo Lô: mọi lô có HĐ trong tháng
-        let lo = bgdGroup(f, h => h.lo).map(g => { let h0 = g.hds[0]; return Object.assign(g, { px: h0.phuongXa || '', gdx: h0.gdXa || '', ibbx: h0.ibb || '', dtr: h0.doiTruong || '', lech: g.hds.filter(h => h.khop === 'LECH').length, ra: g.hds.filter(h => h.raSoat).length }); })
-            .sort((a, b) => (a.rate ?? 101) - (b.rate ?? 101) || b.tot - a.tot || a.key.localeCompare(b.key, 'vi'));
-        kt.forEach(g => { g.dt = [...new Set(g.hds.map(h => h.doiTacQuanLy).filter(Boolean))].join(', '); g.ra = g.hds.filter(h => h.raSoat).length; });
-        let nd = [];
-        nd.push(`Tỉ lệ nhập kho chung ${bgdPct(s.rate)} (${s.nk}/${s.tot} ${BGD_TIER[bgdTier]}) — ${s.tot ? (s.need ? `cần thu thêm ${s.need} thiết bị để đạt mục tiêu 50%` : 'đã đạt mục tiêu 50%') : 'chưa có dữ liệu'}.`);
-        if (si.tot || sk.tot) nd.push(`Phần IBB (GĐ Xã/Phường chịu trách nhiệm) đạt ${bgdPct(si.rate)} trên ${ibb.length} HĐ; phần KTV (Đội trưởng) đạt ${bgdPct(sk.rate)} trên ${ktv.length} HĐ.`);
-        let gl = gd.filter(g => g.tot).sort((a, b) => a.rate - b.rate || b.need - a.need)[0];
-        if (gl) nd.push(`GĐ Xã/Phường ${gd.filter(g => g.tot).length > 1 ? 'thấp nhất' : 'phụ trách'}: ${gl.key} — ${bgdPct(gl.rate)}${gl.need ? `, cần thu thêm ${gl.need} thiết bị` : ', đã đạt mục tiêu'}.`);
-        let in1 = ib.filter(g => g.need).sort((a, b) => b.need - a.need)[0];
-        if (in1) nd.push(`IBB cần thu thêm nhiều nhất: ${in1.key} (${in1.need} thiết bị, GĐ Xã/Phường ${in1.gd}).`);
+        const one = (g, f) => [...new Set(g.hds.map(f).filter(Boolean))].join(', ');
+        rows.forEach(g => { let h0 = g.hds[0]; Object.assign(g, { px: h0.phuongXa || '', gdx: one(g, h => h.gdXa), ibbx: one(g, h => h.ibb), dtr: one(g, h => h.doiTruong), dtac: one(g, h => h.doiTacQuanLy), tb: one(g, h => h.truongBay), h0 }); });
+        // Nhận định theo bộ lọc + kiểu xem
+        let nd = [], real = rows.filter(g => g.tot && !bgdIsNone(g.key)), nm = V.name;
+        nd.push(`Tỉ lệ nhập kho chung ${bgdPct(s.rate)} (${s.nk}/${s.tot} thiết bị${tier === 'all' ? '' : ' có MAC, bỏ FCAM'}) — ${s.tot ? (s.need ? `cần thu thêm ${s.need} thiết bị để đạt mục tiêu 50%` : 'đã đạt mục tiêu 50%') : 'chưa có dữ liệu'}.`);
+        let gds = bgdGroup(f.filter(h => h.gdXa), h => h.gdXa).filter(g => g.tot).sort((a, b) => a.rate - b.rate || b.need - a.need);
+        if (gds.length) nd.push(`GĐ Xã/Phường ${gds.length > 1 ? 'thấp nhất' : 'phụ trách'}: ${gds[0].key} — ${bgdPct(gds[0].rate)}${gds[0].need ? `, cần thu thêm ${gds[0].need} thiết bị` : ', đã đạt mục tiêu'}.`);
+        if (bgdView !== 'partial' && real.length > 1) {
+            let best = real.slice().sort((a, b) => b.rate - a.rate)[0], worst = real.slice().sort((a, b) => a.rate - b.rate || b.need - a.need)[0];
+            nd.push(`${V.label}: cao nhất ${best.key} (${bgdPct(best.rate)}), thấp nhất ${worst.key} (${bgdPct(worst.rate)}${worst.need ? `, cần thêm ${worst.need}` : ''}).`);
+            let below = real.filter(g => g.rate < 50).length; if (below) nd.push(`${below}/${real.length} ${nm} chưa đạt 50%.`);
+        }
+        let ibNeed = bgdGroup(f.filter(h => h.ibb), h => h.ibb).filter(g => g.need).sort((a, b) => b.need - a.need)[0];
+        if (ibNeed) nd.push(`IBB cần thu thêm nhiều nhất: ${ibNeed.key} (${ibNeed.need} thiết bị, GĐ Xã/Phường ${one(ibNeed, h => h.gdXa) || '—'}).`);
         let old = bgdOld(f); if (old) nd.push(`${old} HĐ cần đi thu đã quá 7 ngày — cần đôn đốc.`);
+        let part = f.filter(h => h.raSoat).length; if (part) nd.push(`${part} HĐ thu 1 phần — Đội trưởng rà soát thiết bị còn thiếu.`);
         let kh = bgdKhop(f); if (kh !== null && kh < 80) nd.push(`Tỉ lệ khớp phân công ${bgdPct(kh)} — nên xuất file gán và nhập lại hệ thống thu hồi.`);
-        let low = lo.filter(g => g.tot && g.rate < 35);
+        let low = bgdGroup(f, h => h.lo).filter(g => g.tot && g.rate < 35).sort((a, b) => a.rate - b.rate);
         if (low.length) nd.push(`${low.length} lô dưới 35% — ưu tiên rà soát: ${low.slice(0, 3).map(g => `${g.key} (${bgdPct(g.rate)})`).join(', ')}.`);
-        return { ky, f, ibb, ktv, s, si, sk, gd, ib, kt, lo, nd };
+        return { ky, f, s, V, rows, cards, nd, tier };
+    }
+    // Cột bảng theo kiểu xem: [khoá sắp, tiêu đề, chữ?, giá trị (để sắp), ô HTML]
+    function bgdCols(view) {
+        const fmt = n => (n || 0).toLocaleString('vi-VN'), e = escapeHtml, dash = v => v ? e(v) : '—';
+        let ctx = {
+            lo: [['px', 'Phường/Xã', 1, g => g.px, g => `<span class="small">${e(g.px)}</span>`], ['gdx', 'GĐ Xã/Phường', 1, g => g.gdx, g => dash(g.gdx)], ['ibbx', 'IBB', 1, g => g.ibbx, g => g.ibbx ? `<span class="mono small">${e(g.ibbx)}</span>` : '— KTV'], ['dtr', 'Đội trưởng', 1, g => g.dtr, g => dash(g.dtr)]],
+            gdxa: [['lots', 'Số lô', 0, g => g.lots, g => fmt(g.lots)], ['ibbs', 'Số IBB', 0, g => g.ibbs, g => fmt(g.ibbs)]],
+            ibb: [['gdx', 'GĐ Xã/Phường', 1, g => g.gdx, g => dash(g.gdx)], ['lots', 'Số lô', 0, g => g.lots, g => fmt(g.lots)]],
+            dvkh: [['tb', 'Trưởng bầy', 1, g => g.tb, g => dash(g.tb)], ['lots', 'Số lô', 0, g => g.lots, g => fmt(g.lots)]],
+            dt: [['dtac', 'Đối tác', 1, g => g.dtac, g => dash(g.dtac)]],
+            doitac: [['trs', 'Số Đội trưởng', 0, g => g.trSet.size, g => fmt(g.trSet.size)]],
+        }[view];
+        return ctx.concat([['hd', 'HĐ', 0, g => g.hds.length, g => fmt(g.hds.length)], ['tot', 'Tổng TB', 0, g => g.tot, g => fmt(g.tot)], ['nk', 'Đã NK', 0, g => g.nk, g => fmt(g.nk)],
+            ['cnk', 'Đã TH chờ NK', 0, g => g.cnk, g => g.cnk ? fmt(g.cnk) : ''], ['ktc', 'Không thành công', 0, g => g.ktc, g => g.ktc ? fmt(g.ktc) : ''], ['chua', 'Chưa thu', 0, g => g.chua, g => fmt(g.chua)],
+            ['rate', 'Tỉ lệ', 0, g => g.rate ?? -1, g => bgdRateCell(g.rate)], ['need', 'Cần thêm', 0, g => g.need, g => fmt(g.need)], ['old', 'HĐ quá 7 ngày', 0, g => g.old, g => g.old || ''], ['khop', 'Tỉ lệ khớp', 0, g => g.khop ?? -1, g => bgdPct(g.khop)]]);
+    }
+    const bgdBack = (h, it) => ['nk', 'cnk'].includes(thSt(it, h));
+    const bgdLevel = d => d >= 7 ? ['hi', 'Cao'] : d >= 3 ? ['mid', 'Vừa'] : ['lo', 'Mới'];
+    const BGD_PART_COLS = [['shd', 'Số HĐ', 1, h => h.soHopDong], ['lo', 'Lô', 1, h => h.lo || ''], ['dtr', 'Đội trưởng', 1, h => h.doiTruong || ''], ['ktv', 'KTV', 1, h => h.ktv || ''],
+        ['ve', 'Thiết bị đã về', 1, h => (h.items || []).filter(it => bgdBack(h, it)).map(it => it.thietBi).join(', ')], ['thieu', 'Thiết bị còn thiếu', 1, h => (h.items || []).filter(it => !bgdBack(h, it)).map(it => it.thietBi + (it.mac ? ` (${it.mac})` : '')).join(', ')],
+        ['ton', 'Tồn (ngày)', 0, h => thDays(h)], ['muc', 'Mức', 1, h => bgdLevel(thDays(h))[1]]];
+    function bgdSortRows(rows, cols) {
+        let c = bgdSort.k === 'key' ? ['key', '', 1, g => g.key] : cols.find(x => x[0] === bgdSort.k);
+        if (!c) return rows.sort(bgdDefOrder);
+        return rows.sort((a, b) => (bgdIsNone(a.key) - bgdIsNone(b.key)) || (() => { let x = c[3](a), y = c[3](b); return (typeof x === 'string' ? String(x).localeCompare(String(y), 'vi') : x - y) * bgdSort.dir; })() || bgdDefOrder(a, b));
+    }
+    const bgdHeadCell = (k, t, isText) => `<th class="${isText ? 't' : ''}" data-k="${k}" onclick="bgdSortBy('${k}', ${isText ? 1 : 0})" aria-sort="${bgdSort.k === k ? (bgdSort.dir > 0 ? 'ascending' : 'descending') : 'none'}">${t}${bgdSort.k === k ? (bgdSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+    function bgdSortBy(k, isText) {
+        if (bgdSort.k === k) bgdSort.dir = -bgdSort.dir; else bgdSort = { k, dir: isText ? 1 : -1 };
+        bgdPaint();
+    }
+    // Danh sách HĐ của 1 dòng (mở ngay dưới dòng)
+    function bgdHdList(hds, n) {
+        const e = escapeHtml;
+        let list = hds.slice().sort((a, b) => thDays(b) - thDays(a)), shown = list.slice(0, n);
+        let rows = shown.map(h => {
+            let c = { nk: 0, cnk: 0, ktc: 0, chua: 0 }; thTierItems(h, bgdTier()).forEach(it => c[thSt(it, h)]++);
+            let st = Object.entries(c).filter(([, v]) => v).map(([k, v]) => `${v} ${TH_ST[k]}`).join(' · ') || '—';
+            return `<tr><td><button type="button" class="bgd-shd" onclick="event.stopPropagation(); thOpen(${+h.id})">${e(h.soHopDong)}</button></td><td>${e(h.ngayTao || '')}</td><td>${e(h.lo || '')}</td><td class="mono">${e(h.nguoiThu || '—')}</td><td>${e(st)}</td><td>${thIsBack(h) ? 'Không cần' : e(TH_EV[h.eval] || 'Chưa đánh dấu')}</td></tr>`;
+        }).join('');
+        return `<table class="bgd-hds"><thead><tr><th>Số HĐ</th><th>Ngày tạo</th><th>Lô</th><th>Người thu</th><th>Trạng thái thiết bị</th><th>Đánh dấu</th></tr></thead><tbody>${rows}</tbody></table>`
+            + (list.length > n ? `<button type="button" class="filter-reset-btn mt-2" onclick="event.stopPropagation(); bgdOpenN += 50; bgdPaint();">Xem thêm (${list.length - n} HĐ)</button>` : '');
+    }
+    function bgdToggleRow(k) { bgdOpenKey = bgdOpenKey === k ? null : k; bgdOpenN = 50; bgdPaint(); }
+    function bgdCardClick(k) {
+        let V = BGD_VIEWS[bgdView]; if (!V.cardF || bgdIsNone(k)) return;
+        let sel = document.getElementById(V.cardF), o = [...sel.options].find(x => thLow(x.value) === thLow(k)); if (!o) return;
+        sel.value = o.value; bgdOpenKey = null; bgdPaint();
+    }
+    function bgdResetFilters() {
+        ['bgdFQ', 'bgdFDoiTac', 'bgdFDoiTruong', 'bgdFGd', 'bgdFDvkh', 'bgdFIbb', 'bgdFLo', 'bgdFGroup'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('bgdMacNoFcam').checked = false; bgdOpenKey = null; bgdPaint();
+    }
+    function bgdToggleFilters() {
+        let el = document.getElementById('bgdFilters'), b = document.getElementById('bgdFToggle'), c = el.classList.toggle('collapsed');
+        b.setAttribute('aria-expanded', String(!c));
     }
     let bgdSeq = 0;
     async function bgdRender() {
@@ -10289,32 +10450,72 @@ html.theme-xmas {
         if (!bgdPcCache[ky || pcKyNow()]) { bgdPaint(); await bgdLoadPc(ky || pcKyNow()); if (seq !== bgdSeq) return; }
         bgdPaint();
     }
-    function bgdPaint() {
-        let R = bgdLast = bgdCompute(), fmt = n => n.toLocaleString('vi-VN'), now = new Date();
-        let set = (id, v) => { document.getElementById(id).textContent = v; };
-        set('bgdScope', `Phạm vi: ${bgdKyLabel(R.ky)} · toàn bộ HĐ trong phạm vi tài khoản · Tầng: ${BGD_TIER[bgdTier]}`);
-        document.getElementById('bgdMeta').innerHTML = `Ngày lập ${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}<br>Người lập: ${escapeHtml(currentUser ? currentUser.username : '')}`;
-        set('bgdKTot', fmt(R.s.tot)); set('bgdKNk', fmt(R.s.nk)); set('bgdKNeed', fmt(R.s.need));
-        let kr = document.getElementById('bgdKRate'); kr.textContent = bgdPct(R.s.rate); kr.style.color = thRateColor(R.s.rate);
-        let kb = document.getElementById('bgdKBar'); kb.style.width = Math.min(100, R.s.rate || 0) + '%'; kb.style.background = thRateColor(R.s.rate);
-        [['Ibb', R.ibb, R.si], ['Ktv', R.ktv, R.sk]].forEach(([p, hs, st]) => {
-            set(`bgd${p}Hd`, fmt(hs.length)); set(`bgd${p}Tot`, fmt(st.tot)); set(`bgd${p}Nk`, fmt(st.nk)); set(`bgd${p}Need`, fmt(st.need)); set(`bgd${p}Old`, fmt(bgdOld(hs)));
-            let el = document.getElementById(`bgd${p}Rate`); el.textContent = bgdPct(st.rate); el.style.color = thRateColor(st.rate);
-        });
-        document.getElementById('bgdNhanDinh').innerHTML = R.nd.map(x => `<li>${escapeHtml(x)}</li>`).join('');
-        const medal = (i, g) => g.tot && i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1);
-        const empty = n => `<tr><td class="t" colspan="${n}" style="color:var(--slate);">Chưa có dữ liệu trong phạm vi.</td></tr>`;
-        document.getElementById('bgdGd').innerHTML = bgdHead(['t:Hạng', 't:GĐ Xã/Phường', 'Số lô', 'Số IBB', 'HĐ giao IBB', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ quá 7 ngày', 'Tỉ lệ khớp'])
-            + (R.gd.length ? R.gd.map((g, i) => `<tr><td class="t">${medal(i, g)}</td><td class="t fw-bold">${escapeHtml(g.key)}</td><td>${g.lots}</td><td>${g.ibbs.size}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.old || ''}</td><td>${bgdPct(g.khop)}</td></tr>`).join('') : empty(11)) + '</tbody>';
-        document.getElementById('bgdIbbTable').innerHTML = bgdHead(['t:Hạng', 't:IBB', 't:GĐ Xã/Phường', 'Số lô', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ quá 7 ngày', 'Tỉ lệ khớp'])
-            + (R.ib.length ? R.ib.map((g, i) => `<tr><td class="t">${medal(i, g)}</td><td class="t fw-bold mono">${escapeHtml(g.key)}</td><td class="t">${escapeHtml(g.gd)}</td><td>${g.lots}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.old || ''}</td><td>${bgdPct(g.khop)}</td></tr>`).join('') : empty(11)) + '</tbody>';
-        document.getElementById('bgdKtvTable').innerHTML = bgdHead(['t:Đội trưởng', 't:Đối tác', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ rà soát'])
-            + (R.kt.length ? R.kt.map(g => `<tr><td class="t fw-bold">${escapeHtml(g.key)}</td><td class="t">${escapeHtml(g.dt)}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.ra || ''}</td></tr>`).join('') : empty(8)) + '</tbody>';
-        let lech = document.getElementById('bgdLoLech').checked, los = lech ? R.lo.filter(g => g.lech) : R.lo;
-        document.getElementById('bgdLoTable').innerHTML = bgdHead(['t:Lô', 't:Phường/Xã', 't:GĐ Xã/Phường', 't:IBB', 't:Đội trưởng', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ lệch', 'HĐ rà soát'])
-            + (los.length ? los.map((g, i) => `<tr${i >= 20 ? ' class="bgd-noprint"' : ''}><td class="t"><button type="button" class="bgd-lo" data-lo="${escapeHtml(g.key)}" onclick="bgdOpenLo(this.dataset.lo)">${escapeHtml(g.key)}</button></td><td class="t small">${escapeHtml(g.px)}</td><td class="t">${escapeHtml(g.gdx || '—')}</td><td class="t mono small">${escapeHtml(g.ibbx || '— KTV')}</td><td class="t">${escapeHtml(g.dtr || '—')}</td><td>${fmt(g.hds.length)}</td><td>${fmt(g.tot)}</td><td>${fmt(g.nk)}</td><td>${bgdRateCell(g.rate)}</td><td>${fmt(g.need)}</td><td>${g.lech ? `<b style="color:var(--red);">${g.lech}</b>` : ''}</td><td>${g.ra || ''}</td></tr>`).join('') : empty(12)) + '</tbody>';
+    function bgdFilterText() {
+        const v = id => document.getElementById(id).value;
+        let p = [['Đối tác', 'bgdFDoiTac'], ['Đội trưởng', 'bgdFDoiTruong'], ['GĐ Xã/Phường', 'bgdFGd'], ['DVKH', 'bgdFDvkh'], ['IBB', 'bgdFIbb'], ['Lô', 'bgdFLo']].filter(([, id]) => v(id)).map(([t, id]) => `${t} ${v(id)}`);
+        if (v('bgdFGroup')) p.push(document.getElementById('bgdFGroup').selectedOptions[0].textContent.replace(/^\S+\s/, ''));
+        if (v('bgdFQ').trim()) p.push(`tìm "${v('bgdFQ').trim()}"`);
+        return p.length ? p.join(' · ') : 'toàn bộ HĐ trong phạm vi tài khoản';
     }
-    // Bấm lô → phần Phân công đầu mục, đúng tháng của báo cáo, tìm sẵn lô để rà soát / phân lại
+    const bgdStamp = d => `${hiPad(d.getDate())}/${hiPad(d.getMonth() + 1)}/${d.getFullYear()} ${hiPad(d.getHours())}:${hiPad(d.getMinutes())}`;
+    function bgdDataAt() {
+        let best = null; thData.forEach(h => { let d = clcsParseTime(h.ngayCapNhat); if (d && (!best || d > best)) best = d; });
+        return best ? bgdStamp(best) : '';
+    }
+    function bgdPaint() {
+        let R = bgdLast = bgdCompute(), V = R.V, fmt = n => (n || 0).toLocaleString('vi-VN'), now = new Date(), e = escapeHtml;
+        let set = (id, v) => { document.getElementById(id).innerHTML = v; };
+        document.querySelectorAll('#bgdView button').forEach(b => b.classList.toggle('active', b.dataset.v === bgdView));
+        set('bgdTitle', `BÁO CÁO THU HỒI THIẾT BỊ · ${e(bgdKyLabel(R.ky).toUpperCase())}`);
+        let at = bgdDataAt();
+        set('bgdScope', e(`${V.label} · thẻ tóm tắt theo ${V.cardT} · Phạm vi: ${bgdFilterText()}${R.tier === 'all' ? '' : ' · chỉ TB có MAC (bỏ FCAM)'}`) + (at ? ` · Dữ liệu nhập lúc ${e(at)}` : '') + ` · Xuất lúc ${bgdStamp(now)}`);
+        set('bgdMeta', `Người lập: ${e(currentUser ? currentUser.username : '')}`);
+        let s = R.s, hdN = R.f.length, rc = thRateColor(s.rate);
+        set('bgdS_chua', fmt(s.chua)); set('bgdS_ktc', fmt(s.ktc)); set('bgdS_cnk', fmt(s.cnk)); set('bgdS_nk', fmt(s.nk));
+        set('bgdS_tot', `${fmt(s.tot)} <small>· ${fmt(hdN)} HĐ</small>`);
+        let sr = document.getElementById('bgdS_rate'); sr.textContent = bgdPct(s.rate); sr.style.color = rc;
+        set('bgdKTot', `${fmt(s.tot)} <small>· ${fmt(hdN)} HĐ</small>`);
+        set('bgdKNk', `${fmt(s.nk)} <small>· đã TH chờ NK: ${fmt(s.cnk)}</small>`);
+        let kr = document.getElementById('bgdKRate'); kr.textContent = bgdPct(s.rate); kr.style.color = rc;
+        let kb = document.getElementById('bgdKBar'); kb.style.width = Math.min(100, s.rate || 0) + '%'; kb.style.background = rc;
+        set('bgdKNeed', `${fmt(s.need)} <small>· còn ${fmt(s.chua + s.cnk)} chưa thu / chờ NK</small>`);
+        set('bgdKKtc', `${fmt(s.ktc)} <small>· ${bgdPct(s.tot ? s.ktc / s.tot * 100 : null)} tổng</small>`);
+        // Thẻ tóm tắt
+        set('bgdCardsTitle', `Tóm tắt theo ${e(V.cardT)} <small>bấm thẻ để lọc</small>`);
+        set('bgdCards', R.cards.length ? R.cards.map(g => {
+            let can = V.cardF && !bgdIsNone(g.key), c = thRateColor(g.rate), tag = can ? 'button' : 'div';
+            return `<${tag} ${can ? `type="button" data-k="${e(g.key)}" onclick="bgdCardClick(this.dataset.k)"` : ''} class="bgd-gcard"><div class="bgd-gname">${e(g.key)}</div>
+                <div class="bgd-gline"><div class="th-target"><span style="width:${Math.min(100, g.rate || 0)}%;background:${c};"></span><i></i></div><span class="bgd-gpct" style="color:${c};">${bgdPct(g.rate)}</span></div>
+                <div class="bgd-gsub">${fmt(g.nk)}/${fmt(g.tot)} TB · ${fmt(g.hds.length)} HĐ · cần thêm ${fmt(g.need)}</div></${tag}>`;
+        }).join('') : '<div class="small" style="color:var(--slate);">Chưa có dữ liệu trong phạm vi.</div>');
+        // Bảng chi tiết
+        set('bgdTableTitle', `${e(V.label)} <small>${bgdView === 'partial' ? 'HĐ còn thiếu thiết bị · tồn lâu trước' : 'tỉ lệ cao trước'}</small>`);
+        let tb = document.getElementById('bgdTable'), html;
+        if (bgdView === 'partial') {
+            let list = R.rows.map(g => g.hds[0]), sc = BGD_PART_COLS.find(c => c[0] === bgdSort.k);
+            list.sort(sc ? (a, b) => { let x = sc[3](a), y = sc[3](b); return (typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y) * bgdSort.dir; } : (a, b) => thDays(b) - thDays(a));
+            html = '<thead><tr><th class="t">#</th>' + BGD_PART_COLS.map(c => bgdHeadCell(c[0], c[1], c[2])).join('') + '</tr></thead><tbody>'
+                + (list.length ? list.map((h, i) => { let lv = bgdLevel(thDays(h));
+                    return `<tr class="bgd-row${i >= 40 ? ' bgd-noprint' : ''}" onclick="thOpen(${+h.id})"><td class="t">${i + 1}</td><td class="t"><button type="button" class="bgd-shd" onclick="event.stopPropagation(); thOpen(${+h.id})">${e(h.soHopDong)}</button></td>`
+                        + BGD_PART_COLS.slice(1, 6).map(c => `<td class="t${c[0] === 'lo' || c[0] === 've' || c[0] === 'thieu' ? ' small' : ''}">${e(c[3](h)) || '—'}</td>`).join('') + `<td>${thDays(h)}</td><td class="t"><span class="bgd-lv ${lv[0]}">${lv[1]}</span></td></tr>`; }).join('')
+                : `<tr><td class="t" colspan="${BGD_PART_COLS.length + 1}" style="color:var(--slate);">Không có HĐ thu 1 phần trong phạm vi.</td></tr>`) + '</tbody>';
+        } else {
+            let cols = bgdCols(bgdView), rows = bgdSortRows(R.rows, cols), n = cols.length + 2;
+            const medal = (i, g) => g.tot && i < 3 && !bgdIsNone(g.key) ? ['🥇', '🥈', '🥉'][i] : String(i + 1);
+            html = '<thead><tr><th class="t">Hạng</th>' + bgdHeadCell('key', V.name, 1) + cols.map(c => bgdHeadCell(c[0], c[1], c[2])).join('') + '</tr></thead><tbody>'
+                + (rows.length ? rows.map((g, i) => {
+                    let open = bgdOpenKey === g.key, nameCell = bgdView === 'lo' && !bgdIsNone(g.key)
+                        ? `${e(g.key)}<button type="button" class="bgd-lo ms-1 no-print" data-lo="${e(g.key)}" title="Mở phân công lô" aria-label="Mở phân công lô ${e(g.key)}" onclick="event.stopPropagation(); bgdOpenLo(this.dataset.lo)"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></button>`
+                        : (bgdView === 'ibb' ? `<span class="mono">${e(g.key)}</span>` : e(g.key));
+                    return `<tr class="bgd-row${open ? ' open' : ''}${i >= 40 ? ' bgd-noprint' : ''}" data-k="${e(g.key)}" tabindex="0" aria-expanded="${open}" onclick="bgdToggleRow(this.dataset.k)" onkeydown="if (event.key === 'Enter') bgdToggleRow(this.dataset.k)"><td class="t">${medal(i, g)}</td><td class="t fw-bold">${nameCell}</td>`
+                        + cols.map(c => `<td class="${c[2] ? 't' : ''}">${c[4](g)}</td>`).join('') + '</tr>'
+                        + (open ? `<tr class="bgd-sub"><td colspan="${n}">${bgdHdList(g.hds, bgdOpenN)}</td></tr>` : '');
+                }).join('') : `<tr><td class="t" colspan="${n}" style="color:var(--slate);">Chưa có dữ liệu trong phạm vi.</td></tr>`) + '</tbody>';
+        }
+        tb.innerHTML = html;
+        document.getElementById('bgdNhanDinh').innerHTML = R.nd.map(x => `<li>${e(x)}</li>`).join('');
+    }
+    // Nút ↗ ở kiểu xem Theo Lô → phần Phân công đầu mục, đúng tháng của báo cáo, tìm sẵn lô để rà soát / phân lại
     function bgdOpenLo(lo) {
         document.getElementById('pcKy').value = document.getElementById('bgdKy').value || pcKyNow();
         document.getElementById('pcSearch').value = lo; document.getElementById('pcChua').checked = false;
@@ -10329,27 +10530,33 @@ html.theme-xmas {
     }
     function bgdExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let R = bgdLast || bgdCompute(), now = new Date(), stamp = `${hiPad(now.getDate())}/${hiPad(now.getMonth() + 1)}/${now.getFullYear()} ${hiPad(now.getHours())}:${hiPad(now.getMinutes())}`;
-        const head = n => [[`BÁO CÁO THU HỒI THIẾT BỊ — ${n.toUpperCase()}`], [`Phạm vi: ${bgdKyLabel(R.ky)} · Tầng: ${BGD_TIER[bgdTier]}`], [`Lập lúc ${stamp} bởi ${currentUser ? currentUser.username : ''} · mục tiêu tỉ lệ nhập kho 50%`], []];
-        const r = x => x === null ? '' : x / 100;
+        let R = bgdCompute(), now = new Date(), tier = R.tier, keep = bgdView;
+        const head = n => [[`BÁO CÁO THU HỒI THIẾT BỊ — ${n.toUpperCase()}`], [`${bgdKyLabel(R.ky)} · Phạm vi: ${bgdFilterText()}${tier === 'all' ? '' : ' · chỉ TB có MAC (bỏ FCAM)'}`], [`Xuất lúc ${bgdStamp(now)} bởi ${currentUser ? currentUser.username : ''} · mục tiêu tỉ lệ nhập kho 50%`], []];
+        const r = x => x === null || x === undefined || x < 0 ? '' : x / 100;
         let wb = XLSX.utils.book_new();
         const add = (name, aoa, widths, pct) => { let ws = XLSX.utils.aoa_to_sheet(aoa); for (let i = 4; i < aoa.length; i++) (pct || []).forEach(c => { let cell = ws[XLSX.utils.encode_cell({ r: i, c })]; if (cell && cell.t === 'n') cell.z = '0.0%'; }); ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name); };
-        add('Tổng quan BGĐ', head('Tổng quan').concat([['Khối', 'HĐ', 'Tổng TB', 'Đã nhập kho', 'Tỉ lệ', 'Cần thu thêm để đạt 50%', 'HĐ quá 7 ngày']],
-            [['Toàn bộ', R.f.length, R.s.tot, R.s.nk, r(R.s.rate), R.s.need, bgdOld(R.f)], ['Phần IBB (GĐ Xã/Phường chịu trách nhiệm)', R.ibb.length, R.si.tot, R.si.nk, r(R.si.rate), R.si.need, bgdOld(R.ibb)],
-             ['Phần KTV (Đội trưởng chịu trách nhiệm)', R.ktv.length, R.sk.tot, R.sk.nk, r(R.sk.rate), R.sk.need, bgdOld(R.ktv)]], [[], ['Nhận định']], R.nd.map(x => ['• ' + x])), [44, 8, 10, 12, 9, 24, 14], [4]);
-        add('GĐ Xã-Phường', head('Xếp hạng GĐ Xã/Phường').concat([['Hạng', 'GĐ Xã/Phường', 'Số lô', 'Số IBB', 'HĐ giao IBB', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ quá 7 ngày', 'Tỉ lệ khớp']],
-            R.gd.map((g, i) => [i + 1, g.key, g.lots, g.ibbs.size, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.old, r(g.khop)])), [6, 22, 7, 7, 11, 8, 8, 8, 9, 13, 10], [7, 10]);
-        add('IBB', head('Xếp hạng IBB').concat([['Hạng', 'IBB', 'GĐ Xã/Phường', 'Số lô', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ quá 7 ngày', 'Tỉ lệ khớp']],
-            R.ib.map((g, i) => [i + 1, g.key, g.gd, g.lots, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.old, r(g.khop)])), [6, 18, 22, 7, 7, 8, 8, 8, 9, 13, 10], [7, 10]);
-        add('KTV theo Đội trưởng', head('Phần KTV theo Đội trưởng').concat([['Đội trưởng', 'Đối tác', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ rà soát']],
-            R.kt.map(g => [g.key, g.dt, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.ra])), [24, 12, 7, 8, 8, 8, 9, 11], [5]);
-        add('Theo Lô', head('Theo Lô').concat([['Lô', 'Phường/Xã', 'GĐ Xã/Phường', 'IBB', 'Đội trưởng', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm', 'HĐ lệch', 'HĐ rà soát']],
-            R.lo.map(g => [g.key, g.px, g.gdx, g.ibbx, g.dtr, g.hds.length, g.tot, g.nk, r(g.rate), g.need, g.lech, g.ra])), [26, 22, 16, 18, 18, 7, 8, 8, 8, 9, 9, 10], [8]);
+        let s = R.s;
+        add('Tổng quan', head('Tổng quan').concat([['Chỉ số', 'Giá trị']], [['Chưa thu hồi', s.chua], ['Không thành công', s.ktc], ['Đã TH – chưa nhập kho', s.cnk], ['Đã nhập kho', s.nk], ['Tổng thiết bị', s.tot], ['Số HĐ', R.f.length],
+            ['Tỉ lệ nhập kho', r(s.rate)], ['Cần thu thêm để đạt 50%', s.need], ['HĐ quá 7 ngày', bgdOld(R.f)], ['HĐ thu 1 phần', R.f.filter(h => h.raSoat).length]], [[], ['Nhận định']], R.nd.map(x => ['• ' + x])), [40, 14], [1]);
+        const SHEET = { lo: 'Theo Lô', gdxa: 'Theo GĐ Xã-Phường', ibb: 'Theo IBB', dvkh: 'Theo DVKH', dt: 'Theo Đội trưởng', doitac: 'Theo Đối tác' };
+        Object.entries(SHEET).forEach(([v, name]) => {
+            bgdView = v; let Rv = bgdCompute(), cols = bgdCols(v), rows = Rv.rows.slice().sort(bgdDefOrder), V = BGD_VIEWS[v];
+            const val = (c, g) => { let x = c[3](g); return ['rate', 'khop'].includes(c[0]) ? r(x) : x; };
+            add(name, head(V.label).concat([['Hạng', V.name, ...cols.map(c => c[1])]], rows.map((g, i) => [i + 1, g.key, ...cols.map(c => val(c, g))]), [[], [`Tóm tắt theo ${V.cardT}`], ['Nhóm', 'HĐ', 'Tổng TB', 'Đã NK', 'Tỉ lệ', 'Cần thêm']],
+                Rv.cards.map(g => [g.key, g.hds.length, g.tot, g.nk, r(g.rate), g.need])), [6, 26, ...cols.map(c => c[2] ? 18 : 10)], cols.map((c, i) => ['rate', 'khop'].includes(c[0]) ? i + 2 : -1).filter(i => i >= 0).concat([4]));
+        });
+        bgdView = keep;
+        add('Thu 1 phần', head('Thu 1 phần').concat([['Số HĐ', 'Tên KH', 'Lô', 'Đội trưởng', 'Đối tác', 'KTV', 'Thiết bị đã về', 'Thiết bị còn thiếu', 'Tồn (ngày)', 'Mức']],
+            R.f.filter(h => h.raSoat).sort((a, b) => thDays(b) - thDays(a)).map(h => [h.soHopDong, h.tenKH || '', h.lo || '', h.doiTruong || '', h.doiTacQuanLy || '', h.ktv || '', BGD_PART_COLS[4][3](h), BGD_PART_COLS[5][3](h), thDays(h), bgdLevel(thDays(h))[1]])), [12, 20, 24, 16, 9, 16, 30, 36, 9, 8]);
+        let det = []; R.f.forEach(h => thTierItems(h, tier).forEach(it => det.push([h.soHopDong, h.tenKH || '', h.ngayTao || '', h.lo || '', h.doiTacQuanLy || '', h.doiTruong || '', h.gdXa || '', bgdDvkhOf(h), h.ibb || '', h.nguoiThu || '',
+            it.thietBi || '', it.mac || '', it.tinhTrang || '', TH_ST[thSt(it, h)], TH_EV[h.eval] || '', thDays(h)])));
+        add('Chi tiết thiết bị', head('Chi tiết thiết bị').concat([['Số HĐ', 'Tên KH', 'Ngày tạo', 'Lô', 'Đối tác', 'Đội trưởng', 'GĐ Xã/Phường', 'DVKH', 'IBB', 'Người thu', 'Thiết bị', 'MAC', 'Tình trạng (file)', 'Trạng thái', 'Đánh dấu', 'Tồn (ngày)']], det),
+            [12, 20, 16, 24, 9, 16, 14, 14, 16, 16, 26, 14, 18, 14, 16, 9]);
         XLSX.writeFile(wb, `BaoCao_BGD_ThuHoi_${lichIso(now)}.xlsx`);
     }
-    document.getElementById('bgdTier').addEventListener('click', e => {
-        let b = e.target.closest('button[data-tier]'); if (!b) return;
-        bgdTier = b.dataset.tier; document.querySelectorAll('#bgdTier button').forEach(x => x.classList.toggle('active', x === b)); bgdRender();
+    document.getElementById('bgdView').addEventListener('click', ev => {
+        let b = ev.target.closest('button[data-v]'); if (!b) return;
+        bgdView = b.dataset.v; bgdSort = bgdView === 'partial' ? { k: 'ton', dir: -1 } : { k: 'rate', dir: -1 }; bgdOpenKey = null; bgdPaint();
     });
     // ---- Chuyển phần / tầng / nhóm ----
     document.getElementById('thSeg').addEventListener('click', e => {
