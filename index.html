@@ -2820,7 +2820,12 @@ html.theme-xmas {
                     <div class="fw-bold"><i class="bi bi-robot me-2" style="color:var(--brand);" aria-hidden="true"></i>Bot Zalo</div>
                     <button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botAddBotBtn" onclick="botOpenBot(null)"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm bot</button>
                 </div>
-                <div class="bot-cards px-3 pb-3" id="botBots"></div>
+                <div class="bot-cards px-3 pb-2" id="botBots"></div>
+                <div class="px-3 pb-3 d-flex flex-wrap align-items-end gap-2">
+                    <div class="f-group" style="min-width:260px;flex:0 1 360px;"><label for="botLinkBase">Tên miền link KTV</label><input id="botLinkBase" class="form-control form-control-sm mono" placeholder="https://bt.fteldni.com" autocomplete="off" spellcheck="false"></div>
+                    <button type="button" class="filter-reset-btn" id="botLinkBaseSave" onclick="botSaveLinkBase()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu tên miền</button>
+                    <div class="small flex-grow-1" style="color:var(--slate-soft);min-width:220px;">Thêm Custom Domain cho Worker tpkt-backend trên Cloudflare trước, rồi nhập vào đây. Để trống = link workers.dev mặc định. Link: <span class="mono" id="botLinkEx"></span></div>
+                </div>
             </div>
             <div class="table-panel mb-3">
                 <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 p-3 pb-2">
@@ -4122,7 +4127,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-09.2";
+    const APP_BUILD = "2026-12-09.3";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -8688,6 +8693,8 @@ html.theme-xmas {
             keep('botFBot', botOpt('', 'Tất cả') + j.bots.map(b => botOpt(String(b.id), b.ten)).join(''));
             keep('botFDt', botOpt('', 'Tất cả') + [...new Set(j.groups.map(g => g.doiTacQuanLy))].sort().map(d => botOpt(d, d)).join(''));
             keep('botLogGroup', botOpt('', 'Tất cả') + j.groups.map(g => botOpt(String(g.id), g.ten || g.chatId)).join(''));
+            document.getElementById('botLinkBase').value = j.linkBase || '';
+            document.getElementById('botLinkEx').textContent = (j.linkBase || '') + '/k/Ab3dE9xQ';
             botRender(); botLoadLog();
         } catch (e) { console.error('Lỗi tải cấu hình bot:', e); }
     }
@@ -8750,6 +8757,10 @@ html.theme-xmas {
             if (!j.success) { if (errId) document.getElementById(errId).textContent = j.error || 'Không lưu được'; else alert(j.error || 'Không thực hiện được'); return null; }
             return j;
         } catch (e) { console.error('Lỗi bot:', e); if (errId) document.getElementById(errId).textContent = 'Lỗi kết nối, thử lại'; else alert('Lỗi kết nối, thử lại'); return null; }
+    }
+    async function botSaveLinkBase() {
+        let j = await botPost('api/bot/link-base', { linkBase: document.getElementById('botLinkBase').value.trim() });
+        if (j) { alert(`Đã lưu. Link KTV từ giờ: ${j.linkBase || ''}/k/…`); botFetch(); }
     }
     // --- Bot ---
     function botOpenBot(id) {
