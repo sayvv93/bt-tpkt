@@ -262,6 +262,28 @@
         .bgd-lo { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline dotted; cursor: pointer; text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
         .bgd-rate { font-weight: 700; display: inline-block; min-width: 46px; text-align: right; } .bgd-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #EFEDF8; margin-right: 6px; vertical-align: middle; position: relative; overflow: hidden; }
         .bgd-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+        /* Bot Zalo (09/12/2026) */
+        .bot-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+        .bot-card { display: flex; align-items: center; gap: 12px; background: var(--surface, #F6F5FB); border-radius: 14px; padding: 12px 14px; }
+        .bot-ico { font-size: 22px; color: var(--brand); }
+        .bot-table th { font-size: 12px; } .bot-table tr.is-off td { color: var(--slate); }
+        .bot-st { font-weight: 600; font-size: 13px; white-space: nowrap; } .bot-st.is-ok { color: #1B6E47; } .bot-st.is-err { color: var(--red); }
+        .bot-errtxt { color: var(--red); overflow-wrap: anywhere; } .bot-yes { color: #1B6E47; font-weight: 700; } .bot-no { color: var(--slate-soft); }
+        .bot-over { color: var(--amber); font-weight: 600; }
+        .bot-chip { display: inline-block; background: var(--brand-soft); color: var(--brand-dark); border-radius: 8px; padding: 1px 7px; font-size: 12.5px; margin: 1px 0; }
+        .bot-dts { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 140px; overflow-y: auto; padding: 4px 0; } .bot-dt { font-size: 13.5px; white-space: nowrap; }
+        .bot-time { display: inline-flex; align-items: center; gap: 2px; } .bot-time input { width: 112px; }
+        .bot-msg { margin-bottom: 12px; } .bot-msg-n { font-size: 12px; color: var(--slate); margin-bottom: 4px; }
+        .bot-msg pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13.5px/1.5 'Be Vietnam Pro', system-ui, sans-serif; background: var(--surface, #F6F5FB); border-radius: 12px; padding: 12px 14px; margin: 0; }
+        .bot-log-wrap { max-height: 420px; overflow-y: auto; }
+        .stat-value small { font-size: 13px; font-weight: 500; color: var(--slate); letter-spacing: 0; }
+        @media (max-width: 767.98px) {
+            .bot-table thead { display: none; } .bot-table tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 12px; }
+            .bot-table td { display: block; border: 0 !important; padding: 3px 0 !important; text-align: right !important; overflow-wrap: anywhere; }
+            .bot-table td[data-label]::before { content: attr(data-label); float: left; color: var(--slate); font-size: 12px; margin-right: 12px; line-height: 1.9; }
+            .bot-table td .form-switch { display: inline-block; } .bot-table td:not([data-label]) { padding-top: 6px !important; }
+            .bot-table td[data-label="Group"], .bot-table td[data-label="Thời gian"] { text-align: left !important; } .bot-table td[data-label="Group"]::before { display: none; }
+        }
         .bgd-goal { background: var(--card); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 6px 12px; text-align: center; } .bgd-goal span { display: block; font-size: 12px; color: var(--slate); } .bgd-goal b { font-size: 20px; color: #1B6E47; }
         .bgd-views { flex-wrap: wrap; }
         .bgd-sts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
@@ -1338,6 +1360,11 @@ html.theme-xmas {
         <li class="nav-item" role="presentation">
             <button class="nav-link d-none" id="data-tab" data-bs-toggle="tab" data-bs-target="#dataContent" type="button" role="tab">
                 <i class="bi bi-cloud-arrow-up me-1"></i> Dữ liệu
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link d-none" id="bot-tab" data-bs-toggle="tab" data-bs-target="#botContent" type="button" role="tab">
+                <i class="bi bi-robot me-1"></i> Bot Zalo
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -2780,6 +2807,53 @@ html.theme-xmas {
             </div>
         </div>
 
+        <div class="tab-pane fade" id="botContent" role="tabpanel">
+            <div class="stat-strip">
+                <div class="stat-item accent-neutral"><div class="stat-label">BOT</div><div class="stat-value" id="botKpiBots">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">GROUP ĐANG NHẬN</div><div class="stat-value" id="botKpiGroups">0</div></div>
+                <div class="stat-item accent-amber"><div class="stat-label">CA CHỜ KTV</div><div class="stat-value" id="botKpiPending">0</div></div>
+                <div class="stat-item accent-neutral"><div class="stat-label">TIN ĐÃ GỬI HÔM NAY</div><div class="stat-value" id="botKpiSent">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">KTV CẬP NHẬT QUA LINK HÔM NAY</div><div class="stat-value" id="botKpiKtv">0</div></div>
+            </div>
+            <div class="table-panel mb-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
+                    <div class="fw-bold"><i class="bi bi-robot me-2" style="color:var(--brand);" aria-hidden="true"></i>Bot Zalo</div>
+                    <button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botAddBotBtn" onclick="botOpenBot(null)"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm bot</button>
+                </div>
+                <div class="bot-cards px-3 pb-3" id="botBots"></div>
+            </div>
+            <div class="table-panel mb-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 p-3 pb-2">
+                    <div><div class="fw-bold"><i class="bi bi-chat-dots me-2" style="color:var(--brand);" aria-hidden="true"></i>Group nhận thông báo</div>
+                        <div class="small" style="color:var(--slate-soft);">Bot chỉ gửi tin. Mã + tên group chép ở trang dauvao (tab Group &amp; Bot), rồi bấm Gửi thử để chắc bot đã ở trong group.</div></div>
+                    <div class="d-flex flex-wrap gap-2 align-items-end">
+                        <div class="f-group"><label for="botFBot">Bot</label><select id="botFBot" class="form-select form-select-sm" onchange="botRender()"></select></div>
+                        <div class="f-group"><label for="botFDt">Đối tác</label><select id="botFDt" class="form-select form-select-sm" onchange="botRender()"></select></div>
+                        <button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botAddGroupBtn" onclick="botOpenGroup(null)"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm group</button>
+                    </div>
+                </div>
+                <div class="table-responsive"><table class="table align-middle mb-0 bot-table" id="botGroups"></table></div>
+            </div>
+            <div class="row g-3">
+                <div class="col-xl-5">
+                    <div class="table-panel h-100">
+                        <div class="p-3 pb-2"><div class="fw-bold"><i class="bi bi-alarm me-2" style="color:var(--brand);" aria-hidden="true"></i>Lịch theo Đối tác</div>
+                            <div class="small" style="color:var(--slate-soft);">Mọi group của cùng Đối tác dùng chung lịch. Giờ yên lặng: không báo ca mới, dồn tới sáng.</div></div>
+                        <div class="table-responsive"><table class="table align-middle mb-0 bot-table" id="botParts"></table></div>
+                    </div>
+                </div>
+                <div class="col-xl-7">
+                    <div class="table-panel h-100">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 p-3 pb-2">
+                            <div class="fw-bold"><i class="bi bi-journal-text me-2" style="color:var(--brand);" aria-hidden="true"></i>Nhật ký gửi <span class="small fw-normal" style="color:var(--slate-soft);">100 lần gần nhất</span></div>
+                            <div class="f-group"><label for="botLogGroup">Group</label><select id="botLogGroup" class="form-select form-select-sm" onchange="botLoadLog()"></select></div>
+                        </div>
+                        <div class="table-responsive bot-log-wrap"><table class="table align-middle mb-0 bot-table" id="botLog"></table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="tab-pane fade" id="accountsContent" role="tabpanel">
             <div class="filter-strip row g-2 mb-3 align-items-end">
                 <div class="col-md-3 col-12 f-group">
@@ -3202,6 +3276,70 @@ html.theme-xmas {
     </div>
 
     <!-- MODAL: SuperAdmin sửa ca Bảo Trì -->
+    <!-- Bot Zalo (09/12/2026) -->
+    <div class="modal fade" id="botBotModal" tabindex="-1" aria-labelledby="botBotTitle">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h6 class="modal-title fw-bold" id="botBotTitle">Bot Zalo</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+            <div class="modal-body">
+                <div class="mb-2"><label class="form-label small fw-semibold" for="botB_ten">Tên bot</label><input id="botB_ten" class="form-control form-control-sm" maxlength="80" placeholder="VD: Bot check đầu vào DNI2"></div>
+                <div class="mb-1"><label class="form-label small fw-semibold" for="botB_token">Token bot</label><input id="botB_token" type="password" class="form-control form-control-sm mono" autocomplete="off" spellcheck="false"></div>
+                <div class="small" id="botB_hint" style="color:var(--slate-soft);"></div>
+                <div class="small mt-2" id="botB_err" style="color:var(--bad, #B3261E);" role="alert"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Huỷ</button><button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botB_save" onclick="botSaveBot()">Lưu bot</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="botGroupModal" tabindex="-1" aria-labelledby="botGroupTitle">
+        <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+            <div class="modal-header"><h6 class="modal-title fw-bold" id="botGroupTitle">Group nhận thông báo</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+            <div class="modal-body">
+                <div class="row g-2">
+                    <div class="col-md-4"><label class="form-label small fw-semibold" for="botG_bot">Bot</label><select id="botG_bot" class="form-select form-select-sm"></select></div>
+                    <div class="col-md-4"><label class="form-label small fw-semibold" for="botG_chatId">Mã group</label><input id="botG_chatId" class="form-control form-control-sm mono" maxlength="100" placeholder="zgr-63a84cdc45b3…" autocomplete="off" spellcheck="false"></div>
+                    <div class="col-md-4"><label class="form-label small fw-semibold" for="botG_ten">Tên group</label><input id="botG_ten" class="form-control form-control-sm" maxlength="80" placeholder="VD: DNI2_KT - ALL"></div>
+                    <div class="col-md-4"><label class="form-label small fw-semibold" for="botG_dt">Nhận ca của Đối tác</label><select id="botG_dt" class="form-select form-select-sm" onchange="botFillDts([])"></select></div>
+                    <div class="col-md-8"><div class="form-label small fw-semibold mb-1" id="botG_dtsLbl">Chỉ các Đội trưởng <span class="fw-normal" style="color:var(--slate-soft);">(không chọn = cả Đối tác)</span></div>
+                        <div class="bot-dts" id="botG_dts" role="group" aria-labelledby="botG_dtsLbl"></div></div>
+                    <div class="col-12 d-flex flex-wrap gap-3 mt-1">
+                        <label class="small mb-0"><input type="checkbox" id="botG_new" class="th-ck"> Nhận <b>ca lỗi mới</b> (báo ngay)</label>
+                        <label class="small mb-0"><input type="checkbox" id="botG_ca" class="th-ck"> Nhận <b>nhắc theo ca</b></label>
+                        <label class="small mb-0"><input type="checkbox" id="botG_en" class="th-ck"> <b>Bật</b> (đang nhận)</label>
+                    </div>
+                    <div class="col-12"><label class="form-label small fw-semibold" for="botG_note">Ghi chú</label><input id="botG_note" class="form-control form-control-sm" maxlength="300"></div>
+                </div>
+                <div class="small mt-2" style="color:var(--slate-soft);">Bật group lần đầu: các ca đang chờ coi như đã báo (không gửi dồn), vẫn có trong tin nhắc theo ca.</div>
+                <div class="small mt-2" id="botG_err" style="color:var(--bad, #B3261E);" role="alert"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Huỷ</button><button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botG_save" onclick="botSaveGroup()">Lưu group</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="botPartModal" tabindex="-1" aria-labelledby="botPartTitle">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h6 class="modal-title fw-bold" id="botPartTitle">Lịch nhắc</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+            <div class="modal-body">
+                <div class="form-label small fw-semibold mb-1">Giờ nhắc theo ca</div>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-2" id="botP_times"></div>
+                <button type="button" class="filter-reset-btn mb-3" id="botP_add" onclick="botAddTime('')"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm mốc</button>
+                <div class="row g-2">
+                    <div class="col-6"><label class="form-label small fw-semibold" for="botP_qf">Yên lặng từ</label><input type="time" id="botP_qf" class="form-control form-control-sm"></div>
+                    <div class="col-6"><label class="form-label small fw-semibold" for="botP_qt">đến</label><input type="time" id="botP_qt" class="form-control form-control-sm"></div>
+                    <div class="col-4"><label class="form-label small fw-semibold" for="botP_od">Quá hạn (ngày)</label><input type="number" min="1" max="60" id="botP_od" class="form-control form-control-sm"></div>
+                    <div class="col-4"><label class="form-label small fw-semibold" for="botP_sc">Quét (ngày)</label><input type="number" min="1" max="60" id="botP_sc" class="form-control form-control-sm"></div>
+                    <div class="col-4"><label class="form-label small fw-semibold" for="botP_ld">Hạn link (ngày)</label><input type="number" min="1" max="30" id="botP_ld" class="form-control form-control-sm"></div>
+                </div>
+                <div class="small mt-2" style="color:var(--slate-soft);">Quét: chỉ nhắc ca hoàn tất trong số ngày này. Quá hạn: ca có ⚠️ và gọi tên Đội trưởng.</div>
+                <div class="small mt-2" id="botP_err" style="color:var(--bad, #B3261E);" role="alert"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Huỷ</button><button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botP_save" onclick="botSavePart()">Lưu lịch</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="botPrevModal" tabindex="-1" aria-labelledby="botPrevTitle">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"><div class="modal-content">
+            <div class="modal-header"><h6 class="modal-title fw-bold" id="botPrevTitle">Xem trước tin nhắc</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+            <div class="modal-body"><div class="small mb-2" id="botPrevInfo" style="color:var(--slate);"></div><div id="botPrevBody"></div></div>
+            <div class="modal-footer"><span class="small me-auto" id="botPrevErr" style="color:var(--bad, #B3261E);" role="alert"></span><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Đóng</button><button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="botPrevSend" onclick="botSendNow()"><i class="bi bi-send me-1" aria-hidden="true"></i>Gửi ngay vào group</button></div>
+        </div></div>
+    </div>
     <div class="modal fade" id="btEditModal" tabindex="-1" aria-labelledby="btEditTitle">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
@@ -3984,7 +4122,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-08.5";
+    const APP_BUILD = "2026-12-09.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4410,6 +4548,7 @@ html.theme-xmas {
 
         // Tab "QL Tài khoản" — chỉ SuperAdmin (thay tab "Tài khoản cus" từ 19/11/2026)
         document.getElementById('accounts-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
+        document.getElementById('bot-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
 
         // Role "petonly" (hiển thị là tài khoản cus) — KHÔNG được
         // đụng vào dataBT ở bất kỳ hình thức nào — ẩn hết các tab liên quan
@@ -8535,6 +8674,206 @@ html.theme-xmas {
     document.getElementById('uaSearch').addEventListener('input', () => { clearTimeout(uaSearchTimer); uaSearchTimer = setTimeout(uaRender, 200); });
     document.getElementById('accounts-tab').addEventListener('shown.bs.tab', uaFetch);
 
+    // ================== BOT ZALO (chỉ SuperAdmin, 09/12/2026) ==================
+    // Bot → nhiều group; mỗi group nhận ca của 1 Đối tác (tuỳ chọn vài Đội trưởng), chọn nhận ca mới / nhắc theo ca. Token không bao giờ về giao diện.
+    let botData = { bots: [], groups: [], partners: [], doiTacs: [], doiTruongs: {}, stats: {} }, botEditingBot = null, botEditingGroup = null, botEditingPart = null, botPrevGroup = null;
+    const BOT_KIND = { NEW: 'Ca mới', CA: 'Nhắc ca', TEST: 'Gửi thử', MANUAL: 'Gửi ngay', CRON: 'Lỗi cron' };
+    const botOpt = (v, t, sel) => `<option value="${escapeHtml(v)}"${sel ? ' selected' : ''}>${escapeHtml(t)}</option>`;
+    async function botFetch() {
+        try {
+            let j = await (await apiFetch('api/bot/config')).json();
+            if (!j.success) { document.getElementById('botGroups').innerHTML = `<tbody><tr><td class="text-center py-4 small">${escapeHtml(j.error || 'Không tải được')}</td></tr></tbody>`; return; }
+            botData = j;
+            const keep = (id, html) => { let el = document.getElementById(id), cur = el.value; el.innerHTML = html; if ([...el.options].some(o => o.value === cur)) el.value = cur; };
+            keep('botFBot', botOpt('', 'Tất cả') + j.bots.map(b => botOpt(String(b.id), b.ten)).join(''));
+            keep('botFDt', botOpt('', 'Tất cả') + [...new Set(j.groups.map(g => g.doiTacQuanLy))].sort().map(d => botOpt(d, d)).join(''));
+            keep('botLogGroup', botOpt('', 'Tất cả') + j.groups.map(g => botOpt(String(g.id), g.ten || g.chatId)).join(''));
+            botRender(); botLoadLog();
+        } catch (e) { console.error('Lỗi tải cấu hình bot:', e); }
+    }
+    const botLastCell = l => !l ? '<span style="color:var(--slate-soft);">Chưa gửi</span>'
+        : `<span class="bot-st ${l.ok ? 'is-ok' : 'is-err'}">${l.ok ? '✓' : '✗'} ${escapeHtml(BOT_KIND[l.kind] || l.kind)}</span> <span class="mono small">${escapeHtml(String(l.createdAt || '').slice(5, 16))}</span>${l.ok ? '' : `<div class="small bot-errtxt">${escapeHtml(l.error || '')}</div>`}`;
+    function botRender() {
+        let d = botData, fb = document.getElementById('botFBot').value, fd = document.getElementById('botFDt').value;
+        let on = d.groups.filter(g => g.enabled);
+        const set = (id, v) => document.getElementById(id).innerHTML = v;
+        set('botKpiBots', d.bots.length);
+        set('botKpiGroups', `${on.length} <small>/ ${d.groups.length}</small>`);
+        set('botKpiPending', `${on.reduce((a, g) => a + (g.pending || 0), 0)} <small>· ${on.reduce((a, g) => a + (g.overdue || 0), 0)} quá hạn</small>`);
+        set('botKpiSent', `${d.stats.msgsToday || 0} <small>· ${d.stats.sendsToday || 0} lần</small>`);
+        set('botKpiKtv', d.stats.ktvToday || 0);
+        set('botBots', d.bots.length ? d.bots.map(b => `<div class="bot-card" data-id="${b.id}"><i class="bi bi-robot bot-ico" aria-hidden="true"></i>
+            <div class="flex-grow-1 min-w-0"><div class="fw-bold text-truncate">${escapeHtml(b.ten)}</div><div class="small"><span class="mono">${escapeHtml(b.tokenMask || 'chưa có token')}</span> · ${b.groups} group</div></div>
+            <button type="button" class="row-act bot-edit" title="Sửa bot" aria-label="Sửa bot ${escapeHtml(b.ten)}" onclick="botOpenBot(${b.id})"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>
+            <button type="button" class="row-act is-del bot-del" title="Xoá bot" aria-label="Xoá bot ${escapeHtml(b.ten)}" onclick="botDelBot(${b.id})"><i class="bi bi-trash" aria-hidden="true"></i></button></div>`).join('')
+            : '<div class="small" style="color:var(--slate);">Chưa có bot. Bấm "Thêm bot", dán token của bot (lấy ở trang dauvao hoặc Zalo Bot Platform).</div>');
+        let rows = d.groups.filter(g => (!fb || String(g.botId) === fb) && (!fd || g.doiTacQuanLy === fd));
+        const botName = id => (d.bots.find(b => b.id === id) || {}).ten || '?';
+        const yes = (v, t) => v ? `<span class="bot-yes" title="${t}">✓</span>` : `<span class="bot-no" title="Không nhận ${t.toLowerCase()}">—</span>`;
+        set('botGroups', '<thead><tr><th>Nhận</th><th>Group</th><th>Đối tác</th><th>Đội trưởng</th><th class="text-center">Ca mới</th><th class="text-center">Nhắc ca</th><th class="text-end">Ca chờ</th><th>Lần gửi cuối</th><th class="text-end">Thao tác</th></tr></thead><tbody>'
+            + (rows.length ? rows.map(g => `<tr data-gid="${g.id}" class="${g.enabled ? '' : 'is-off'}">
+                <td data-label="Nhận"><div class="form-check form-switch m-0"><input class="form-check-input bot-sw" type="checkbox" role="switch" ${g.enabled ? 'checked' : ''} aria-label="Nhận thông báo: ${escapeHtml(g.ten || g.chatId)}" onchange="botToggle(${g.id}, this.checked)"></div></td>
+                <td data-label="Group"><div class="fw-semibold">${escapeHtml(g.ten || '(chưa đặt tên)')}</div><div class="small"><span class="mono">${escapeHtml(g.chatId)}</span> · ${escapeHtml(botName(g.botId))}</div>${g.ghiChu ? `<div class="small" style="color:var(--slate-soft);">${escapeHtml(g.ghiChu)}</div>` : ''}</td>
+                <td data-label="Đối tác">${escapeHtml(g.doiTacQuanLy)}</td>
+                <td data-label="Đội trưởng" class="small">${g.doiTruongs.length ? escapeHtml(g.doiTruongs.join(', ')) : '<span style="color:var(--slate-soft);">Cả Đối tác</span>'}</td>
+                <td data-label="Ca mới" class="text-center">${yes(g.recvNew, 'Ca mới')}</td><td data-label="Nhắc ca" class="text-center">${yes(g.recvCa, 'Nhắc ca')}</td>
+                <td data-label="Ca chờ" class="text-end mono">${g.pending || 0}${g.overdue ? ` <span class="bot-over" title="quá hạn">⚠️ ${g.overdue}</span>` : ''}</td>
+                <td data-label="Lần gửi cuối">${botLastCell(g.last)}</td>
+                <td class="text-end text-nowrap">
+                    <button type="button" class="filter-reset-btn bot-test" onclick="botTest(${g.id})"><i class="bi bi-send me-1" aria-hidden="true"></i>Gửi thử</button>
+                    <button type="button" class="filter-reset-btn bot-prev" onclick="botPreview(${g.id})"><i class="bi bi-eye me-1" aria-hidden="true"></i>Xem trước</button>
+                    <button type="button" class="row-act bot-gedit" title="Sửa group" aria-label="Sửa group ${escapeHtml(g.ten || g.chatId)}" onclick="botOpenGroup(${g.id})"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>
+                    <button type="button" class="row-act is-del bot-gdel" title="Xoá group" aria-label="Xoá group ${escapeHtml(g.ten || g.chatId)}" onclick="botDelGroup(${g.id})"><i class="bi bi-trash" aria-hidden="true"></i></button></td></tr>`).join('')
+            : '<tr><td colspan="9" class="text-center py-4 small" style="color:var(--slate);">Chưa có group. Thêm bot trước, rồi "Thêm group".</td></tr>') + '</tbody>');
+        set('botParts', '<thead><tr><th>Đối tác</th><th>Giờ nhắc</th><th>Yên lặng</th><th class="text-end">Quá hạn</th><th class="text-end">Quét</th><th class="text-end">Link</th><th></th></tr></thead><tbody>'
+            + d.partners.map(p => `<tr data-dt="${escapeHtml(p.doiTacQuanLy)}"><td data-label="Đối tác" class="fw-semibold">${escapeHtml(p.doiTacQuanLy)}${p.saved ? '' : ' <span class="small fw-normal" style="color:var(--slate-soft);">mặc định</span>'}</td>
+                <td data-label="Giờ nhắc">${String(p.caTimes || '').split(',').filter(Boolean).map(t => `<span class="bot-chip mono">${escapeHtml(t)}</span>`).join(' ') || '—'}</td>
+                <td data-label="Yên lặng" class="mono small text-nowrap">${p.quietFrom && p.quietTo ? escapeHtml(p.quietFrom + '–' + p.quietTo) : '—'}</td>
+                <td data-label="Quá hạn" class="text-end text-nowrap">${p.overdueDays} ngày</td><td data-label="Quét" class="text-end text-nowrap">${p.scanDays} ngày</td><td data-label="Link" class="text-end text-nowrap">${p.linkDays} ngày</td>
+                <td class="text-end"><button type="button" class="row-act bot-pedit" title="Sửa lịch" aria-label="Sửa lịch ${escapeHtml(p.doiTacQuanLy)}" onclick='botOpenPart(${JSON.stringify(p.doiTacQuanLy).replace(/'/g, "&#39;")})'><i class="bi bi-pencil-square" aria-hidden="true"></i></button></td></tr>`).join('') + '</tbody>');
+    }
+    async function botLoadLog() {
+        let g = document.getElementById('botLogGroup').value;
+        try {
+            let j = await (await apiFetch('api/bot/log' + (g ? '?group=' + encodeURIComponent(g) : ''))).json();
+            let rows = j.success ? j.rows : [];
+            document.getElementById('botLog').innerHTML = '<thead><tr><th>Thời gian</th><th>Group</th><th>Loại</th><th class="text-end">Ca</th><th class="text-end">Tin</th><th>Kết quả</th><th>Người</th></tr></thead><tbody>'
+                + (rows.length ? rows.map(r => `<tr><td data-label="Thời gian" class="mono small">${escapeHtml(r.createdAt || '')}</td><td data-label="Group">${escapeHtml(r.groupTen || ('#' + r.groupId))}</td>
+                    <td data-label="Loại">${escapeHtml(BOT_KIND[r.kind] || r.kind)}${r.caKey ? ` <span class="mono small">${escapeHtml(r.caKey.slice(11))}</span>` : ''}</td><td data-label="Ca" class="text-end">${r.cases || 0}</td><td data-label="Tin" class="text-end">${r.msgs || 0}</td>
+                    <td data-label="Kết quả">${r.ok ? '<span class="bot-st is-ok">✓ Đã gửi</span>' : `<span class="bot-st is-err">✗ Lỗi</span> <span class="small bot-errtxt">${escapeHtml(r.error || '')}</span>`}</td><td data-label="Người" class="mono small">${escapeHtml(r.createdBy || '')}</td></tr>`).join('')
+                : '<tr><td colspan="7" class="text-center py-3 small" style="color:var(--slate);">Chưa có lần gửi nào.</td></tr>') + '</tbody>';
+        } catch (e) { console.error('Lỗi tải nhật ký bot:', e); }
+    }
+    async function botPost(path, body, errId) {
+        try {
+            let j = await (await apiFetch(path, { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!j.success) { if (errId) document.getElementById(errId).textContent = j.error || 'Không lưu được'; else alert(j.error || 'Không thực hiện được'); return null; }
+            return j;
+        } catch (e) { console.error('Lỗi bot:', e); if (errId) document.getElementById(errId).textContent = 'Lỗi kết nối, thử lại'; else alert('Lỗi kết nối, thử lại'); return null; }
+    }
+    // --- Bot ---
+    function botOpenBot(id) {
+        let b = botData.bots.find(x => x.id === id); botEditingBot = b ? id : null;
+        document.getElementById('botBotTitle').textContent = b ? 'Sửa bot' : 'Thêm bot';
+        document.getElementById('botB_ten').value = b ? b.ten : '';
+        let t = document.getElementById('botB_token'); t.value = ''; t.placeholder = b ? 'Để trống = giữ token cũ' : 'VD 3992…:…';
+        document.getElementById('botB_hint').textContent = b ? `Token hiện tại: ${b.tokenMask || '(chưa có)'} — chỉ nhập khi muốn đổi.` : 'Token lấy ở trang dauvao (tab Group & Bot) hoặc Zalo Bot Platform. Không bao giờ hiển thị lại.';
+        document.getElementById('botB_err').textContent = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botBotModal')).show();
+    }
+    async function botSaveBot() {
+        let body = { ten: document.getElementById('botB_ten').value.trim(), token: document.getElementById('botB_token').value.trim() };
+        if (botEditingBot) body = Object.assign({ id: botEditingBot }, body);
+        if (!body.ten) { document.getElementById('botB_err').textContent = 'Nhập tên bot'; return; }
+        let j = await botPost('api/bot/bot/save', body, 'botB_err'); if (!j) return;
+        document.getElementById('botB_token').value = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botBotModal')).hide(); botFetch();
+    }
+    async function botDelBot(id) {
+        let b = botData.bots.find(x => x.id === id); if (!b) return;
+        if (await deleteRowConfirmed('api/bot/bot/delete', id, `bot "${b.ten}"`)) botFetch();
+    }
+    // --- Group ---
+    function botFillDts(sel) {
+        let dt = document.getElementById('botG_dt').value, list = (botData.doiTruongs[dt] || []).slice();
+        sel.forEach(x => { if (!list.includes(x)) list.push(x); });
+        list.sort((a, b) => a.localeCompare(b, 'vi'));
+        document.getElementById('botG_dts').innerHTML = list.length ? list.map(x => `<label class="bot-dt"><input type="checkbox" class="th-ck" value="${escapeHtml(x)}"${sel.includes(x) ? ' checked' : ''}>${escapeHtml(x)}</label>`).join('')
+            : '<span class="small" style="color:var(--slate-soft);">Đối tác chưa có Đội trưởng trong Nhân Sự / Bảo Trì.</span>';
+    }
+    function botOpenGroup(id) {
+        if (!botData.bots.length) { alert('Thêm bot trước khi thêm group.'); return; }
+        let g = botData.groups.find(x => x.id === id); botEditingGroup = g ? id : null;
+        document.getElementById('botGroupTitle').textContent = g ? 'Sửa group' : 'Thêm group nhận thông báo';
+        document.getElementById('botG_bot').innerHTML = botData.bots.map(b => botOpt(String(b.id), b.ten, g ? g.botId === b.id : false)).join('');
+        let dts = [...new Set([...botData.doiTacs, ...(g ? [g.doiTacQuanLy] : [])])].sort();
+        document.getElementById('botG_dt').innerHTML = botOpt('', '— Chọn Đối tác —') + dts.map(d => botOpt(d, d, g ? g.doiTacQuanLy === d : false)).join('');
+        document.getElementById('botG_chatId').value = g ? g.chatId : '';
+        document.getElementById('botG_ten').value = g ? g.ten : '';
+        document.getElementById('botG_note').value = g ? (g.ghiChu || '') : '';
+        document.getElementById('botG_new').checked = g ? !!g.recvNew : true;
+        document.getElementById('botG_ca').checked = g ? !!g.recvCa : true;
+        document.getElementById('botG_en').checked = g ? !!g.enabled : false;
+        botFillDts(g ? g.doiTruongs : []);
+        document.getElementById('botG_err').textContent = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botGroupModal')).show();
+    }
+    const botGroupBody = g => ({ id: g.id || 0, botId: +g.botId, chatId: g.chatId, ten: g.ten, doiTacQuanLy: g.doiTacQuanLy, doiTruongs: g.doiTruongs, recvNew: g.recvNew ? 1 : 0, recvCa: g.recvCa ? 1 : 0, enabled: g.enabled ? 1 : 0, ghiChu: g.ghiChu || '' });
+    async function botSaveGroup() {
+        let v = id => document.getElementById(id).value.trim(), ck = id => document.getElementById(id).checked;
+        let body = botGroupBody({ id: botEditingGroup || 0, botId: v('botG_bot'), chatId: v('botG_chatId'), ten: v('botG_ten'), doiTacQuanLy: v('botG_dt'),
+            doiTruongs: [...document.querySelectorAll('#botG_dts input:checked')].map(x => x.value), recvNew: ck('botG_new'), recvCa: ck('botG_ca'), enabled: ck('botG_en'), ghiChu: v('botG_note') });
+        if (!body.chatId) { document.getElementById('botG_err').textContent = 'Nhập mã group (zgr-…)'; return; }
+        if (!body.doiTacQuanLy) { document.getElementById('botG_err').textContent = 'Chọn Đối tác nhận tin'; return; }
+        let j = await botPost('api/bot/group/save', body, 'botG_err'); if (!j) return;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botGroupModal')).hide(); botFetch();
+    }
+    async function botToggle(id, on) {
+        let g = botData.groups.find(x => x.id === id); if (!g) return;
+        let j = await botPost('api/bot/group/save', botGroupBody(Object.assign({}, g, { enabled: on })));
+        botFetch(); return j;
+    }
+    async function botDelGroup(id) {
+        let g = botData.groups.find(x => x.id === id); if (!g) return;
+        if (await deleteRowConfirmed('api/bot/group/delete', id, `group "${g.ten || g.chatId}" (bot thôi gửi tin vào group này)`)) botFetch();
+    }
+    async function botTest(id) {
+        let g = botData.groups.find(x => x.id === id); if (!g) return;
+        let j = await botPost('api/bot/test', { groupId: id });
+        if (j) alert(`Đã gửi tin thử vào "${g.ten || g.chatId}". Kiểm tra trong Zalo.`);
+        botFetch();
+    }
+    async function botPreview(id) {
+        let g = botData.groups.find(x => x.id === id); if (!g) return; botPrevGroup = id;
+        document.getElementById('botPrevTitle').textContent = `Xem trước tin nhắc · ${g.ten || g.chatId}`;
+        document.getElementById('botPrevBody').innerHTML = '<div class="small" style="color:var(--slate);">Đang tạo…</div>'; document.getElementById('botPrevErr').textContent = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botPrevModal')).show();
+        let j = await botPost('api/bot/preview', { groupId: id }, 'botPrevErr'); if (!j) { document.getElementById('botPrevBody').innerHTML = ''; return; }
+        document.getElementById('botPrevInfo').textContent = `${j.cases} ca chờ KTV · ${j.msgs.length} tin (mỗi tin tối đa 2000 ký tự). Link trong bản xem trước dùng được như link thật.`;
+        document.getElementById('botPrevBody').innerHTML = j.msgs.map((m, i) => `<div class="bot-msg"><div class="bot-msg-n">Tin ${i + 1}/${j.msgs.length} · ${m.length} ký tự</div><pre>${escapeHtml(m)}</pre></div>`).join('');
+    }
+    async function botSendNow() {
+        if (!botPrevGroup) return;
+        let btn = document.getElementById('botPrevSend'); btn.disabled = true;
+        let j = await botPost('api/bot/send-now', { groupId: botPrevGroup }, 'botPrevErr'); btn.disabled = false;
+        if (j) { bootstrap.Modal.getOrCreateInstance(document.getElementById('botPrevModal')).hide(); botFetch(); }
+    }
+    // --- Lịch ---
+    function botAddTime(v) {
+        let w = document.createElement('span'); w.className = 'bot-time';
+        w.innerHTML = `<input type="time" class="form-control form-control-sm" value="${escapeHtml(v)}" aria-label="Giờ nhắc"><button type="button" class="row-act is-del" title="Bỏ mốc" aria-label="Bỏ mốc giờ" onclick="this.parentNode.remove()"><i class="bi bi-x-lg" aria-hidden="true"></i></button>`;
+        document.getElementById('botP_times').appendChild(w);
+    }
+    function botOpenPart(dt) {
+        let p = botData.partners.find(x => x.doiTacQuanLy === dt) || Object.assign({ doiTacQuanLy: dt }, botData.partDefault || {}); botEditingPart = dt;
+        document.getElementById('botPartTitle').textContent = `Lịch nhắc · ${dt}`;
+        document.getElementById('botP_times').innerHTML = ''; String(p.caTimes || '').split(',').filter(Boolean).forEach(botAddTime);
+        document.getElementById('botP_qf').value = p.quietFrom || ''; document.getElementById('botP_qt').value = p.quietTo || '';
+        document.getElementById('botP_od').value = p.overdueDays; document.getElementById('botP_sc').value = p.scanDays; document.getElementById('botP_ld').value = p.linkDays;
+        document.getElementById('botP_err').textContent = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botPartModal')).show();
+    }
+    async function botSavePart() {
+        let v = id => document.getElementById(id).value.trim();
+        let times = [...new Set([...document.querySelectorAll('#botP_times input')].map(x => x.value.trim()).filter(Boolean))].sort();
+        let body = { doiTacQuanLy: botEditingPart, caTimes: times, quietFrom: v('botP_qf'), quietTo: v('botP_qt'), overdueDays: +v('botP_od'), scanDays: +v('botP_sc'), linkDays: +v('botP_ld') };
+        let j = await botPost('api/bot/partner/save', body, 'botP_err'); if (!j) return;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('botPartModal')).hide(); botFetch();
+    }
+    document.getElementById('bot-tab').addEventListener('shown.bs.tab', botFetch);
+    // --- Bảo Trì: SuperAdmin chép link KTV của ca đang chờ KTV ---
+    const BOT_ERR_TPKT_UI = ['Suy hao', 'Không tín hiệu', 'Rớt kết nối', 'Đóng CL chưa XL'];
+    const botCaOpen = r => BOT_ERR_TPKT_UI.includes(r.tpktCheck) && ['', 'Chuyển KTV XL lại'].includes(r.xlLai || '');
+    const botLinkBtn = r => isSuperAdmin() && botCaOpen(r) ? `<button type="button" class="row-act bt-link" title="Chép link KTV tự cập nhật" aria-label="Chép link KTV ca ${escapeHtml(r.soHopDong)}" onclick="botCopyLink(${+r.id})"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>` : '';
+    async function botCopyLink(id) {
+        try {
+            let j = await (await apiFetch('api/bot/link?id=' + id)).json();
+            if (!j.success) { alert(j.error || 'Không tạo được link'); return; }
+            try { await navigator.clipboard.writeText(j.link); alert(`Đã chép link KTV (hạn ${j.linkDays} ngày):\n${j.link}`); }
+            catch (e) { prompt('Link KTV — chép thủ công:', j.link); }
+        } catch (e) { console.error('Lỗi tạo link:', e); alert('Lỗi kết nối, thử lại'); }
+    }
+
     // --- ô thêm / sửa ---
     let uaPermState = {};
     function uaOpen(username) {
@@ -10832,7 +11171,7 @@ html.theme-xmas {
                 <td><small></small></td>
                 <td>${tpktHtml}</td>
                 <td>${xllaiHtml}</td>
-                ${isSuperAdmin() ? `<td class="text-end text-nowrap">${rowActBtns('btOpenEdit', 'btDeleteRow', row.id, row.soHopDong)}</td>` : ''}
+                ${isSuperAdmin() ? `<td class="text-end text-nowrap">${botLinkBtn(row)}${rowActBtns('btOpenEdit', 'btDeleteRow', row.id, row.soHopDong)}</td>` : ''}
             `;
 
             tr.cells[1].textContent = row.doiTac || '';
