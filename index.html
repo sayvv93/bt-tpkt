@@ -262,6 +262,13 @@
         .bgd-lo { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline dotted; cursor: pointer; text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
         .bgd-rate { font-weight: 700; display: inline-block; min-width: 46px; text-align: right; } .bgd-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #EFEDF8; margin-right: 6px; vertical-align: middle; position: relative; overflow: hidden; }
         .bgd-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+        /* Lọc phân cấp Thu hồi (10/12/2026) */
+        .th-fgrps { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+        .th-fgrp { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .th-fgrp-lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--brand-dark, var(--brand)); }
+        .th-fgrp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .th-f { width: 172px; } .th-f .form-select { width: 100%; }
+        @media (max-width: 767.98px) { .th-fgrps, .th-fgrp { width: 100%; } .th-fgrp-row { display: grid; grid-template-columns: 1fr 1fr; } .th-f { width: auto; min-width: 0; } }
         /* Bot Zalo (09/12/2026) */
         .bot-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
         .bot-card { display: flex; align-items: center; gap: 12px; background: var(--surface, #F6F5FB); border-radius: 14px; padding: 12px 14px; }
@@ -2519,29 +2526,14 @@ html.theme-xmas {
             </div>
 
             <div id="thViewThu">
-                <div class="filter-strip row g-2 mb-3 align-items-end">
-                    <div class="col-md-2 col-6 f-group"><label for="thKy">Tháng tạo HĐ</label>
-                        <select id="thKy" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả tháng</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thDoiTac">Đối tác</label>
-                        <select id="thDoiTac" class="form-select form-select-sm" onchange="thFillTeams(); thApply()"><option value="">Tất cả Đối tác</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thDoiTruong">Đội trưởng</label>
-                        <select id="thDoiTruong" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả Đội trưởng</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thLo">Lô</label>
-                        <select id="thLo" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả lô</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thNguoi">Người thu</label>
-                        <select id="thNguoi" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thDvkh">DVKH</label>
-                        <select id="thDvkh" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả DVKH</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thLyDo">Lý do thu hồi</label>
-                        <select id="thLyDo" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả lý do</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thEval">Đánh dấu</label>
-                        <select id="thEval" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option><option value="none">Chưa đánh dấu</option><option value="DA_THU">✅ Đã thu – chưa NK</option><option value="KH_MANG">🚫 KH mang đi</option><option value="CHUA_THU">❌ Chưa thu</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thNhom">Nhóm HĐ</label>
-                        <select id="thNhom" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả nhóm</option><option value="open">🚚 Cần đi thu</option><option value="wait">⏳ Chờ chuyển kho</option><option value="done">✅ Xong theo file</option><option value="kho">📦 Kho lưu trữ</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thKhop">Khớp phân công</label>
-                        <select id="thKhop" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option><option value="OK">✅ Khớp</option><option value="LECH">⚠️ Lệch</option><option value="NA">❓ Chưa xác định</option></select></div>
-                    <div class="col-md-2 col-6 f-group"><label for="thQuick">Lọc nhanh</label>
-                        <select id="thQuick" class="form-select form-select-sm" onchange="thApply()"><option value="">—</option><option value="rasoat">🔍 Đội trưởng rà soát</option><option value="fcam">📷 Có FCAM</option><option value="chuamap">❓ Chưa map</option><option value="chuadanh">Chưa đánh dấu</option></select></div>
+                <div class="filter-strip mb-3 th-filters">
+                  <div class="th-fgrps">
+                    <div class="th-fgrp"><div class="th-fgrp-lbl">Thời gian</div><div class="th-fgrp-row"><div class="f-group th-f"><label for="thKy">Tháng tạo HĐ</label><select id="thKy" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div></div></div>
+                    <div class="th-fgrp"><div class="th-fgrp-lbl">Kỹ thuật</div><div class="th-fgrp-row"><div class="f-group th-f"><label for="thDoiTac">Đối tác</label><select id="thDoiTac" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thDoiTruong">Đội trưởng</label><select id="thDoiTruong" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thNguoi">Người thu</label><select id="thNguoi" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div></div></div>
+                    <div class="th-fgrp"><div class="th-fgrp-lbl">DVKH</div><div class="th-fgrp-row"><div class="f-group th-f"><label for="thGd">GĐ Xã/Phường</label><select id="thGd" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thDvkh">DVKH</label><select id="thDvkh" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thIbb">IBB</label><select id="thIbb" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div></div></div>
+                    <div class="th-fgrp"><div class="th-fgrp-lbl">Lô &amp; trạng thái</div><div class="th-fgrp-row"><div class="f-group th-f"><label for="thLo">Lô</label><select id="thLo" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thLyDo">Lý do thu hồi</label><select id="thLyDo" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thEval">Đánh dấu</label><select id="thEval" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thNhom">Nhóm HĐ</label><select id="thNhom" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thKhop">Khớp phân công</label><select id="thKhop" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div><div class="f-group th-f"><label for="thQuick">Lọc nhanh</label><select id="thQuick" class="form-select form-select-sm" onchange="thApply()"><option value="">Tất cả</option></select></div></div></div>
+                  </div>
+                  <div class="row g-2 align-items-end mt-1">
                     <div class="col-md-3 f-group"><label for="thSearch">Tìm SHD / tên KH / MAC</label>
                         <input type="search" id="thSearch" name="q-thSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNFD05420" oninput="clearTimeout(window._thT); window._thT = setTimeout(thApply, 250);"></div>
                     <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
@@ -2553,6 +2545,7 @@ html.theme-xmas {
                         </span>
                         <button class="filter-reset-btn" id="thExportBtn" onclick="thExportReport()"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo</button>
                     </div>
+                  </div>
                 </div>
 
                 <div class="d-flex justify-content-end mb-2">
@@ -2668,6 +2661,12 @@ html.theme-xmas {
                         <select id="pcDoiTac" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả Đối tác</option></select></div>
                     <div class="col-md-2 col-6 f-group"><label for="pcDoiTruong">Đội trưởng</label>
                         <select id="pcDoiTruong" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả Đội trưởng</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="pcGd">GĐ Xã/Phường</label>
+                        <select id="pcGd" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả GĐ Xã</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="pcDvkh">DVKH</label>
+                        <select id="pcDvkh" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả DVKH</option></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="pcIbb">IBB</label>
+                        <select id="pcIbb" class="form-select form-select-sm" onchange="pcApply()"><option value="">Tất cả IBB</option></select></div>
                     <div class="col-md-3 col-6 f-group"><label for="pcSearch">Tìm lô / tên / phường</label>
                         <input type="search" id="pcSearch" name="q-pcSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: Tam Hiep-001" oninput="clearTimeout(window._pcT); window._pcT = setTimeout(pcApply, 250);"></div>
                     <div class="col-md-2 col-6 f-group d-flex align-items-end"><label class="small mb-1"><input type="checkbox" id="pcChua" class="th-ck" onchange="pcApply()">Chưa phân công</label></div>
@@ -3308,6 +3307,7 @@ html.theme-xmas {
                     <div class="col-12 d-flex flex-wrap gap-3 mt-1">
                         <label class="small mb-0"><input type="checkbox" id="botG_new" class="th-ck"> Nhận <b>ca lỗi mới</b> (báo ngay)</label>
                         <label class="small mb-0"><input type="checkbox" id="botG_ca" class="th-ck"> Nhận <b>nhắc theo ca</b></label>
+                        <label class="small mb-0"><input type="checkbox" id="botG_done" class="th-ck"> <b>Báo đã xử lý</b> (KTV xong ca → báo + khích lệ)</label>
                         <label class="small mb-0"><input type="checkbox" id="botG_en" class="th-ck"> <b>Bật</b> (đang nhận)</label>
                     </div>
                     <div class="col-12"><label class="form-label small fw-semibold" for="botG_note">Ghi chú</label><input id="botG_note" class="form-control form-control-sm" maxlength="300"></div>
@@ -4127,7 +4127,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-09.3";
+    const APP_BUILD = "2026-12-10.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -8682,7 +8682,7 @@ html.theme-xmas {
     // ================== BOT ZALO (chỉ SuperAdmin, 09/12/2026) ==================
     // Bot → nhiều group; mỗi group nhận ca của 1 Đối tác (tuỳ chọn vài Đội trưởng), chọn nhận ca mới / nhắc theo ca. Token không bao giờ về giao diện.
     let botData = { bots: [], groups: [], partners: [], doiTacs: [], doiTruongs: {}, stats: {} }, botEditingBot = null, botEditingGroup = null, botEditingPart = null, botPrevGroup = null;
-    const BOT_KIND = { NEW: 'Ca mới', CA: 'Nhắc ca', TEST: 'Gửi thử', MANUAL: 'Gửi ngay', CRON: 'Lỗi cron' };
+    const BOT_KIND = { NEW: 'Ca mới', CA: 'Nhắc ca', DONE: 'Báo xong', TEST: 'Gửi thử', MANUAL: 'Gửi ngay', CRON: 'Lỗi cron' };
     const botOpt = (v, t, sel) => `<option value="${escapeHtml(v)}"${sel ? ' selected' : ''}>${escapeHtml(t)}</option>`;
     async function botFetch() {
         try {
@@ -8717,13 +8717,13 @@ html.theme-xmas {
         let rows = d.groups.filter(g => (!fb || String(g.botId) === fb) && (!fd || g.doiTacQuanLy === fd));
         const botName = id => (d.bots.find(b => b.id === id) || {}).ten || '?';
         const yes = (v, t) => v ? `<span class="bot-yes" title="${t}">✓</span>` : `<span class="bot-no" title="Không nhận ${t.toLowerCase()}">—</span>`;
-        set('botGroups', '<thead><tr><th>Nhận</th><th>Group</th><th>Đối tác</th><th>Đội trưởng</th><th class="text-center">Ca mới</th><th class="text-center">Nhắc ca</th><th class="text-end">Ca chờ</th><th>Lần gửi cuối</th><th class="text-end">Thao tác</th></tr></thead><tbody>'
+        set('botGroups', '<thead><tr><th>Nhận</th><th>Group</th><th>Đối tác</th><th>Đội trưởng</th><th class="text-center">Ca mới</th><th class="text-center">Nhắc ca</th><th class="text-center">Báo xong</th><th class="text-end">Ca chờ</th><th>Lần gửi cuối</th><th class="text-end">Thao tác</th></tr></thead><tbody>'
             + (rows.length ? rows.map(g => `<tr data-gid="${g.id}" class="${g.enabled ? '' : 'is-off'}">
                 <td data-label="Nhận"><div class="form-check form-switch m-0"><input class="form-check-input bot-sw" type="checkbox" role="switch" ${g.enabled ? 'checked' : ''} aria-label="Nhận thông báo: ${escapeHtml(g.ten || g.chatId)}" onchange="botToggle(${g.id}, this.checked)"></div></td>
                 <td data-label="Group"><div class="fw-semibold">${escapeHtml(g.ten || '(chưa đặt tên)')}</div><div class="small"><span class="mono">${escapeHtml(g.chatId)}</span> · ${escapeHtml(botName(g.botId))}</div>${g.ghiChu ? `<div class="small" style="color:var(--slate-soft);">${escapeHtml(g.ghiChu)}</div>` : ''}</td>
                 <td data-label="Đối tác">${escapeHtml(g.doiTacQuanLy)}</td>
                 <td data-label="Đội trưởng" class="small">${g.doiTruongs.length ? escapeHtml(g.doiTruongs.join(', ')) : '<span style="color:var(--slate-soft);">Cả Đối tác</span>'}</td>
-                <td data-label="Ca mới" class="text-center">${yes(g.recvNew, 'Ca mới')}</td><td data-label="Nhắc ca" class="text-center">${yes(g.recvCa, 'Nhắc ca')}</td>
+                <td data-label="Ca mới" class="text-center">${yes(g.recvNew, 'Ca mới')}</td><td data-label="Nhắc ca" class="text-center">${yes(g.recvCa, 'Nhắc ca')}</td><td data-label="Báo xong" class="text-center">${yes(g.recvDone, 'Báo xong')}</td>
                 <td data-label="Ca chờ" class="text-end mono">${g.pending || 0}${g.overdue ? ` <span class="bot-over" title="quá hạn">⚠️ ${g.overdue}</span>` : ''}</td>
                 <td data-label="Lần gửi cuối">${botLastCell(g.last)}</td>
                 <td class="text-end text-nowrap">
@@ -8731,7 +8731,7 @@ html.theme-xmas {
                     <button type="button" class="filter-reset-btn bot-prev" onclick="botPreview(${g.id})"><i class="bi bi-eye me-1" aria-hidden="true"></i>Xem trước</button>
                     <button type="button" class="row-act bot-gedit" title="Sửa group" aria-label="Sửa group ${escapeHtml(g.ten || g.chatId)}" onclick="botOpenGroup(${g.id})"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>
                     <button type="button" class="row-act is-del bot-gdel" title="Xoá group" aria-label="Xoá group ${escapeHtml(g.ten || g.chatId)}" onclick="botDelGroup(${g.id})"><i class="bi bi-trash" aria-hidden="true"></i></button></td></tr>`).join('')
-            : '<tr><td colspan="9" class="text-center py-4 small" style="color:var(--slate);">Chưa có group. Thêm bot trước, rồi "Thêm group".</td></tr>') + '</tbody>');
+            : '<tr><td colspan="10" class="text-center py-4 small" style="color:var(--slate);">Chưa có group. Thêm bot trước, rồi "Thêm group".</td></tr>') + '</tbody>');
         set('botParts', '<thead><tr><th>Đối tác</th><th>Giờ nhắc</th><th>Yên lặng</th><th class="text-end">Quá hạn</th><th class="text-end">Quét</th><th class="text-end">Link</th><th></th></tr></thead><tbody>'
             + d.partners.map(p => `<tr data-dt="${escapeHtml(p.doiTacQuanLy)}"><td data-label="Đối tác" class="fw-semibold">${escapeHtml(p.doiTacQuanLy)}${p.saved ? '' : ' <span class="small fw-normal" style="color:var(--slate-soft);">mặc định</span>'}</td>
                 <td data-label="Giờ nhắc">${String(p.caTimes || '').split(',').filter(Boolean).map(t => `<span class="bot-chip mono">${escapeHtml(t)}</span>`).join(' ') || '—'}</td>
@@ -8804,16 +8804,17 @@ html.theme-xmas {
         document.getElementById('botG_note').value = g ? (g.ghiChu || '') : '';
         document.getElementById('botG_new').checked = g ? !!g.recvNew : true;
         document.getElementById('botG_ca').checked = g ? !!g.recvCa : true;
+        document.getElementById('botG_done').checked = g ? !!g.recvDone : true;
         document.getElementById('botG_en').checked = g ? !!g.enabled : false;
         botFillDts(g ? g.doiTruongs : []);
         document.getElementById('botG_err').textContent = '';
         bootstrap.Modal.getOrCreateInstance(document.getElementById('botGroupModal')).show();
     }
-    const botGroupBody = g => ({ id: g.id || 0, botId: +g.botId, chatId: g.chatId, ten: g.ten, doiTacQuanLy: g.doiTacQuanLy, doiTruongs: g.doiTruongs, recvNew: g.recvNew ? 1 : 0, recvCa: g.recvCa ? 1 : 0, enabled: g.enabled ? 1 : 0, ghiChu: g.ghiChu || '' });
+    const botGroupBody = g => ({ id: g.id || 0, botId: +g.botId, chatId: g.chatId, ten: g.ten, doiTacQuanLy: g.doiTacQuanLy, doiTruongs: g.doiTruongs, recvNew: g.recvNew ? 1 : 0, recvCa: g.recvCa ? 1 : 0, recvDone: g.recvDone ? 1 : 0, enabled: g.enabled ? 1 : 0, ghiChu: g.ghiChu || '' });
     async function botSaveGroup() {
         let v = id => document.getElementById(id).value.trim(), ck = id => document.getElementById(id).checked;
         let body = botGroupBody({ id: botEditingGroup || 0, botId: v('botG_bot'), chatId: v('botG_chatId'), ten: v('botG_ten'), doiTacQuanLy: v('botG_dt'),
-            doiTruongs: [...document.querySelectorAll('#botG_dts input:checked')].map(x => x.value), recvNew: ck('botG_new'), recvCa: ck('botG_ca'), enabled: ck('botG_en'), ghiChu: v('botG_note') });
+            doiTruongs: [...document.querySelectorAll('#botG_dts input:checked')].map(x => x.value), recvNew: ck('botG_new'), recvCa: ck('botG_ca'), recvDone: ck('botG_done'), enabled: ck('botG_en'), ghiChu: v('botG_note') });
         if (!body.chatId) { document.getElementById('botG_err').textContent = 'Nhập mã group (zgr-…)'; return; }
         if (!body.doiTacQuanLy) { document.getElementById('botG_err').textContent = 'Chọn Đối tác nhận tin'; return; }
         let j = await botPost('api/bot/group/save', body, 'botG_err'); if (!j) return;
@@ -9957,60 +9958,77 @@ html.theme-xmas {
         if (vals.includes(cur)) sel.value = cur;
     }
     const thUniq = (f, list) => [...new Set((list || thData).map(f).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'vi'));
-    function thFillFilters() {
-        thFillSel('thKy', thUniq(h => h.ky).reverse(), 'Tất cả tháng', k => `Tháng ${k.slice(5)}/${k.slice(0, 4)}`);
-        thFillSel('thDoiTac', thUniq(h => h.doiTacQuanLy), 'Tất cả Đối tác');
-        thFillTeams();
-        thFillSel('thLo', thUniq(h => h.lo), 'Tất cả lô');
-        thFillSel('thNguoi', thUniq(h => h.nguoiThu), 'Tất cả');
-        // Gộp tên khác hoa thường (hannn15 / HANNN15) thành 1 lựa chọn; lọc so không phân biệt hoa thường
-        let dv = new Map(); thData.flatMap(h => [h.truongBay, h.nvvp, h.auNvvp]).filter(Boolean).forEach(v => { if (!dv.has(thLow(v))) dv.set(thLow(v), v); });
-        thFillSel('thDvkh', [...dv.values()].sort((a, b) => a.localeCompare(b, 'vi')), 'Tất cả DVKH');
-        thFillSel('thLyDo', thUniq(h => h.lyDo), 'Tất cả lý do');
-        let q = document.getElementById('thQuick'), cm = q.querySelector('option[value=chuamap]');
-        if (cm) cm.hidden = !thCan.canImport;
+    // ---- Lọc phân cấp dùng chung (10/12/2026): mỗi ô chỉ còn giá trị khớp các ô khác, kèm số dòng ----
+    // defs: { id, all, get: row → giá trị | [giá trị], label?: v → chữ, sort?: (a, b) → số }  hoặc  { id, fixed: [[value, chữ, row → bool], …] } (ô cố định, dòng đầu = "Tất cả")
+    function facetVals(d, r) { let v = d.get(r); return (Array.isArray(v) ? v : [v]).filter(x => x !== undefined && x !== null && x !== ''); }
+    function facetRun(defs, rows, extra) {
+        const el = id => document.getElementById(id), cur = {};
+        defs.forEach(d => cur[d.id] = el(d.id).value);
+        const match = (d, r, v) => d.fixed ? (d.fixed.find(f => f[0] === v) || ['', '', () => true])[2](r) : facetVals(d, r).some(x => thLow(x) === thLow(v));
+        // Cùng nhánh (chain), ô cấp trên không bị ô cấp dưới thu hẹp → đổi được ô trên, ô dưới không còn khớp tự về Tất cả
+        const below = d => new Set(defs.filter(e => e.id === d.id || (d.chain && e.chain === d.chain && e.lvl > d.lvl)).map(e => e.id));
+        const pass = (r, skip) => (!extra || extra(r)) && defs.every(d => (skip && skip.has(d.id)) || !cur[d.id] || match(d, r, cur[d.id]));
+        for (let round = 0; round < 5; round++) {
+            let changed = false;
+            for (const d of defs) {
+                const sk = below(d), sub = rows.filter(r => pass(r, sk)), s = el(d.id);
+                if (d.fixed) s.innerHTML = d.fixed.map(([v, t, m]) => `<option value="${escapeHtml(v)}">${escapeHtml(v ? `${t} (${sub.filter(m).length})` : t)}</option>`).join('');
+                else {
+                    const m = new Map();
+                    sub.forEach(r => { const seen = new Set(); facetVals(d, r).forEach(x => { const k = thLow(x); if (!m.has(k)) m.set(k, { names: {}, n: 0 }); const o = m.get(k); o.names[x] = (o.names[x] || 0) + 1; if (!seen.has(k)) { seen.add(k); o.n++; } }); });
+                    const opts = [...m.values()].map(o => ({ v: Object.entries(o.names).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0], n: o.n }))
+                        .sort((a, b) => d.sort ? d.sort(a.v, b.v) : a.v.localeCompare(b.v, 'vi'));
+                    s.innerHTML = `<option value="">${escapeHtml(d.all)} (${opts.length})</option>` + opts.map(o => `<option value="${escapeHtml(o.v)}">${escapeHtml(`${d.label ? d.label(o.v) : o.v} (${o.n})`)}</option>`).join('');
+                }
+                const keep = cur[d.id] ? [...s.options].find(o => o.value && thLow(o.value) === thLow(cur[d.id])) : null;
+                if (cur[d.id] && !keep) { cur[d.id] = ''; changed = true; }
+                s.value = keep ? keep.value : '';
+            }
+            if (!changed) break;
+        }
+        return rows.filter(r => pass(r, null));
     }
-    function thFillTeams() {
-        let p = document.getElementById('thDoiTac').value;
-        thFillSel('thDoiTruong', thUniq(h => h.doiTruong, thData.filter(h => !p || h.doiTacQuanLy === p)), 'Tất cả Đội trưởng');
+    // Đặt giá trị cho ô lọc dù lựa chọn đang bị thu (bấm nhóm / thẻ báo cáo) — facetRun sẽ kiểm lại
+    function facetSet(id, v) {
+        const s = document.getElementById(id); if (!v) { s.value = ''; return; }
+        if (![...s.options].some(o => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); }
+        s.value = v;
     }
-    function thReset() {
-        ['thKy', 'thDoiTac', 'thLo', 'thNguoi', 'thDvkh', 'thLyDo', 'thEval', 'thNhom', 'thKhop', 'thQuick', 'thSearch'].forEach(id => document.getElementById(id).value = '');
-        thFillTeams(); document.getElementById('thDoiTruong').value = ''; thApply();
-    }
+    const TH_FACETS = [
+        { id: 'thKy', all: 'Tất cả', get: h => h.ky, label: k => `Tháng ${k.slice(5)}/${k.slice(0, 4)}`, sort: (a, b) => b.localeCompare(a) },
+        { id: 'thDoiTac', all: 'Tất cả', get: h => h.doiTacQuanLy, chain: 'kt', lvl: 0 },
+        { id: 'thDoiTruong', all: 'Tất cả', get: h => h.doiTruong, chain: 'kt', lvl: 1 },
+        { id: 'thNguoi', all: 'Tất cả', get: h => h.nguoiThu, chain: 'kt', lvl: 2 },
+        { id: 'thGd', all: 'Tất cả', get: h => h.gdXa, chain: 'dv', lvl: 0 },
+        { id: 'thDvkh', all: 'Tất cả', get: h => [h.truongBay, h.nvvp, h.auNvvp], chain: 'dv', lvl: 1 },
+        { id: 'thIbb', all: 'Tất cả', get: h => h.ibb, chain: 'dv', lvl: 2 },
+        { id: 'thLo', all: 'Tất cả', get: h => h.lo },
+        { id: 'thLyDo', all: 'Tất cả', get: h => h.lyDo },
+        { id: 'thEval', fixed: [['', 'Tất cả', () => true], ['none', 'Chưa đánh dấu', h => !h.eval && !thIsBack(h)], ['DA_THU', '✅ Đã thu – chưa NK', h => h.eval === 'DA_THU'], ['KH_MANG', '🚫 KH mang đi', h => h.eval === 'KH_MANG'], ['CHUA_THU', '❌ Chưa thu', h => h.eval === 'CHUA_THU']] },
+        { id: 'thNhom', fixed: [['', 'Tất cả nhóm', () => true], ...['open', 'wait', 'done', 'kho'].map(k => [k, { open: '🚚 Cần đi thu', wait: '⏳ Chờ chuyển kho', done: '✅ Xong theo file', kho: '📦 Kho lưu trữ' }[k], h => thPhase(h) === k])] },
+        { id: 'thKhop', fixed: [['', 'Tất cả', () => true], ['OK', '✅ Khớp', h => h.khop === 'OK'], ['LECH', '⚠️ Lệch', h => h.khop === 'LECH'], ['NA', '❓ Chưa xác định', h => h.khop === 'NA']] },
+        { id: 'thQuick', fixed: [['', '—', () => true], ['rasoat', '🔍 Đội trưởng rà soát', h => !!h.raSoat], ['fcam', '📷 Có FCAM', h => thHasFcam(h)], ['chuamap', '❓ Chưa map', h => !!h.chuaMap], ['chuadanh', 'Chưa đánh dấu', h => !h.eval && !thIsBack(h)]] },
+    ];
+    function thFillFilters() {}   // 10/12/2026: thApply → facetRun tự điền mọi ô lọc
+    function thFillTeams() {}
+    const TH_FILTER_IDS = ['thKy', 'thDoiTac', 'thDoiTruong', 'thNguoi', 'thGd', 'thDvkh', 'thIbb', 'thLo', 'thLyDo', 'thEval', 'thNhom', 'thKhop', 'thQuick', 'thSearch'];
+    function thReset() { TH_FILTER_IDS.forEach(id => document.getElementById(id).value = ''); thApply(); }
     function thScopeText() {
         let v = id => document.getElementById(id).value, parts = [];
         if (v('thKy')) parts.push(`Tháng ${v('thKy').slice(5)}/${v('thKy').slice(0, 4)}`);
-        ['thDoiTac', 'thDoiTruong', 'thLo', 'thNguoi', 'thDvkh', 'thLyDo'].forEach(id => { if (v(id)) parts.push(v(id)); });
+        ['thDoiTac', 'thDoiTruong', 'thNguoi', 'thGd', 'thDvkh', 'thIbb', 'thLo', 'thLyDo'].forEach(id => { if (v(id)) parts.push(v(id)); });
         if (v('thEval')) parts.push(v('thEval') === 'none' ? 'Chưa đánh dấu' : TH_EV[v('thEval')]);
         if (v('thNhom')) parts.push(TH_PHASE[v('thNhom')]);
         if (v('thKhop')) parts.push(TH_KHOP[v('thKhop')][1]);
-        let q = document.getElementById('thQuick'); if (v('thQuick')) parts.push(q.options[q.selectedIndex].text);
+        let q = document.getElementById('thQuick'); if (v('thQuick')) parts.push(q.options[q.selectedIndex].text.replace(/ \(\d+\)$/, ''));
         if (v('thSearch').trim()) parts.push(`Tìm "${v('thSearch').trim()}"`);
         return parts.length ? parts.join(' · ') : 'Toàn bộ phạm vi';
     }
     function thApply() {
-        const v = id => document.getElementById(id).value;
-        let ky = v('thKy'), dt = v('thDoiTac'), tr = v('thDoiTruong'), lo = v('thLo'), ng = v('thNguoi'), nh = v('thNhom'), kh = v('thKhop'), qk = v('thQuick'), q = hiNorm(v('thSearch'));
-        let dv = thLow(v('thDvkh')), ld = v('thLyDo'), ev = v('thEval');
-        thFiltered = thData.filter(h => {
-            if (ky && h.ky !== ky) return false;
-            if (dt && h.doiTacQuanLy !== dt) return false;
-            if (tr && h.doiTruong !== tr) return false;
-            if (lo && h.lo !== lo) return false;
-            if (ng && h.nguoiThu !== ng) return false;
-            if (dv && ![h.truongBay, h.nvvp, h.auNvvp].some(x => x && thLow(x) === dv)) return false;
-            if (ld && h.lyDo !== ld) return false;
-            if (ev === 'none' ? (!!h.eval || thIsBack(h)) : (ev && h.eval !== ev)) return false;
-            if (nh && thPhase(h) !== nh) return false;
-            if (kh && h.khop !== kh) return false;
-            if (qk === 'rasoat' && !h.raSoat) return false;
-            if (qk === 'fcam' && !thHasFcam(h)) return false;
-            if (qk === 'chuamap' && !h.chuaMap) return false;
-            if (qk === 'chuadanh' && (h.eval || thIsBack(h))) return false;
-            if (q && !hiNorm([h.soHopDong, h.tenKH, h.thongSo, ...(h.items || []).map(i => i.mac)].join(' ')).includes(q)) return false;
-            return true;
-        }).sort((a, b) => (clcsParseTime(b.ngayTao) || 0) - (clcsParseTime(a.ngayTao) || 0) || b.id - a.id);
+        const q = hiNorm(document.getElementById('thSearch').value);
+        const facets = TH_FACETS.map(d => d.id !== 'thQuick' || thCan.canImport ? d : Object.assign({}, d, { fixed: d.fixed.filter(f => f[0] !== 'chuamap') }));
+        thFiltered = facetRun(facets, thData, h => !q || hiNorm([h.soHopDong, h.tenKH, h.thongSo, ...(h.items || []).map(i => i.mac)].join(' ')).includes(q))
+            .sort((a, b) => (clcsParseTime(b.ngayTao) || 0) - (clcsParseTime(a.ngayTao) || 0) || b.id - a.id);
         thPage = 1; thRender(); thRenderReport();
         if (!document.getElementById('thViewBgd').classList.contains('d-none')) bgdRender();
     }
@@ -10121,10 +10139,10 @@ html.theme-xmas {
     }
     function thDrill(g) {
         let set = (id, v) => { document.getElementById(id).value = v; };
-        if (thGroup === 'doiTacQuanLy') { set('thDoiTac', g.key); thFillTeams(); }
-        else if (thGroup === 'doiTruong') { set('thDoiTac', g.doiTac); thFillTeams(); set('thDoiTruong', g.key); }
-        else if (thGroup === 'lo') set('thLo', g.key);
-        else if (thGroup === 'nguoiThu') set('thNguoi', g.key);
+        if (thGroup === 'doiTacQuanLy') facetSet('thDoiTac', g.key);
+        else if (thGroup === 'doiTruong') { facetSet('thDoiTac', g.doiTac); facetSet('thDoiTruong', g.key); }
+        else if (thGroup === 'lo') facetSet('thLo', g.key);
+        else if (thGroup === 'nguoiThu') facetSet('thNguoi', g.key);
         else set('thSearch', '');
         thApply(); document.getElementById('thTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -10364,21 +10382,19 @@ html.theme-xmas {
             pcBulkModeUi();
             let have = new Set(j.lots.map(l => l.lo)); pcSel = new Set([...pcSel].filter(lo => have.has(lo)));
             pcBulkFillSelects(); pcBulkShow(); pcFillIbbList();
-            thFillSel('pcDoiTac', thUniq(l => l.doiTacQuanLy, j.lots), 'Tất cả Đối tác');
-            thFillSel('pcDoiTruong', thUniq(l => l.doiTruong, j.lots), 'Tất cả Đội trưởng');
             pcApply();
         } catch (e) { console.error('Lỗi tải phân công:', e); document.getElementById('pcNote').textContent = 'Lỗi kết nối — thử lại'; }
     }
+    const PC_FACETS = [
+        { id: 'pcDoiTac', all: 'Tất cả', get: l => l.doiTacQuanLy, chain: 'kt', lvl: 0 }, { id: 'pcDoiTruong', all: 'Tất cả', get: l => l.doiTruong, chain: 'kt', lvl: 1 },
+        { id: 'pcGd', all: 'Tất cả', get: l => l.gdXa, chain: 'dv', lvl: 0 }, { id: 'pcDvkh', all: 'Tất cả', get: l => [l.truongBay, l.nvvp, l.auNvvp], chain: 'dv', lvl: 1 }, { id: 'pcIbb', all: 'Tất cả', get: l => l.ibb, chain: 'dv', lvl: 2 },
+    ];
     function pcApply() {
         const v = id => document.getElementById(id).value;
-        let dt = v('pcDoiTac'), tr = v('pcDoiTruong'), q = hiNorm(v('pcSearch')), chua = document.getElementById('pcChua').checked;
-        pcFiltered = (pcData.lots || []).filter(l => {
-            if (dt && l.doiTacQuanLy !== dt) return false;
-            if (tr && l.doiTruong !== tr) return false;
-            if (chua && l.pc && l.pc.ktv) return false;
-            if (q && !hiNorm([l.lo, l.phuongXa, l.gdXa, l.truongBay, l.nvvp, l.auNvvp, l.ktv, l.ibb].join(' ')).includes(q)) return false;
-            return true;
-        }).sort((a, b) => { for (let f of ['doiTacQuanLy', 'gdXa', 'truongBay', 'nvvp', 'lo']) { let c = (a[f] || '￿').localeCompare(b[f] || '￿', 'vi'); if (c) return c; } return 0; });
+        let q = hiNorm(v('pcSearch')), chua = document.getElementById('pcChua').checked;
+        // 10/12/2026: lọc phân cấp — số trong ngoặc = số lô
+        pcFiltered = facetRun(PC_FACETS, pcData.lots || [], l => !(chua && l.pc && l.pc.ktv) && (!q || hiNorm([l.lo, l.phuongXa, l.gdXa, l.truongBay, l.nvvp, l.auNvvp, l.ktv, l.ibb].join(' ')).includes(q)))
+            .sort((a, b) => { for (let f of ['doiTacQuanLy', 'gdXa', 'truongBay', 'nvvp', 'lo']) { let c = (a[f] || '￿').localeCompare(b[f] || '￿', 'vi'); if (c) return c; } return 0; });
         pcRender();
     }
     // Bảng phân bậc (08/12/2026): Đối tác › GĐ Xã/Phường › Trưởng bầy › dòng lô; nhóm thu gọn / mở được
@@ -10677,32 +10693,19 @@ html.theme-xmas {
         let m = new Map(); vals.filter(Boolean).forEach(v => { let k = thLow(v); if (!m.has(k)) m.set(k, {}); m.get(k)[v] = (m.get(k)[v] || 0) + 1; });
         return [...m.values()].map(o => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0]).sort((a, b) => a.localeCompare(b, 'vi'));
     }
-    function bgdFillFilters(base) {
-        const fill = (id, vals, all) => { let sel = document.getElementById(id), cur = sel.value; sel.innerHTML = pcOpt('', all) + vals.map(v => pcOpt(v, v)).join(''); if (vals.some(v => thLow(v) === thLow(cur))) sel.value = vals.find(v => thLow(v) === thLow(cur)); };
-        let dt = document.getElementById('bgdFDoiTac').value;
-        fill('bgdFDoiTac', bgdOpts(base.map(h => h.doiTacQuanLy)), 'Tất cả');
-        fill('bgdFDoiTruong', bgdOpts(base.filter(h => !dt || h.doiTacQuanLy === dt).map(h => h.doiTruong)), 'Tất cả');
-        fill('bgdFGd', bgdOpts(base.map(h => h.gdXa)), 'Tất cả');
-        fill('bgdFDvkh', bgdOpts(base.flatMap(h => [h.truongBay, h.nvvp, h.auNvvp])), 'Tất cả');
-        fill('bgdFIbb', bgdOpts(base.map(h => h.ibb)), 'Tất cả');
-        fill('bgdFLo', bgdOpts(base.map(h => h.lo)), 'Tất cả');
-    }
+    // 10/12/2026: lọc phân cấp (facetRun) — số trong ngoặc = số HĐ
+    const BGD_FACETS = [
+        { id: 'bgdFDoiTac', all: 'Tất cả', get: h => h.doiTacQuanLy, chain: 'kt', lvl: 0 }, { id: 'bgdFDoiTruong', all: 'Tất cả', get: h => h.doiTruong, chain: 'kt', lvl: 1 },
+        { id: 'bgdFGd', all: 'Tất cả', get: h => h.gdXa, chain: 'dv', lvl: 0 }, { id: 'bgdFDvkh', all: 'Tất cả', get: h => [h.truongBay, h.nvvp, h.auNvvp], chain: 'dv', lvl: 1 },
+        { id: 'bgdFIbb', all: 'Tất cả', get: h => h.ibb, chain: 'dv', lvl: 2 }, { id: 'bgdFLo', all: 'Tất cả', get: h => h.lo },
+        { id: 'bgdFGroup', fixed: [['', 'Tất cả', () => true], ...[['open', '🚚 Cần đi thu'], ['wait', '⏳ Chờ chuyển kho'], ['done', '✅ Xong theo file'], ['kho', '📦 Kho lưu trữ']].map(([k, t]) => [k, t, h => thPhase(h) === k]),
+            ['partial', '🔍 Thu 1 phần', h => !!h.raSoat], ['chuamap', '❓ Chưa map', h => !!h.chuaMap]] },
+    ];
     function bgdFiltered() {
         const v = id => document.getElementById(id).value;
-        let ky = v('bgdKy'), base = thData.filter(h => !ky || h.ky === ky);
-        bgdFillFilters(base);
-        let q = hiNorm(v('bgdFQ').trim()), dt = v('bgdFDoiTac'), tr = v('bgdFDoiTruong'), gd = thLow(v('bgdFGd')), dv = thLow(v('bgdFDvkh')), ib = thLow(v('bgdFIbb')), lo = v('bgdFLo'), grp = v('bgdFGroup'), tier = bgdTier();
-        let f = base.filter(h => {
-            if (dt && h.doiTacQuanLy !== dt) return false;
-            if (tr && h.doiTruong !== tr) return false;
-            if (gd && thLow(h.gdXa) !== gd) return false;
-            if (dv && ![h.truongBay, h.nvvp, h.auNvvp].some(x => x && thLow(x) === dv)) return false;
-            if (ib && thLow(h.ibb) !== ib) return false;
-            if (lo && h.lo !== lo) return false;
-            if (grp === 'partial' ? !h.raSoat : grp === 'chuamap' ? !h.chuaMap : grp && thPhase(h) !== grp) return false;
-            if (q && !hiNorm([h.soHopDong, h.tenKH, h.thongSo, h.tapDiem, h.nhanVien, h.nguoiThu, ...(h.items || []).flatMap(it => [it.mac, it.thietBi])].join(' ')).includes(q)) return false;
-            return tier === 'all' || thTierItems(h, tier).length > 0;
-        });
+        let ky = v('bgdKy'), base = thData.filter(h => !ky || h.ky === ky), q = hiNorm(v('bgdFQ').trim()), tier = bgdTier();
+        let f = facetRun(BGD_FACETS, base, h => (!q || hiNorm([h.soHopDong, h.tenKH, h.thongSo, h.tapDiem, h.nhanVien, h.nguoiThu, ...(h.items || []).flatMap(it => [it.mac, it.thietBi])].join(' ')).includes(q))
+            && (tier === 'all' || thTierItems(h, tier).length > 0));
         return { ky, f };
     }
     function bgdCompute() {
@@ -10782,8 +10785,8 @@ html.theme-xmas {
     function bgdToggleRow(k) { bgdOpenKey = bgdOpenKey === k ? null : k; bgdOpenN = 50; bgdPaint(); }
     function bgdCardClick(k) {
         let V = BGD_VIEWS[bgdView]; if (!V.cardF || bgdIsNone(k)) return;
-        let sel = document.getElementById(V.cardF), o = [...sel.options].find(x => thLow(x.value) === thLow(k)); if (!o) return;
-        sel.value = o.value; bgdOpenKey = null; bgdPaint();
+        let sel = document.getElementById(V.cardF), o = [...sel.options].find(x => thLow(x.value) === thLow(k));
+        facetSet(V.cardF, o ? o.value : k); bgdOpenKey = null; bgdPaint();
     }
     function bgdResetFilters() {
         ['bgdFQ', 'bgdFDoiTac', 'bgdFDoiTruong', 'bgdFGd', 'bgdFDvkh', 'bgdFIbb', 'bgdFLo', 'bgdFGroup'].forEach(id => document.getElementById(id).value = '');
@@ -10803,7 +10806,7 @@ html.theme-xmas {
     function bgdFilterText() {
         const v = id => document.getElementById(id).value;
         let p = [['Đối tác', 'bgdFDoiTac'], ['Đội trưởng', 'bgdFDoiTruong'], ['GĐ Xã/Phường', 'bgdFGd'], ['DVKH', 'bgdFDvkh'], ['IBB', 'bgdFIbb'], ['Lô', 'bgdFLo']].filter(([, id]) => v(id)).map(([t, id]) => `${t} ${v(id)}`);
-        if (v('bgdFGroup')) p.push(document.getElementById('bgdFGroup').selectedOptions[0].textContent.replace(/^\S+\s/, ''));
+        if (v('bgdFGroup')) p.push(document.getElementById('bgdFGroup').selectedOptions[0].textContent.replace(/^\S+\s/, '').replace(/ \(\d+\)$/, ''));
         if (v('bgdFQ').trim()) p.push(`tìm "${v('bgdFQ').trim()}"`);
         return p.length ? p.join(' · ') : 'toàn bộ HĐ trong phạm vi tài khoản';
     }
@@ -10869,7 +10872,7 @@ html.theme-xmas {
     function bgdOpenLo(lo) {
         document.getElementById('pcKy').value = document.getElementById('bgdKy').value || pcKyNow();
         document.getElementById('pcSearch').value = lo; document.getElementById('pcChua').checked = false;
-        ['pcDoiTac', 'pcDoiTruong'].forEach(id => document.getElementById(id).value = '');
+        ['pcDoiTac', 'pcDoiTruong', 'pcGd', 'pcDvkh', 'pcIbb'].forEach(id => document.getElementById(id).value = '');
         document.querySelector('#thSeg button[data-view=pc]').click();
     }
     function bgdPrint() {
