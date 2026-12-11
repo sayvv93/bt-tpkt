@@ -1236,6 +1236,14 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
 .risk-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft, #EEEAFE); }
 .risk-care { border: 0; padding: 0; margin: 0; }
 .risk-hist tr.is-cur td { background: #FBF6E9; }
+
+/* ---- SuperAdmin Xem như (11/12/2026) ---- */
+.viewas-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  padding: 8px 14px; background: #8A5300; color: #fff; font-size: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.viewas-bar .btn { padding: 2px 12px; font-weight: 600; }
+body.viewas-on { padding-top: 46px; }
+@media (max-width: 991.98px) { .viewas-bar { top: auto; bottom: 0; font-size: 12.5px; gap: 6px 10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,.18); }
+  .viewas-bar .btn { padding: 1px 10px; } body.viewas-on { padding-top: 0 !important; padding-bottom: 92px; } }
 </style>
 </head>
 <body>
@@ -1309,6 +1317,11 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
   </div>
 </div>
 
+<!-- SuperAdmin "Xem như" (11/12/2026): dải cảnh báo cố định -->
+<div id="viewAsBar" class="viewas-bar d-none" role="status" aria-live="polite">
+    <span><i class="bi bi-eye me-1" aria-hidden="true"></i>Đang xem như <b id="viewAsWho"></b> <span id="viewAsRole"></span> — <b>chỉ xem</b> · <span id="viewAsLeft"></span></span>
+    <button type="button" class="btn btn-sm btn-light" id="viewAsExit" onclick="viewAsExit()"><i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i>Thoát</button>
+</div>
 <div class="app-shell" id="appShell">
     <!-- MENU TRÁI (giao diện mới 12/11/2026): logo, các tab, người dùng -->
     <aside class="app-side" id="appSide" aria-label="Menu chính">
@@ -2478,6 +2491,8 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
                     <select id="clcsXuLy" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="chua">Chưa xử lý (thiếu 1 trong 3 ô)</option><option value="da">Đã xử lý (đủ 3 ô)</option></select></div>
                 <div class="col-md-3 f-group"><label for="clcsSearch">Tìm Số HĐ / nhân viên / khách hàng</label>
                     <input type="search" id="clcsSearch" name="q-clcsSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAK2380" oninput="clearTimeout(window._clcsT); window._clcsT = setTimeout(clcsApply, 250);"></div>
+                <div class="col-md-2 col-6 f-group" id="clcsNguyCoGroup"><label for="clcsNguyCo">Nguy cơ rời mạng</label>
+                    <select id="clcsNguyCo" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="Cao">Nguy cơ cao</option><option value="__TODO__">Chưa chăm sóc</option></select></div>
                 <div class="col-md-2 col-6 f-group d-none" id="clcsMapGroup"><label for="clcsMap">Map nhân sự</label>
                     <select id="clcsMap" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="__UNMAPPED__">Chưa map (thiếu nhân sự)</option></select></div>
                 <div class="col-12 col-md d-flex flex-wrap justify-content-end align-items-end gap-2">
@@ -2492,6 +2507,8 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div></div>
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div></div>
                 <div class="stat-item accent-amber"><div class="stat-label" id="clcsKpiExtraLabel">PHẦN TỬ LỖI NHIỀU NHẤT</div><div class="stat-value" id="clcsKpiExtra">—</div></div>
+                <button type="button" class="stat-item accent-risk text-start" id="clcsKpiRiskCard" onclick="clcsRiskFilterOn()" title="Lọc KH nguy cơ rời mạng cao">
+                    <div class="stat-label">NGUY CƠ RỜI MẠNG CAO</div><div class="stat-value" id="clcsKpiRisk">0</div><div class="stat-sub" id="clcsKpiRiskSub">0 chưa chăm sóc</div></button>
             </div>
             <div class="mb-4 rpt" id="clcsRpt"></div>
             <div class="table-panel">
@@ -2954,6 +2971,18 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
             </div>
             <div class="modal-body">
                 <div class="bt-res-grid clcs-info mb-3" id="clcsMInfo"></div>
+                <fieldset class="risk-care clcs-risk mb-3 d-none" id="clcsMRisk">
+                    <legend class="small fw-bold mb-2"><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>Chăm sóc lại KH (nguy cơ rời mạng)</legend>
+                    <div class="risk-why mb-2" id="clcsRiskWhy"></div>
+                    <div class="risk-opts" id="clcsRiskOpts"></div>
+                    <label for="clcsRiskNote" class="small fw-bold mt-2 mb-1">Ghi chú chăm sóc</label>
+                    <textarea id="clcsRiskNote" class="form-control" rows="2" maxlength="500" placeholder="VD: đã gọi xin lỗi KH, hẹn thay modem chiều mai"></textarea>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                        <span class="small me-auto" id="clcsRiskBy" style="color:var(--slate-soft);"></span>
+                        <span class="small" id="clcsRiskErr" style="color:var(--red);" role="alert"></span>
+                        <button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="clcsRiskSave" onclick="clcsRiskSave()"><i class="bi bi-heart me-1" aria-hidden="true"></i>Lưu chăm sóc</button>
+                    </div>
+                </fieldset>
                 <div id="clcsMNoteWrap" class="mb-3"><div class="small fw-bold mb-1">Ghi chú / giải trình trong file</div><div class="clcs-src-note" id="clcsMNote"></div></div>
                 <div class="clcs-fields">
                     <label for="clcsNN">Nguyên nhân</label>
@@ -3296,7 +3325,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
                     </div>
                     <div class="mt-3">
                         <div class="fw-bold small mb-1">Quyền theo tab</div>
-                        <div class="small mb-2" style="color:var(--slate-soft);">Để "Theo vai trò" là dùng quyền mặc định. <b>Chỉ xem</b> khoá mọi thao tác ghi · <b>Ẩn</b> chặn hẳn tab · <b>Cho xem</b> mở tab vai trò vốn không thấy (chỉ xem, trong phạm vi Đối tác / Đội trưởng của tài khoản).</div>
+                        <div class="small mb-2" style="color:var(--slate-soft);">Để "Theo vai trò" là dùng quyền mặc định (nhãn cạnh tên tab). <b>Ẩn</b> chặn hẳn tab · <b>Xem</b> chỉ xem, không ghi · <b>Sửa</b> ghi như Đối tác quản lý trong phạm vi Đối tác của tài khoản (xoá vẫn chỉ SuperAdmin). Dữ liệu luôn theo phạm vi của tài khoản. Bấm 👁 ở danh sách để xem như tài khoản đó.</div>
                         <div class="ua-perm-grid" id="uaE_perms"></div>
                         <div class="small mt-2" id="uaE_permNote" role="status" style="color:#8A4B0B;"></div>
                     </div>
@@ -3569,6 +3598,45 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         }
     }
 
+    // ================== VAI TRÒ + XEM NHƯ (11/12/2026) ==================
+    const roleLabel = r => ({ petonly: 'TP-DVKH', viewer: 'Chỉ xem', dvkh: 'DVKH', gdxa: 'GĐ Xã/Phường', hr: 'HR', user: 'Đội trưởng / Đối tác', admin: 'Admin', superadmin: 'superadmin' })[r] || r;
+    const VIEW_AS_KEY = 'tpkt_viewas';
+    let VIEW_AS = null, viewAsTimer = null;
+    // Token xem thử chỉ nằm trong sessionStorage của tab này (không cookie); hết hạn → tự bỏ
+    function viewAsLoad() {
+        try {
+            let v = JSON.parse(sessionStorage.getItem(VIEW_AS_KEY) || 'null');
+            if (v && v.token && v.user && v.exp > Date.now()) { VIEW_AS = v; return v; }
+        } catch (e) { }
+        sessionStorage.removeItem(VIEW_AS_KEY); return null;
+    }
+    function viewAsShowBar(v) {
+        let bar = document.getElementById('viewAsBar'); if (!bar) return;
+        document.getElementById('viewAsWho').textContent = v.user.username;
+        let dt = v.user.doiTacQuanLy && v.user.doiTacQuanLy !== 'ALL' ? ' · ' + v.user.doiTacQuanLy : '';
+        document.getElementById('viewAsRole').textContent = `(${roleLabel(v.user.role)}${dt})`;
+        const tick = () => {
+            let m = Math.ceil((v.exp - Date.now()) / 60000);
+            if (m <= 0) { viewAsExit(); return; }
+            document.getElementById('viewAsLeft').textContent = `còn ${Math.min(m, 30)} phút`;
+        };
+        tick(); clearInterval(viewAsTimer); viewAsTimer = setInterval(tick, 30000);
+        bar.classList.remove('d-none'); document.body.classList.add('viewas-on');
+        const pad = () => { document.body.style.paddingTop = window.innerWidth >= 992 ? bar.offsetHeight + 'px' : ''; };   // điện thoại: dải ghim dưới cùng (không che tiêu đề)
+        pad(); window.addEventListener('resize', pad);
+    }
+    function viewAsExit() {
+        sessionStorage.removeItem(VIEW_AS_KEY);
+        location.reload();
+    }
+    async function uaViewAs(username) {
+        try {
+            let j = await (await apiFetch('api/users/view-as', { method: 'POST', body: JSON.stringify({ username }) })).json();
+            if (!j || !j.success || !j.token) { alert((j && j.error) || 'Không xem như được'); return; }
+            sessionStorage.setItem(VIEW_AS_KEY, JSON.stringify({ token: j.token, exp: j.exp, user: j.user, sa: currentUser ? currentUser.username : '' }));
+            location.reload();
+        } catch (e) { alert('Lỗi kết nối'); }
+    }
     async function apiFetch(path, options = {}) {
         let headers = Object.assign({ "Content-Type": "application/json", "X-TPKT": "1" }, options.headers || {});
         if (sessionToken) headers["Authorization"] = "Bearer " + sessionToken;
@@ -4072,17 +4140,19 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     setInterval(updateYearCountdown, 60 * 60 * 1000); // làm mới mỗi giờ (qua nửa đêm tự đổi ngày)
 
     window.onload = function() {
-        let cachedData = localStorage.getItem('tpkt_cached_dataBT');
+        let va = viewAsLoad();
+        let cachedData = va ? null : localStorage.getItem('tpkt_cached_dataBT');   // xem như: không dùng dữ liệu đệm của SuperAdmin
         if (cachedData) {
             try { globalData = JSON.parse(cachedData); } catch(e){}
         }
         // Khôi phục mốc đồng bộ cuối cùng (cùng phiên/trình duyệt) để lần
         // refreshData() đầu tiên vẫn là incremental, không tải lại toàn bộ.
-        lastSyncTimestamp = localStorage.getItem('tpkt_last_sync_ts') || null;
+        lastSyncTimestamp = va ? null : (localStorage.getItem('tpkt_last_sync_ts') || null);
 
         let savedUser = localStorage.getItem('tpkt_current_user');
         let savedMode = localStorage.getItem(AUTH_MODE_KEY);
         let savedToken = sessionStorage.getItem(SESSION_TOKEN_KEY);
+        if (va) { savedUser = JSON.stringify(va.user); savedMode = 'token'; savedToken = va.token; viewAsShowBar(va); }
         if (savedUser && (savedMode === 'cookie' || savedToken)) {
             try {
                 currentUser = JSON.parse(savedUser);
@@ -4278,7 +4348,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         });
     })();
 
-    const APP_BUILD = "2026-12-11.4";
+    const APP_BUILD = "2026-12-11.5";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4410,7 +4480,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     function isRestrictedRole(tab = 'bt') {
         if (!currentUser) return true;
         if (userPerm(tab) === 'off') return true;
-        return (currentUser.role === 'petonly' || currentUser.role === 'hr' || isThOnlyRole()) && userPerm(tab) !== 'view';
+        return (currentUser.role === 'petonly' || currentUser.role === 'hr' || isThOnlyRole()) && !['view', 'edit'].includes(userPerm(tab));
     }
     // DVKH / GĐ Xã/Phường (07/12/2026): chỉ tab Thu hồi (theo tên trong Phân công đầu mục), Log, Phân tích SHD
     const isThOnlyRole = () => !!currentUser && (currentUser.role === 'dvkh' || currentUser.role === 'gdxa');
@@ -4419,6 +4489,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     // Ghi chú dài từ file gốc) → setItem ném QuotaExceededError → refreshData nhảy vào catch, bỏ qua bước vẽ
     // (bảng trống tới khi bấm "Đặt lại"). Giờ lưu không được thì bỏ hẳn bộ nhớ đệm + mốc đồng bộ (lần sau tải đủ).
     function btSaveCache() {
+        if (VIEW_AS) return;   // xem như: không ghi đè bộ nhớ đệm của SuperAdmin
         try {
             localStorage.setItem('tpkt_cached_dataBT', JSON.stringify(globalData));
             localStorage.setItem('tpkt_last_sync_ts', lastSyncTimestamp || '');
@@ -4589,6 +4660,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     }
 
     function handleLogout() {
+        if (VIEW_AS) { viewAsExit(); return; }   // đang xem như: chỉ thoát xem thử, không đăng xuất SuperAdmin
         pingOnline(true); // báo offline ngay lập tức, không chờ hết hạn tự nhiên
         stopAutoRefresh();
         stopPingOnline();
@@ -4679,8 +4751,8 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         if (currentUser && currentUser.mustChange) setTimeout(() => openChangePasswordModal(true), 0);
         if (!currentUser) return;
         document.getElementById('lblCurrentUsername').innerText = currentUser.username;
-        // Role "petonly" trong DB hiển thị là "cus"
-        document.getElementById('lblCurrentRole').innerText = `Role: ${({ petonly: 'cus', viewer: 'Chỉ xem', dvkh: 'DVKH', gdxa: 'GĐ Xã/Phường' })[currentUser.role] || currentUser.role}`;
+        // Role "petonly" trong DB hiển thị là "TP-DVKH" (trước 11/12/2026: "cus")
+        document.getElementById('lblCurrentRole').innerText = `Role: ${roleLabel(currentUser.role)}`;
         // Tài khoản Chỉ xem: thấy mọi tab, mọi nút ghi bị ẩn / khoá (Worker cũng chặn mọi lệnh ghi)
         let isViewer = currentUser.role === 'viewer';
         document.body.classList.toggle('ro-mode', isViewer);
@@ -4691,7 +4763,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
             : currentUser.role === 'hr' ? "Tất cả (HR)"
             : currentUser.role === 'viewer' ? "Tất cả (Chỉ xem)"
             : currentUser.role === 'petonly'
-            ? (currentUser.doiTac && currentUser.doiTac !== "ALL" ? `${currentUser.doiTac} (tài khoản cus)` : "Chưa gắn đối tác")
+            ? (currentUser.doiTac && currentUser.doiTac !== "ALL" ? `${currentUser.doiTac} (TP-DVKH)` : "Tất cả (TP-DVKH)")
             : (currentUser.doiTac && currentUser.doiTac.trim() !== "" && currentUser.doiTac !== "ALL") ? currentUser.doiTac : "Tất cả (Full quyền)";
         document.getElementById('lblCurrentDoiTac').innerText = `Đối tác: ${dtLabel}`;
 
@@ -4756,7 +4828,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
             let btn = document.getElementById(id); if (!btn) return;
             let pane = document.querySelector(btn.getAttribute('data-bs-target')), p = userPerm(tab);
             if (p === 'off') btn.classList.add('d-none');
-            if (p === 'view' && !tabHiddenByConfig(id)) btn.classList.remove('d-none');
+            if ((p === 'view' || p === 'edit') && !tabHiddenByConfig(id)) btn.classList.remove('d-none');
             if (pane) pane.classList.toggle('ro-tab', p === 'ro' || p === 'view');
         });
         roLockControls();
@@ -8763,11 +8835,11 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
-        ['petonly', 'cus', 'Tài khoản DVKH theo Đối tác: không thấy Bảo Trì / HI FPT, chủ yếu xem.'],
         ['hr', 'HR', 'Quản trị Nhân Sự toàn bộ Đối tác, không thấy dữ liệu vận hành.'],
         ['viewer', 'Chỉ xem', 'Xem mọi tab, không ghi gì, dữ liệu nhạy cảm bị che.'],
         ['admin', 'Admin', 'Thấy tất cả, nhập / sửa / xoá dữ liệu vận hành.'],
         ['superadmin', 'SuperAdmin', 'Toàn quyền, quản lý tài khoản. Cấp vai trò này cần mã xác nhận.'],
+        ['petonly', 'TP-DVKH', 'Trưởng phòng DVKH theo Đối tác (Tất cả = mọi Đối tác), cấp trên DVKH: mặc định xem Bảo Trì, CLL3, CSAT, RM đáng tiếc, Nhân Sự; Thu hồi theo Đối tác.'],
         ['dvkh', 'DVKH', 'Chỉ tab Thu hồi: thấy lô có tên đăng nhập này ở cột Trưởng bầy / NVVP / AU NVVP DVKH của Phân công đầu mục.'],
         ['gdxa', 'GĐ Xã/Phường', 'Chỉ tab Thu hồi: thấy lô có tên đăng nhập này ở cột GĐ Xã/Phường của Phân công đầu mục.'],
     ];
@@ -8831,6 +8903,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
                     <td class="small mono">${escapeHtml(a.lastActive || a.lastLogin || '—')}</td>
                     <td class="text-end text-nowrap">
                         <button type="button" class="row-act ua-edit" title="Sửa" aria-label="Sửa ${u}" onclick="uaOpen('${u}')"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>
+                        ${!me && a.role !== 'superadmin' && !a.disabled ? `<button type="button" class="row-act ua-viewas" data-u="${u}" title="Xem như tài khoản này (chỉ xem)" aria-label="Xem như ${u}" onclick="uaViewAs('${u}')"><i class="bi bi-eye" aria-hidden="true"></i></button>` : ''}
                         <button type="button" class="row-act ua-pw" title="Đặt lại mật khẩu" aria-label="Đặt lại mật khẩu ${u}" onclick="uaOpenPw('${u}')"><i class="bi bi-key" aria-hidden="true"></i></button>
                         ${uaLocked(a) ? `<button type="button" class="row-act ua-unlock" title="Mở khoá đăng nhập" aria-label="Mở khoá đăng nhập ${u}" onclick="uaAction('unlock', '${u}')"><i class="bi bi-unlock" aria-hidden="true"></i></button>` : ''}
                         ${me ? '' : `<button type="button" class="row-act ua-logout" title="Đăng xuất mọi phiên" aria-label="Đăng xuất mọi phiên ${u}" onclick="uaAction('logout-all', '${u}')"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button>
@@ -9088,13 +9161,13 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         document.querySelectorAll('#uaModal .ua-scope').forEach(el => el.classList.toggle('d-none', !['user', 'petonly'].includes(role)));
         document.querySelector('#uaModal .ua-scope-team').classList.toggle('d-none', role !== 'user');
         let dropped = [];
-        Object.keys(uaPermState).forEach(t => { if (!uaPermAllowed(def[t]).includes(uaPermState[t])) { dropped.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]); delete uaPermState[t]; } });
+        Object.keys(uaPermState).forEach(t => { if (!uaPermAllowed(def[t], role).includes(uaPermState[t])) { dropped.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]); delete uaPermState[t]; } });
         let box = document.getElementById('uaE_perms');
         if (role === 'superadmin') box.innerHTML = '<div class="small" style="color:var(--slate);">SuperAdmin luôn đủ quyền mọi tab — không áp quyền riêng.</div>';
         else box.innerHTML = UA_TABS.map(([t, label]) => {
-            let d = def[t] || 'none', opts = uaPermAllowed(d);
+            let d = def[t] || 'none', opts = uaPermAllowed(d, role);
             return `<div class="ua-perm-row"><label for="uaP_${t}">${escapeHtml(label)} <span class="ua-def ua-def-${d}">${UA_LEVEL[d]}</span></label>
-                <select class="form-select form-select-sm" id="uaP_${t}" data-perm="${t}">${opts.map(v => `<option value="${v}" ${uaPermState[t] === v || (!uaPermState[t] && !v) ? 'selected' : ''}>${{ '': 'Theo vai trò', ro: 'Chỉ xem', off: 'Ẩn', view: 'Cho xem' }[v]}</option>`).join('')}</select></div>`;
+                <select class="form-select form-select-sm" id="uaP_${t}" data-perm="${t}">${opts.map(v => `<option value="${v}" ${uaPermState[t] === v || (!uaPermState[t] && !v) ? 'selected' : ''}>${{ '': 'Theo vai trò', ro: 'Xem', off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[v]}</option>`).join('')}</select></div>`;
         }).join('');
         box.querySelectorAll('select[data-perm]').forEach(sel => sel.addEventListener('change', () => {
             if (sel.value) uaPermState[sel.dataset.perm] = sel.value; else delete uaPermState[sel.dataset.perm];
@@ -9102,7 +9175,11 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         }));
         uaPermNote(fromUser ? dropped : []);
     }
-    function uaPermAllowed(d) { return d === 'edit' ? ['', 'ro', 'off'] : d === 'view' ? ['', 'off'] : ['', 'view']; }
+    // 11/12/2026: mọi tab chọn được Ẩn / Xem / Sửa (khác mặc định); Chỉ xem chỉ được Ẩn
+    function uaPermAllowed(d, role) {
+        if (role === 'viewer') return d === 'none' ? [''] : ['', 'off'];
+        return d === 'edit' ? ['', 'ro', 'off'] : d === 'view' ? ['', 'off', 'edit'] : ['', 'view', 'edit'];
+    }
     function uaPermNote(dropped) {
         let role = document.getElementById('uaE_role').value, msgs = [];
         if (dropped.length) msgs.push(`Đã bỏ quyền riêng không còn hợp lệ với vai trò mới: ${dropped.join(', ')}.`);
@@ -9328,13 +9405,14 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     }
     function clcsOnPartner() { clcsFillTeams(); clcsApply(); }
     function clcsReset() {
-        ['clcsDoiTac', 'clcsXuLy', 'clcsSearch', 'clcsMap'].forEach(id => document.getElementById(id).value = '');
+        ['clcsDoiTac', 'clcsXuLy', 'clcsSearch', 'clcsMap', 'clcsNguyCo'].forEach(id => document.getElementById(id).value = '');
         clcsFillTeams(); document.getElementById('clcsDoiTruong').value = ''; clcsDefaultDates(); clcsApply();
     }
     function clcsApply() {
         const v = id => document.getElementById(id).value;
         let from = v('clcsFrom') ? new Date(v('clcsFrom') + 'T00:00:00') : null, to = v('clcsTo') ? new Date(v('clcsTo') + 'T23:59:59') : null;
         let loai = clcsLoai, p = v('clcsDoiTac'), t = v('clcsDoiTruong'), xl = v('clcsXuLy'), q = hiNorm(v('clcsSearch')), un = isSuperAdmin() && v('clcsMap') === '__UNMAPPED__';
+        let ng = loai === 'CLL3' ? v('clcsNguyCo') : '';
         clcsFiltered = clcsData.filter(r => {
             let d = clcsParseTime(r.thoiGian);
             if ((from && (!d || d < from)) || (to && (!d || d > to))) return false;
@@ -9344,6 +9422,8 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
             if (un && r.doiTruong) return false;
             if (xl === 'da' && !clcsDone(r)) return false;
             if (xl === 'chua' && clcsDone(r)) return false;
+            if (ng === 'Cao' && r.nguyCo !== 'Cao') return false;
+            if (ng === '__TODO__' && (!r.nguyCo || r.chamSoc)) return false;
             if (q && !hiNorm([r.soHopDong, r.nhanVien, r.khachHang].join(' ')).includes(q)) return false;
             return true;
         }).sort((a, b) => (clcsParseTime(b.thoiGian) || 0) - (clcsParseTime(a.thoiGian) || 0));
@@ -9360,6 +9440,12 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         document.getElementById('clcsKpiDone').textContent = fmt(done);
         document.getElementById('clcsKpiTodo').textContent = fmt(f.length - done);
         document.getElementById('clcsCount').textContent = `· ${fmt(f.length)} ca`;
+        // KH nguy cơ rời mạng (chỉ CLL3)
+        let isCl = clcsLoai === 'CLL3', cao = f.filter(r => r.nguyCo === 'Cao');
+        document.getElementById('clcsKpiRiskCard').classList.toggle('d-none', !isCl);
+        document.getElementById('clcsNguyCoGroup').classList.toggle('d-none', !isCl);
+        document.getElementById('clcsKpiRisk').textContent = fmt(cao.length);
+        document.getElementById('clcsKpiRiskSub').textContent = `${fmt(cao.filter(r => !r.chamSoc).length)} chưa chăm sóc`;
         let pages = Math.max(1, Math.ceil(f.length / CLCS_PAGE)); if (clcsPage > pages) clcsPage = pages;
         let rows = f.slice((clcsPage - 1) * CLCS_PAGE, clcsPage * CLCS_PAGE);
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
@@ -9372,7 +9458,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
                     : `<b class="${Number(r.diem) <= 2 ? 'clcs-bad' : ''}">CSAT ${r.diem ?? '?'}</b>${r.nhom ? `<div class="clcs-sub">${escapeHtml(cut(r.nhom, 90))}</div>` : ''}`;
                 let team = r.doiTruong ? escapeHtml(r.doiTruong) : '<span class="bt-unmapped-chip">Chưa map</span>';
                 return `<tr class="${clcsDone(r) ? 'is-done' : ''}">
-                    <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}</td>
+                    <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}${r.loai === 'CLL3' && r.nguyCo ? clRiskChip(r) : ''}</td>
                     <td class="mono small text-nowrap">${escapeHtml(r.thoiGian)}</td>
                     <td><span class="mono small">${escapeHtml(r.nhanVien || '')}</span><div class="clcs-sub">${team} · ${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
                     <td class="small">${info}</td>
@@ -9402,6 +9488,7 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
         document.getElementById('clcsMInfo').innerHTML = kv('Nhân viên', r.nhanVien) + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy)
             + (r.loai === 'CLL3' ? kv('Khách hàng', r.khachHang) + kv('Số lần lặp', r.soLanLap) + kv('Phần tử lỗi', r.nhom) + kv('Nguyên nhân · Hướng xử lý (cấp 1)', r.moTa)
                 : kv('Điểm CSAT', r.diem) + kv('Loại đánh giá', r.nhom) + kv('Đối tượng mời · Kênh', r.moTa));
+        clcsRiskFill(r);
         document.getElementById('clcsMNote').textContent = r.ghiChu || '';
         document.getElementById('clcsMNoteWrap').classList.toggle('d-none', !r.ghiChu);
         [['clcsNN', 'nguyenNhan'], ['clcsGP', 'giaiPhap'], ['clcsBH', 'baiHoc']].forEach(([el, f]) => { let t = document.getElementById(el); t.value = r[f] || ''; t.readOnly = !can; });
@@ -9416,6 +9503,39 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
             let o = (j && j.row && j.row.raw) || {};
             raw.innerHTML = Object.keys(o).length ? `<dl class="clcs-raw">${Object.entries(o).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd>`).join('')}</dl>` : '<div class="small" style="color:var(--slate);">Không có thông tin gốc.</div>';
         } catch (e) { raw.innerHTML = '<div class="small" style="color:var(--red);">Không tải được thông tin gốc.</div>'; }
+    }
+    // ---- KH nguy cơ rời mạng ở CLL3 (11/12/2026 22:25) ----
+    function clRiskChip(r) {
+        let cls = r.chamSoc ? 'is-done' : (r.nguyCo === 'Cao' ? 'is-cao' : 'is-tb');
+        let txt = r.chamSoc ? '✓ Đã chăm sóc' : (r.nguyCo === 'Cao' ? 'Nguy cơ cao' : 'Nguy cơ TB');
+        return `<button type="button" class="risk-chip ${cls}" title="${escapeHtml(r.chamSoc ? 'Đã chăm sóc: ' + r.chamSoc : (r.nguyCoLyDo || 'KH có nguy cơ rời mạng'))}" onclick="clcsOpen(${+r.id})">${r.chamSoc ? '' : '<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>'}${escapeHtml(txt)}</button>`;
+    }
+    function clcsRiskFilterOn() { document.getElementById('clcsNguyCo').value = 'Cao'; clcsApply(); }
+    function clcsRiskFill(r) {
+        let box = document.getElementById('clcsMRisk'), show = r.loai === 'CLL3' && !!r.nguyCo;
+        box.classList.toggle('d-none', !show); if (!show) return;
+        let can = clcsCanEditRow(r);
+        document.getElementById('clcsRiskWhy').innerHTML = `<div class="risk-line"><span>${r.nguyCo === 'Cao' ? 'Nguy cơ cao' : 'Nguy cơ TB'} · Khách đang lăn tăn</span><p>${escapeHtml(r.nguyCoLyDo || '—')}</p></div>`
+            + (r.nguyCoGoiY ? `<div class="risk-line is-tip"><span>Gợi ý chăm sóc</span><p>${escapeHtml(r.nguyCoGoiY)}</p></div>` : '');
+        document.getElementById('clcsRiskOpts').innerHTML = BT_RISK_CARE.map(v => `<label class="risk-opt"><input type="radio" name="clcsCs" value="${escapeHtml(v)}" ${r.chamSoc === v ? 'checked' : ''} ${can ? '' : 'disabled'}> ${escapeHtml(v)}</label>`).join('');
+        let nt = document.getElementById('clcsRiskNote'); nt.value = r.chamSocNote || ''; nt.readOnly = !can;
+        document.getElementById('clcsRiskSave').classList.toggle('d-none', !can);
+        document.getElementById('clcsRiskBy').textContent = r.chamSoc ? `Đã chăm sóc: ${r.chamSoc} · ${r.chamSocBy || ''} · ${r.chamSocAt || ''}` : '';
+        document.getElementById('clcsRiskErr').textContent = '';
+    }
+    async function clcsRiskSave() {
+        let r = clcsEditing; if (!r) return;
+        let pick = document.querySelector('input[name="clcsCs"]:checked'), err = document.getElementById('clcsRiskErr'), btn = document.getElementById('clcsRiskSave');
+        if (!pick) { err.textContent = 'Chọn kết quả chăm sóc.'; return; }
+        let body = { id: +r.id, chamSoc: pick.value, note: document.getElementById('clcsRiskNote').value.trim() };
+        btn.disabled = true; err.textContent = '';
+        try {
+            let j = await (await apiFetch('api/cll3/chamsoc', { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!j || !j.success) { err.textContent = (j && j.error) || 'Không lưu được'; return; }
+            Object.assign(r, { chamSoc: body.chamSoc, chamSocNote: body.note, chamSocBy: currentUser ? currentUser.username : '', chamSocAt: j.ngayCapNhat || '' });
+            clcsRiskFill(r); let page = clcsPage; clcsApply(); clcsPage = Math.min(page, Math.max(1, Math.ceil(clcsFiltered.length / CLCS_PAGE))); clcsRender();
+        } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
+        finally { btn.disabled = false; }
     }
     async function clcsSave() {
         let r = clcsEditing; if (!r) return;
@@ -9439,11 +9559,13 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
     }
     function clcsExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let aoa = [['Loại', 'Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', 'Số lần lặp', 'Điểm CSAT', 'Phần tử lỗi / Loại đánh giá', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân', 'Giải pháp', 'Bài học kinh nghiệm', 'Người cập nhật', 'Lúc']]
+        let aoa = [['Loại', 'Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', 'Số lần lặp', 'Điểm CSAT', 'Phần tử lỗi / Loại đánh giá', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân', 'Giải pháp', 'Bài học kinh nghiệm', 'Người cập nhật', 'Lúc',
+            'Nguy cơ', 'Lý do nguy cơ', 'Gợi ý chăm sóc', 'Chăm sóc', 'Ghi chú chăm sóc', 'Người chăm sóc']]
             .concat(clcsFiltered.map(r => [r.loai, r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', r.soLanLap ?? '', r.diem ?? '',
-                r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', r.xuLyBy || '', r.xuLyAt || '']));
+                r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', r.xuLyBy || '', r.xuLyAt || '',
+                r.nguyCo || '', r.nguyCoLyDo || '', r.nguyCoGoiY || '', r.chamSoc || '', r.chamSocNote || '', r.chamSocBy || '']));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 40, 40, 40, 12, 18].map(w => ({ wch: w }));
+        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 40, 40, 40, 12, 18, 8, 40, 40, 18, 40, 16].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, clcsLoai);
         XLSX.writeFile(wb, `${clcsLoai}_${lichIso(new Date())}.xlsx`);
     }
