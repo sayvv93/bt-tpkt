@@ -262,6 +262,7 @@
         .bgd-lo { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline dotted; cursor: pointer; text-align: left; } .bgd-table tr.tot td { font-weight: 700; background: #F6F5FB; }
         .bgd-rate { font-weight: 700; display: inline-block; min-width: 46px; text-align: right; } .bgd-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #EFEDF8; margin-right: 6px; vertical-align: middle; position: relative; overflow: hidden; }
         .bgd-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+        input[type="search"]#searchSoHopDong::-webkit-search-cancel-button { display: none; }   /* đã có nút ✕ riêng */
         /* Lọc phân cấp Thu hồi (10/12/2026) */
         .th-fgrps { display: flex; flex-wrap: wrap; gap: 12px 22px; }
         .th-fgrp { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -1483,7 +1484,7 @@ html.theme-xmas {
                     <label style="font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--slate);">TÌM KIẾM SỐ HỢP ĐỒNG</label>
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-transparent border-0 border-bottom" style="border-bottom:2px solid var(--line) !important; color:var(--slate);"><i class="bi bi-search"></i></span>
-                        <input type="text" id="searchSoHopDong" name="q-searchSoHopDong" class="form-control" autocomplete="off" placeholder="Nhập số hợp đồng cần tìm..." oninput="debounceFilter()" style="border:none; border-bottom:2px solid var(--line); border-radius:0;">
+                        <input type="search" id="searchSoHopDong" name="q-searchSoHopDong" class="form-control" autocomplete="off" placeholder="Nhập số hợp đồng cần tìm..." oninput="debounceFilter()" style="border:none; border-bottom:2px solid var(--line); border-radius:0;">
                         <button class="btn btn-sm" type="button" onclick="clearSearchHopDong()" style="border:none; border-bottom:2px solid var(--line); border-radius:0; color:var(--slate);"><i class="bi bi-x-lg"></i></button>
                     </div>
                 </div>
@@ -2543,6 +2544,7 @@ html.theme-xmas {
                             <label class="small mb-0 me-1"><input type="checkbox" id="thAssignLech" class="th-ck">Chỉ dòng lệch</label>
                             <button class="filter-reset-btn" id="thAssignBtn" onclick="thExportAssign()" title="File TemplateAssign để nhập vào hệ thống thu hồi"><i class="bi bi-person-check me-1" aria-hidden="true"></i>Xuất file gán</button>
                         </span>
+                        <button class="filter-reset-btn d-none" id="thDedupeBtn" onclick="thDedupe()" title="Xoá phiếu chưa thu trùng thiết bị đã thu (cùng MAC; ONT theo tên)"><i class="bi bi-eraser me-1" aria-hidden="true"></i>Dọn phiếu trùng</button>
                         <button class="filter-reset-btn" id="thExportBtn" onclick="thExportReport()"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo</button>
                     </div>
                   </div>
@@ -4127,7 +4129,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-10.1";
+    const APP_BUILD = "2026-12-11.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4488,23 +4490,24 @@ html.theme-xmas {
         setCurrentMonthRange('rknFilterFrom', 'rknFilterTo');
     }
 
-    // Chốt chặn tự điền (06/11/2026): trình duyệt có thể điền tên đăng nhập đã lưu vào ô tìm kiếm.
-    // Chỉ xoá trong vài giây đầu sau khi vào phiên và chỉ khi giá trị đúng bằng tên đăng nhập.
-    const SEARCH_INPUT_IDS = ['searchSoHopDong', 'hiSearch', 'iqcSearch', 'rknSearch', 'nsSearch', 'lichSearch', 'pvDirSearch'];
+    // Chốt chặn tự điền (06/11/2026, sửa 11/12/2026): trình duyệt có thể điền tên đăng nhập đã lưu vào ô tìm kiếm — kể cả
+    // muộn (sau lần bấm đầu tiên, khi quay lại tab) và cả khi đã bấm vào ô. Xoá BẤT CỨ LÚC NÀO giá trị đúng bằng tên đăng nhập
+    // mà không có phím / dán ngay trước đó (người dùng tự gõ "sayvv" vẫn giữ). Áp mọi ô tìm kiếm (name="q-…").
+    const searchInputs = () => [...document.querySelectorAll('input[name^="q-"]')];
+    const myLogin = () => currentUser && currentUser.username ? String(currentUser.username).trim().toLowerCase() : '';
     function clearAutofilledSearch() {
-        if (!currentUser || !currentUser.username) return;
-        let u = String(currentUser.username).trim().toLowerCase();
-        SEARCH_INPUT_IDS.forEach(id => {
-            let el = document.getElementById(id);
-            if (el && !el.dataset.userTyped && el.value && el.value.trim().toLowerCase() === u) { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); }
+        let u = myLogin(); if (!u) return;
+        searchInputs().forEach(el => {
+            if (el.value && el.value.trim().toLowerCase() === u && Date.now() - (+el.dataset.keyAt || 0) > 1500) { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); }
         });
     }
-    // Ô người dùng đã tự gõ / dán / bấm vào thì không xoá nữa
-    SEARCH_INPUT_IDS.forEach(id => {
-        let el = document.getElementById(id); if (!el) return;
-        ['keydown', 'paste', 'pointerdown'].forEach(ev => el.addEventListener(ev, () => { el.dataset.userTyped = '1'; }));
+    searchInputs().forEach(el => {
+        el.setAttribute('autocomplete', 'off');
+        ['keydown', 'paste', 'drop'].forEach(ev => el.addEventListener(ev, () => { el.dataset.keyAt = String(Date.now()); }));
+        ['input', 'change'].forEach(ev => el.addEventListener(ev, () => { let u = myLogin(); if (u && el.value && el.value.trim().toLowerCase() === u && Date.now() - (+el.dataset.keyAt || 0) > 1500) setTimeout(clearAutofilledSearch, 0); }));
     });
-    function guardSearchAutofill() { [0, 600, 1500, 2500, 4000].forEach(ms => setTimeout(clearAutofilledSearch, ms)); }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(clearAutofilledSearch, 300); });
+    function guardSearchAutofill() { [0, 600, 1500, 2500, 4000, 8000].forEach(ms => setTimeout(clearAutofilledSearch, ms)); }
     // Tạm ẩn tab SH & RKN (12/11/2026, theo yêu cầu) — đổi thành false để hiện lại
     const HIDE_RKN_TAB = true;
     // Tạm ẩn với MỌI tài khoản (02/12/2026, theo yêu cầu) — code + dữ liệu giữ nguyên; bỏ id khỏi danh sách để hiện lại
@@ -9948,6 +9951,7 @@ html.theme-xmas {
             thData = j.data || []; thCan = j; thLoaded = true;
             let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${thData.length.toLocaleString('vi-VN')} HĐ`;
             document.getElementById('thAssignWrap').classList.toggle('d-none', !j.canEditPc);
+            document.getElementById('thDedupeBtn').classList.toggle('d-none', !(currentUser && currentUser.role === 'superadmin'));
             thFillFilters(); thApply();
             if (thCur) { let h = thData.find(x => x.id === thCur.id); if (h) { thCur = h; thPaintModal(); } }
         } catch (e) { console.error('Lỗi tải Thu hồi:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
@@ -10327,6 +10331,18 @@ html.theme-xmas {
         alert(`Đã nhập PhanLoAU tháng ${ky.slice(5)}/${ky.slice(0, 4)}: ${lots.length} lô.`);
         thLoaded = false; pcLoaded = false;
     }
+    // Dọn phiếu trùng dữ liệu cũ (11/12/2026, chỉ SuperAdmin): xem trước → xác nhận → mã xác nhận xoá
+    async function thDedupe() {
+        let j;
+        try { j = await (await apiFetch('api/th/dedupe/preview', { method: 'POST', body: '{}' })).json(); } catch (e) { alert('Lỗi kết nối, thử lại'); return; }
+        if (!j.success) { alert(j.error || 'Không xem trước được'); return; }
+        if (!j.count) { alert('Không có phiếu trùng nào cần dọn.'); return; }
+        const ex = j.samples.map(x => `• ${x.soHopDong} · ${x.thietBi}${x.mac ? ' · ' + x.mac : ''} · ${x.tinhTrang}`).join('\n');
+        if (!confirm(`Sẽ xoá ${j.count} phiếu chưa thu trùng thiết bị đã thu (${j.hds} HĐ):\n${ex}${j.count > j.samples.length ? `\n… và ${j.count - j.samples.length} phiếu khác` : ''}\n\nNên /bookmark D1 trước. Tiếp tục?`)) return;
+        let res = null;
+        const ok = await pinRun(`${j.count} phiếu trùng (${j.hds} HĐ)`, async pin => { res = await (await apiFetch('api/th/dedupe', { method: 'POST', body: JSON.stringify({ pin }) })).json(); return res; }, 'Xoá phiếu trùng');
+        if (ok && res) { alert(`Đã xoá ${res.removed} phiếu trùng.`); thFetch(true); }
+    }
     async function thImportFile(ev) {
         let wb = await thReadWb(ev); if (!wb) return;
         let F = thFindSheet(wb, ['Số hợp đồng', 'Thiết bị thu hồi']);
@@ -10351,14 +10367,14 @@ html.theme-xmas {
         if (!hds.length) { alert((swap.size ? `Cả ${swap.size} HĐ trong file là "Đổi thiết bị tại nhà" — không phải thu hồi, không nhập.` : 'File không có dòng hợp lệ.') + (bad.length ? '\n' + bad.slice(0, 5).join('\n') : '')); return; }
         if (!confirm(`Báo cáo chi tiết thu hồi: ${hds.length} HĐ · ${nIt} thiết bị.` + (swap.size ? `\nBỏ qua ${swap.size} HĐ "Đổi thiết bị tại nhà".` : '')
             + (bad.length ? `\n\n${bad.length} dòng lỗi (bỏ qua):\n${bad.slice(0, 5).join('\n')}` : '') + `\n\nNhập = cập nhật (ô trống giữ cũ; giữ đánh dấu, ghi chú, ảnh). Nhập vào hệ thống?`)) return;
-        let tot = { inserted: 0, updated: 0, itemsNew: 0 };
+        let tot = { inserted: 0, updated: 0, itemsNew: 0, dupRemoved: 0 };
         for (let i = 0; i < hds.length; i += 200) {
             let r;
             try { r = await (await apiFetch('api/th/import', { method: 'POST', body: JSON.stringify({ hds: hds.slice(i, i + 200) }) })).json(); } catch (e) { r = { error: 'Lỗi kết nối' }; }
             if (!r.success) { alert(`Đợt ${i / 200 + 1} lỗi: ${r.error || 'Nhập thất bại'}${i ? `\n(${i} HĐ đầu đã nhập xong)` : ''}`); break; }
             Object.keys(tot).forEach(k => tot[k] += r[k] || 0);
         }
-        alert(`Đã nhập thu hồi: ${tot.inserted} HĐ mới, ${tot.updated} cập nhật, ${tot.itemsNew} thiết bị mới.`);
+        alert(`Đã nhập thu hồi: ${tot.inserted} HĐ mới, ${tot.updated} cập nhật, ${tot.itemsNew} thiết bị mới` + (tot.dupRemoved ? `, xoá ${tot.dupRemoved} phiếu trùng (chưa thu trùng thiết bị đã thu).` : '.'));
         thLoaded = false; if (document.getElementById('th-tab').classList.contains('active')) thFetch(true);
     }
     // ---- Phân công đầu mục ----
