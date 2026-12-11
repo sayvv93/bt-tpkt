@@ -1244,6 +1244,22 @@ button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset
 body.viewas-on { padding-top: 46px; }
 @media (max-width: 991.98px) { .viewas-bar { top: auto; bottom: 0; font-size: 12.5px; gap: 6px 10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,.18); }
   .viewas-bar .btn { padding: 1px 10px; } body.viewas-on { padding-top: 0 !important; padding-bottom: 92px; } }
+
+/* ---- Tab Liên kết (11/12/2026) ---- */
+.go-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.go-card { display: flex; align-items: flex-start; gap: 14px; padding: 18px; background: var(--surface, #fff); border-radius: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.go-card.is-locked { opacity: .75; }
+.go-ico { font-size: 30px; line-height: 1; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-soft, #EEEAFE); flex: 0 0 auto; }
+.go-body { flex: 1 1 auto; min-width: 0; }
+.go-title { font-weight: 700; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.go-ro { font-size: 11px; font-weight: 600; color: #8A5300; background: #FCF0DC; border-radius: 999px; padding: 1px 8px; }
+.go-desc { font-size: 13px; color: var(--slate); margin-top: 2px; }
+.go-host { font-size: 11.5px; color: var(--slate-soft); margin-top: 4px; }
+.go-lock { color: #8A5300; margin-top: 6px; }
+.go-err { color: var(--red); margin-top: 4px; }
+.go-err:empty { display: none; }
+.go-open { flex: 0 0 auto; align-self: center; }
+@media (max-width: 576px) { .go-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1400,6 +1416,11 @@ body.viewas-on { padding-top: 46px; }
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="phantich-tab" data-bs-toggle="tab" data-bs-target="#phanTichContent" type="button" role="tab">
                 <i class="bi bi-cpu me-1"></i> Phân tích SHD
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="lienket-tab" data-bs-toggle="tab" data-bs-target="#lienKetContent" type="button" role="tab">
+                <i class="bi bi-grid-3x3-gap me-1"></i> Liên kết
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -2442,6 +2463,14 @@ body.viewas-on { padding-top: 46px; }
         </div>
 
         <!-- TAB 6: PHÂN TÍCH SHD (n8n MyPT - AUTO) -->
+        <!-- Tab Liên kết (11/12/2026 23:16): mở app FPT Đồng Nai chỉ xem, không đăng nhập lại -->
+        <div class="tab-pane fade" id="lienKetContent" role="tabpanel">
+            <div class="go-head mb-3">
+                <div class="fw-bold"><i class="bi bi-grid-3x3-gap me-2" style="color:var(--brand);" aria-hidden="true"></i>App FPT Đồng Nai</div>
+                <div class="small" style="color:var(--slate);">Bấm <b>Mở</b> để vào thẳng app bằng tài khoản đã gán — <b>chỉ xem</b>, không cần đăng nhập lại.</div>
+            </div>
+            <div class="go-grid" id="goGrid"></div>
+        </div>
         <div class="tab-pane fade" id="phanTichContent" role="tabpanel">
             <div class="table-panel text-center py-5" style="max-width:560px; margin:40px auto;">
                 <i class="bi bi-cpu" style="font-size:42px; color:var(--brand);"></i>
@@ -3320,7 +3349,10 @@ body.viewas-on { padding-top: 46px; }
                         <div class="col-md-6 d-flex align-items-center"><div class="form-check form-switch mt-3">
                             <input class="form-check-input" type="checkbox" role="switch" id="uaE_disabled">
                             <label class="form-check-label small fw-bold" for="uaE_disabled">Khoá tài khoản (không đăng nhập được)</label></div></div>
-                        <div class="col-12"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_note">Ghi chú</label>
+                        <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_sso">Mã NV / Inside Account (liên kết)</label>
+                            <input class="form-control form-control-sm mono" id="uaE_sso" maxlength="50" autocomplete="off" placeholder="VD 12345678 hoặc DNI02.SAYVV">
+                            <div class="small mt-1" style="color:var(--slate-soft);">Dùng cho tab Liên kết (CCDC, Bán-KPDV — chỉ xem). Để trống = chưa gán.</div></div>
+                        <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_note">Ghi chú</label>
                             <input class="form-control form-control-sm" id="uaE_note" maxlength="300"></div>
                     </div>
                     <div class="mt-3">
@@ -3628,6 +3660,33 @@ body.viewas-on { padding-top: 46px; }
     function viewAsExit() {
         sessionStorage.removeItem(VIEW_AS_KEY);
         location.reload();
+    }
+    // ================== TAB LIÊN KẾT (11/12/2026 23:16) ==================
+    // Worker ký link SSO chỉ xem (GET api/go?to=…); trang mở tab trống trước (tránh chặn cửa sổ) rồi chuyển tới link
+    const GO_APPS = [
+        { to: 'ccdc', icon: '🧰', ten: 'Kiểm tra CCDC', mo: 'Tình trạng kiểm công cụ dụng cụ theo nhân viên, đội, đối tác.', host: 'ccdc.fteldni.com' },
+        { to: 'sales', icon: '📈', ten: 'Bán - KPDV', mo: 'Bán mới, khôi phục dịch vụ và xếp hạng đội theo tháng.', host: 'cn60.fteldni.com' },
+    ];
+    function goRender() {
+        let g = document.getElementById('goGrid'); if (!g || !currentUser) return;
+        let lock = VIEW_AS ? 'Đang xem như tài khoản khác — không mở app liên kết.' : (currentUser.ssoLinked === false ? 'Chưa gán Mã NV / Inside Account — nhờ SuperAdmin gán ở QL Tài khoản (gán xong đăng nhập lại).' : '');
+        g.innerHTML = GO_APPS.map(a => `<div class="go-card${lock ? ' is-locked' : ''}" data-to="${a.to}">
+            <div class="go-ico" aria-hidden="true">${a.icon}</div>
+            <div class="go-body"><div class="go-title">${escapeHtml(a.ten)} <span class="go-ro"><i class="bi bi-eye" aria-hidden="true"></i> Chỉ xem</span></div>
+                <div class="go-desc">${escapeHtml(a.mo)}</div><div class="go-host mono">${escapeHtml(a.host)}</div>
+                ${lock ? `<div class="go-lock small">${escapeHtml(lock)}</div>` : ''}<div class="go-err small" role="alert"></div></div>
+            <button type="button" class="btn btn-sm text-white go-open" style="background:var(--brand);" ${lock ? 'disabled' : ''} onclick="goOpen('${a.to}', this)">Mở <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i></button>
+        </div>`).join('');
+    }
+    async function goOpen(to, btn) {
+        let card = btn.closest('.go-card'), err = card.querySelector('.go-err'), w = window.open('', '_blank');
+        err.textContent = ''; btn.disabled = true;
+        try {
+            let j = await (await apiFetch('api/go?to=' + encodeURIComponent(to), { method: 'GET' })).json();
+            if (!j || !j.success || !j.link) { if (w) w.close(); err.textContent = (j && j.error) || 'Không mở được'; return; }
+            if (w) { try { w.opener = null; } catch (e) { } w.location.href = j.link; } else location.href = j.link;
+        } catch (e) { if (w) w.close(); err.textContent = 'Lỗi kết nối, thử lại'; }
+        finally { btn.disabled = false; }
     }
     async function uaViewAs(username) {
         try {
@@ -4348,7 +4407,7 @@ body.viewas-on { padding-top: 46px; }
         });
     })();
 
-    const APP_BUILD = "2026-12-11.5";
+    const APP_BUILD = "2026-12-11.6";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4473,7 +4532,7 @@ body.viewas-on { padding-top: 46px; }
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab' };
+    const PERM_TAB_IDS = { lienket: 'lienket-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab' };
     // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
     const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ''; };
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
@@ -4782,6 +4841,8 @@ body.viewas-on { padding-top: 46px; }
         // Tab "QL Tài khoản" — chỉ SuperAdmin (thay tab "Tài khoản cus" từ 19/11/2026)
         document.getElementById('accounts-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
         document.getElementById('bot-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
+        document.getElementById('lienket-tab').classList.toggle('d-none', isViewer);   // Chỉ xem: không có tab Liên kết
+        goRender();
 
         // Role "petonly" (hiển thị là tài khoản cus) — KHÔNG được
         // đụng vào dataBT ở bất kỳ hình thức nào — ẩn hết các tab liên quan
@@ -4800,7 +4861,7 @@ body.viewas-on { padding-top: 46px; }
         document.getElementById('th-tab').classList.toggle('d-none', isHr);
         if (isThOnlyRole()) {
             // DVKH / GĐ Xã: ẩn mọi tab trừ Thu hồi, Log, Phân tích SHD (applyTabPerms vẫn mở lại tab được "Cho xem")
-            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab'].includes(b.id)));
+            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab', 'lienket-tab'].includes(b.id)));
         }
         applyTabPerms();
         dlInit();
@@ -8832,7 +8893,7 @@ body.viewas-on { padding-top: 46px; }
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi'], ['lienket', 'Liên kết']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['hr', 'HR', 'Quản trị Nhân Sự toàn bộ Đối tác, không thấy dữ liệu vận hành.'],
@@ -8894,7 +8955,7 @@ body.viewas-on { padding-top: 46px; }
                 let status = (a.disabled ? '<span class="ua-chip is-off">Đã khoá</span>' : uaLocked(a) ? `<span class="ua-chip is-warn" title="Nhập sai mật khẩu / mã quá nhiều lần">Khoá đăng nhập tới ${new Date(a.lockedUntil).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>` : '<span class="ua-chip is-ok">Hoạt động</span>')
                     + (a.oldPassword ? ' <span class="ua-chip is-warn" title="Mật khẩu chưa được băm — nên đặt lại">Mật khẩu cũ</span>' : '');
                 return `<tr data-user="${u}">
-                    <td><div class="fw-semibold mono">${u}${me ? ' <span class="ua-chip">bạn</span>' : ''}</div>${a.note ? `<div class="small" style="color:var(--slate-soft);">${escapeHtml(a.note)}</div>` : ''}</td>
+                    <td><div class="fw-semibold mono">${u}${me ? ' <span class="ua-chip">bạn</span>' : ''}${a.ssoUser ? ` <span class="ua-chip ua-sso" title="Mã liên kết: ${escapeHtml(a.ssoUser)}">🔗</span>` : ''}</div>${a.note ? `<div class="small" style="color:var(--slate-soft);">${escapeHtml(a.note)}</div>` : ''}</td>
                     <td><span class="ua-role ua-role-${escapeHtml(a.role)}">${escapeHtml(uaRoleName(a))}</span></td>
                     <td class="small">${escapeHtml(a.doiTacQuanLy === 'ALL' ? 'Tất cả' : (a.doiTacQuanLy || '—'))}</td>
                     <td class="small">${escapeHtml(a.doiTruong || '—')}</td>
@@ -9141,6 +9202,7 @@ body.viewas-on { padding-top: 46px; }
         document.getElementById('uaE_password').value = a ? '' : uaGenPw();
         let dz = document.getElementById('uaE_disabled'); dz.checked = !!(a && a.disabled); dz.disabled = !!me;
         document.getElementById('uaE_note').value = a ? (a.note || '') : '';
+        document.getElementById('uaE_sso').value = a ? (a.ssoUser || '') : '';
         document.getElementById('uaE_err').textContent = ''; document.getElementById('uaE_permNote').textContent = '';
         uaPermState = Object.assign({}, a ? a.perms : {});
         uaRoleChanged(false);
@@ -9165,7 +9227,7 @@ body.viewas-on { padding-top: 46px; }
         let box = document.getElementById('uaE_perms');
         if (role === 'superadmin') box.innerHTML = '<div class="small" style="color:var(--slate);">SuperAdmin luôn đủ quyền mọi tab — không áp quyền riêng.</div>';
         else box.innerHTML = UA_TABS.map(([t, label]) => {
-            let d = def[t] || 'none', opts = uaPermAllowed(d, role);
+            let d = def[t] || 'none', opts = uaPermAllowed(d, role).filter(v => !(t === 'lienket' && v === 'edit'));   // Liên kết: không có Sửa
             return `<div class="ua-perm-row"><label for="uaP_${t}">${escapeHtml(label)} <span class="ua-def ua-def-${d}">${UA_LEVEL[d]}</span></label>
                 <select class="form-select form-select-sm" id="uaP_${t}" data-perm="${t}">${opts.map(v => `<option value="${v}" ${uaPermState[t] === v || (!uaPermState[t] && !v) ? 'selected' : ''}>${{ '': 'Theo vai trò', ro: 'Xem', off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[v]}</option>`).join('')}</select></div>`;
         }).join('');
@@ -9196,6 +9258,7 @@ body.viewas-on { padding-top: 46px; }
             doiTruong: role === 'user' ? document.getElementById('uaE_doiTruong').value : '',
             disabled: document.getElementById('uaE_disabled').checked, note: document.getElementById('uaE_note').value.trim(),
             perms: role === 'superadmin' ? {} : Object.assign({}, uaPermState),
+            ssoUser: document.getElementById('uaE_sso').value.trim(),
         };
         if (!uaEditing) body.password = document.getElementById('uaE_password').value;
         err.textContent = '';
