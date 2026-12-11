@@ -1212,6 +1212,30 @@ html.theme-xmas {
 .rm-top-chip:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
 .rm-mapbox { background: #F7F6FC; border-radius: 12px; padding: 12px 14px; }
 .theme-xmas .rm-mapbox { background: #F7F1E5; }
+
+/* ---- KH nguy cơ rời mạng (11/12/2026) ---- */
+.risk-chip { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; cursor: pointer; line-height: 1.5; }
+#tableBody td .risk-chip { display: flex; width: max-content; }
+.risk-chip.is-cao { color: #9A2A21; background: #FBE7E4; border-color: #F1C3BD; }
+.risk-chip.is-tb { color: #8A5300; background: #FCF0DC; border-color: #F2D7A6; }
+.risk-chip.is-done { color: #4C4A5C; background: #EFEDF5; border-color: #DCD8EA; }
+.risk-chip:hover { filter: brightness(.97); }
+.risk-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+button.stat-item { font: inherit; color: inherit; width: 100%; cursor: pointer; }
+button.stat-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.stat-item.accent-risk::after { content: "\f771"; background: #FBE7E4; color: #B3261E; }
+.stat-item.accent-risk .stat-value { color: #B3261E; }
+.stat-sub { font-size: 12px; color: var(--slate); margin-top: 2px; }
+.risk-why { display: grid; gap: 10px; }
+.risk-line { border-radius: 12px; padding: 10px 14px; background: #FBE7E4; }
+.risk-line.is-tip { background: var(--brand-soft, #EEEAFE); }
+.risk-line span { display: block; font-size: 12px; font-weight: 700; color: var(--slate); }
+.risk-line p { margin: 2px 0 0; font-weight: 600; }
+.risk-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.risk-opt { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 600; cursor: pointer; }
+.risk-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft, #EEEAFE); }
+.risk-care { border: 0; padding: 0; margin: 0; }
+.risk-hist tr.is-cur td { background: #FBF6E9; }
 </style>
 </head>
 <body>
@@ -1479,6 +1503,15 @@ html.theme-xmas {
                         <option value="__UNMAPPED__">Chưa map (thiếu nhân sự)</option>
                     </select>
                 </div>
+                <div class="col-md-2 f-group">
+                    <label for="btFilterNguyCo">Nguy cơ rời mạng</label>
+                    <select id="btFilterNguyCo" class="form-select form-select-sm" onchange="filterData()">
+                        <option value="">Tất cả</option>
+                        <option value="__ANY__">Có nguy cơ</option>
+                        <option value="Cao">Nguy cơ cao</option>
+                        <option value="__TODO__">Chưa chăm sóc</option>
+                    </select>
+                </div>
 
                 <div class="col-md-5">
                     <label style="font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--slate);">TÌM KIẾM SỐ HỢP ĐỒNG</label>
@@ -1515,6 +1548,11 @@ html.theme-xmas {
                     <div class="stat-label">BẢO TRÌ OK / ĐÃ XỬ LÝ</div>
                     <div class="stat-value" id="kpiTotalOk">0</div>
                 </div>
+                <button type="button" class="stat-item accent-risk text-start" id="kpiNguyCoCard" onclick="btRiskFilterOn()" title="Lọc KH nguy cơ rời mạng">
+                    <div class="stat-label">NGUY CƠ RỜI MẠNG</div>
+                    <div class="stat-value" id="kpiNguyCo">0</div>
+                    <div class="stat-sub" id="kpiNguyCoSub">0 chưa chăm sóc</div>
+                </button>
             </div>
 
 
@@ -2728,7 +2766,7 @@ html.theme-xmas {
                 <section class="dl-card d-none" id="dlCardBtNew" aria-labelledby="dlTBtNew">
                     <div class="dl-ico"><i class="bi bi-tools" aria-hidden="true"></i></div>
                     <h2 id="dlTBtNew">Bảo Trì · ca mới</h2>
-                    <p>File gốc <b>ChiTiet-DungHen-DungHan</b> (Số HĐ, Nhân viên, TG Tạo, TG Hoàn Tất, Ghi chú). Đội lấy theo Mobinet ở Nhân Sự. Ca đã có (trùng Số HĐ + TG Tạo) không bị ghi đè.</p>
+                    <p>File gốc <b>ChiTiet-DungHen-DungHan</b> (Số HĐ, Nhân viên, TG Tạo, TG Hoàn Tất, Ghi chú; thêm Tên Khách Hàng, Số lần hẹn, Ghi chú CC để chấm KH nguy cơ rời mạng). Đội lấy theo Mobinet ở Nhân Sự. Ca đã có (trùng Số HĐ + TG Tạo) không bị ghi đè, chỉ bù các cột mới còn trống.</p>
                     <p class="dl-scope d-none">Chỉ lưu ca thuộc Đối tác của bạn.</p>
                     <div class="dl-actions">
                         <button class="filter-reset-btn" onclick="downloadNewDataTemplate()"><i class="bi bi-download me-1"></i>File mẫu</button>
@@ -3055,6 +3093,38 @@ html.theme-xmas {
 </div>
 
 <!-- MODAL: Kết quả nhập dữ liệu Bảo Trì mới -->
+<!-- MODAL: KH nguy cơ rời mạng — lý do, gợi ý, Ghi chú CC, ca cùng HĐ, kết quả chăm sóc (11/12/2026) -->
+<div class="modal fade" id="btRiskModal" tabindex="-1" aria-labelledby="btRiskTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><h5 class="modal-title fw-bold mb-0" id="btRiskTitle">Ca</h5><div class="small" id="btRiskSub" style="color:var(--slate);"></div></div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="risk-why mb-3" id="btRiskWhy"></div>
+                <div class="bt-res-grid clcs-info mb-3" id="btRiskInfo"></div>
+                <div class="mb-3" id="btRiskCcWrap"><div class="small fw-bold mb-1">Ghi chú CC (tóm tắt tổng đài)</div><div class="clcs-src-note" id="btRiskCc"></div></div>
+                <div class="small fw-bold mb-1">Các ca cùng HĐ trong 60 ngày</div>
+                <div class="table-responsive mb-3"><table class="table table-sm align-middle mb-0 risk-hist" id="btRiskHist"></table></div>
+                <fieldset class="risk-care" id="btRiskCare">
+                    <legend class="small fw-bold mb-2">Kết quả chăm sóc lại</legend>
+                    <div class="risk-opts" id="btRiskOpts"></div>
+                    <label for="btRiskNote" class="small fw-bold mt-2 mb-1">Ghi chú chăm sóc</label>
+                    <textarea id="btRiskNote" class="form-control" rows="3" maxlength="500" placeholder="VD: đã gọi xin lỗi KH, hẹn đo lại tuyến chiều nay, KH đồng ý dùng tiếp"></textarea>
+                </fieldset>
+                <div class="small mt-2" id="btRiskBy" style="color:var(--slate-soft);"></div>
+                <div class="small mt-2 d-none" id="btRiskRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được ca này.</div>
+            </div>
+            <div class="modal-footer">
+                <span class="small me-auto" id="btRiskErr" style="color:var(--red);" role="alert"></span>
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn text-white" style="background:var(--brand);" id="btRiskSave" onclick="btRiskSave()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" id="btImportResultModal" tabindex="-1" aria-labelledby="btImportResultTitle">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -3310,6 +3380,7 @@ html.theme-xmas {
                         <label class="small mb-0"><input type="checkbox" id="botG_new" class="th-ck"> Nhận <b>ca lỗi mới</b> (báo ngay)</label>
                         <label class="small mb-0"><input type="checkbox" id="botG_ca" class="th-ck"> Nhận <b>nhắc theo ca</b></label>
                         <label class="small mb-0"><input type="checkbox" id="botG_done" class="th-ck"> <b>Báo đã xử lý</b> (KTV xong ca → báo + khích lệ)</label>
+                        <label class="small mb-0"><input type="checkbox" id="botG_risk" class="th-ck"> Báo <b>KH nguy cơ rời mạng</b> (nhờ KTV chăm sóc lại)</label>
                         <label class="small mb-0"><input type="checkbox" id="botG_en" class="th-ck"> <b>Bật</b> (đang nhận)</label>
                     </div>
                     <div class="col-12"><label class="form-label small fw-semibold" for="botG_note">Ghi chú</label><input id="botG_note" class="form-control form-control-sm" maxlength="300"></div>
@@ -3472,6 +3543,7 @@ html.theme-xmas {
     const CRED_MODE = USE_COOKIE_AUTH ? 'include' : 'omit';
     let globalData = [];
     let filteredDataCache = [];
+    let btRiskMode = false;   // đang lọc KH nguy cơ rời mạng → bảng hiện cả ca đã xong
 
     // Gọi API dùng chung — tự đính kèm token xác thực vào mọi request, và tự
     // đưa về màn hình đăng nhập nếu server báo phiên hết hạn/không hợp lệ (401).
@@ -3600,12 +3672,19 @@ html.theme-xmas {
                 "Ghi chú": item.ghiChu || "",
                 "TPKT Check": tpktCheckVal,
                 "XL Lại": normalizeVal(item.xlLai) || "",
-                "Cập nhật lần cuối": item.ngayCapNhat ? formatDateTime(item.ngayCapNhat) : ""
+                "Cập nhật lần cuối": item.ngayCapNhat ? formatDateTime(item.ngayCapNhat) : "",
+                "Tên KH": item.tenKH || "",
+                "Nguy cơ": item.nguyCo || "",
+                "Lý do nguy cơ": item.nguyCoLyDo || "",
+                "Gợi ý chăm sóc": item.nguyCoGoiY || "",
+                "Chăm sóc": item.chamSoc || "",
+                "Ghi chú chăm sóc": item.chamSocNote || "",
+                "Người chăm sóc": item.chamSocBy || ""
             };
         });
 
         let ws = XLSX.utils.json_to_sheet(rows);
-        ws['!cols'] = [ {wch:10},{wch:10},{wch:16},{wch:14},{wch:20},{wch:16},{wch:12},{wch:50},{wch:22},{wch:20},{wch:16} ];
+        ws['!cols'] = [ {wch:10},{wch:10},{wch:16},{wch:14},{wch:20},{wch:16},{wch:12},{wch:50},{wch:22},{wch:20},{wch:16},{wch:20},{wch:8},{wch:40},{wch:40},{wch:18},{wch:40},{wch:16} ];
         let wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "TPKT Check");
 
@@ -3772,6 +3851,8 @@ html.theme-xmas {
         'tg tao': 'tgTao', 'tgtao': 'tgTao', 'thoi gian tao': 'tgTao',
         'tg hoan tat': 'tgHoanTat', 'tghoantat': 'tgHoanTat', 'thoi gian hoan tat': 'tgHoanTat',
         'ghi chu': 'ghiChu', 'ghichu': 'ghiChu',
+        // 11/12/2026: chấm KH nguy cơ rời mạng
+        'ten khach hang': 'tenKH', 'ten kh': 'tenKH', 'ghi chu cc': 'ghiChuCC', 'so lan hen': 'soLanHen',
         // file mẫu cũ (tên cột tiếng Anh) vẫn nhận
         'doitacquanly': 'doiTacQuanLy', 'doitruong': 'doiTruong', 'blockquanly': 'blockQuanLy', 'tpktcheck': 'tpktCheck', 'xllai': 'xlLai'
     };
@@ -3837,12 +3918,13 @@ html.theme-xmas {
             let range = ts.length ? `${vn(Math.min(...ts))} → ${vn(Math.max(...ts))}` : '—';
             let future = ts.filter(t => t > Date.now() + 86400000).length;
             if (!confirm(`Nhập MỚI ${rows.length} ca bảo trì?\nTG Hoàn Tất: ${range}${future ? `\n⚠ ${future} ca có TG Hoàn Tất ở tương lai — kiểm tra lại file` : ''}\n\nĐối tác / Đội trưởng / Block lấy theo Nhân viên ↔ Mobinet ở tab Nhân Sự.\nCa đã có (trùng Số HĐ + TG Tạo) bỏ qua, không ghi đè.${isPartnerMgrUi() ? `\nChỉ lưu ca thuộc Đối tác ${currentUser.doiTac}.` : ''}`)) return;
-            let tot = { inserted: 0, skippedExisting: 0, skippedNoKey: 0, scopeSkipped: 0, mapped: 0, unmapped: 0 }, miss = new Map();
+            let tot = { inserted: 0, skippedExisting: 0, skippedNoKey: 0, scopeSkipped: 0, mapped: 0, unmapped: 0, riskCao: 0, riskTb: 0 }, miss = new Map();
             for (let i = 0; i < rows.length; i += BT_NEW_CHUNK) {
                 let res = await apiFetch("api/import/newdata", { method: "POST", body: JSON.stringify({ rows: rows.slice(i, i + BT_NEW_CHUNK) }) });
                 let r = await res.json();
                 if (!r.success) { alert(`Đợt ${i / BT_NEW_CHUNK + 1} lỗi: ${r.error || 'Import thất bại'}${i ? `\n(${i} dòng đầu đã nhập xong)` : ''}`); break; }
                 Object.keys(tot).forEach(k => tot[k] += r[k] || 0);
+                if (r.risk) { tot.riskCao += r.risk.cao || 0; tot.riskTb += r.risk.tb || 0; }
                 (r.unmappedList || []).forEach(x => { let k = x.nhanVien.toLowerCase(); if (!miss.has(k)) miss.set(k, Object.assign({}, x, { count: 0 })); miss.get(k).count += x.count; });
             }
             await refreshData();
@@ -3884,6 +3966,72 @@ html.theme-xmas {
         let mob = document.querySelector('#nsEditFields [data-nsfield="mobinet"]'); if (mob) mob.readOnly = true;
         let first = document.querySelector('#nsEditFields [data-nsfield="maNhanVien"]'); if (first) setTimeout(() => first.focus(), 300);
     });
+    // ================== KH NGUY CƠ RỜI MẠNG (11/12/2026) ==================
+    const BT_RISK_CARE = ['KH ở lại', 'KH vẫn muốn huỷ', 'Không liên lạc được', 'Đã hẹn xử lý lại'];
+    function btRiskChip(r) {
+        let cls = r.chamSoc ? 'is-done' : (r.nguyCo === 'Cao' ? 'is-cao' : 'is-tb');
+        let txt = r.chamSoc ? `✓ Đã chăm sóc` : (r.nguyCo === 'Cao' ? 'Nguy cơ cao' : 'Nguy cơ TB');
+        let tip = r.chamSoc ? `Đã chăm sóc: ${r.chamSoc}` : (r.nguyCoLyDo || 'KH có nguy cơ rời mạng');
+        return `<button type="button" class="risk-chip ${cls}" title="${escapeHtml(tip)}" onclick="btOpenRisk(${+r.id})">${r.chamSoc ? '' : '<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>'}${escapeHtml(txt)}</button>`;
+    }
+    function btRenderRiskKpi(data) {
+        let risk = (data || []).filter(r => r.nguyCo), todo = risk.filter(r => !r.chamSoc).length;
+        document.getElementById('kpiNguyCo').textContent = risk.length;
+        document.getElementById('kpiNguyCoSub').textContent = `${todo} chưa chăm sóc`;
+    }
+    function btRiskFilterOn() {
+        document.getElementById('btFilterNguyCo').value = '__ANY__';
+        filterData();
+        document.getElementById('tableBody').closest('.table-responsive, .table-panel, table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    let btRiskRow = null;
+    async function btOpenRisk(id) {
+        let r = globalData.find(x => +x.id === +id); if (!r) return;
+        btRiskRow = r;
+        const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
+        document.getElementById('btRiskTitle').textContent = `${r.soHopDong} · ${r.nguyCo === 'Cao' ? 'Nguy cơ cao' : 'Nguy cơ TB'}`;
+        document.getElementById('btRiskSub').textContent = `TG Hoàn Tất: ${formatDate(r.tgHoanTat)} · ${r.doiTruong || 'Chưa map'} · ${r.doiTac || ''}`;
+        document.getElementById('btRiskWhy').innerHTML = `<div class="risk-line"><span>Khách đang lăn tăn</span><p>${escapeHtml(r.nguyCoLyDo || '—')}</p></div>`
+            + (r.nguyCoGoiY ? `<div class="risk-line is-tip"><span>Gợi ý chăm sóc</span><p>${escapeHtml(r.nguyCoGoiY)}</p></div>` : '');
+        document.getElementById('btRiskInfo').innerHTML = kv('Tên KH', r.tenKH) + kv('Số lần hẹn', r.soLanHen) + kv('Nhân viên', r.nhanVien) + kv('Đội trưởng', r.doiTruong || 'Chưa map');
+        let cc = document.getElementById('btRiskCc'); cc.textContent = 'Đang tải…';
+        document.getElementById('btRiskHist').innerHTML = '';
+        document.getElementById('btRiskOpts').innerHTML = BT_RISK_CARE.map((v, i) => `<label class="risk-opt"><input type="radio" name="btRiskCs" value="${escapeHtml(v)}" ${r.chamSoc === v ? 'checked' : ''}> ${escapeHtml(v)}</label>`).join('');
+        document.getElementById('btRiskNote').value = r.chamSocNote || '';
+        document.getElementById('btRiskBy').textContent = r.chamSoc ? `Đã chăm sóc: ${r.chamSoc} · ${r.chamSocBy || ''} · ${r.chamSocAt || ''}` : '';
+        document.getElementById('btRiskErr').textContent = '';
+        btRiskSetCan(false);
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('btRiskModal')).show();
+        try {
+            let j = await (await apiFetch('api/bt/risk?id=' + id, { method: 'GET' })).json();
+            if (!j || !j.success) { cc.textContent = (j && j.error) || 'Không tải được chi tiết.'; return; }
+            if (btRiskRow !== r) return;
+            cc.textContent = j.ghiChuCC || 'Không có Ghi chú CC.';
+            document.getElementById('btRiskHist').innerHTML = `<thead><tr><th>TG Tạo</th><th>Nhân viên</th><th>TPKT</th><th>XL Lại</th><th>Ghi chú</th></tr></thead><tbody>${(j.cung || []).map(c =>
+                `<tr${+c.id === +r.id ? ' class="is-cur"' : ''}><td class="mono small text-nowrap">${escapeHtml(c.tgTao || '')}</td><td class="mono small">${escapeHtml(c.nhanVien || '')}</td><td class="small">${escapeHtml(c.tpktCheck || 'Chưa kiểm tra')}</td><td class="small">${escapeHtml(c.xlLai || '—')}</td><td class="small">${escapeHtml(c.ghiChu || '')}</td></tr>`).join('')}</tbody>`;
+            btRiskSetCan(!!j.canCare && currentUser && currentUser.role !== 'viewer');
+        } catch (e) { cc.textContent = 'Lỗi kết nối, không tải được chi tiết.'; }
+    }
+    function btRiskSetCan(can) {
+        document.getElementById('btRiskSave').classList.toggle('d-none', !can);
+        document.getElementById('btRiskRo').classList.toggle('d-none', can);
+        document.querySelectorAll('#btRiskCare input, #btRiskCare textarea').forEach(x => x.disabled = !can);
+    }
+    async function btRiskSave() {
+        let r = btRiskRow; if (!r) return;
+        let pick = document.querySelector('input[name="btRiskCs"]:checked'), err = document.getElementById('btRiskErr'), btn = document.getElementById('btRiskSave');
+        if (!pick) { err.textContent = 'Chọn kết quả chăm sóc.'; return; }
+        let body = { rowId: +r.id, chamSoc: pick.value, note: document.getElementById('btRiskNote').value.trim() };
+        btn.disabled = true; err.textContent = '';
+        try {
+            let j = await (await apiFetch('api/bt/chamsoc', { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!j || !j.success) { err.textContent = (j && j.error) || 'Không lưu được'; return; }
+            Object.assign(r, { chamSoc: body.chamSoc, chamSocNote: body.note, chamSocBy: currentUser ? currentUser.username : '', chamSocAt: j.ngayCapNhat || '', ngayCapNhat: j.ngayCapNhat || r.ngayCapNhat });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('btRiskModal')).hide();
+            let pg = currentPage; filterData(); currentPage = pg; renderTable(filteredDataCache);
+        } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
+        finally { btn.disabled = false; }
+    }
     function btShowImportResult(t, miss) {
         let box = document.getElementById('btImportResultBody');
         box.innerHTML = `
@@ -3893,6 +4041,7 @@ html.theme-xmas {
                 <div><span>Map được Nhân Sự</span><b style="color:var(--brand-dark);">${t.mapped}</b></div>
                 <div><span>Chưa map</span><b style="color:${t.unmapped ? 'var(--red)' : 'inherit'};">${t.unmapped}</b></div>
                 ${t.scopeSkipped ? `<div><span>Thuộc Đối tác khác, bỏ qua</span><b>${t.scopeSkipped}</b></div>` : ''}
+                ${t.riskCao || t.riskTb ? `<div><span>KH nguy cơ rời mạng</span><b style="color:var(--red);">${t.riskCao} cao · ${t.riskTb} TB</b></div>` : ''}
             </div>
             ${miss.length ? `<div class="small mt-3 mb-1 fw-bold">${miss.length} Mobinet chưa có trong Nhân Sự (đã nhập với Đội trưởng trống):</div>
                 <div class="bt-miss-list">${miss.map(x => `<div><span class="mono">${escapeHtml(x.nhanVien)}</span><span>${escapeHtml(x.doiTacQuanLy || '—')}</span><span class="mono">${x.count} ca</span></div>`).join('')}</div>
@@ -4129,7 +4278,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-11.3";
+    const APP_BUILD = "2026-12-11.4";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4340,7 +4489,10 @@ html.theme-xmas {
                     tpktCheck: tpktCheckVal,
                     xlLai: normalizeVal(item.xlLai),
                     ngayCapNhat: item.ngayCapNhat || "",
-                    userSelectedTpkt: tpktCheckVal ? tpktCheckVal : "Chưa kiểm tra"
+                    userSelectedTpkt: tpktCheckVal ? tpktCheckVal : "Chưa kiểm tra",
+                    // KH nguy cơ rời mạng (11/12/2026)
+                    tenKH: item.tenKH || "", soLanHen: item.soLanHen ?? null, nguyCo: item.nguyCo || "", nguyCoLyDo: item.nguyCoLyDo || "", nguyCoGoiY: item.nguyCoGoiY || "",
+                    chamSoc: item.chamSoc || "", chamSocNote: item.chamSocNote || "", chamSocBy: item.chamSocBy || "", chamSocAt: item.chamSocAt || ""
                 };
                 if (item.ngayCapNhat && (!lastSyncTimestamp || item.ngayCapNhat > lastSyncTimestamp)) {
                     lastSyncTimestamp = item.ngayCapNhat;
@@ -4484,6 +4636,7 @@ html.theme-xmas {
         document.getElementById('filterTpktCheck').value = "";
         document.getElementById('filterNhanVien').value = "";
         document.getElementById('filterMap').value = "";
+        document.getElementById('btFilterNguyCo').value = "";
         document.getElementById('searchSoHopDong').value = "";
         setCurrentMonthRange('filterTgHoanTatFrom', 'filterTgHoanTatTo');
         setCurrentMonthRange('hiFilterFrom', 'hiFilterTo');
@@ -4822,6 +4975,8 @@ html.theme-xmas {
         let tpktCheckVal = document.getElementById('filterTpktCheck').value;
         let nhanVien = document.getElementById('filterNhanVien').value;
         let onlyUnmapped = document.getElementById('filterMap').value === '__UNMAPPED__';
+        let riskF = document.getElementById('btFilterNguyCo').value;
+        btRiskMode = !!riskF;
         let searchHDSmooth = document.getElementById('searchSoHopDong').value.trim().toLowerCase();
         let tgHoanTatFrom = document.getElementById('filterTgHoanTatFrom').value; // "YYYY-MM-DD" hoặc ""
         let tgHoanTatTo = document.getElementById('filterTgHoanTatTo').value;
@@ -4835,6 +4990,9 @@ html.theme-xmas {
             if (doiTruong && item.doiTruong !== doiTruong) return false;
             if (nhanVien && item.nhanVien !== nhanVien) return false;
             if (onlyUnmapped && item.doiTruong) return false;
+            if (riskF === '__ANY__' && !item.nguyCo) return false;
+            if (riskF === 'Cao' && item.nguyCo !== 'Cao') return false;
+            if (riskF === '__TODO__' && (!item.nguyCo || item.chamSoc)) return false;
 
             if (tgHoanTatFrom || tgHoanTatTo) {
                 let d = parseFlexibleDate(item.tgHoanTat);
@@ -4924,6 +5082,7 @@ html.theme-xmas {
         document.getElementById('kpiTotalLoi').innerText = c.chuaXuLy;
         document.getElementById('kpiRateLoi').innerText = (c.total ? (c.chuaXuLy / c.total * 100).toFixed(1) : 0) + '%';
         document.getElementById('kpiTotalOk').innerText = c.done;
+        btRenderRiskKpi(data);
         document.getElementById('btScopeChip').textContent = btScopeText();
     }
     // Đồng hồ + biểu đồ vòng theo phong cách tab HI FPT (dùng chung hiGauge/hiCharts)
@@ -8005,6 +8164,7 @@ html.theme-xmas {
         document.getElementById('filterTpktCheck').value = "";
         document.getElementById('filterNhanVien').value = "";
         document.getElementById('filterMap').value = "";
+        document.getElementById('btFilterNguyCo').value = "";
         document.getElementById('searchSoHopDong').value = "";
         setCurrentMonthRange('filterTgHoanTatFrom', 'filterTgHoanTatTo');
         updateDependentFilters();
@@ -8685,7 +8845,7 @@ html.theme-xmas {
     // ================== BOT ZALO (chỉ SuperAdmin, 09/12/2026) ==================
     // Bot → nhiều group; mỗi group nhận ca của 1 Đối tác (tuỳ chọn vài Đội trưởng), chọn nhận ca mới / nhắc theo ca. Token không bao giờ về giao diện.
     let botData = { bots: [], groups: [], partners: [], doiTacs: [], doiTruongs: {}, stats: {} }, botEditingBot = null, botEditingGroup = null, botEditingPart = null, botPrevGroup = null;
-    const BOT_KIND = { NEW: 'Ca mới', CA: 'Nhắc ca', DONE: 'Báo xong', TEST: 'Gửi thử', MANUAL: 'Gửi ngay', CRON: 'Lỗi cron' };
+    const BOT_KIND = { NEW: 'Ca mới', CA: 'Nhắc ca', DONE: 'Báo xong', RISK: 'KH nguy cơ', TEST: 'Gửi thử', MANUAL: 'Gửi ngay', CRON: 'Lỗi cron' };
     const botOpt = (v, t, sel) => `<option value="${escapeHtml(v)}"${sel ? ' selected' : ''}>${escapeHtml(t)}</option>`;
     async function botFetch() {
         try {
@@ -8720,13 +8880,13 @@ html.theme-xmas {
         let rows = d.groups.filter(g => (!fb || String(g.botId) === fb) && (!fd || g.doiTacQuanLy === fd));
         const botName = id => (d.bots.find(b => b.id === id) || {}).ten || '?';
         const yes = (v, t) => v ? `<span class="bot-yes" title="${t}">✓</span>` : `<span class="bot-no" title="Không nhận ${t.toLowerCase()}">—</span>`;
-        set('botGroups', '<thead><tr><th>Nhận</th><th>Group</th><th>Đối tác</th><th>Đội trưởng</th><th class="text-center">Ca mới</th><th class="text-center">Nhắc ca</th><th class="text-center">Báo xong</th><th class="text-end">Ca chờ</th><th>Lần gửi cuối</th><th class="text-end">Thao tác</th></tr></thead><tbody>'
+        set('botGroups', '<thead><tr><th>Nhận</th><th>Group</th><th>Đối tác</th><th>Đội trưởng</th><th class="text-center">Ca mới</th><th class="text-center">Nhắc ca</th><th class="text-center">Báo xong</th><th class="text-center">Nguy cơ</th><th class="text-end">Ca chờ</th><th>Lần gửi cuối</th><th class="text-end">Thao tác</th></tr></thead><tbody>'
             + (rows.length ? rows.map(g => `<tr data-gid="${g.id}" class="${g.enabled ? '' : 'is-off'}">
                 <td data-label="Nhận"><div class="form-check form-switch m-0"><input class="form-check-input bot-sw" type="checkbox" role="switch" ${g.enabled ? 'checked' : ''} aria-label="Nhận thông báo: ${escapeHtml(g.ten || g.chatId)}" onchange="botToggle(${g.id}, this.checked)"></div></td>
                 <td data-label="Group"><div class="fw-semibold">${escapeHtml(g.ten || '(chưa đặt tên)')}</div><div class="small"><span class="mono">${escapeHtml(g.chatId)}</span> · ${escapeHtml(botName(g.botId))}</div>${g.ghiChu ? `<div class="small" style="color:var(--slate-soft);">${escapeHtml(g.ghiChu)}</div>` : ''}</td>
                 <td data-label="Đối tác">${escapeHtml(g.doiTacQuanLy)}</td>
                 <td data-label="Đội trưởng" class="small">${g.doiTruongs.length ? escapeHtml(g.doiTruongs.join(', ')) : '<span style="color:var(--slate-soft);">Cả Đối tác</span>'}</td>
-                <td data-label="Ca mới" class="text-center">${yes(g.recvNew, 'Ca mới')}</td><td data-label="Nhắc ca" class="text-center">${yes(g.recvCa, 'Nhắc ca')}</td><td data-label="Báo xong" class="text-center">${yes(g.recvDone, 'Báo xong')}</td>
+                <td data-label="Ca mới" class="text-center">${yes(g.recvNew, 'Ca mới')}</td><td data-label="Nhắc ca" class="text-center">${yes(g.recvCa, 'Nhắc ca')}</td><td data-label="Báo xong" class="text-center">${yes(g.recvDone, 'Báo xong')}</td><td data-label="Nguy cơ" class="text-center">${yes(g.recvRisk ?? 1, 'Báo KH nguy cơ')}</td>
                 <td data-label="Ca chờ" class="text-end mono">${g.pending || 0}${g.overdue ? ` <span class="bot-over" title="quá hạn">⚠️ ${g.overdue}</span>` : ''}</td>
                 <td data-label="Lần gửi cuối">${botLastCell(g.last)}</td>
                 <td class="text-end text-nowrap">
@@ -8734,7 +8894,7 @@ html.theme-xmas {
                     <button type="button" class="filter-reset-btn bot-prev" onclick="botPreview(${g.id})"><i class="bi bi-eye me-1" aria-hidden="true"></i>Xem trước</button>
                     <button type="button" class="row-act bot-gedit" title="Sửa group" aria-label="Sửa group ${escapeHtml(g.ten || g.chatId)}" onclick="botOpenGroup(${g.id})"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>
                     <button type="button" class="row-act is-del bot-gdel" title="Xoá group" aria-label="Xoá group ${escapeHtml(g.ten || g.chatId)}" onclick="botDelGroup(${g.id})"><i class="bi bi-trash" aria-hidden="true"></i></button></td></tr>`).join('')
-            : '<tr><td colspan="10" class="text-center py-4 small" style="color:var(--slate);">Chưa có group. Thêm bot trước, rồi "Thêm group".</td></tr>') + '</tbody>');
+            : '<tr><td colspan="11" class="text-center py-4 small" style="color:var(--slate);">Chưa có group. Thêm bot trước, rồi "Thêm group".</td></tr>') + '</tbody>');
         set('botParts', '<thead><tr><th>Đối tác</th><th>Giờ nhắc</th><th>Yên lặng</th><th class="text-end">Quá hạn</th><th class="text-end">Quét</th><th class="text-end">Link</th><th></th></tr></thead><tbody>'
             + d.partners.map(p => `<tr data-dt="${escapeHtml(p.doiTacQuanLy)}"><td data-label="Đối tác" class="fw-semibold">${escapeHtml(p.doiTacQuanLy)}${p.saved ? '' : ' <span class="small fw-normal" style="color:var(--slate-soft);">mặc định</span>'}</td>
                 <td data-label="Giờ nhắc">${String(p.caTimes || '').split(',').filter(Boolean).map(t => `<span class="bot-chip mono">${escapeHtml(t)}</span>`).join(' ') || '—'}</td>
@@ -8808,16 +8968,17 @@ html.theme-xmas {
         document.getElementById('botG_new').checked = g ? !!g.recvNew : true;
         document.getElementById('botG_ca').checked = g ? !!g.recvCa : true;
         document.getElementById('botG_done').checked = g ? !!g.recvDone : true;
+        document.getElementById('botG_risk').checked = g ? !!(g.recvRisk ?? 1) : true;
         document.getElementById('botG_en').checked = g ? !!g.enabled : false;
         botFillDts(g ? g.doiTruongs : []);
         document.getElementById('botG_err').textContent = '';
         bootstrap.Modal.getOrCreateInstance(document.getElementById('botGroupModal')).show();
     }
-    const botGroupBody = g => ({ id: g.id || 0, botId: +g.botId, chatId: g.chatId, ten: g.ten, doiTacQuanLy: g.doiTacQuanLy, doiTruongs: g.doiTruongs, recvNew: g.recvNew ? 1 : 0, recvCa: g.recvCa ? 1 : 0, recvDone: g.recvDone ? 1 : 0, enabled: g.enabled ? 1 : 0, ghiChu: g.ghiChu || '' });
+    const botGroupBody = g => ({ id: g.id || 0, botId: +g.botId, chatId: g.chatId, ten: g.ten, doiTacQuanLy: g.doiTacQuanLy, doiTruongs: g.doiTruongs, recvNew: g.recvNew ? 1 : 0, recvCa: g.recvCa ? 1 : 0, recvDone: g.recvDone ? 1 : 0, recvRisk: (g.recvRisk ?? 1) ? 1 : 0, enabled: g.enabled ? 1 : 0, ghiChu: g.ghiChu || '' });
     async function botSaveGroup() {
         let v = id => document.getElementById(id).value.trim(), ck = id => document.getElementById(id).checked;
         let body = botGroupBody({ id: botEditingGroup || 0, botId: v('botG_bot'), chatId: v('botG_chatId'), ten: v('botG_ten'), doiTacQuanLy: v('botG_dt'),
-            doiTruongs: [...document.querySelectorAll('#botG_dts input:checked')].map(x => x.value), recvNew: ck('botG_new'), recvCa: ck('botG_ca'), recvDone: ck('botG_done'), enabled: ck('botG_en'), ghiChu: v('botG_note') });
+            doiTruongs: [...document.querySelectorAll('#botG_dts input:checked')].map(x => x.value), recvNew: ck('botG_new'), recvCa: ck('botG_ca'), recvDone: ck('botG_done'), recvRisk: ck('botG_risk'), enabled: ck('botG_en'), ghiChu: v('botG_note') });
         if (!body.chatId) { document.getElementById('botG_err').textContent = 'Nhập mã group (zgr-…)'; return; }
         if (!body.doiTacQuanLy) { document.getElementById('botG_err').textContent = 'Chọn Đối tác nhận tin'; return; }
         let j = await botPost('api/bot/group/save', body, 'botG_err'); if (!j) return;
@@ -11115,8 +11276,10 @@ html.theme-xmas {
             let tgHoanTat = formatDate(row.tgHoanTat);
             let ghiChu = row.ghiChu || "";
 
-            if (xllaiVal === "Đã xử lý lại" || xllaiVal === "Checklist Onsite") return;
-            if (serverTpkt === "Bảo trì ok" && currentTpkt === "Bảo trì ok" && !row._modified) return;
+            // Đang lọc nguy cơ rời mạng: hiện cả ca đã xong (KH vẫn có thể rời mạng)
+            if (!btRiskMode && (xllaiVal === "Đã xử lý lại" || xllaiVal === "Checklist Onsite")) return;
+            if (!btRiskMode && serverTpkt === "Bảo trì ok" && currentTpkt === "Bảo trì ok" && !row._modified) return;
+            let doneRow = xllaiVal === "Đã xử lý lại" || xllaiVal === "Checklist Onsite";
 
             let isBaoTriOk = (currentTpkt === "Bảo trì ok");
             let isLoi = ["Suy hao", "Không tín hiệu", "Rớt kết nối", "Đóng CL chưa XL"].includes(currentTpkt);
@@ -11143,7 +11306,11 @@ html.theme-xmas {
                 ? `<div class="small mt-1" style="color:var(--red);"><i class="bi bi-alarm me-1"></i>Quá ${overdueDays} ngày chưa xử lý</div>`
                 : '';
 
-            if (isServerLoi && !row._modified) {
+            if (btRiskMode && !row._modified && (doneRow || serverTpkt === "Bảo trì ok")) {
+                // Ca đã xong, chỉ hiện khi lọc nguy cơ: xem trạng thái, không thao tác lại
+                tpktHtml = `<span class="status-chip ${serverTpkt === "Bảo trì ok" ? 'is-ok' : 'is-loi'}">${escapeHtml(serverTpkt)}</span>`;
+                xllaiHtml = doneRow ? `<span class="status-chip is-ok">${escapeHtml(xllaiVal)}</span>` : `<span class="small" style="color:var(--slate-soft);">--</span>`;
+            } else if (isServerLoi && !row._modified) {
                 tpktHtml = `<span class="status-chip is-loi">${serverTpkt}</span>${overdueBadge}`;
                 xllaiHtml = `
                     <select class="form-select form-select-sm mb-1" id="xllai_${row.id}">
@@ -11208,6 +11375,7 @@ html.theme-xmas {
             if (row.doiTruong) tr.cells[2].textContent = row.doiTruong;
             else tr.cells[2].innerHTML = '<span class="bt-unmapped-chip" title="Nhân viên chưa có trong tab Nhân Sự (Mobinet)">Chưa map</span>';
             tr.querySelector('b').textContent = row.soHopDong || '';
+            if (row.nguyCo) tr.cells[3].insertAdjacentHTML('beforeend', btRiskChip(row));
             tr.cells[4].textContent = row.nhanVien || '';
             tr.cells[5].querySelectorAll('small')[0].textContent = tgHoanTat;
             // "Cập nhật lần cuối" chỉ có ý nghĩa khi dòng đã từng được ai đó xử lý
@@ -11357,6 +11525,7 @@ html.theme-xmas {
         document.getElementById('kpiTotalLoi').innerText = totalCaLoi;
         document.getElementById('kpiRateLoi').innerText = globalRate + '%';
         document.getElementById('kpiTotalOk').innerText = totalOk;
+        btRenderRiskKpi(data);
 
         // ---- Cảnh báo Đội trưởng còn tồn ca chưa xử lý ----
         let pendingBody = document.getElementById('pendingByLeadTableBody');
