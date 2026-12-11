@@ -2544,7 +2544,7 @@ html.theme-xmas {
                             <label class="small mb-0 me-1"><input type="checkbox" id="thAssignLech" class="th-ck">Chỉ dòng lệch</label>
                             <button class="filter-reset-btn" id="thAssignBtn" onclick="thExportAssign()" title="File TemplateAssign để nhập vào hệ thống thu hồi"><i class="bi bi-person-check me-1" aria-hidden="true"></i>Xuất file gán</button>
                         </span>
-                        <button class="filter-reset-btn d-none" id="thDedupeBtn" onclick="thDedupe()" title="Xoá phiếu chưa thu trùng thiết bị đã thu (cùng MAC; ONT theo tên)"><i class="bi bi-eraser me-1" aria-hidden="true"></i>Dọn phiếu trùng</button>
+                        <button class="filter-reset-btn d-none" id="thDedupeBtn" onclick="thDedupe()" title="Mỗi thiết bị trùng tên trong 1 HĐ chỉ giữ 1 phiếu (giữ phiếu đã thu; không có thì giữ Chưa thu hồi / phiếu mới nhất)"><i class="bi bi-eraser me-1" aria-hidden="true"></i>Dọn phiếu trùng</button>
                         <button class="filter-reset-btn" id="thExportBtn" onclick="thExportReport()"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo</button>
                     </div>
                   </div>
@@ -4129,7 +4129,7 @@ html.theme-xmas {
         });
     })();
 
-    const APP_BUILD = "2026-12-11.2";
+    const APP_BUILD = "2026-12-11.3";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
