@@ -4,9 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hệ thống Chất Lượng Dịch Vụ</title>
-    <!-- 12/12/2026: chuyển dần người dùng sang tên miền mới dash.fteldni.com (giữ đường dẫn, ?… và #…). ?stay=1 = ở lại trang cũ (dự phòng) -->
-    <script>(function () { try { var h = location.hostname; if (h !== 'baotri.fteldni.com' || /(^|[?&])stay=1(&|$)/.test(location.search)) return;
-        location.replace('https://dash.fteldni.com' + location.pathname + location.search + location.hash); } catch (e) { } })();</script>
+    <!-- 12/12/2026: chuyển người dùng sang tên miền mới dash.fteldni.com (giữ đường dẫn, ?… và #…). Đang đăng nhập → xin mã chuyển phiên 60 giây
+         (POST api/handoff) rồi mang theo ?ho= để dash tự đăng nhập. ?stay=1 = ở lại trang cũ (dự phòng). -->
+    <script>(function () { try {
+        if (location.hostname !== 'baotri.fteldni.com' || /(^|[?&])stay=1(&|$)/.test(location.search)) return;
+        var dest = 'https://dash.fteldni.com' + location.pathname + location.search, hash = location.hash, done = false;
+        var go = function (code) { if (done) return; done = true; location.replace(dest + (code ? (dest.indexOf('?') < 0 ? '?' : '&') + 'ho=' + encodeURIComponent(code) : '') + hash); };
+        var mode = null, tk = null, user = null;
+        try { mode = localStorage.getItem('tpkt_auth_mode'); user = localStorage.getItem('tpkt_current_user'); tk = mode === 'token' ? sessionStorage.getItem('tpkt_session_token') : null; } catch (e) { }
+        if (!user || (mode !== 'cookie' && !tk)) { go(); return; }
+        document.documentElement.style.visibility = 'hidden';
+        setTimeout(function () { go(); }, 3000);
+        var h = { 'Content-Type': 'application/json', 'X-TPKT': '1' }; if (tk) h.Authorization = 'Bearer ' + tk;
+        fetch('https://tpkt-backend.sayvv93.workers.dev/api/handoff', { method: 'POST', credentials: 'include', headers: h, body: '{}' })
+            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { go(j && j.code); }).catch(function () { go(); });
+    } catch (e) { } })();</script>
     <!-- Chỉ cho tải mã/kết nối từ nguồn đã biết (giảm thiệt hại nếu có lỗ hổng XSS). Đổi URL Worker thì sửa connect-src. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://tpkt-backend.sayvv93.workers.dev https://*.fteldni.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2561,7 +2573,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-arrow-repeat me-2" style="color:var(--brand);"></i>Danh sách ca <span class="small fw-normal" id="clcsCount" style="color:var(--slate-soft);"></span></div>
-                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân, Giải pháp, Bài học kinh nghiệm. Đủ 3 ô = Đã xử lý.</div>
+                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân / Khó khăn và Giải pháp / Bài học. Đủ 2 ô = Đã xử lý.</div>
                 </div>
                 <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="clcsTable"></table></div>
                 <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="clcsPager"></div>
@@ -2581,7 +2593,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <select id="rmDoiTruong" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả Đội trưởng</option></select></div>
                 <div class="col-md-3 col-6 f-group"><label for="rmLoi">Nhóm lỗi</label>
                     <select id="rmLoi" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả nhóm lỗi</option></select></div>
-                <div class="col-md-3 col-6 f-group"><label for="rmGT">Tâm sự đêm khuya</label>
+                <div class="col-md-3 col-6 f-group"><label for="rmGT">Giải trình</label>
                     <select id="rmGT" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="chua">Chưa giải trình</option><option value="da">Đã giải trình</option></select></div>
                 <div class="col-md-2 col-6 f-group"><label for="rmPhuong">Phường/Xã</label>
                     <select id="rmPhuong" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả Phường/Xã</option></select></div>
@@ -2610,7 +2622,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-door-open me-2" style="color:var(--brand);"></i>Khách hàng rời mạng đáng tiếc <span class="small fw-normal" id="rmCount" style="color:var(--slate-soft);"></span></div>
-                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Ghi</b> ở cột Tâm sự đêm khuya để giải trình, rút kinh nghiệm.</div>
+                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Ghi</b> để giải trình: Nguyên nhân / Khó khăn và Giải pháp / Bài học. Đủ 2 ô = Đã giải trình.</div>
                 </div>
                 <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="rmTable"></table></div>
                 <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="rmPager"></div>
@@ -2851,7 +2863,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <section class="dl-card d-none" id="dlCardClcs" aria-labelledby="dlTClcs">
                     <div class="dl-ico"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
                     <h2 id="dlTClcs">CLL3 &amp; CSAT</h2>
-                    <p>File <b>BC_CLL30Ngay</b> (khoá Số HĐ + Tg hoàn tất CLPS) hoặc <b>GiaiTrinhCsat</b> (khoá Số HĐ + Thời gian đánh giá). Hệ thống tự nhận loại file. Nhập lại không xoá Nguyên nhân / Giải pháp / Bài học đã ghi.</p>
+                    <p>File <b>BC_CLL30Ngay</b> (khoá Số HĐ + Tg hoàn tất CLPS) hoặc <b>GiaiTrinhCsat</b> (khoá Số HĐ + Thời gian đánh giá). Hệ thống tự nhận loại file. Nhập lại không xoá phần xử lý (Nguyên nhân / Khó khăn, Giải pháp / Bài học) đã ghi.</p>
                     <p class="dl-scope d-none">Chỉ lưu ca thuộc Đối tác của bạn.</p>
                     <div class="dl-actions">
                         <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
@@ -2862,7 +2874,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <section class="dl-card d-none" id="dlCardRm" aria-labelledby="dlTRm">
                     <div class="dl-ico"><i class="bi bi-door-open" aria-hidden="true"></i></div>
                     <h2 id="dlTRm">RM đáng tiếc</h2>
-                    <p>File <b>lost-customer-ai-report</b> (khoá Số hợp đồng + Ngày rời mạng). Đội lấy theo <b>KTV AU</b> ↔ Mobinet; dòng thiếu KTV để SuperAdmin gán. Nhập lại không xoá Tâm sự đêm khuya đã ghi.</p>
+                    <p>File <b>lost-customer-ai-report</b> (khoá Số hợp đồng + Ngày rời mạng). Đội lấy theo <b>KTV AU</b> ↔ Mobinet; dòng thiếu KTV để SuperAdmin gán. Nhập lại không xoá phần giải trình đã ghi.</p>
                     <p class="dl-scope d-none">Chỉ lưu dòng thuộc Đối tác của bạn.</p>
                     <div class="dl-actions">
                         <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
@@ -3032,12 +3044,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 </fieldset>
                 <div id="clcsMNoteWrap" class="mb-3"><div class="small fw-bold mb-1">Ghi chú / giải trình trong file</div><div class="clcs-src-note" id="clcsMNote"></div></div>
                 <div class="clcs-fields">
-                    <label for="clcsNN">Nguyên nhân</label>
-                    <textarea id="clcsNN" class="form-control" rows="3" maxlength="2000" placeholder="VD: CL1 KTV đóng phiếu trước khi lắp xong nên KH phải gọi lại; CL3 modem bị treo…"></textarea>
-                    <label for="clcsGP">Giải pháp</label>
-                    <textarea id="clcsGP" class="form-control" rows="3" maxlength="2000" placeholder="VD: KTV theo dõi KH, modem còn treo thì chủ động đổi modem, không chờ KH báo lại."></textarea>
-                    <label for="clcsBH">Bài học kinh nghiệm</label>
-                    <textarea id="clcsBH" class="form-control" rows="4" maxlength="2000" placeholder="VD: Chỉ đóng phiếu khi đã xử lý xong. Lắp thêm AP thì kiểm tra cả hệ thống. Recare KH sau 1 ngày và 2–3 ngày."></textarea>
+                    <label for="clcsNN">Nguyên nhân / Khó khăn</label>
+                    <textarea id="clcsNN" class="form-control" rows="4" maxlength="2000" placeholder="VD: CL1 KTV đóng phiếu trước khi lắp xong nên KH phải gọi lại; CL3 modem bị treo. Khó khăn: KH đi vắng, hẹn lại nhiều lần…"></textarea>
+                    <label for="clcsGP">Giải pháp / Bài học</label>
+                    <textarea id="clcsGP" class="form-control" rows="5" maxlength="2000" placeholder="VD: KTV theo dõi KH, modem còn treo thì chủ động đổi modem. Bài học: chỉ đóng phiếu khi đã xử lý xong; recare KH sau 1 ngày và 2–3 ngày."></textarea>
                 </div>
                 <div class="small mt-2" id="clcsMBy" style="color:var(--slate-soft);"></div>
                 <div class="small mt-2 d-none" id="clcsMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được ca này (ngoài đội / Đối tác của bạn hoặc tài khoản chỉ xem).</div>
@@ -3053,7 +3063,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
 </div>
 
 
-<!-- MODAL: RM đáng tiếc — Tâm sự đêm khuya + gán KTV (SuperAdmin) -->
+<!-- MODAL: RM đáng tiếc — giải trình 2 cột + gán KTV (SuperAdmin) -->
 <div class="modal fade" id="thModal" tabindex="-1" aria-labelledby="thMTitle">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -3152,8 +3162,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <div class="small mt-2" id="rmMapMsg" role="status"></div>
                 </div>
                 <div class="clcs-fields">
-                    <label for="rmTamSu">Tâm sự đêm khuya <span class="fw-normal small" style="color:var(--slate);">— giải trình, rút kinh nghiệm</span></label>
-                    <textarea id="rmTamSu" class="form-control" rows="5" maxlength="2000" placeholder="VD: KH rời vì cước cao so với đối thủ, đội chưa tư vấn gói phù hợp. Rút kinh nghiệm: khi KH phàn nàn giá, báo ngay Sale để giữ chân…"></textarea>
+                    <label for="rmTamSu">Nguyên nhân / Khó khăn</label>
+                    <textarea id="rmTamSu" class="form-control" rows="4" maxlength="2000" placeholder="VD: KH rời vì cước cao so với đối thủ, đội chưa tư vấn gói phù hợp. Khó khăn: KH không nghe máy khi gọi giữ chân…"></textarea>
+                    <label for="rmGiaiPhap">Giải pháp / Bài học</label>
+                    <textarea id="rmGiaiPhap" class="form-control" rows="4" maxlength="2000" placeholder="VD: Khi KH phàn nàn giá, báo ngay Sale tư vấn gói phù hợp. Bài học: gọi lại KH trong 24 giờ sau bảo trì lần 2."></textarea>
                 </div>
                 <div class="small mt-2" id="rmMBy" style="color:var(--slate-soft);"></div>
                 <div class="small mt-2 d-none" id="rmMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được dòng này (ngoài đội / Đối tác của bạn, chưa gán đội, hoặc tài khoản chỉ xem).</div>
@@ -4236,6 +4248,14 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let savedMode = localStorage.getItem(AUTH_MODE_KEY);
         let savedToken = sessionStorage.getItem(SESSION_TOKEN_KEY);
         if (va) { savedUser = JSON.stringify(va.user); savedMode = 'token'; savedToken = va.token; viewAsShowBar(va); }
+        // Vừa chuyển từ baotri.fteldni.com sang: ?ho=<mã> → bỏ khỏi thanh địa chỉ, đổi mã lấy phiên
+        let hoCode = null;
+        try {
+            let q = new URLSearchParams(location.search); hoCode = q.get('ho');
+            if (hoCode && history.replaceState) { q.delete('ho'); let qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }
+        } catch (e) { }
+        if (hoCode && !va) { autoLoginOnNewDomain(hoCode).then(ok => { if (!ok && !currentUser) autoLoginOnNewDomain(null); }); return; }
+        if (!va && USE_COOKIE_AUTH && !(savedUser && (savedMode === 'cookie' || savedToken))) { autoLoginOnNewDomain(null); return; }
         if (savedUser && (savedMode === 'cookie' || savedToken)) {
             try {
                 currentUser = JSON.parse(savedUser);
@@ -4431,7 +4451,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-12.2";
+    const APP_BUILD = "2026-12-12.5";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4696,9 +4716,33 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let result = await response.json();
 
             if (result.success) {
-                currentUser = result.user;
+                await loginComplete(result.user, result.token);
+            } else {
+                // response.status 401 = sai tài khoản/mật khẩu thật (server đã xác nhận rõ).
+                // Các mã lỗi khác (vd 500 do D1 quota, mất kết nối DB...) không phải do
+                // sai thông tin đăng nhập — hiển thị đúng bản chất để tránh gây hiểu nhầm.
+                if (response.status === 401) {
+                    errBox.innerText = result.message || "Tên đăng nhập hoặc mật khẩu không chính xác!";
+                } else {
+                    errBox.innerText = result.error || result.message || "Lỗi hệ thống, vui lòng thử lại sau ít phút!";
+                }
+                errBox.classList.remove('d-none');
+            }
+        } catch (error) {
+            console.error("Lỗi đăng nhập:", error);
+            errBox.innerText = "Lỗi kết nối đến server!";
+            errBox.classList.remove('d-none');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+
+    // Đăng nhập xong (form, mã chuyển phiên hoặc khôi phục bằng cookie — 12/12/2026)
+    async function loginComplete(user, token) {
+                currentUser = user;
                 currentUser.doiTac = currentUser.doiTacQuanLy || "";
-                await setupAuthAfterLogin(result.token);
+                await setupAuthAfterLogin(token);
                 localStorage.setItem('tpkt_current_user', JSON.stringify(currentUser));
 
                 document.getElementById('loginOverlay').style.display = 'none';
@@ -4722,26 +4766,20 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 startPingOnline();
                 startChatPolling();
                 startIdleWatcher();
-            } else {
-                // response.status 401 = sai tài khoản/mật khẩu thật (server đã xác nhận rõ).
-                // Các mã lỗi khác (vd 500 do D1 quota, mất kết nối DB...) không phải do
-                // sai thông tin đăng nhập — hiển thị đúng bản chất để tránh gây hiểu nhầm.
-                if (response.status === 401) {
-                    errBox.innerText = result.message || "Tên đăng nhập hoặc mật khẩu không chính xác!";
-                } else {
-                    errBox.innerText = result.error || result.message || "Lỗi hệ thống, vui lòng thử lại sau ít phút!";
-                }
-                errBox.classList.remove('d-none');
-            }
-        } catch (error) {
-            console.error("Lỗi đăng nhập:", error);
-            errBox.innerText = "Lỗi kết nối đến server!";
-            errBox.classList.remove('d-none');
-        } finally {
-            btn.disabled = false;
-        }
     }
-
+    // dash.fteldni.com: đổi mã chuyển phiên (?ho=) hoặc khôi phục phiên cookie — không phải gõ lại mật khẩu
+    async function autoLoginOnNewDomain(code) {
+        try {
+            let r = code
+                ? await fetch(WEB_APP_URL + 'api/handoff/redeem', { method: 'POST', credentials: CRED_MODE, headers: { 'Content-Type': 'application/json', 'X-TPKT': '1' }, body: JSON.stringify({ code }) })
+                : await fetch(WEB_APP_URL + 'api/me', { credentials: CRED_MODE, headers: { 'X-TPKT': '1' } });
+            if (!r.ok) return false;
+            let j = await r.json();
+            if (!j || !j.success || !j.user) return false;
+            await loginComplete(j.user, j.token || null);
+            return true;
+        } catch (e) { return false; }
+    }
     function handleLogout() {
         if (VIEW_AS) { viewAsExit(); return; }   // đang xem như: chỉ thoát xem thử, không đăng xuất SuperAdmin
         pingOnline(true); // báo offline ngay lập tức, không chờ hết hạn tự nhiên
@@ -9384,7 +9422,14 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         clcsFetch(false);
     }
     const CLCS_PAGE = 50;
-    const clcsDone = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim() && String(r.baiHoc || '').trim());
+    // 12/12/2026: phần xử lý còn 2 cột — nguyenNhan ("Nguyên nhân / Khó khăn"), giaiPhap ("Giải pháp / Bài học").
+    // Ca còn baiHoc cũ (trước khi chạy clcs_2_cot.sql): gộp vào giaiPhap ngay khi nạp — trùng công thức Worker clcsMergeBaiHoc.
+    function clcsMergeBaiHoc(gp, bh) {
+        gp = String(gp || '').trim(); bh = String(bh || '').trim();
+        return bh ? (gp ? gp + '\nBài học: ' + bh : 'Bài học: ' + bh) : gp;
+    }
+    function clcsNormRows(rows) { (rows || []).forEach(r => { if (String(r.baiHoc || '').trim()) { r.giaiPhap = clcsMergeBaiHoc(r.giaiPhap, r.baiHoc); } r.baiHoc = ''; }); return rows || []; }
+    const clcsDone = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim());
     function clcsParseTime(v) {
         let m = String(v || '').match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2})(?::(\d{2}))?)?/);
         return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : null;
@@ -9467,7 +9512,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let loai = clcsLoai, j = await (await apiFetch(clcsApi(loai, 'data'), { method: 'GET' })).json();
             if (loai !== clcsLoai) return;   // đã chuyển tab trong lúc tải
             if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
-            clcsData = j.data || []; clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true; clcsCache[loai] = { data: clcsData, can: clcsCan };
+            clcsData = clcsNormRows(j.data); clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true; clcsCache[loai] = { data: clcsData, can: clcsCan };
             let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${clcsData.length.toLocaleString('vi-VN')} ca`;
             clcsFillFilters(); clcsApply();
         } catch (e) { console.error('Lỗi tải CLL3 & CSAT:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
@@ -9538,7 +9583,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
         const note = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
         let tb = document.getElementById('clcsTable');
-        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Nguyên nhân</th><th>Giải pháp</th><th>Bài học kinh nghiệm</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Nguyên nhân / Khó khăn</th><th>Giải pháp / Bài học</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
             (rows.length ? rows.map(r => {
                 let info = r.loai === 'CLL3'
                     ? `<b>Lặp ${r.soLanLap ?? '?'} lần</b>${r.nhom ? ` · ${escapeHtml(r.nhom)}` : ''}${r.moTa ? `<div class="clcs-sub">${escapeHtml(cut(r.moTa, 90))}</div>` : ''}`
@@ -9549,10 +9594,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <td class="mono small text-nowrap">${escapeHtml(r.thoiGian)}</td>
                     <td><span class="mono small">${escapeHtml(r.nhanVien || '')}</span><div class="clcs-sub">${team} · ${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
                     <td class="small">${info}</td>
-                    <td class="small">${note(r.nguyenNhan)}</td><td class="small">${note(r.giaiPhap)}</td><td class="small">${note(r.baiHoc)}</td>
+                    <td class="small">${note(r.nguyenNhan)}</td><td class="small">${note(r.giaiPhap)}</td>
                     <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn clcs-open" onclick="clcsOpen(${r.id})"><i class="bi ${clcsDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${clcsDone(r) ? 'Xem' : 'Xử lý'}</button>${isSuperAdmin() ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá ${escapeHtml(r.loai + ' ' + r.soHopDong)}" onclick="clcsDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
-            }).join('') : `<tr><td colspan="8" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : `Chưa có dữ liệu ${clcsLoai} — nhập file ở tab Dữ liệu.`}</td></tr>`) + '</tbody>';
+            }).join('') : `<tr><td colspan="7" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : `Chưa có dữ liệu ${clcsLoai} — nhập file ở tab Dữ liệu.`}</td></tr>`) + '</tbody>';
         document.getElementById('clcsPager').innerHTML = pages > 1
             ? `<span class="small" style="color:var(--slate);">Trang ${clcsPage}/${pages}</span><div class="d-flex gap-2">
                 <button class="filter-reset-btn" ${clcsPage <= 1 ? 'disabled' : ''} onclick="clcsPage--; clcsRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
@@ -9578,7 +9623,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         clcsRiskFill(r);
         document.getElementById('clcsMNote').textContent = r.ghiChu || '';
         document.getElementById('clcsMNoteWrap').classList.toggle('d-none', !r.ghiChu);
-        [['clcsNN', 'nguyenNhan'], ['clcsGP', 'giaiPhap'], ['clcsBH', 'baiHoc']].forEach(([el, f]) => { let t = document.getElementById(el); t.value = r[f] || ''; t.readOnly = !can; });
+        [['clcsNN', 'nguyenNhan'], ['clcsGP', 'giaiPhap']].forEach(([el, f]) => { let t = document.getElementById(el); t.value = r[f] || ''; t.readOnly = !can; });
         document.getElementById('clcsMSave').classList.toggle('d-none', !can);
         document.getElementById('clcsMRo').classList.toggle('d-none', can);
         document.getElementById('clcsMBy').textContent = r.xuLyBy ? `Cập nhật gần nhất: ${r.xuLyBy} · ${r.xuLyAt || ''}` : '';
@@ -9627,12 +9672,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     async function clcsSave() {
         let r = clcsEditing; if (!r) return;
         let btn = document.getElementById('clcsMSave'), err = document.getElementById('clcsMErr');
-        let body = { id: r.id, nguyenNhan: document.getElementById('clcsNN').value.trim(), giaiPhap: document.getElementById('clcsGP').value.trim(), baiHoc: document.getElementById('clcsBH').value.trim() };
+        let body = { id: r.id, nguyenNhan: document.getElementById('clcsNN').value.trim(), giaiPhap: document.getElementById('clcsGP').value.trim() };
         btn.disabled = true; err.textContent = '';
         try {
             let j = await (await apiFetch(clcsApi(r.loai, 'note'), { method: 'POST', body: JSON.stringify(body) })).json();
             if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
-            Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: body.baiHoc, xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt });
+            Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: '', xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt });
             bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).hide();
             let page = clcsPage; clcsApply(); clcsPage = Math.min(page, Math.max(1, Math.ceil(clcsFiltered.length / CLCS_PAGE))); clcsRender();
         } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
@@ -9646,20 +9691,20 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     function clcsExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let aoa = [['Loại', 'Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', 'Số lần lặp', 'Điểm CSAT', 'Phần tử lỗi / Loại đánh giá', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân', 'Giải pháp', 'Bài học kinh nghiệm', 'Người cập nhật', 'Lúc',
+        let aoa = [['Loại', 'Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', 'Số lần lặp', 'Điểm CSAT', 'Phần tử lỗi / Loại đánh giá', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Người cập nhật', 'Lúc',
             'Nguy cơ', 'Lý do nguy cơ', 'Gợi ý chăm sóc', 'Chăm sóc', 'Ghi chú chăm sóc', 'Người chăm sóc']]
             .concat(clcsFiltered.map(r => [r.loai, r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', r.soLanLap ?? '', r.diem ?? '',
-                r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', r.xuLyBy || '', r.xuLyAt || '',
+                r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.xuLyBy || '', r.xuLyAt || '',
                 r.nguyCo || '', r.nguyCoLyDo || '', r.nguyCoGoiY || '', r.chamSoc || '', r.chamSocNote || '', r.chamSocBy || '']));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 40, 40, 40, 12, 18, 8, 40, 40, 18, 40, 16].map(w => ({ wch: w }));
+        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 45, 55, 12, 18, 8, 40, 40, 18, 40, 16].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, clcsLoai);
         XLSX.writeFile(wb, `${clcsLoai}_${lichIso(new Date())}.xlsx`);
     }
     clcsDefaultDates();
 
     // ================== RM ĐÁNG TIẾC (03/12/2026) ==================
-    // Khoá Số hợp đồng + Ngày rời mạng; đội theo KTV AU = Mobinet; cột "Tâm sự đêm khuya" do đội ghi.
+    // Khoá Số hợp đồng + Ngày rời mạng; đội theo KTV AU = Mobinet; 2 cột giải trình (tamSu = Nguyên nhân / Khó khăn, giaiPhap = Giải pháp / Bài học) do đội ghi.
     const RM_LOI = [['CLDV', 'Chất lượng dịch vụ'], ['CLPV', 'Chất lượng phục vụ'], ['CUOC', 'Cước'], ['KH', 'Từ phía khách hàng'], ['KHAC', 'KH không chia sẻ'],
         ['CSAT', 'CSAT 1-2'], ['TREHEN', 'Trễ hẹn HTKT'], ['CL30', 'Checklist lặp 30N'], ['CL3_90', 'Checklist lặp 3 trong 90N'], ['SR', 'SR khiếu nại'], ['SUCO', 'Sự cố 90N']];
     const RM_LOI_LABEL = Object.fromEntries(RM_LOI);
@@ -9713,7 +9758,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let noKtv = res.rows.filter(r => !r.ktvAU).length;
         let msg = `File RM đáng tiếc: ${res.rows.length} dòng (tháng ${months.join(', ')}).` + (noKtv ? `\n${noKtv} dòng thiếu KTV AU — SuperAdmin gán sau ở tab RM đáng tiếc.` : '')
             + (res.errors.length ? `\n\n${res.errors.length} dòng lỗi (bỏ qua):\n${res.errors.slice(0, 6).join('\n')}` : '')
-            + `\n\nĐội trưởng / Đối tác lấy theo KTV AU ↔ Mobinet ở tab Nhân Sự. Dòng đã có: cập nhật thông tin, giữ Tâm sự đêm khuya.`
+            + `\n\nĐội trưởng / Đối tác lấy theo KTV AU ↔ Mobinet ở tab Nhân Sự. Dòng đã có: cập nhật thông tin, giữ phần giải trình.`
             + (isPartnerMgrUi() ? `\nChỉ lưu dòng thuộc Đối tác ${currentUser.doiTac}.` : '') + '\n\nNhập vào hệ thống?';
         if (!confirm(msg)) return;
         let tot = { inserted: 0, updated: 0, scopeSkipped: 0, mapped: 0, unmapped: 0 }, miss = new Map();
@@ -9788,8 +9833,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if (p && r.doiTacQuanLy !== p) return false;
             if (t && r.doiTruong !== t) return false;
             if (loi && !String(r.loiNhom || '').split('|').includes(loi)) return false;
-            if (gt === 'da' && !String(r.tamSu || '').trim()) return false;
-            if (gt === 'chua' && String(r.tamSu || '').trim()) return false;
+            if (gt === 'da' && !rmDone(r)) return false;
+            if (gt === 'chua' && rmDone(r)) return false;
             if (mp === '__UNMAPPED__' && r.doiTruong) return false;
             if (mp === '__NOKTV__' && String(r.ktvAU || '').trim()) return false;
             if (q && !hiNorm([r.soHopDong, r.phuongXa, r.ktvAU, r.nvAU].join(' ')).includes(q)) return false;
@@ -9802,7 +9847,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     function rmRender() {
         let f = rmFiltered, fmt = n => n.toLocaleString('vi-VN');
-        let done = f.filter(r => String(r.tamSu || '').trim()).length;
+        let done = f.filter(rmDone).length;
         document.getElementById('rmKpiTotal').textContent = fmt(f.length);
         document.getElementById('rmKpiDone').textContent = fmt(done);
         document.getElementById('rmKpiTodo').textContent = fmt(f.length - done);
@@ -9815,12 +9860,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let rows = f.slice((rmPage - 1) * CLCS_PAGE, rmPage * CLCS_PAGE);
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
         let tb = document.getElementById('rmTable');
-        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Thời gian dùng</th><th>Lỗi</th><th>Tâm sự đêm khuya</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Thời gian dùng</th><th>Lỗi</th><th>Nguyên nhân / Khó khăn</th><th>Giải pháp / Bài học</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
             (rows.length ? rows.map(r => {
                 let ktv = r.ktvAU ? `<span class="mono small">${escapeHtml(r.ktvAU)}</span>${r.ktvTay ? ' <span class="clcs-sub" title="SuperAdmin gán">(gán)</span>' : ''}`
                     : (rmCan.map ? `<button type="button" class="filter-reset-btn rm-map-btn" onclick="rmOpen(${r.id})"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Gán KTV</button>` : '<span class="clcs-empty">Thiếu</span>');
                 let team = r.doiTruong ? escapeHtml(r.doiTruong) + (r.mapTay ? ' <span class="clcs-sub">(chọn tay)</span>' : '') : '<span class="bt-unmapped-chip">Chưa map</span>';
-                let ts = String(r.tamSu || '').trim();
+                let ts = String(r.tamSu || '').trim(), gp = String(r.giaiPhap || '').trim();
+                const rmNote = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
                 return `<tr>
                     <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span><div class="clcs-sub">${escapeHtml(r.ngayRM)}</div></td>
                     <td class="small">${escapeHtml(r.phuongXa || '')}</td>
@@ -9830,10 +9876,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <td class="mono small text-nowrap">${escapeHtml(rmMonth(r.ngayRM))}</td>
                     <td class="small text-nowrap">${rmUseText(r) ? `<b>${escapeHtml(rmUseText(r))}</b><div class="clcs-sub">${escapeHtml(String(r.soNgaySD))} ngày</div>` : '<span class="clcs-empty">—</span>'}</td>
                     <td class="small"><div class="clcs-note">${escapeHtml(cut(r.loi, 160)) || '<span class="clcs-empty">—</span>'}</div></td>
-                    <td class="small">${ts ? `<div class="clcs-note">${escapeHtml(cut(ts, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>'}</td>
-                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="rmOpen(${r.id})"><i class="bi ${ts ? 'bi-chat-square-text' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${ts ? 'Xem' : 'Ghi'}</button>${rmCan.map ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá RM ${escapeHtml(r.soHopDong)}" onclick="rmDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
+                    <td class="small">${rmNote(ts)}</td><td class="small">${rmNote(gp)}</td>
+                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="rmOpen(${r.id})"><i class="bi ${rmDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${rmDone(r) ? 'Xem' : 'Ghi'}</button>${rmCan.map ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá RM ${escapeHtml(r.soHopDong)}" onclick="rmDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
-            }).join('') : `<tr><td colspan="10" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+            }).join('') : `<tr><td colspan="11" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
         document.getElementById('rmPager').innerHTML = pages > 1
             ? `<span class="small" style="color:var(--slate);">Trang ${rmPage}/${pages}</span><div class="d-flex gap-2">
                 <button class="filter-reset-btn" ${rmPage <= 1 ? 'disabled' : ''} onclick="rmPage--; rmRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
@@ -9848,12 +9894,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy || '—') + kv('Tháng RM', rmMonth(r.ngayRM))
             + kv('Số ngày sử dụng', r.soNgaySD ?? '') + kv('Thời gian dùng', rmUseText(r));
         document.getElementById('rmMLoi').textContent = r.loi || '—';
-        let t = document.getElementById('rmTamSu'); t.readOnly = !can;
+        ['rmTamSu', 'rmGiaiPhap'].forEach(id => document.getElementById(id).readOnly = !can);
         document.getElementById('rmSave').classList.toggle('d-none', !can);
         document.getElementById('rmMRo').classList.toggle('d-none', can);
         document.getElementById('rmMBy').textContent = r.tamSuBy ? `Cập nhật gần nhất: ${r.tamSuBy} · ${r.tamSuAt || ''}` : '';
     }
-    // Quyền ghi Tâm sự (Worker là nơi kiểm thật): dòng phải có Đối tác; Admin / SA mọi dòng; Đối tác: dòng Đối tác mình; Đội trưởng: đúng đội
+    // Quyền ghi giải trình (Worker là nơi kiểm thật): dòng phải có Đối tác; Admin / SA mọi dòng; Đối tác: dòng Đối tác mình; Đội trưởng: đúng đội
     function rmCanEditRowSafe(r) {
         if (!rmCan.note || !currentUser || !r.doiTacQuanLy) return false;
         if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
@@ -9864,6 +9910,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let r = rmData.find(x => x.id === id); if (!r) return;
         rmEditing = r;
         document.getElementById('rmTamSu').value = r.tamSu || '';
+        document.getElementById('rmGiaiPhap').value = r.giaiPhap || '';
         document.getElementById('rmMErr').textContent = '';
         rmPaintModal(r);
         let box = document.getElementById('rmMapBox');
@@ -9924,12 +9971,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     async function rmSave() {
         let r = rmEditing; if (!r) return;
-        let btn = document.getElementById('rmSave'), err = document.getElementById('rmMErr'), tamSu = document.getElementById('rmTamSu').value.trim();
+        let btn = document.getElementById('rmSave'), err = document.getElementById('rmMErr'), tamSu = document.getElementById('rmTamSu').value.trim(), giaiPhap = document.getElementById('rmGiaiPhap').value.trim();
         btn.disabled = true; err.textContent = '';
         try {
-            let j = await (await apiFetch('api/rm/note', { method: 'POST', body: JSON.stringify({ id: r.id, tamSu }) })).json();
+            let j = await (await apiFetch('api/rm/note', { method: 'POST', body: JSON.stringify({ id: r.id, tamSu, giaiPhap }) })).json();
             if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
-            Object.assign(r, { tamSu, tamSuBy: j.tamSuBy, tamSuAt: j.tamSuAt });
+            Object.assign(r, { tamSu, giaiPhap, tamSuBy: j.tamSuBy, tamSuAt: j.tamSuAt });
             bootstrap.Modal.getOrCreateInstance(document.getElementById('rmModal')).hide();
             let page = rmPage; rmApply(); rmPage = Math.min(page, Math.max(1, Math.ceil(rmFiltered.length / CLCS_PAGE))); rmRender();
         } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
@@ -9941,11 +9988,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     function rmExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Tâm sự đêm khuya', 'Người cập nhật', 'Lúc']]
+        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Người cập nhật', 'Lúc']]
             .concat(rmFiltered.map(r => [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.soNgaySD ?? '', rmUse(r) === null ? '' : Math.round(rmUse(r) * 10) / 10, r.chiNhanh || '', r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map',
-                r.doiTacQuanLy || '', r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.tamSuBy || '', r.tamSuAt || '']));
+                r.doiTacQuanLy || '', r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.giaiPhap || '', r.tamSuBy || '', r.tamSuAt || '']));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [13, 12, 9, 10, 12, 9, 20, 12, 16, 18, 9, 10, 50, 60, 12, 18].map(w => ({ wch: w }));
+        ws['!cols'] = [13, 12, 9, 10, 12, 9, 20, 12, 16, 18, 9, 10, 50, 50, 55, 12, 18].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, 'RM dang tiec');
         XLSX.writeFile(wb, `RM_dang_tiec_${lichIso(new Date())}.xlsx`);
     }
@@ -10156,7 +10203,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let csat = clcsLoai === 'CSAT';
         return {
             title: `Báo cáo ${clcsLoai}`, rows: clcsFiltered, done: clcsDone, date: r => clcsParseTime(r.thoiGian), scope: clcsScopeText(),
-            gaugeTitle: 'Tỉ lệ đã xử lý', gaugeSub: 'đủ Nguyên nhân + Giải pháp + Bài học', doneLbl: 'Đã xử lý', todoLbl: 'Chưa xử lý',
+            gaugeTitle: 'Tỉ lệ đã xử lý', gaugeSub: 'đủ Nguyên nhân / Khó khăn + Giải pháp / Bài học', doneLbl: 'Đã xử lý', todoLbl: 'Chưa xử lý',
             donutTitle: csat ? 'Cơ cấu theo Loại đánh giá' : 'Cơ cấu theo Phần tử lỗi', donutKeys: r => [String(r.nhom || '').trim() || '(trống)'],
             donutFoot: csat ? rows => { let a = rows.filter(r => Number(r.diem) === 1).length, b = rows.filter(r => Number(r.diem) === 2).length; return `CSAT 1 điểm: <b>${a}</b> · CSAT 2 điểm: <b>${b}</b>`; } : null,
             alertTitle: `Cảnh báo Đội trưởng — ca ${clcsLoai} chưa xử lý`,
@@ -10175,9 +10222,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             },
             sheets: [[csat ? 'Loại đánh giá' : 'Phần tử lỗi', [csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Số ca', 'Đã xử lý', 'Chưa xử lý'],
                 rptCount(clcsFiltered, r => [String(r.nhom || '').trim() || '(trống)']).map(([k, n]) => { let d = clcsFiltered.filter(r => (String(r.nhom || '').trim() || '(trống)') === k && clcsDone(r)).length; return [k, n, d, n - d]; }), [36, 10, 10, 10]]],
-            list: rows => ({ aoa: [['Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', csat ? 'Điểm CSAT' : 'Số lần lặp', csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân', 'Giải pháp', 'Bài học kinh nghiệm', 'Trạng thái', 'Tồn (ngày)']]
+            list: rows => ({ aoa: [['Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', csat ? 'Điểm CSAT' : 'Số lần lặp', csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Trạng thái', 'Tồn (ngày)']]
                 .concat(rows.map(r => [r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', (csat ? r.diem : r.soLanLap) ?? '', r.nhom || '', r.moTa || '', r.ghiChu || '',
-                    r.nguyenNhan || '', r.giaiPhap || '', r.baiHoc || '', clcsDone(r) ? 'Đã xử lý' : 'Chưa xử lý', clcsDone(r) ? '' : rptDays(clcsParseTime(r.thoiGian))])), widths: [13, 19, 22, 18, 18, 9, 9, 28, 36, 40, 40, 40, 40, 11, 9] }),
+                    r.nguyenNhan || '', r.giaiPhap || '', clcsDone(r) ? 'Đã xử lý' : 'Chưa xử lý', clcsDone(r) ? '' : rptDays(clcsParseTime(r.thoiGian))])), widths: [13, 19, 22, 18, 18, 9, 9, 28, 36, 40, 45, 55, 11, 9] }),
             file: `BaoCao_${clcsLoai}`
         };
     }
@@ -10189,7 +10236,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const rmUse = r => (r.soNgaySD === null || r.soNgaySD === undefined || r.soNgaySD === '' || !Number.isFinite(Number(r.soNgaySD))) ? null : Number(r.soNgaySD) / 30;
     const rmUseText = r => { let m = rmUse(r); return m === null ? '' : m.toFixed(1).replace('.', ',') + ' tháng'; };
     const rmTuoi = r => { let m = rmUse(r); return m === null ? '' : m < 6 ? 'lt6' : m < 12 ? '6_12' : m < 24 ? '12_24' : 'ge24'; };
-    const rmDone = r => !!String(r.tamSu || '').trim();
+    const rmDone = r => !!(String(r.tamSu || '').trim() && String(r.giaiPhap || '').trim());   // 12/12: đủ 2 cột
     function rmScopeText() {
         let parts = [], v = id => document.getElementById(id).value;
         if (v('rmThang')) parts.push('Tháng ' + v('rmThang'));
@@ -10212,7 +10259,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         return {
             title: 'Báo cáo RM đáng tiếc', rows, trendRows: rmFilterRows(true), trendMonth: true, trendNote: 'mọi tháng theo bộ lọc khác',
             done: rmDone, date: r => clcsParseTime(r.ngayRM), scope: rmScopeText(),
-            gaugeTitle: 'Tỉ lệ đã giải trình', gaugeSub: 'ca có Tâm sự đêm khuya / tổng ca RM', doneLbl: 'Đã giải trình', todoLbl: 'Chưa giải trình',
+            gaugeTitle: 'Tỉ lệ đã giải trình', gaugeSub: 'ca đủ Nguyên nhân / Khó khăn + Giải pháp / Bài học / tổng ca RM', doneLbl: 'Đã giải trình', todoLbl: 'Chưa giải trình',
             donutTitle: 'Cơ cấu theo Nhóm lỗi', donutKeys: rmLoiKeys, donutFoot: rows => `1 ca có thể thuộc nhiều nhóm lỗi · ${rows.filter(r => !rmLoiKeys(r).length).length} ca không ghi lỗi`,
             alertTitle: 'Cảnh báo Đội trưởng — ca RM chưa giải trình', drill: rmRptDrill,
             spot: ({ rows, fmt }) => {
@@ -10255,9 +10302,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 ['Phường - Xã', ['Phường/Xã', 'Số ca', 'Đã giải trình', 'Chưa giải trình'], rptCount(rows, r => [String(r.phuongXa || '').trim() || '(trống)']).map(([k, n]) => { let d = rows.filter(r => (String(r.phuongXa || '').trim() || '(trống)') === k && rmDone(r)).length; return [k, n, d, n - d]; }), [28, 10, 14, 14]],
                 ['Thời gian dùng', ['Thời gian KH đã dùng (1 tháng = 30 ngày)', 'Số ca'], RM_TUOI.map(([k, l]) => [l, rows.filter(r => rmTuoi(r) === k).length]).concat([['Không có số ngày', rows.filter(r => !rmTuoi(r)).length]]), [40, 10]]
             ],
-            list: rows => ({ aoa: [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Tâm sự đêm khuya', 'Trạng thái', 'Tồn (ngày)']]
+            list: rows => ({ aoa: [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Trạng thái', 'Tồn (ngày)']]
                 .concat(rows.map(r => { let m = rmUse(r); return [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.soNgaySD ?? '', m === null ? '' : Math.round(m * 10) / 10, r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '',
-                    r.phanLoaiRM || '', r.loi || '', r.tamSu || '', rmDone(r) ? 'Đã giải trình' : 'Chưa giải trình', rmDone(r) ? '' : rptDays(clcsParseTime(r.ngayRM))]; })), widths: [13, 12, 9, 10, 12, 20, 12, 16, 18, 9, 10, 50, 60, 14, 9] }),
+                    r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.giaiPhap || '', rmDone(r) ? 'Đã giải trình' : 'Chưa giải trình', rmDone(r) ? '' : rptDays(clcsParseTime(r.ngayRM))]; })), widths: [13, 12, 9, 10, 12, 20, 12, 16, 18, 9, 10, 50, 50, 55, 14, 9] }),
             file: 'BaoCao_RM_dang_tiec'
         };
     }
@@ -11440,6 +11487,15 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         renderChatMessages();
     }
 
+    // Ca còn hiện trong "Danh sách cần xử lý" (lọc nguy cơ rời mạng thì hiện cả ca đã xong)
+    function btRowNeedsAction(row) {
+        if (btRiskMode) return true;
+        let xl = normalizeVal(row.xlLai);
+        if (xl === "Đã xử lý lại" || xl === "Checklist Onsite") return false;
+        let serverTpkt = normalizeVal(row.tpktCheck);
+        let cur = (row.userSelectedTpkt !== undefined ? normalizeVal(row.userSelectedTpkt) : serverTpkt) || "Chưa kiểm tra";
+        return !(serverTpkt === "Bảo trì ok" && cur === "Bảo trì ok" && !row._modified);
+    }
     function renderTable(data) {
         let tbody = document.getElementById('tableBody');
         document.getElementById('btActTh').classList.toggle('d-none', !isSuperAdmin());
@@ -11452,10 +11508,14 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         tbody.querySelectorAll('.row-checkbox:checked').forEach(cb => checkedIds.add(cb.value));
 
         tbody.innerHTML = "";
+        // Bỏ ca đã xong TRƯỚC khi phân trang (12/12): trước đây cắt trang trên toàn bộ ca rồi mới bỏ
+        // ca "Đã xử lý lại" / "Bảo trì ok" → trang 1 gần như trống, "Hiển thị 1 - 100 của 141" sai.
+        let matchedAll = data.length;
+        data = data.filter(btRowNeedsAction);
         
         if (data.length === 0) {
             tbody.innerHTML = `<tr><td colspan="10" class="text-center py-4" style="color:var(--slate);">
-                <div class="mb-2">${globalData.length ? 'Không có ca nào khớp bộ lọc đang chọn.' : 'Chưa tải được dữ liệu ca bảo trì.'}</div>
+                <div class="mb-2">${matchedAll ? `Cả ${matchedAll} ca khớp bộ lọc đã xử lý xong — không còn ca cần xử lý.` : globalData.length ? 'Không có ca nào khớp bộ lọc đang chọn.' : 'Chưa tải được dữ liệu ca bảo trì.'}</div>
                 <button type="button" class="bt-empty-cta" onclick="btResetAndReload(this)"><i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>Đặt lại bộ lọc &amp; tải lại dữ liệu</button>
             </td></tr>`;
             document.getElementById('paginationInfo').innerText = "Hiển thị 0 - 0 của 0 dòng";
