@@ -1164,6 +1164,33 @@ input, textarea { caret-color: var(--brand); }
 .clcs-logs { list-style: none; padding: 0; margin: 0; font-size: 12.5px; max-height: 180px; overflow: auto; }
 .clcs-logs li { padding: 5px 0; border-bottom: 1px solid var(--line, #eee); color: var(--ink); }
 .clcs-logs li span { color: var(--slate-soft); }
+/* ---- Menu theo nhóm (14/12/2026) ---- */
+.nav-groups { display: flex; flex-direction: column; gap: 4px; }
+.nav-grp { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; text-align: left; padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 14.5px; color: var(--slate); }
+.nav-grp i { font-size: 17px; width: 20px; text-align: center; color: #9C99B6; flex-shrink: 0; }
+.nav-grp:hover { background: #F6F4FF; color: var(--ink); }
+.nav-grp.is-on { background: var(--brand-soft); color: var(--brand); }
+.nav-grp.is-on i { color: var(--brand); }
+.nav-grp .nav-grp-badge { margin-left: auto; }
+.nav-grp:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+.theme-xmas .nav-grp { color: #DCE6DF; }
+.theme-xmas .nav-grp i { color: #D9B65C; }
+.theme-xmas .nav-grp:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.theme-xmas .nav-grp.is-on { background: rgba(217, 182, 92, 0.18); color: #F6DE97; }
+.theme-xmas .nav-grp.is-on i { color: #F6DE97; }
+.theme-xmas .nav-grp:focus-visible { outline-color: #F6DE97; }
+.sub-tabs-wrap { margin: 0 0 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.sub-tabs-wrap::-webkit-scrollbar { display: none; }
+.sub-tabs-wrap.is-single { display: none; }
+.sub-tabs-wrap .seg-tabs { display: inline-flex; flex-wrap: nowrap; gap: 4px; padding: 4px; background: var(--card, #fff); border-radius: 999px; box-shadow: var(--shadow-sm); }
+.sub-tabs-wrap .seg-tabs .nav-item.grp-off { display: none; }
+.sub-tabs-wrap .seg-tabs .nav-link { border: 0; border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 600; color: var(--slate); background: transparent; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.sub-tabs-wrap .seg-tabs .nav-link i { margin: 0 !important; color: inherit !important; font-size: 14px; }
+.sub-tabs-wrap .seg-tabs .nav-link:hover { color: var(--ink); background: #F6F4FF; }
+.sub-tabs-wrap .seg-tabs .nav-link.active { background: var(--brand); color: #fff; box-shadow: 0 3px 10px rgba(106, 77, 244, 0.28); }
+.theme-xmas .sub-tabs-wrap .seg-tabs .nav-link.active { background: #1E5B41; box-shadow: 0 3px 10px rgba(30, 91, 65, 0.28); }
+.sub-tabs-wrap .seg-tabs .nav-link:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+@media (max-width: 991px) { .sub-tabs-wrap { margin: 0 -14px 14px; padding: 0 14px; } .sub-tabs-wrap .seg-tabs .nav-link { min-height: 40px; } }
 .rm-nhan { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin: 0 4px 2px 0; white-space: nowrap; }
 .rm-nhan.is-dt { background: var(--brand-soft, #ece8fe); color: var(--brand-dark, #4a32c4); }
 .rm-nhan.is-dvkh { background: #e4f1ec; color: #1d6b4a; }
@@ -1441,109 +1468,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="app-brand-text"><b>Chất Lượng Dịch Vụ</b><span>TPKT · OPS</span></div>
             <button type="button" class="app-side-close" id="appSideClose" aria-label="Đóng menu"><i class="bi bi-x-lg"></i></button>
         </div>
-        <!-- TABS -->
-    <ul class="nav seg-tabs" id="mainTabs" role="tablist" aria-label="Chức năng">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="bt-tab" data-bs-toggle="tab" data-bs-target="#btContent" type="button" role="tab">
-                <i class="bi bi-tools me-1" style="color:var(--brand);"></i> Bảo Trì
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="cll3-tab" data-bs-toggle="tab" data-bs-target="#cll3Content" type="button" role="tab">
-                <i class="bi bi-arrow-repeat me-1"></i> CLL3
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="csat-tab" data-bs-toggle="tab" data-bs-target="#csatContent" type="button" role="tab">
-                <i class="bi bi-star-half me-1"></i> CSAT
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="rm-tab" data-bs-toggle="tab" data-bs-target="#rmContent" type="button" role="tab">
-                <i class="bi bi-door-open me-1"></i> RM đáng tiếc
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tkmton-tab" data-bs-toggle="tab" data-bs-target="#tkmTonContent" type="button" role="tab">
-                <i class="bi bi-grid-1x2 me-1"></i> Tổng quan tồn
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tkmkv-tab" data-bs-toggle="tab" data-bs-target="#tkmKvContent" type="button" role="tab">
-                <i class="bi bi-table me-1"></i> Tồn / HT CNB
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="th-tab" data-bs-toggle="tab" data-bs-target="#thContent" type="button" role="tab">
-                <i class="bi bi-recycle me-1"></i> Thu hồi
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="hifpt-tab" data-bs-toggle="tab" data-bs-target="#hiFptContent" type="button" role="tab">
-                <i class="bi bi-phone-fill me-1" style="color:#F37021;"></i> HI FPT
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="rkn-tab" data-bs-toggle="tab" data-bs-target="#rknContent" type="button" role="tab">
-                <i class="bi bi-reception-2 me-1" style="color:var(--red);"></i> SH &amp; RKN
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="iqc-tab" data-bs-toggle="tab" data-bs-target="#iqcContent" type="button" role="tab">
-                <i class="bi bi-camera-fill me-1" style="color:#2C7DA0;"></i> IQC &amp; Đầu Vào
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="prepaid-tab" data-bs-toggle="tab" data-bs-target="#prepaidContent" type="button" role="tab">
-                <i class="bi bi-wifi me-1" style="color:#C24E03;"></i> Prepaid
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="ns-tab" data-bs-toggle="tab" data-bs-target="#nsContent" type="button" role="tab">
-                <i class="bi bi-people-fill me-1" style="color:#2C7DA0;"></i> Nhân Sự
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="lich-tab" data-bs-toggle="tab" data-bs-target="#lichContent" type="button" role="tab">
-                <i class="bi bi-calendar-week me-1" style="color:#7A4FB0;"></i> Lịch Trực ĐT
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="chat-tab" data-bs-toggle="tab" data-bs-target="#chatContent" type="button" role="tab">
-                <i class="bi bi-journal-text me-1"></i> Log <span id="badgeChatUnread" class="count-chip d-none">0</span>
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="linhthu-tab" data-bs-toggle="tab" data-bs-target="#linhThuContent" type="button" role="tab">
-                <i class="bi bi-map me-1" style="color:#2E6516;"></i> Phân Vùng
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="phantich-tab" data-bs-toggle="tab" data-bs-target="#phanTichContent" type="button" role="tab">
-                <i class="bi bi-cpu me-1"></i> Phân tích SHD
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="lienket-tab" data-bs-toggle="tab" data-bs-target="#lienKetContent" type="button" role="tab">
-                <i class="bi bi-grid-3x3-gap me-1"></i> Liên kết
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link d-none" id="data-tab" data-bs-toggle="tab" data-bs-target="#dataContent" type="button" role="tab">
-                <i class="bi bi-cloud-arrow-up me-1"></i> Dữ liệu
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link d-none" id="bot-tab" data-bs-toggle="tab" data-bs-target="#botContent" type="button" role="tab">
-                <i class="bi bi-robot me-1"></i> Bot Zalo
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link d-none" id="accounts-tab" data-bs-toggle="tab" data-bs-target="#accountsContent" type="button" role="tab">
-                <i class="bi bi-person-gear me-1"></i> QL Tài khoản
-            </button>
-        </li>
-    </ul>
+        <!-- NHÓM CHỨC NĂNG (14/12/2026) — dựng từ NAV_GROUPS -->
+        <nav class="nav-groups" id="navGroups" aria-label="Nhóm chức năng"></nav>
 
 
         <div class="app-user">
@@ -1585,6 +1511,116 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <button class="ops-btn is-primary" id="btnManualRefresh" onclick="refreshData(); tkmRefreshIfActive()" title="Làm mới dữ liệu ngay"><i class="bi bi-arrow-clockwise me-1"></i>Làm mới</button>
             </div>
         </header>
+        <!-- Tab con của nhóm đang mở (14/12/2026): các nút tab cũ, chỉ hiện nút thuộc nhóm -->
+        <div class="sub-tabs-wrap" id="subTabsWrap">
+    <ul class="nav seg-tabs" id="mainTabs" role="tablist" aria-label="Tab con của nhóm">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="th-tab" data-bs-toggle="tab" data-bs-target="#thContent" type="button" role="tab">
+                <i class="bi bi-recycle me-1"></i> Thu hồi thiết bị
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="go-ccdc-tab" data-bs-toggle="tab" data-bs-target="#goCcdcContent" type="button" role="tab">
+                <i class="bi bi-tools me-1"></i> Công cụ dụng cụ
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="ns-tab" data-bs-toggle="tab" data-bs-target="#nsContent" type="button" role="tab">
+                <i class="bi bi-people-fill me-1" style="color:#2C7DA0;"></i> Nhân sự
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="lich-tab" data-bs-toggle="tab" data-bs-target="#lichContent" type="button" role="tab">
+                <i class="bi bi-calendar-week me-1" style="color:#7A4FB0;"></i> Lịch Trực ĐT
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tkmton-tab" data-bs-toggle="tab" data-bs-target="#tkmTonContent" type="button" role="tab">
+                <i class="bi bi-grid-1x2 me-1"></i> Tổng quan tồn
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tkmkv-tab" data-bs-toggle="tab" data-bs-target="#tkmKvContent" type="button" role="tab">
+                <i class="bi bi-table me-1"></i> Tồn / HT CNB
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="bt-tab" data-bs-toggle="tab" data-bs-target="#btContent" type="button" role="tab">
+                <i class="bi bi-tools me-1" style="color:var(--brand);"></i> Bảo trì
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="cll3-tab" data-bs-toggle="tab" data-bs-target="#cll3Content" type="button" role="tab">
+                <i class="bi bi-arrow-repeat me-1"></i> CLL3
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="csat-tab" data-bs-toggle="tab" data-bs-target="#csatContent" type="button" role="tab">
+                <i class="bi bi-star-half me-1"></i> CSAT
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="rm-tab" data-bs-toggle="tab" data-bs-target="#rmContent" type="button" role="tab">
+                <i class="bi bi-door-open me-1"></i> RM đáng tiếc
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="hifpt-tab" data-bs-toggle="tab" data-bs-target="#hiFptContent" type="button" role="tab">
+                <i class="bi bi-phone-fill me-1" style="color:#F37021;"></i> HI FPT
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="rkn-tab" data-bs-toggle="tab" data-bs-target="#rknContent" type="button" role="tab">
+                <i class="bi bi-reception-2 me-1" style="color:var(--red);"></i> SH &amp; RKN
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="iqc-tab" data-bs-toggle="tab" data-bs-target="#iqcContent" type="button" role="tab">
+                <i class="bi bi-camera-fill me-1" style="color:#2C7DA0;"></i> IQC &amp; Đầu Vào
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="go-sales-tab" data-bs-toggle="tab" data-bs-target="#goSalesContent" type="button" role="tab">
+                <i class="bi bi-graph-up-arrow me-1"></i> Bán hàng · KPDV
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="prepaid-tab" data-bs-toggle="tab" data-bs-target="#prepaidContent" type="button" role="tab">
+                <i class="bi bi-wifi me-1" style="color:#C24E03;"></i> Prepaid
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="linhthu-tab" data-bs-toggle="tab" data-bs-target="#linhThuContent" type="button" role="tab">
+                <i class="bi bi-map me-1" style="color:#2E6516;"></i> Phân Vùng
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="phantich-tab" data-bs-toggle="tab" data-bs-target="#phanTichContent" type="button" role="tab">
+                <i class="bi bi-cpu me-1"></i> Phân tích SHD
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link d-none" id="data-tab" data-bs-toggle="tab" data-bs-target="#dataContent" type="button" role="tab">
+                <i class="bi bi-cloud-arrow-up me-1"></i> Dữ liệu
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="chat-tab" data-bs-toggle="tab" data-bs-target="#chatContent" type="button" role="tab">
+                <i class="bi bi-journal-text me-1"></i> Log <span id="badgeChatUnread" class="count-chip d-none">0</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link d-none" id="bot-tab" data-bs-toggle="tab" data-bs-target="#botContent" type="button" role="tab">
+                <i class="bi bi-robot me-1"></i> Bot Zalo
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link d-none" id="accounts-tab" data-bs-toggle="tab" data-bs-target="#accountsContent" type="button" role="tab">
+                <i class="bi bi-person-gear me-1"></i> QL Tài khoản
+            </button>
+        </li>
+    </ul>
+        </div>
 
     <!-- Dải chúc mừng theo dịp (20/10, …) — bật/tắt tự động theo ngày, xem SEASONAL_THEMES -->
     <div class="sx-banner mb-3" id="sxBanner" role="status" hidden>
@@ -2643,15 +2679,26 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         </div>
 
         <!-- Tab Liên kết (11/12/2026 23:16): mở app FPT Đồng Nai chỉ xem, không đăng nhập lại -->
-        <div class="tab-pane fade" id="lienKetContent" role="tabpanel">
+        <!-- 14/12/2026: tab Liên kết tách thành 2 tab con mở app chỉ xem (nhóm Nghiệp vụ / Bán hàng) -->
+        <div class="tab-pane fade" id="goCcdcContent" role="tabpanel">
             <div class="go-hero mb-3">
-                <div><div class="go-hero-title">App FPT Đồng Nai</div>
-                    <div class="go-hero-sub">Bấm app để mở ở tab mới bằng tài khoản đã gán — <b>chỉ xem</b>, không cần đăng nhập lại.</div></div>
+                <div><div class="go-hero-title">Công cụ dụng cụ</div>
+                    <div class="go-hero-sub">Mở app CCDC ở tab mới bằng tài khoản đã gán — <b>chỉ xem</b>, không cần đăng nhập lại.</div></div>
                 <span class="go-hero-ro"><i class="bi bi-shield-lock" aria-hidden="true"></i> Chế độ chỉ xem</span>
             </div>
-            <div class="go-picks mb-3" id="goPicks" role="group" aria-label="Chọn app"></div>
-            <div class="go-lock small mb-3 d-none" id="goLock" role="status"></div>
-            <div class="go-err-line small d-none" id="goErrLine"><i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i><span id="goErr" role="alert"></span></div>
+            <div class="go-picks mb-3" data-apps="ccdc" role="group" aria-label="Mở app Công cụ dụng cụ"></div>
+            <div class="go-lock small mb-3 d-none" role="status"></div>
+            <div class="go-err-line small d-none"><i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i><span class="go-err" role="alert"></span></div>
+        </div>
+        <div class="tab-pane fade" id="goSalesContent" role="tabpanel">
+            <div class="go-hero mb-3">
+                <div><div class="go-hero-title">Bán hàng · KPDV</div>
+                    <div class="go-hero-sub">Mở app Bán - KPDV ở tab mới bằng tài khoản đã gán — <b>chỉ xem</b>, không cần đăng nhập lại.</div></div>
+                <span class="go-hero-ro"><i class="bi bi-shield-lock" aria-hidden="true"></i> Chế độ chỉ xem</span>
+            </div>
+            <div class="go-picks mb-3" data-apps="sales" role="group" aria-label="Mở app Bán hàng · KPDV"></div>
+            <div class="go-lock small mb-3 d-none" role="status"></div>
+            <div class="go-err-line small d-none"><i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i><span class="go-err" role="alert"></span></div>
         </div>
         <div class="tab-pane fade" id="phanTichContent" role="tabpanel">
             <div class="table-panel text-center py-5" style="max-width:560px; margin:40px auto;">
@@ -3928,17 +3975,20 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             : (currentUser && currentUser.ssoLinked === false ? 'Chưa gán Mã NV / Inside Account — nhờ SuperAdmin gán ở QL Tài khoản (gán xong đăng nhập lại).' : '');
     }
     function goRender() {
-        let g = document.getElementById('goPicks'); if (!g || !currentUser) return;
+        if (!currentUser) return;
         let lock = goLockText();
-        g.innerHTML = GO_APPS.map(a => `<button type="button" class="go-pick ${a.tone}" data-to="${a.to}" ${lock ? 'disabled' : ''} onclick="goOpen('${a.to}', this)">
+        document.querySelectorAll('.go-picks[data-apps]').forEach(g => {
+        let apps = GO_APPS.filter(a => g.dataset.apps.split(',').includes(a.to));
+        g.innerHTML = apps.map(a => `<button type="button" class="go-pick ${a.tone}" data-to="${a.to}" ${lock ? 'disabled' : ''} onclick="goOpen('${a.to}', this)">
             <span class="go-pick-ico" aria-hidden="true">${a.icon}</span>
             <span class="go-pick-txt"><b>${escapeHtml(a.ten)}</b><small>${escapeHtml(a.mo)}</small></span>
             <span class="go-pick-open"><span class="go-ro"><i class="bi bi-eye" aria-hidden="true"></i> Chỉ xem</span><span class="go-pick-cta">Mở <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></span></span></button>`).join('');
-        let lk = document.getElementById('goLock'); lk.textContent = lock; lk.classList.toggle('d-none', !lock);
+        let lk = g.parentElement.querySelector('.go-lock'); lk.textContent = lock; lk.classList.toggle('d-none', !lock);
+        });
     }
     async function goOpen(to, btn) {
         if (goLockText()) return;
-        let line = document.getElementById('goErrLine'), w = window.open('', '_blank');
+        let pane = btn.closest('.tab-pane'), line = pane.querySelector('.go-err-line'), w = window.open('', '_blank');
         line.classList.add('d-none'); btn.classList.add('is-busy'); btn.disabled = true;
         try {
             let j = await (await apiFetch('api/go?to=' + encodeURIComponent(to), { method: 'GET' })).json();
@@ -3946,7 +3996,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if (w) { try { w.opener = null; } catch (e) { } w.location.href = j.link; } else location.href = j.link;
         } catch (e) {
             if (w) w.close();
-            document.getElementById('goErr').textContent = e.message === 'Unauthorized' ? 'Phiên đăng nhập hết hạn' : (e.message || 'Lỗi kết nối, thử lại');
+            pane.querySelector('.go-err').textContent = e.message === 'Unauthorized' ? 'Phiên đăng nhập hết hạn' : (e.message || 'Lỗi kết nối, thử lại');
             line.classList.remove('d-none');
         } finally { btn.classList.remove('is-busy'); btn.disabled = !!goLockText(); }
     }
@@ -4677,7 +4727,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-14.2";
+    const APP_BUILD = "2026-12-14.3";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4802,7 +4852,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { lienket: 'lienket-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
+    const PERM_TAB_IDS = { lienket: 'go-ccdc-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
     // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
     const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ''; };
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
@@ -5129,7 +5179,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         // Tab "QL Tài khoản" — chỉ SuperAdmin (thay tab "Tài khoản cus" từ 19/11/2026)
         document.getElementById('accounts-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
         document.getElementById('bot-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
-        document.getElementById('lienket-tab').classList.toggle('d-none', isViewer);   // Chỉ xem: không có tab Liên kết
+        ['go-ccdc-tab', 'go-sales-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isViewer));   // Chỉ xem: không có tab mở app
         goRender();
 
         // Role "petonly" (hiển thị là tài khoản cus) — KHÔNG được
@@ -5151,7 +5201,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('th-tab').classList.toggle('d-none', isHr);
         if (isThOnlyRole()) {
             // DVKH / GĐ Xã: ẩn mọi tab trừ Thu hồi, Log, Phân tích SHD (applyTabPerms vẫn mở lại tab được "Cho xem")
-            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab', 'lienket-tab'].includes(b.id)));
+            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab', 'go-ccdc-tab', 'go-sales-tab'].includes(b.id)));
         }
         applyTabPerms();
         dlInit();
@@ -5182,6 +5232,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if ((p === 'view' || p === 'edit') && !tabHiddenByConfig(id)) btn.classList.remove('d-none');
             if (pane) pane.classList.toggle('ro-tab', p === 'ro' || p === 'view');
         });
+        // Tab "Bán hàng · KPDV" dùng chung quyền "lienket" với "Công cụ dụng cụ" (14/12/2026)
+        let g1 = document.getElementById('go-ccdc-tab'), g2 = document.getElementById('go-sales-tab');
+        if (g1 && g2) g2.classList.toggle('d-none', g1.classList.contains('d-none'));
         // Tab "Tồn / HT CNB" dùng chung quyền "tkm" với "Tổng quan tồn"
         let t1 = document.getElementById('tkmton-tab'), t2 = document.getElementById('tkmkv-tab');
         if (t1 && t2) { t2.classList.toggle('d-none', t1.classList.contains('d-none')); document.getElementById('tkmKvContent').classList.toggle('ro-tab', document.getElementById('tkmTonContent').classList.contains('ro-tab')); }
@@ -8037,24 +8090,75 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     });
     document.getElementById('lich-tab').addEventListener('shown.bs.tab', lichLoad);
 
+    // ---------- Menu theo nhóm (14/12/2026): menu trái = 6 nhóm; tab con = nút tab cũ ở thanh #subTabsWrap ----------
+    // Ẩn theo quyền vẫn dùng d-none trên nút tab (logic cũ); ẩn theo nhóm dùng lớp riêng "grp-off" trên <li> — không đè nhau.
+    const NAV_GROUPS = [
+        { name: 'Nghiệp vụ', icon: 'bi-briefcase', tabs: ['th-tab', 'go-ccdc-tab', 'ns-tab', 'lich-tab'] },
+        { name: 'Tiến độ', icon: 'bi-speedometer2', tabs: ['tkmton-tab', 'tkmkv-tab'] },
+        { name: 'Chất lượng', icon: 'bi-patch-check', tabs: ['bt-tab', 'cll3-tab', 'csat-tab', 'rm-tab', 'hifpt-tab', 'rkn-tab', 'iqc-tab'] },
+        { name: 'Bán hàng', icon: 'bi-graph-up-arrow', tabs: ['go-sales-tab'] },
+        { name: 'Hạ tầng', icon: 'bi-hdd-network', tabs: ['prepaid-tab', 'linhthu-tab', 'phantich-tab'] },
+        { name: 'Hệ thống', icon: 'bi-gear', tabs: ['data-tab', 'chat-tab', 'bot-tab', 'accounts-tab'] },
+    ];
+    const NAV_LAST_KEY = 'tpkt_nav_last';
+    const navGroupOf = id => NAV_GROUPS.find(g => g.tabs.includes(id));
+    const navTabVisible = id => { let b = document.getElementById(id); return !!b && !b.classList.contains('d-none') && !b.closest('li').classList.contains('d-none'); };
+    function navLast() { try { return JSON.parse(localStorage.getItem(NAV_LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function navBuild() {
+        document.getElementById('navGroups').innerHTML = NAV_GROUPS.map(g => `<button type="button" class="nav-grp" data-grp="${g.name}" onclick="navOpen(this.dataset.grp)">
+            <i class="bi ${g.icon}" aria-hidden="true"></i><span class="nav-grp-t">${g.name}</span><span class="nav-grp-badge count-chip d-none"></span></button>`).join('');
+    }
+    let navBusy = false;
+    function navRender() {
+        if (navBusy) return; navBusy = true;
+        try {
+            let act = document.querySelector('#mainTabs .nav-link.active'), cur = act && navGroupOf(act.id);
+            NAV_GROUPS.forEach(g => {
+                let btn = document.querySelector(`#navGroups .nav-grp[data-grp="${g.name}"]`); if (!btn) return;
+                let vis = g.tabs.filter(navTabVisible), on = cur === g;
+                btn.classList.toggle('d-none', !vis.length);
+                btn.classList.toggle('is-on', on);
+                if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+                g.tabs.forEach(id => { let b = document.getElementById(id); if (b) b.closest('li').classList.toggle('grp-off', !on); });
+                if (on) document.getElementById('subTabsWrap').classList.toggle('is-single', vis.length <= 1);
+            });
+            // Log chưa đọc → hiện trên nhóm chứa tab Log
+            let chip = document.getElementById('badgeChatUnread'), gb = document.querySelector(`#navGroups .nav-grp[data-grp="${navGroupOf('chat-tab').name}"] .nav-grp-badge`);
+            if (chip && gb) { let show = !chip.classList.contains('d-none') && navTabVisible('chat-tab'); gb.classList.toggle('d-none', !show); if (gb.textContent !== chip.textContent) gb.textContent = chip.textContent; }
+        } finally { navBusy = false; }
+    }
+    function navOpen(name) {
+        let g = NAV_GROUPS.find(x => x.name === name); if (!g) return;
+        let vis = g.tabs.filter(navTabVisible); if (!vis.length) return;
+        let last = navLast()[name], id = vis.includes(last) ? last : vis[0];
+        let btn = document.getElementById(id);
+        if (btn.classList.contains('active')) { navRender(); appSetTitle(btn); if (document.getElementById('appShell').classList.contains('side-open')) appSide(false); return; }
+        bootstrap.Tab.getOrCreateInstance(btn).show();
+    }
+    navBuild();
+    // Nút tab đổi trạng thái (quyền, vai trò, tab đang mở, số Log chưa đọc) → dựng lại nhóm
+    new MutationObserver(() => navRender()).observe(document.getElementById('mainTabs'), { attributes: true, attributeFilter: ['class'], subtree: true, childList: true, characterData: true });
     // ---------- Khung giao diện (12/11/2026): menu trái, tiêu đề trang, menu trượt trên điện thoại ----------
     function appSetTitle(btn) {
         if (!btn) return;
-        let t = [...btn.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
-        document.getElementById('appPageTitle').textContent = t || 'Chất Lượng Dịch Vụ';
+        let t = [...btn.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim(), g = navGroupOf(btn.id);
+        document.getElementById('appPageTitle').textContent = t ? (g && !t.startsWith(g.name) ? g.name + ' · ' + t : t) : 'Chất Lượng Dịch Vụ';   // tên tab con đã có tên nhóm → không lặp
     }
     function appSide(open) {
         let shell = document.getElementById('appShell'), bd = document.getElementById('appBackdrop');
         shell.classList.toggle('side-open', open);
         bd.hidden = !open;
         document.getElementById('appBurger').setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) setTimeout(() => { let a = document.querySelector('#mainTabs .nav-link.active'); (a || document.getElementById('appSideClose')).focus(); }, 50);
+        if (open) setTimeout(() => { let a = document.querySelector('#navGroups .nav-grp.is-on'); (a || document.getElementById('appSideClose')).focus(); }, 50);
     }
     document.getElementById('appBurger').addEventListener('click', () => appSide(true));
     document.getElementById('appSideClose').addEventListener('click', () => appSide(false));
     document.getElementById('appBackdrop').addEventListener('click', () => appSide(false));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('appShell').classList.contains('side-open')) appSide(false); });
     document.getElementById('mainTabs').addEventListener('shown.bs.tab', e => {
+        let g = navGroupOf(e.target.id);
+        if (g) { let m = navLast(); m[g.name] = e.target.id; try { localStorage.setItem(NAV_LAST_KEY, JSON.stringify(m)); } catch (x) { } }
+        navRender();
         appSetTitle(e.target);
         if (document.getElementById('appShell').classList.contains('side-open')) appSide(false);
         window.scrollTo({ top: 0 });
@@ -9186,7 +9290,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi'], ['lienket', 'Liên kết'], ['tkm', 'Tổng quan tồn + Tồn / HT CNB']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi'], ['lienket', 'Công cụ dụng cụ + Bán hàng (mở app)'], ['tkm', 'Tổng quan tồn + Tồn / HT CNB']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['hr', 'HR', 'Quản trị Nhân Sự toàn bộ Đối tác, không thấy dữ liệu vận hành.'],
