@@ -963,6 +963,24 @@
 .ua-chip.is-warn { background:#FFF1E2; color:#8A4B0B; } .ua-chip.is-perm { background:#EDEBFA; color:#4C3D99; cursor:help; }
 .ua-role { font-size:12px; font-weight:600; border:1px solid var(--line); border-radius:8px; padding:2px 8px; white-space:nowrap; }
 .ua-role-superadmin { border-color:#C24E03; color:#8A4B0B; } .ua-role-admin { border-color:var(--brand); color:var(--brand); }
+.ua-grp { border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; margin-bottom: 8px; }
+.ua-grp > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 2px 0; }
+.ua-grp > summary::-webkit-details-marker { display: none; }
+.ua-grp > summary::before { content: "\25B8"; color: var(--slate-soft); font-size: 12px; transition: transform .15s; }
+.ua-grp[open] > summary::before { transform: rotate(90deg); }
+.ua-grp-name { font-weight: 700; font-size: 13.5px; flex: 1; }
+.ua-grp > summary select { max-width: 150px; }
+.ua-grp > summary select.is-custom { color: var(--amber); font-weight: 600; }
+.ua-grp .ua-perm-grid { margin-top: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#uaE_perms:has(> .ua-grp) { display: block; }
+#uaE_perms .ua-perm-row select { width: 128px; flex-shrink: 0; }
+@media (max-width: 767.98px) { .ua-grp .ua-perm-grid { grid-template-columns: 1fr; } }
+.ua-tpl { font-size: 13px; } .ua-tpl th, .ua-tpl td { white-space: nowrap; vertical-align: top; }
+.ua-lv { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.ua-lv-edit { background: #e4f5ec; color: var(--good); } .ua-lv-view { background: var(--brand-soft, #ece8fe); color: var(--brand-dark); }
+.ua-lv-none { background: #eff0f2; color: #5d6470; } .ua-lv-mix { background: #FCF0DC; color: var(--amber); }
+.ua-lv-tip { font-size: 11px; color: var(--slate-soft); white-space: normal; min-width: 160px; margin-top: 2px; }
+.ua-tpl-wrap > summary { cursor: pointer; }
 .ua-perm-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:6px 16px; }
 @media (max-width: 576px) { .ua-perm-grid { grid-template-columns: 1fr; } }
 .ua-perm-row { display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding:4px 0; }
@@ -1166,12 +1184,22 @@ input, textarea { caret-color: var(--brand); }
 .clcs-logs li span { color: var(--slate-soft); }
 /* ---- Menu theo nhóm (14/12/2026) ---- */
 .nav-groups { display: flex; flex-direction: column; gap: 4px; }
-.nav-grp { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; text-align: left; padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 14.5px; color: var(--slate); }
+.nav-sec { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9C99B6; padding: 14px 14px 4px; }
+.nav-sec:first-child { padding-top: 4px; }
+.theme-xmas .nav-sec { color: rgba(220, 230, 223, 0.55); }
+.nav-grp { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; text-align: left; padding: 9px 12px; border-radius: 12px; font-weight: 600; font-size: 14.5px; color: var(--slate); }
+.nav-grp-body { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.nav-grp-sub { font-size: 11.5px; font-weight: 500; opacity: .72; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nav-grp .nav-grp-badge { flex-shrink: 0; min-width: 24px; padding: 1px 7px; border-radius: 999px; background: #C9302C; color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.nav-bell { position: relative; width: 40px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--slate); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.nav-bell:hover { color: var(--brand); border-color: var(--brand); }
+.nav-bell.is-on { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+.nav-bell:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+.nav-bell-n { position: absolute; top: -6px; right: -6px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #C9302C; color: #fff; font-size: 11px; font-weight: 700; line-height: 19px; text-align: center; }
 .nav-grp i { font-size: 17px; width: 20px; text-align: center; color: #9C99B6; flex-shrink: 0; }
 .nav-grp:hover { background: #F6F4FF; color: var(--ink); }
 .nav-grp.is-on { background: var(--brand-soft); color: var(--brand); }
 .nav-grp.is-on i { color: var(--brand); }
-.nav-grp .nav-grp-badge { margin-left: auto; }
 .nav-grp:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
 .theme-xmas .nav-grp { color: #DCE6DF; }
 .theme-xmas .nav-grp i { color: #D9B65C; }
@@ -1183,6 +1211,26 @@ input, textarea { caret-color: var(--brand); }
 .sub-tabs-wrap::-webkit-scrollbar { display: none; }
 .sub-tabs-wrap.is-single { display: none; }
 .sub-tabs-wrap .seg-tabs { display: inline-flex; flex-wrap: nowrap; gap: 4px; padding: 4px; background: var(--card, #fff); border-radius: 999px; box-shadow: var(--shadow-sm); }
+/* 14/12 bản 2: tab con dạng gạch chân ngay dưới tiêu đề */
+.sub-tabs-wrap { margin: -6px 0 16px; border-bottom: 1px solid var(--line); }
+.sub-tabs-wrap .seg-tabs { gap: 2px; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.sub-tabs-wrap .seg-tabs .nav-link { border-radius: 0 !important; padding: 9px 14px 10px !important; background: transparent !important; box-shadow: none !important; border-bottom: 2.5px solid transparent !important; margin-bottom: -1px; }
+.sub-tabs-wrap .seg-tabs .nav-link:hover { color: var(--ink) !important; }
+.sub-tabs-wrap .seg-tabs .nav-link.active { color: var(--brand) !important; border-bottom-color: var(--brand) !important; }
+.theme-xmas .sub-tabs-wrap .seg-tabs .nav-link.active { color: #1E5B41 !important; border-bottom-color: #B3262E !important; }
+/* Dải chúc mừng gọn 1 dòng (14/12 bản 2) */
+.app-main > .sx-banner, .sx-banner { padding: 6px 8px 6px 12px !important; min-height: 0; flex-wrap: nowrap !important; align-items: center !important; gap: 10px !important; }
+.sx-banner .sx-banner-flower { width: 22px !important; height: 22px !important; }
+.sx-banner .sx-banner-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px !important; }
+.sx-banner .sx-banner-text strong { display: inline !important; font-size: 16px !important; margin: 0 8px 0 0 !important; }
+.sx-banner .sx-banner-close { width: 30px !important; height: 30px !important; margin: 0 !important; position: static !important; }
+.sx-banner .sx-xmas-extra { flex-wrap: nowrap; gap: 10px; }
+.sx-banner .sx-xmas-count { display: flex; align-items: baseline; gap: 5px; min-width: 0; padding: 2px 10px; border-radius: 999px; box-shadow: none; white-space: nowrap; }
+.sx-banner .sx-xmas-big { font-size: 16px; }
+.sx-banner .sx-q4 { flex: 0 0 180px; gap: 2px; }
+.sx-banner .sx-q4-top { font-size: 11px; } .sx-banner .sx-q4-track { height: 6px; } .sx-banner .sx-q4-goal { top: -3px; height: 12px; width: 10px; }
+@media (max-width: 991.98px) { .sx-banner .sx-q4, .sx-banner .sx-banner-flower { display: none; } .sx-banner .sx-banner-extra { flex: none; } }
+@media (max-width: 576px) { .sx-banner .sx-banner-text > span { display: none; } }
 .sub-tabs-wrap .seg-tabs .nav-item.grp-off { display: none; }
 .sub-tabs-wrap .seg-tabs .nav-link { border: 0; border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 600; color: var(--slate); background: transparent; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
 .sub-tabs-wrap .seg-tabs .nav-link i { margin: 0 !important; color: inherit !important; font-size: 14px; }
@@ -1468,7 +1516,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="app-brand-text"><b>Chất Lượng Dịch Vụ</b><span>TPKT · OPS</span></div>
             <button type="button" class="app-side-close" id="appSideClose" aria-label="Đóng menu"><i class="bi bi-x-lg"></i></button>
         </div>
-        <!-- NHÓM CHỨC NĂNG (14/12/2026) — dựng từ NAV_GROUPS -->
+        <!-- MENU (14/12/2026 bản 2) — dựng từ NAV_GROUPS: Vận hành / Quản trị -->
         <nav class="nav-groups" id="navGroups" aria-label="Nhóm chức năng"></nav>
 
 
@@ -1508,6 +1556,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                         <div id="onlineListBody" class="small">--</div>
                     </div>
                 </div>
+                <button type="button" class="nav-bell d-none" id="navBell" onclick="navOpenTab('chat-tab')" aria-label="Log" title="Log — nhật ký thao tác"><i class="bi bi-bell" aria-hidden="true"></i><span class="nav-bell-n d-none"></span></button>
                 <button class="ops-btn is-primary" id="btnManualRefresh" onclick="refreshData(); tkmRefreshIfActive()" title="Làm mới dữ liệu ngay"><i class="bi bi-arrow-clockwise me-1"></i>Làm mới</button>
             </div>
         </header>
@@ -3201,6 +3250,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         </div>
 
         <div class="tab-pane fade" id="accountsContent" role="tabpanel">
+            <details class="table-panel p-3 mb-3 ua-tpl-wrap" open>
+                <summary class="fw-bold"><i class="bi bi-grid-3x3 me-2" style="color:var(--brand);" aria-hidden="true"></i>Mẫu quyền theo vai trò <span class="small fw-normal" style="color:var(--slate-soft);">— quyền mặc định của mỗi vai trò theo nhóm; chỉnh riêng từng tài khoản bằng ✎</span></summary>
+                <div class="table-responsive mt-2"><table class="table table-sm align-middle mb-0 ua-tpl" id="uaTemplate"></table></div>
+            </details>
             <div class="filter-strip row g-2 mb-3 align-items-end">
                 <div class="col-md-3 col-12 f-group">
                     <label for="uaSearch">Tìm tài khoản / Đội trưởng / ghi chú</label>
@@ -3654,7 +3707,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                             <label class="form-check-label small fw-bold" for="uaE_disabled">Khoá tài khoản (không đăng nhập được)</label></div></div>
                         <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_sso">Mã NV / Inside Account (liên kết)</label>
                             <input class="form-control form-control-sm mono" id="uaE_sso" maxlength="50" autocomplete="off" placeholder="VD 12345678 hoặc DNI02.SAYVV">
-                            <div class="small mt-1" style="color:var(--slate-soft);">Dùng cho tab Liên kết (CCDC, Bán-KPDV — chỉ xem). Để trống = chưa gán.</div></div>
+                            <div class="small mt-1" style="color:var(--slate-soft);">Dùng cho tab Công cụ dụng cụ và Bán hàng · KPDV (mở app, chỉ xem). Để trống = chưa gán.</div></div>
                         <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_note">Ghi chú</label>
                             <input class="form-control form-control-sm" id="uaE_note" maxlength="300"></div>
                     </div>
@@ -4727,7 +4780,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-14.3";
+    const APP_BUILD = "2026-12-14.4";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4852,9 +4905,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { lienket: 'go-ccdc-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
+    const PERM_TAB_IDS = { ccdc: 'go-ccdc-tab', sales: 'go-sales-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
     // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
-    const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ''; };
+    const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ((tab === 'ccdc' || tab === 'sales') ? p.lienket : '') || ''; };   // khoá cũ: clcs, lienket
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
     function isRestrictedRole(tab = 'bt') {
         if (!currentUser) return true;
@@ -5232,9 +5285,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if ((p === 'view' || p === 'edit') && !tabHiddenByConfig(id)) btn.classList.remove('d-none');
             if (pane) pane.classList.toggle('ro-tab', p === 'ro' || p === 'view');
         });
-        // Tab "Bán hàng · KPDV" dùng chung quyền "lienket" với "Công cụ dụng cụ" (14/12/2026)
-        let g1 = document.getElementById('go-ccdc-tab'), g2 = document.getElementById('go-sales-tab');
-        if (g1 && g2) g2.classList.toggle('d-none', g1.classList.contains('d-none'));
+        // 14/12/2026 bản 2: "Công cụ dụng cụ" (ccdc) và "Bán hàng · KPDV" (sales) có quyền riêng — không còn đồng bộ
         // Tab "Tồn / HT CNB" dùng chung quyền "tkm" với "Tổng quan tồn"
         let t1 = document.getElementById('tkmton-tab'), t2 = document.getElementById('tkmkv-tab');
         if (t1 && t2) { t2.classList.toggle('d-none', t1.classList.contains('d-none')); document.getElementById('tkmKvContent').classList.toggle('ro-tab', document.getElementById('tkmTonContent').classList.contains('ro-tab')); }
@@ -8090,59 +8141,91 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     });
     document.getElementById('lich-tab').addEventListener('shown.bs.tab', lichLoad);
 
-    // ---------- Menu theo nhóm (14/12/2026): menu trái = 6 nhóm; tab con = nút tab cũ ở thanh #subTabsWrap ----------
+    // ---------- Menu quy hoạch (14/12/2026 bản 2): menu trái 2 khu Vận hành / Quản trị; tab con = nút tab cũ ở thanh #subTabsWrap ----------
     // Ẩn theo quyền vẫn dùng d-none trên nút tab (logic cũ); ẩn theo nhóm dùng lớp riêng "grp-off" trên <li> — không đè nhau.
+    // Log không thuộc nhóm nào: mở bằng chuông #navBell trên thanh đầu. Mục "single" = 1 trang, không dòng tóm tắt, tiêu đề = tên mục.
     const NAV_GROUPS = [
-        { name: 'Nghiệp vụ', icon: 'bi-briefcase', tabs: ['th-tab', 'go-ccdc-tab', 'ns-tab', 'lich-tab'] },
-        { name: 'Tiến độ', icon: 'bi-speedometer2', tabs: ['tkmton-tab', 'tkmkv-tab'] },
-        { name: 'Chất lượng', icon: 'bi-patch-check', tabs: ['bt-tab', 'cll3-tab', 'csat-tab', 'rm-tab', 'hifpt-tab', 'rkn-tab', 'iqc-tab'] },
-        { name: 'Bán hàng', icon: 'bi-graph-up-arrow', tabs: ['go-sales-tab'] },
-        { name: 'Hạ tầng', icon: 'bi-hdd-network', tabs: ['prepaid-tab', 'linhthu-tab', 'phantich-tab'] },
-        { name: 'Hệ thống', icon: 'bi-gear', tabs: ['data-tab', 'chat-tab', 'bot-tab', 'accounts-tab'] },
+        { name: 'Chất lượng', sec: 'Vận hành', icon: 'bi-patch-check', tabs: ['bt-tab', 'cll3-tab', 'csat-tab', 'rm-tab', 'hifpt-tab', 'rkn-tab', 'iqc-tab'], badge: 'kpiTotalLoi' },
+        { name: 'Tiến độ', sec: 'Vận hành', icon: 'bi-speedometer2', tabs: ['tkmton-tab', 'tkmkv-tab'] },
+        { name: 'Nghiệp vụ', sec: 'Vận hành', icon: 'bi-briefcase', tabs: ['th-tab', 'go-ccdc-tab', 'ns-tab', 'lich-tab'] },
+        { name: 'Bán hàng', sec: 'Vận hành', icon: 'bi-graph-up-arrow', tabs: ['go-sales-tab'] },
+        { name: 'Hạ tầng', sec: 'Vận hành', icon: 'bi-hdd-network', tabs: ['prepaid-tab', 'linhthu-tab'] },
+        { name: 'Tool', sec: 'Vận hành', icon: 'bi-wrench-adjustable', tabs: ['phantich-tab'] },
+        { name: 'Dữ liệu', sec: 'Quản trị', icon: 'bi-cloud-arrow-up', tabs: ['data-tab'], single: true },
+        { name: 'Tài khoản và quyền', sec: 'Quản trị', icon: 'bi-person-gear', tabs: ['accounts-tab'], single: true },
+        { name: 'Bot Zalo', sec: 'Quản trị', icon: 'bi-robot', tabs: ['bot-tab'], single: true },
     ];
     const NAV_LAST_KEY = 'tpkt_nav_last';
     const navGroupOf = id => NAV_GROUPS.find(g => g.tabs.includes(id));
     const navTabVisible = id => { let b = document.getElementById(id); return !!b && !b.classList.contains('d-none') && !b.closest('li').classList.contains('d-none'); };
+    const navTabLabel = id => { let b = document.getElementById(id); return b ? [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim() : ''; };
     function navLast() { try { return JSON.parse(localStorage.getItem(NAV_LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
     function navBuild() {
-        document.getElementById('navGroups').innerHTML = NAV_GROUPS.map(g => `<button type="button" class="nav-grp" data-grp="${g.name}" onclick="navOpen(this.dataset.grp)">
-            <i class="bi ${g.icon}" aria-hidden="true"></i><span class="nav-grp-t">${g.name}</span><span class="nav-grp-badge count-chip d-none"></span></button>`).join('');
+        let html = '', sec = '';
+        NAV_GROUPS.forEach(g => {
+            if (g.sec !== sec) { sec = g.sec; html += `<div class="nav-sec" data-sec="${sec}">${sec}</div>`; }
+            html += `<button type="button" class="nav-grp" data-grp="${g.name}" data-sec="${g.sec}" onclick="navOpen(this.dataset.grp)">
+            <i class="bi ${g.icon}" aria-hidden="true"></i><span class="nav-grp-body"><span class="nav-grp-t">${g.name}</span><span class="nav-grp-sub"></span></span><span class="nav-grp-badge d-none" title="Ca Bảo trì chưa xử lý"></span></button>`;
+        });
+        document.getElementById('navGroups').innerHTML = html;
     }
     let navBusy = false;
     function navRender() {
         if (navBusy) return; navBusy = true;
         try {
-            let act = document.querySelector('#mainTabs .nav-link.active'), cur = act && navGroupOf(act.id);
+            let act = document.querySelector('#mainTabs .nav-link.active'), cur = act && navGroupOf(act.id), secs = {};
             NAV_GROUPS.forEach(g => {
                 let btn = document.querySelector(`#navGroups .nav-grp[data-grp="${g.name}"]`); if (!btn) return;
                 let vis = g.tabs.filter(navTabVisible), on = cur === g;
                 btn.classList.toggle('d-none', !vis.length);
+                if (vis.length) secs[g.sec] = 1;
                 btn.classList.toggle('is-on', on);
                 if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
-                g.tabs.forEach(id => { let b = document.getElementById(id); if (b) b.closest('li').classList.toggle('grp-off', !on); });
-                if (on) document.getElementById('subTabsWrap').classList.toggle('is-single', vis.length <= 1);
+                let sub = g.single ? '' : vis.map(navTabLabel).join(' · '), se = btn.querySelector('.nav-grp-sub');
+                if (se.textContent !== sub) se.textContent = sub;
+                se.classList.toggle('d-none', !sub);
+                if (g.badge) {
+                    let src = document.getElementById(g.badge), n = src ? src.textContent.trim() : '', bd = btn.querySelector('.nav-grp-badge');
+                    let show = !!n && n !== '0' && navTabVisible(g.tabs[0]);
+                    bd.classList.toggle('d-none', !show); if (bd.textContent !== n) bd.textContent = n;
+                }
             });
-            // Log chưa đọc → hiện trên nhóm chứa tab Log
-            let chip = document.getElementById('badgeChatUnread'), gb = document.querySelector(`#navGroups .nav-grp[data-grp="${navGroupOf('chat-tab').name}"] .nav-grp-badge`);
-            if (chip && gb) { let show = !chip.classList.contains('d-none') && navTabVisible('chat-tab'); gb.classList.toggle('d-none', !show); if (gb.textContent !== chip.textContent) gb.textContent = chip.textContent; }
+            document.querySelectorAll('#navGroups .nav-sec').forEach(x => x.classList.toggle('d-none', !secs[x.dataset.sec]));
+            // Tab con: chỉ hiện nút của nhóm đang mở; Log (không nhóm) → ẩn cả thanh
+            document.querySelectorAll('#mainTabs > li').forEach(li => { let b = li.querySelector('.nav-link'); li.classList.toggle('grp-off', !(cur && b && cur.tabs.includes(b.id))); });
+            document.getElementById('subTabsWrap').classList.toggle('is-single', !cur || cur.tabs.filter(navTabVisible).length <= 1);
+            // Chuông Log: hiện khi tài khoản thấy tab Log; số tin chưa đọc lấy từ chip cũ
+            let bell = document.getElementById('navBell'), chip = document.getElementById('badgeChatUnread');
+            if (bell) {
+                bell.classList.toggle('d-none', !navTabVisible('chat-tab'));
+                bell.classList.toggle('is-on', !!act && act.id === 'chat-tab');
+                let n = bell.querySelector('.nav-bell-n'), show = chip && !chip.classList.contains('d-none') && chip.textContent.trim() !== '0';
+                n.classList.toggle('d-none', !show); if (chip && n.textContent !== chip.textContent) n.textContent = chip.textContent;
+                bell.setAttribute('aria-label', show ? `Log — ${chip.textContent} tin chưa đọc` : 'Log');
+            }
         } finally { navBusy = false; }
+    }
+    function navOpenTab(id) {
+        let btn = document.getElementById(id); if (!btn) return;
+        if (btn.classList.contains('active')) { navRender(); appSetTitle(btn); if (document.getElementById('appShell').classList.contains('side-open')) appSide(false); return; }
+        bootstrap.Tab.getOrCreateInstance(btn).show();
     }
     function navOpen(name) {
         let g = NAV_GROUPS.find(x => x.name === name); if (!g) return;
         let vis = g.tabs.filter(navTabVisible); if (!vis.length) return;
-        let last = navLast()[name], id = vis.includes(last) ? last : vis[0];
-        let btn = document.getElementById(id);
-        if (btn.classList.contains('active')) { navRender(); appSetTitle(btn); if (document.getElementById('appShell').classList.contains('side-open')) appSide(false); return; }
-        bootstrap.Tab.getOrCreateInstance(btn).show();
+        let last = navLast()[name];
+        navOpenTab(vis.includes(last) ? last : vis[0]);
     }
     navBuild();
     // Nút tab đổi trạng thái (quyền, vai trò, tab đang mở, số Log chưa đọc) → dựng lại nhóm
     new MutationObserver(() => navRender()).observe(document.getElementById('mainTabs'), { attributes: true, attributeFilter: ['class'], subtree: true, childList: true, characterData: true });
+    NAV_GROUPS.filter(g => g.badge && document.getElementById(g.badge)).forEach(g => new MutationObserver(() => navRender()).observe(document.getElementById(g.badge), { subtree: true, childList: true, characterData: true }));
     // ---------- Khung giao diện (12/11/2026): menu trái, tiêu đề trang, menu trượt trên điện thoại ----------
     function appSetTitle(btn) {
         if (!btn) return;
-        let t = [...btn.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim(), g = navGroupOf(btn.id);
-        document.getElementById('appPageTitle').textContent = t ? (g && !t.startsWith(g.name) ? g.name + ' · ' + t : t) : 'Chất Lượng Dịch Vụ';   // tên tab con đã có tên nhóm → không lặp
+        let t = navTabLabel(btn.id), g = navGroupOf(btn.id);
+        // Mục đơn (Quản trị) → tên mục; tên tab con đã có tên nhóm → không lặp
+        document.getElementById('appPageTitle').textContent = g && g.single ? g.name : t ? (g && !t.startsWith(g.name) ? g.name + ' · ' + t : t) : 'Chất Lượng Dịch Vụ';
     }
     function appSide(open) {
         let shell = document.getElementById('appShell'), bd = document.getElementById('appBackdrop');
@@ -9290,7 +9373,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi'], ['lienket', 'Công cụ dụng cụ + Bán hàng (mở app)'], ['tkm', 'Tổng quan tồn + Tồn / HT CNB']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi thiết bị'], ['ccdc', 'Công cụ dụng cụ (mở app)'], ['sales', 'Bán hàng · KPDV (mở app)'], ['tkm', 'Tổng quan tồn + Tồn / HT CNB']];
+    // 14/12/2026: nhóm quyền = nhóm menu (khoá quyền → nhóm). Tab ẩn với mọi người (hi, rkn, iqc, lich) vẫn chỉnh được nhưng không tính vào bảng mẫu.
+    const UA_GROUPS = [['Chất lượng', ['bt', 'cll3', 'csat', 'rm', 'hi', 'rkn', 'iqc']], ['Tiến độ', ['tkm']], ['Nghiệp vụ', ['th', 'ccdc', 'ns', 'lich']], ['Bán hàng', ['sales']],
+        ['Hạ tầng', ['prepaid', 'phanvung']], ['Tool', ['shd']], ['Log (chuông)', ['chat']]];
+    const UA_HIDDEN_KEYS = ['hi', 'rkn', 'iqc', 'lich'];
+    const UA_NO_EDIT = ['ccdc', 'sales'];
+    const uaOvLevel = v => ({ off: 'none', ro: 'view', view: 'view', edit: 'edit' }[v]);
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['hr', 'HR', 'Quản trị Nhân Sự toàn bộ Đối tác, không thấy dữ liệu vận hành.'],
@@ -9312,7 +9401,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         try {
             let j = await (await apiFetch('api/users/list')).json();
             if (!j.success) { document.getElementById('uaTable').innerHTML = `<tbody><tr><td class="text-center py-4 small">${escapeHtml(j.error || 'Không tải được')}</td></tr></tbody>`; return; }
-            uaData = j;
+            uaData = j; uaRenderTemplate();
             let fr = document.getElementById('uaFilterRole'), cr = fr.value;
             fr.innerHTML = '<option value="">Tất cả</option>' + UA_ROLES.map(r => `<option value="${r[0]}">${escapeHtml(r[1])}</option>`).join('');
             fr.value = cr;
@@ -9623,16 +9712,68 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         Object.keys(uaPermState).forEach(t => { if (!uaPermAllowed(def[t], role).includes(uaPermState[t])) { dropped.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]); delete uaPermState[t]; } });
         let box = document.getElementById('uaE_perms');
         if (role === 'superadmin') box.innerHTML = '<div class="small" style="color:var(--slate);">SuperAdmin luôn đủ quyền mọi tab — không áp quyền riêng.</div>';
-        else box.innerHTML = UA_TABS.map(([t, label]) => {
-            let d = def[t] || 'none', opts = uaPermAllowed(d, role).filter(v => !(t === 'lienket' && v === 'edit'));   // Liên kết: không có Sửa
-            return `<div class="ua-perm-row"><label for="uaP_${t}">${escapeHtml(label)} <span class="ua-def ua-def-${d}">${UA_LEVEL[d]}</span></label>
+        else box.innerHTML = UA_GROUPS.map(([g, keys], gi) => {
+            let rows = keys.map(t => {
+                let d = def[t] || 'none', opts = uaPermOpts(t, d, role), label = (UA_TABS.find(x => x[0] === t) || [t, t])[1];
+                return `<div class="ua-perm-row"><label for="uaP_${t}">${escapeHtml(label)} <span class="ua-def ua-def-${d}">${UA_LEVEL[d]}</span></label>
                 <select class="form-select form-select-sm" id="uaP_${t}" data-perm="${t}">${opts.map(v => `<option value="${v}" ${uaPermState[t] === v || (!uaPermState[t] && !v) ? 'selected' : ''}>${{ '': 'Theo vai trò', ro: 'Xem', off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[v]}</option>`).join('')}</select></div>`;
+            }).join('');
+            return `<details class="ua-grp" id="uaGrp${gi}"><summary><span class="ua-grp-name">${escapeHtml(g)}</span>
+                <select class="form-select form-select-sm" data-grp="${escapeHtml(g)}" aria-label="Quyền cả nhóm ${escapeHtml(g)}" onclick="event.stopPropagation()">
+                <option value="">Theo mẫu</option><option value="off">Ẩn</option><option value="view">Xem</option><option value="edit">Sửa</option><option value="mixed" disabled>Tuỳ chỉnh</option></select></summary>
+                <div class="ua-perm-grid">${rows}</div></details>`;
         }).join('');
         box.querySelectorAll('select[data-perm]').forEach(sel => sel.addEventListener('change', () => {
             if (sel.value) uaPermState[sel.dataset.perm] = sel.value; else delete uaPermState[sel.dataset.perm];
-            uaPermNote([]);
+            uaSyncGroups(); uaPermNote([]);
         }));
+        box.querySelectorAll('select[data-grp]').forEach(sel => sel.addEventListener('change', () => uaSetGroup(sel.dataset.grp, sel.value)));
+        uaSyncGroups();
         uaPermNote(fromUser ? dropped : []);
+    }
+    const uaPermOpts = (t, d, role) => uaPermAllowed(d, role).filter(v => !(UA_NO_EDIT.includes(t) && v === 'edit'));   // tab mở app: không có Sửa
+    // Mức hiệu lực của 1 tab với tài khoản đang sửa: ghi đè ?? mặc định vai trò
+    function uaEffLevel(t) { let def = uaData.tabDefaults[document.getElementById('uaE_role').value] || {}; return uaPermState[t] ? uaOvLevel(uaPermState[t]) : (def[t] || 'none'); }
+    function uaSyncGroups() {
+        document.querySelectorAll('#uaE_perms select[data-grp]').forEach(sel => {
+            let keys = (UA_GROUPS.find(x => x[0] === sel.dataset.grp) || [0, []])[1], vis = keys.filter(t => !UA_HIDDEN_KEYS.includes(t)) ;
+            let any = keys.some(t => uaPermState[t]), lv = [...new Set(vis.map(uaEffLevel))];
+            sel.value = !any ? '' : lv.length === 1 ? (lv[0] === 'none' ? 'off' : lv[0]) : 'mixed';
+            let det = sel.closest('details'); if (sel.value === 'mixed') det.open = true;
+            sel.classList.toggle('is-custom', sel.value === 'mixed');
+        });
+    }
+    // Đặt cả nhóm: đổi thành ghi đè từng tab hợp lệ với mặc định của vai trò; tab không cho mức đó → giữ mặc định + báo
+    function uaSetGroup(g, val) {
+        let role = document.getElementById('uaE_role').value, def = uaData.tabDefaults[role] || {}, keys = (UA_GROUPS.find(x => x[0] === g) || [0, []])[1], skip = [];
+        let want = { off: 'none', view: 'view', edit: 'edit' }[val];
+        keys.forEach(t => {
+            let d = def[t] || 'none';
+            if (!val || d === want) { delete uaPermState[t]; return; }
+            let ov = want === 'none' ? 'off' : want === 'view' ? (d === 'edit' ? 'ro' : 'view') : 'edit';
+            if (uaPermOpts(t, d, role).includes(ov)) uaPermState[t] = ov;
+            else if (!UA_HIDDEN_KEYS.includes(t)) skip.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]);
+        });
+        keys.forEach(t => { let s = document.getElementById('uaP_' + t); if (s) s.value = uaPermState[t] || ''; });
+        uaSyncGroups();
+        uaPermNote([]);
+        if (skip.length) document.getElementById('uaE_permNote').textContent = `Không áp được mức "${{ off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[val]}" cho: ${skip.join(', ')} — giữ theo mẫu.` + (document.getElementById('uaE_permNote').textContent ? ' ' + document.getElementById('uaE_permNote').textContent : '');
+    }
+    // Bảng mẫu quyền: vai trò × nhóm (bỏ SuperAdmin — luôn đủ quyền; bỏ tab đang ẩn với mọi người)
+    function uaRenderTemplate() {
+        let t = document.getElementById('uaTemplate'); if (!t || !uaData) return;
+        const L = { edit: 'Sửa', view: 'Xem', none: 'Ẩn' };
+        t.innerHTML = `<thead><tr><th>Vai trò</th>${UA_GROUPS.map(g => `<th>${escapeHtml(g[0])}</th>`).join('')}</tr></thead><tbody>` + UA_ROLES.filter(r => r[0] !== 'superadmin').map(([role, label]) => {
+            let def = uaData.tabDefaults[role] || {};
+            return `<tr><td class="fw-bold">${escapeHtml(label)}</td>` + UA_GROUPS.map(([g, keys]) => {
+                let vis = keys.filter(k => !UA_HIDDEN_KEYS.includes(k)), lv = [...new Set(vis.map(k => def[k] || 'none'))];
+                if (lv.length === 1) return `<td><span class="ua-lv ua-lv-${lv[0]}">${L[lv[0]]}</span></td>`;
+                // Chú thích ngắn: gom tab theo mức — "Sửa: Thu hồi, Nhân Sự · Xem: CCDC"
+                const SHORT = { bt: 'Bảo Trì', cll3: 'CLL3', csat: 'CSAT', rm: 'RM', th: 'Thu hồi', ccdc: 'CCDC', ns: 'Nhân Sự', prepaid: 'Prepaid', phanvung: 'Phân Vùng' };
+                let tip = ['edit', 'view', 'none'].map(l => [l, vis.filter(k => (def[k] || 'none') === l)]).filter(x => x[1].length).map(([l, ks]) => `${L[l]}: ${ks.map(k => SHORT[k] || k).join(', ')}`).join(' · ');
+                return `<td><span class="ua-lv ua-lv-mix" title="${escapeHtml(tip)}">Một phần</span><div class="ua-lv-tip">${escapeHtml(tip)}</div></td>`;
+            }).join('') + '</tr>';
+        }).join('') + '</tbody>';
     }
     // 11/12/2026: mọi tab chọn được Ẩn / Xem / Sửa (khác mặc định); Chỉ xem chỉ được Ẩn
     function uaPermAllowed(d, role) {
