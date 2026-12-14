@@ -1101,6 +1101,61 @@ input, textarea { caret-color: var(--brand); }
 
 /* ===== Tab Dữ liệu + CLL3 & CSAT (02/12/2026) ===== */
 .dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.tkm-info { color: var(--slate); }
+.tkm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-chip { border: 1px solid var(--line, #e3dff2); background: var(--card, #fff); color: var(--slate); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tk-chip:hover { color: var(--ink); border-color: var(--brand); }
+.tk-chip.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tk-chip-n { margin-left: 2px; opacity: .75; font-variant-numeric: tabular-nums; }
+.tk-chip:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+.tkm-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tkm-chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tkm-chart-box { position: relative; height: 340px; min-width: 320px; }
+.tkm-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.tkm-badge.is-overdue { background: var(--red-soft, #fbeae8); color: var(--red); }
+.tkm-badge.is-today { background: #FCF0DC; color: var(--amber); }
+.tkm-badge.is-t1 { background: #e7f0fa; color: #22598f; }
+.tkm-badge.is-t2 { background: #e4f2ee; color: #23705e; }
+.tkm-badge.is-far, .tkm-badge.is-done { background: #eff0f2; color: #5d6470; }
+.tkm-badge.is-good { background: #e4f5ec; color: var(--good); }
+.tkm-load { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #eff0f2; color: var(--slate); }
+.tkm-load.is-over { background: var(--red-soft, #fbeae8); color: var(--red); }
+.tkm-note { min-width: 260px; max-width: 420px; white-space: normal; }
+.tkm-kv { min-width: 860px; font-variant-numeric: tabular-nums; }
+.tkm-kv th, .tkm-kv td { text-align: center; white-space: nowrap; }
+.tkm-kv th:first-child, .tkm-kv td:first-child { text-align: left; position: sticky; left: 0; background: var(--card, #fff); z-index: 1; }
+.tkm-kv .tkm-kv-name { padding-left: 22px; }
+.tkm-kv .tkm-sep { border-left: 1px solid var(--line, #e3dff2); }
+.tkm-kv tr.tkm-kv-grp td { background: var(--brand-soft, #ece8fe); color: var(--brand-dark); font-weight: 700; }
+.tkm-kv tr.tkm-kv-total td { background: var(--ink); color: #fff; font-weight: 800; }
+.tkm-kv .is-bad, .tkm-ns-table .is-bad { color: var(--red); } .tkm-kv .is-warn { color: var(--amber); } .tkm-kv .is-good, .tkm-ns-table .is-good { color: var(--good); }
+.tkm-kv tr.tkm-kv-total td.is-bad, .tkm-kv tr.tkm-kv-total td.is-good, .tkm-kv tr.tkm-kv-total td.is-warn { color: #fff; }
+.tkm-ns-table { font-variant-numeric: tabular-nums; }
+.tkm-ns-table > tbody > tr > td:not(:first-child):not(:last-child), .tkm-ns-table > thead > tr > th:not(:first-child):not(:last-child) { text-align: center; }
+.tkm-ns-table tr.tkm-ns-sub table td, .tkm-ns-table tr.tkm-ns-sub table th { text-align: left; }
+.tkm-ns-table tr.tkm-ns-dtr td { background: #f4f2fb; font-weight: 700; }
+.tkm-ns-table .tkm-ns-name { padding-left: 22px; }
+.tkm-ns-table tr.tkm-ns-sub > td { background: #fafafe; padding-left: 34px; }
+.tkm-hint { font-size: 13px; background: #fff7ec; border: 1px solid #f3dfbf; border-radius: 12px; padding: 9px 12px; margin: 10px 0; line-height: 1.5; }
+.tkm-unmatched { border: 1px solid #f0cfc9; }
+.tkm-map-scroll { max-height: 48vh; overflow: auto; }
+@media (max-width: 991px) { .tkm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 576px) { .tkm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tkm-chart-box { height: 300px; } }
+.clcs-imgs { display: flex; flex-wrap: wrap; gap: 10px; }
+.clcs-img-wrap { position: relative; width: 104px; }
+.clcs-img-wrap img, .clcs-img-add { width: 104px; height: 104px; border-radius: 12px; object-fit: cover; background: var(--surface-2, #F3F1FB); display: block; cursor: zoom-in; }
+.clcs-img-wrap .row-act { position: absolute; top: 4px; right: 4px; background: #fff; }
+.clcs-img-cap { font-size: 11px; line-height: 1.3; color: var(--slate); margin-top: 3px; overflow-wrap: anywhere; }
+.clcs-img-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1.5px dashed var(--line, #d9d4ee); cursor: pointer; color: var(--brand); font-size: 12px; font-weight: 600; }
+.clcs-img-add i { font-size: 22px; }
+.clcs-logs { list-style: none; padding: 0; margin: 0; font-size: 12.5px; max-height: 180px; overflow: auto; }
+.clcs-logs li { padding: 5px 0; border-bottom: 1px solid var(--line, #eee); color: var(--ink); }
+.clcs-logs li span { color: var(--slate-soft); }
+.rm-nhan { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin: 0 4px 2px 0; white-space: nowrap; }
+.rm-nhan.is-dt { background: var(--brand-soft, #ece8fe); color: var(--brand-dark, #4a32c4); }
+.rm-nhan.is-dvkh { background: #e4f1ec; color: #1d6b4a; }
+.rm-side { border: 1px solid var(--line, #e6e3f0); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.rm-side-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .dl-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
 .dl-card h2 { font-size: 16px; font-weight: 700; margin: 4px 0 0; color: var(--ink); letter-spacing: -0.01em; }
 .dl-card p { font-size: 13px; color: var(--slate); margin: 0; line-height: 1.5; }
@@ -1393,6 +1448,16 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="rm-tab" data-bs-toggle="tab" data-bs-target="#rmContent" type="button" role="tab">
                 <i class="bi bi-door-open me-1"></i> RM đáng tiếc
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tkmton-tab" data-bs-toggle="tab" data-bs-target="#tkmTonContent" type="button" role="tab">
+                <i class="bi bi-grid-1x2 me-1"></i> Tổng quan tồn
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tkmkv-tab" data-bs-toggle="tab" data-bs-target="#tkmKvContent" type="button" role="tab">
+                <i class="bi bi-table me-1"></i> Tồn / HT CNB
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -2490,6 +2555,79 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         </div>
 
         <!-- TAB 6: PHÂN TÍCH SHD (n8n MyPT - AUTO) -->
+        <!-- 2 tab TKM (14/12/2026): chuyển từ trang TKM — dữ liệu tkm_ton / tkm_done, tải file ở tab Dữ liệu -->
+        <div class="tab-pane fade" id="tkmTonContent" role="tabpanel">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="small me-auto tkm-info" id="tkmTonInfo"></span>
+                <button class="filter-reset-btn" onclick="tkmFetch(true)"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Tải lại</button>
+            </div>
+            <div class="tkm-chips mb-3" id="tkmCatRow" role="group" aria-label="Lọc theo loại triển khai"></div>
+            <div class="stat-strip tkm-kpis" id="tkmKpis">
+                <div class="stat-item accent-neutral"><div class="stat-label">TỔNG TỒN XỬ LÝ</div><div class="stat-value" id="tkmKpiTotal">0</div></div>
+                <div class="stat-item accent-red"><div class="stat-label">QUÁ HẠN CAM KẾT</div><div class="stat-value" id="tkmKpiOverdue">0</div></div>
+                <div class="stat-item accent-amber"><div class="stat-label">ĐẾN HẠN HÔM NAY</div><div class="stat-value" id="tkmKpiToday">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">ĐẾN HẠN T+1</div><div class="stat-value" id="tkmKpiT1">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">ĐẾN HẠN T+2</div><div class="stat-value" id="tkmKpiT2">0</div></div>
+                <div class="stat-item accent-neutral"><div class="stat-label">CHƯA ĐẾN HẠN</div><div class="stat-value" id="tkmKpiFar">0</div></div>
+            </div>
+            <div class="table-panel p-3 mb-4">
+                <div class="fw-bold mb-2"><i class="bi bi-bar-chart me-2" style="color:var(--brand);" aria-hidden="true"></i>Tồn xử lý theo Khu vực — chia theo mức độ khẩn</div>
+                <div class="tkm-chart-scroll"><div class="tkm-chart-box"><canvas id="tkmChartCv" aria-label="Biểu đồ tồn theo Khu vực" role="img"></canvas></div></div>
+            </div>
+            <div class="table-panel mb-4">
+                <div class="p-3 pb-2">
+                    <div class="fw-bold mb-2"><i class="bi bi-list-ul me-2" style="color:var(--brand);" aria-hidden="true"></i>Danh sách chi tiết <span class="small fw-normal" id="tkmCount" style="color:var(--slate-soft);"></span></div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-3 col-12 f-group"><label for="tkmSearch">Tìm Số HĐ / tên KH / nhân sự</label>
+                            <input type="search" id="tkmSearch" name="q-tkmSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAB1371" oninput="clearTimeout(window._tkmT); window._tkmT = setTimeout(() => { tkmPage = 1; tkmRenderTable(); }, 250);"></div>
+                        <div class="col-md-2 col-6 f-group"><label for="tkmFAlert">Cảnh báo</label>
+                            <select id="tkmFAlert" class="form-select form-select-sm" onchange="tkmPage = 1; tkmRenderTable()"><option value="">Tất cả</option><option value="overdue">Quá hạn</option><option value="today">Hôm nay</option><option value="t1">T+1</option><option value="t2">T+2</option><option value="far">Chưa đến hạn</option><option value="done">Đã xong</option></select></div>
+                        <div class="col-md-2 col-6 f-group"><label for="tkmFDoiTac">Đối tác</label>
+                            <select id="tkmFDoiTac" class="form-select form-select-sm" onchange="tkmPage = 1; tkmFillFilters(); tkmRenderTable()"><option value="">Tất cả</option></select></div>
+                        <div class="col-md-2 col-6 f-group"><label for="tkmFKv">Khu vực</label>
+                            <select id="tkmFKv" class="form-select form-select-sm" onchange="tkmPage = 1; tkmFillFilters(); tkmRenderTable()"><option value="">Tất cả</option></select></div>
+                        <div class="col-md-2 col-6 f-group"><label for="tkmFNs">Nhân sự</label>
+                            <select id="tkmFNs" class="form-select form-select-sm" onchange="tkmPage = 1; tkmRenderTable()"><option value="">Tất cả</option></select></div>
+                        <div class="col-md-1 col-12 f-group"><label class="d-flex align-items-center gap-1 small mb-1" style="white-space:nowrap;"><input type="checkbox" id="tkmFOver" onchange="tkmPage = 1; tkmRenderTable()"> Quá tải</label></div>
+                    </div>
+                </div>
+                <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="tkmTable"></table></div>
+                <div id="tkmPager"></div>
+            </div>
+            <div class="table-panel p-3 mb-4 d-none tkm-unmatched" id="tkmUnmatched"></div>
+        </div>
+        <div class="tab-pane fade" id="tkmKvContent" role="tabpanel">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="small me-auto tkm-info" id="tkmKvInfo"></span>
+                <button class="filter-reset-btn d-none" id="tkmMapBtn" onclick="tkmOpenMap('', 'block')"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>Map Khu vực / KH CNB</button>
+                <button class="filter-reset-btn" onclick="tkmFetch(true)"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Tải lại</button>
+            </div>
+            <div class="table-panel mb-4">
+                <div class="p-3 pb-1"><div class="fw-bold"><i class="bi bi-table me-2" style="color:var(--brand);" aria-hidden="true"></i>Tồn / HT CNB theo Khu vực</div>
+                    <div class="small mt-1" style="color:var(--slate);">Tồn: Triển khai mới - CNB theo mức độ khẩn (Ngoại tỉnh đếm riêng, không cộng vào Tổng) · Hoàn tất: CNB đã gồm KPDV · % thực hiện và SL còn thiếu so với KH CNB.</div></div>
+                <div class="table-responsive" id="tkmKvWrap"></div>
+                <div class="small p-3 pt-2" id="tkmKvNote" style="color:var(--slate-soft);"></div>
+            </div>
+            <div class="table-panel mb-4">
+                <div class="p-3 pb-2">
+                    <div class="fw-bold mb-2"><i class="bi bi-people me-2" style="color:var(--brand);" aria-hidden="true"></i>Tồn và hoàn tất CNB trong ngày theo nhân sự</div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-2 col-6 f-group"><label for="tkmNsDt">Đối tác</label><select id="tkmNsDt" class="form-select form-select-sm" onchange="tkmNsState.dtr = ''; tkmNsState.nv = ''; tkmRenderNs()"></select></div>
+                        <div class="col-md-3 col-6 f-group"><label for="tkmNsDtr">Đội trưởng</label><select id="tkmNsDtr" class="form-select form-select-sm" onchange="tkmNsState.dtr = this.value; tkmNsState.nv = ''; tkmRenderNs()"></select></div>
+                        <div class="col-md-3 col-12 f-group"><label for="tkmNsNv">Nhân sự</label><select id="tkmNsNv" class="form-select form-select-sm" onchange="tkmNsState.nv = this.value; tkmRenderNs()"></select></div>
+                        <div class="col-md-4 col-12 d-flex flex-wrap gap-2 align-items-center">
+                            <label class="small d-flex align-items-center gap-1"><input type="checkbox" id="tkmNsOnly" onchange="tkmRenderNs()"> Chỉ người chưa có CNB</label>
+                            <button class="filter-reset-btn" onclick="tkmNsAll(true)">Mở hết phiếu</button><button class="filter-reset-btn" onclick="tkmNsAll(false)">Thu gọn</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-3" id="tkmNsKpis"></div>
+                <div class="px-3" id="tkmNsHint"></div>
+                <div class="table-responsive"><table class="table align-middle mb-0 clcs-table tkm-ns-table" id="tkmNsTable"></table></div>
+                <div class="small p-3 pt-2" id="tkmNsNote" style="color:var(--slate-soft);"></div>
+            </div>
+        </div>
+
         <!-- Tab Liên kết (11/12/2026 23:16): mở app FPT Đồng Nai chỉ xem, không đăng nhập lại -->
         <div class="tab-pane fade" id="lienKetContent" role="tabpanel">
             <div class="go-hero mb-3">
@@ -2594,7 +2732,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <div class="col-md-3 col-6 f-group"><label for="rmLoi">Nhóm lỗi</label>
                     <select id="rmLoi" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả nhóm lỗi</option></select></div>
                 <div class="col-md-3 col-6 f-group"><label for="rmGT">Giải trình</label>
-                    <select id="rmGT" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="chua">Chưa giải trình</option><option value="da">Đã giải trình</option></select></div>
+                    <select id="rmGT" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả</option><option value="chua">Chưa giải trình</option><option value="chua_dt">Chưa giải trình — bên Đối tác</option><option value="chua_dvkh">Chưa giải trình — bên DVKH</option><option value="da">Đã giải trình</option></select></div>
+                <div class="col-md-2 col-6 f-group"><label for="rmNhan">Nhãn</label>
+                    <select id="rmNhan" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả nhãn</option><option value="dt">Đối tác / Đội trưởng</option><option value="dvkh">DVKH / TP-DVKH</option></select></div>
                 <div class="col-md-2 col-6 f-group"><label for="rmPhuong">Phường/Xã</label>
                     <select id="rmPhuong" class="form-select form-select-sm" onchange="rmApply()"><option value="">Tất cả Phường/Xã</option></select></div>
                 <div class="col-md-2 col-6 f-group"><label for="rmNvAU">NV AU</label>
@@ -2615,14 +2755,17 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="stat-strip" id="rmKpis">
                 <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA RM</div><div class="stat-value" id="rmKpiTotal">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA GIẢI TRÌNH</div><div class="stat-value" id="rmKpiTodo">0</div></div>
+                <div class="stat-item accent-red"><div class="stat-label">CHƯA — BÊN ĐỐI TÁC</div><div class="stat-value" id="rmKpiTodoDt">0</div></div>
+                <div class="stat-item accent-red"><div class="stat-label">CHƯA — BÊN DVKH</div><div class="stat-value" id="rmKpiTodoDvkh">0</div></div>
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ GIẢI TRÌNH</div><div class="stat-value" id="rmKpiDone">0</div></div>
             </div>
             <div class="rm-top mb-3" id="rmKpiTop" aria-label="Nhóm lỗi nhiều nhất"></div>
+            <div class="rm-top mb-3" id="rmDvkhAlert" aria-label="Bên DVKH chưa giải trình theo Đối tác"></div>
             <div class="mb-4 rpt" id="rmRpt"></div>
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-door-open me-2" style="color:var(--brand);"></i>Khách hàng rời mạng đáng tiếc <span class="small fw-normal" id="rmCount" style="color:var(--slate-soft);"></span></div>
-                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Ghi</b> để giải trình: Nguyên nhân / Khó khăn và Giải pháp / Bài học. Đủ 2 ô = Đã giải trình.</div>
+                    <div class="small" style="color:var(--slate-soft);">Nhãn theo nhóm lỗi: <b>Đối tác</b> (lỗi kỹ thuật) · <b>DVKH</b> (còn lại). Mỗi bên ghi đủ 2 ô của mình = Đã giải trình.</div>
                 </div>
                 <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="rmTable"></table></div>
                 <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="rmPager"></div>
@@ -2882,6 +3025,28 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                         </label>
                     </div>
                 </section>
+                <section class="dl-card d-none" id="dlCardTkmTon" aria-labelledby="dlTTkmTon">
+                    <div class="dl-ico"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
+                    <h2 id="dlTTkmTon">TKM · File Tồn</h2>
+                    <p>File <b>bao_cao_chi_tiet_ton</b> từ inside.fpt.net (cột Số HĐ, Block, Nhân sự, TG Hẹn xanh / đỏ…). Dùng cho tab Tổng quan tồn và Tồn / HT CNB. <b>File mới thay toàn bộ dữ liệu Tồn của chi nhánh.</b></p>
+                    <p class="small mb-0" id="tkmDlTonSt" style="color:var(--slate-soft);"></p>
+                    <div class="dl-actions">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="tkmTonInput" accept=".xlsx,.xls" class="d-none" onchange="tkmImportFile('ton', event)">
+                        </label>
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardTkmDone" aria-labelledby="dlTTkmDone">
+                    <div class="dl-ico"><i class="bi bi-check2-square" aria-hidden="true"></i></div>
+                    <h2 id="dlTTkmDone">TKM · File Hoàn tất</h2>
+                    <p>File <b>BaoCao-TrienKhai-HoanThanhTheoNgayThang</b> (cột Số hợp đồng, Ngày hoàn tất, Loại giao dịch, Tổ, Account tạo PTC). <b>File mới thay toàn bộ dữ liệu Hoàn tất.</b></p>
+                    <p class="small mb-0" id="tkmDlDoneSt" style="color:var(--slate-soft);"></p>
+                    <div class="dl-actions">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="tkmDoneInput" accept=".xlsx,.xls" class="d-none" onchange="tkmImportFile('done', event)">
+                        </label>
+                    </div>
+                </section>
                 <section class="dl-card d-none" id="dlCardTh" aria-labelledby="dlTTh">
                     <div class="dl-ico"><i class="bi bi-recycle" aria-hidden="true"></i></div>
                     <h2 id="dlTTh">Thu hồi thiết bị</h2>
@@ -3052,6 +3217,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <div class="small mt-2" id="clcsMBy" style="color:var(--slate-soft);"></div>
                 <div class="small mt-2 d-none" id="clcsMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được ca này (ngoài đội / Đối tác của bạn hoặc tài khoản chỉ xem).</div>
                 <details class="mt-3"><summary class="small fw-bold">Thông tin gốc trong file</summary><div id="clcsMRaw" class="mt-2"></div></details>
+                <section class="clcs-img-sec mt-3" id="clcsImgSec" aria-labelledby="clcsImgTitle">
+                    <div class="small fw-bold mb-2" id="clcsImgTitle"><i class="bi bi-images me-1" aria-hidden="true"></i>Ảnh xử lý <span class="fw-normal" id="clcsImgCount" style="color:var(--slate-soft);"></span></div>
+                    <div class="clcs-imgs" id="clcsImgs"></div>
+                    <div class="small mt-1" id="clcsImgMsg" role="status" style="color:var(--slate);"></div>
+                    <div class="small fw-bold mt-3 mb-1"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Nhật ký thao tác</div>
+                    <ul class="clcs-logs" id="clcsLogs"></ul>
+                </section>
             </div>
             <div class="modal-footer">
                 <span class="small me-auto" id="clcsMErr" style="color:var(--red);" role="alert"></span>
@@ -3135,6 +3307,33 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         </div>
     </div>
 </div>
+<div class="modal fade" id="tkmMapModal" tabindex="-1" aria-labelledby="tkmMapTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title fw-bold mb-0" id="tkmMapTitle">Map Khu vực / KH CNB</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+            <div class="modal-body">
+                <div class="hi-seg mb-2" role="group" aria-label="Loại map">
+                    <button type="button" id="tkmMapTabBlock" onclick="tkmMapTab('block')">Block → Khu vực</button>
+                    <button type="button" id="tkmMapTabTo" onclick="tkmMapTab('to')">Tổ → Khu vực</button>
+                    <button type="button" id="tkmMapTabTarget" onclick="tkmMapTab('target')">KH CNB</button>
+                </div>
+                <div class="small mb-2" id="tkmMapHelp" style="color:var(--slate);"></div>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <input type="search" id="tkmMapQ" class="form-control form-control-sm" style="max-width:280px;" placeholder="Tìm…" autocomplete="off" oninput="tkmRenderMap()">
+                    <label class="small d-flex align-items-center gap-1"><input type="checkbox" id="tkmMapIssues" onchange="tkmRenderMap()"> Chỉ hiện chưa khớp / đã sửa</label>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-2" id="tkmMapAdd">
+                    <input id="tkmMapNewK" class="form-control form-control-sm" style="max-width:240px;" placeholder="Thêm: Block hoặc Tổ" autocomplete="off">
+                    <input id="tkmMapNewV" class="form-control form-control-sm" style="max-width:200px;" placeholder="Khu vực" list="tkmKvList" autocomplete="off">
+                    <button type="button" class="filter-reset-btn" onclick="tkmMapAddNew()"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm</button>
+                </div>
+                <datalist id="tkmKvList"></datalist>
+                <div class="small mb-2" id="tkmMapMsg" role="status"></div>
+                <div class="table-responsive tkm-map-scroll"><table class="table table-sm align-middle mb-0"><thead id="tkmMapHead"></thead><tbody id="tkmMapBody"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="modal fade" id="rmModal" tabindex="-1" aria-labelledby="rmMTitle">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -3161,6 +3360,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     </div>
                     <div class="small mt-2" id="rmMapMsg" role="status"></div>
                 </div>
+                <div class="rm-side" id="rmSideDt">
+                <div class="rm-side-title"><span class="rm-nhan is-dt">Đối tác</span> Bên Đối tác / Đội trưởng</div>
                 <div class="clcs-fields">
                     <label for="rmTamSu">Nguyên nhân / Khó khăn</label>
                     <textarea id="rmTamSu" class="form-control" rows="4" maxlength="2000" placeholder="VD: KH rời vì cước cao so với đối thủ, đội chưa tư vấn gói phù hợp. Khó khăn: KH không nghe máy khi gọi giữ chân…"></textarea>
@@ -3168,6 +3369,17 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <textarea id="rmGiaiPhap" class="form-control" rows="4" maxlength="2000" placeholder="VD: Khi KH phàn nàn giá, báo ngay Sale tư vấn gói phù hợp. Bài học: gọi lại KH trong 24 giờ sau bảo trì lần 2."></textarea>
                 </div>
                 <div class="small mt-2" id="rmMBy" style="color:var(--slate-soft);"></div>
+                </div>
+                <div class="rm-side" id="rmSideDvkh">
+                <div class="rm-side-title"><span class="rm-nhan is-dvkh">DVKH</span> Bên DVKH / TP-DVKH</div>
+                <div class="clcs-fields">
+                    <label for="rmDvNN">Nguyên nhân / Khó khăn</label>
+                    <textarea id="rmDvNN" class="form-control" rows="3" maxlength="2000" placeholder="VD: KH chê cước cao, chưa được tư vấn gói phù hợp khi gọi tổng đài…"></textarea>
+                    <label for="rmDvGP">Giải pháp / Bài học</label>
+                    <textarea id="rmDvGP" class="form-control" rows="3" maxlength="2000" placeholder="VD: Gọi lại KH tư vấn gói rẻ hơn. Bài học: chuyển Sale ngay khi KH phàn nàn giá."></textarea>
+                </div>
+                <div class="small mt-2" id="rmDvBy" style="color:var(--slate-soft);"></div>
+                </div>
                 <div class="small mt-2 d-none" id="rmMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được dòng này (ngoài đội / Đối tác của bạn, chưa gán đội, hoặc tài khoản chỉ xem).</div>
                 <details class="mt-3"><summary class="small fw-bold">Thông tin gốc trong file</summary><div id="rmMRaw" class="mt-2"></div></details>
             </div>
@@ -4451,7 +4663,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-12.5";
+    const APP_BUILD = "2026-12-14.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4576,7 +4788,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { lienket: 'lienket-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab' };
+    const PERM_TAB_IDS = { lienket: 'lienket-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
     // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
     const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ''; };
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
@@ -4919,6 +5131,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('iqc-tab').classList.toggle('d-none', isHr);
         document.getElementById('prepaid-tab').classList.toggle('d-none', isHr);
         ['cll3-tab', 'csat-tab', 'rm-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi));
+        // 2 tab TKM (14/12/2026): TK vận hành + Chỉ xem thấy; TP-DVKH / HR / DVKH / GĐ Xã mặc định không (applyTabPerms mở lại khi được Xem / Sửa)
+        ['tkmton-tab', 'tkmkv-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isRestrictedUi || isThOnlyRole()));
         // 08/12/2026: cus thấy Thu hồi theo Đối tác của mình (xem + gán IBB); HR vẫn không
         document.getElementById('th-tab').classList.toggle('d-none', isHr);
         if (isThOnlyRole()) {
@@ -4954,6 +5168,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if ((p === 'view' || p === 'edit') && !tabHiddenByConfig(id)) btn.classList.remove('d-none');
             if (pane) pane.classList.toggle('ro-tab', p === 'ro' || p === 'view');
         });
+        // Tab "Tồn / HT CNB" dùng chung quyền "tkm" với "Tổng quan tồn"
+        let t1 = document.getElementById('tkmton-tab'), t2 = document.getElementById('tkmkv-tab');
+        if (t1 && t2) { t2.classList.toggle('d-none', t1.classList.contains('d-none')); document.getElementById('tkmKvContent').classList.toggle('ro-tab', document.getElementById('tkmTonContent').classList.contains('ro-tab')); }
         roLockControls();
     }
     // Tab đang mở bị ẩn (VD Bảo Trì bị "Ẩn") → mở tab đầu tiên còn hiện (bắn shown.bs.tab để tải dữ liệu)
@@ -8955,7 +9172,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // ================== QL TÀI KHOẢN (chỉ SuperAdmin, 19/11/2026) ==================
     // Vai trò + phạm vi (a) và quyền theo tab (b): Theo vai trò / Chỉ xem (ro) / Ẩn (off) / Cho xem (view).
     // Worker là nơi kiểm thật (chốt quyền theo tab, chặn tự khoá mình, SuperAdmin cuối, mã xác nhận).
-    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi'], ['lienket', 'Liên kết']];
+    const UA_TABS = [['bt', 'Bảo Trì'], ['hi', 'HI FPT'], ['rkn', 'SH & RKN'], ['iqc', 'IQC & Đầu Vào'], ['prepaid', 'Prepaid'], ['ns', 'Nhân Sự'], ['lich', 'Lịch Trực ĐT'], ['chat', 'Log'], ['phanvung', 'Phân Vùng'], ['shd', 'Phân tích SHD'], ['cll3', 'CLL3'], ['csat', 'CSAT'], ['rm', 'RM đáng tiếc'], ['th', 'Thu hồi'], ['lienket', 'Liên kết'], ['tkm', 'Tổng quan tồn + Tồn / HT CNB']];
     const UA_ROLES = [
         ['user', 'Đội trưởng / Đối tác quản lý', 'Có Đội trưởng = chỉ thấy đội mình; để trống Đội trưởng = Đối tác quản lý, thấy cả Đối tác.'],
         ['hr', 'HR', 'Quản trị Nhân Sự toàn bộ Đối tác, không thấy dữ liệu vận hành.'],
@@ -9385,6 +9602,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             dlCardTh: (sa || role === 'admin') && edit('th'),
             dlCardNs: (sa || role === 'admin' || role === 'hr' || partner) && edit('ns'),
             dlCardPp: (sa || partner) && edit('prepaid'),
+            dlCardTkmTon: ['user', 'admin', 'superadmin'].includes(role) && edit('tkm'),
+            dlCardTkmDone: ['user', 'admin', 'superadmin'].includes(role) && edit('tkm'),
         };
         Object.entries(show).forEach(([id, on]) => document.getElementById(id).classList.toggle('d-none', !on));
         let lk = document.getElementById('thLoKy'); if (lk && !lk.value) { let d = new Date(); lk.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
@@ -9630,12 +9849,66 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('clcsMErr').textContent = '';
         let raw = document.getElementById('clcsMRaw'); raw.innerHTML = '<div class="small" style="color:var(--slate);">Đang tải…</div>';
         bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).show();
+        clcsLoadImgs();
         try {
             let j = await (await apiFetch(clcsApi(r.loai, 'detail') + '?id=' + id, { method: 'GET' })).json();
             let o = (j && j.row && j.row.raw) || {};
             raw.innerHTML = Object.keys(o).length ? `<dl class="clcs-raw">${Object.entries(o).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd>`).join('')}</dl>` : '<div class="small" style="color:var(--slate);">Không có thông tin gốc.</div>';
         } catch (e) { raw.innerHTML = '<div class="small" style="color:var(--red);">Không tải được thông tin gốc.</div>'; }
     }
+    // ---- Ảnh xử lý + nhật ký ca (14/12/2026) — Worker kiểm quyền thật; Chỉ xem không thấy ảnh ----
+    let clcsImgUrls = [], clcsImgMeta = { canUpload: false, max: 10, n: 0 };
+    function clcsRevokeImgs() { clcsImgUrls.forEach(u => URL.revokeObjectURL(u)); clcsImgUrls = []; }
+    async function clcsLoadImgs() {
+        let r = clcsEditing, box = document.getElementById('clcsImgs'), lg = document.getElementById('clcsLogs'), sec = document.getElementById('clcsImgSec');
+        if (!r) return;
+        clcsRevokeImgs();
+        if (currentUser && currentUser.role === 'viewer') { sec.classList.add('d-none'); return; }
+        sec.classList.remove('d-none');
+        box.innerHTML = '<span class="small" style="color:var(--slate);">Đang tải ảnh…</span>'; lg.innerHTML = '';
+        let j = null;
+        try { j = await (await apiFetch(clcsApi(r.loai, 'images') + '?id=' + r.id, { method: 'GET' })).json(); } catch (e) { }
+        if (clcsEditing !== r) return;
+        if (!j || !j.success) { box.innerHTML = '<span class="small" style="color:var(--red);">Không tải được ảnh.</span>'; return; }
+        clcsImgMeta = { canUpload: !!j.canUpload, max: j.max || 10, n: (j.images || []).length };
+        let html = '';
+        for (let im of j.images || []) {
+            let url = '';
+            try { let res = await apiFetch(clcsApi(r.loai, 'image') + '?id=' + im.id, { method: 'GET' }); if (res.ok) { url = URL.createObjectURL(await res.blob()); clcsImgUrls.push(url); } } catch (e) { }
+            if (clcsEditing !== r) return;
+            let canDel = j.canUpload && (im.uploadedBy === (currentUser && currentUser.username) || isSuperAdmin());
+            html += `<figure class="clcs-img-wrap m-0">${url ? `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="Ảnh xử lý ${escapeHtml(r.soHopDong)} do ${escapeHtml(im.uploadedBy || '')} tải"></a>` : '<span class="clcs-img-add"></span>'}`
+                + (canDel ? `<button type="button" class="row-act is-del" title="Xoá ảnh" aria-label="Xoá ảnh" onclick="clcsDelImg(${+im.id})"><i class="bi bi-x" aria-hidden="true"></i></button>` : '')
+                + `<figcaption class="clcs-img-cap">${escapeHtml(im.uploadedBy || '?')} · ${escapeHtml(String(im.createdAt || '').slice(0, 16))}</figcaption></figure>`;
+        }
+        if (j.canUpload && clcsImgMeta.n < clcsImgMeta.max) html += `<label class="clcs-img-add" title="Thêm ảnh"><i class="bi bi-camera" aria-hidden="true"></i>Thêm ảnh<input type="file" accept="image/*" multiple class="d-none" onchange="clcsUploadImg(this)"></label>`;
+        box.innerHTML = html || '<span class="small" style="color:var(--slate);">Chưa có ảnh.</span>';
+        document.getElementById('clcsImgCount').textContent = `· ${clcsImgMeta.n}/${clcsImgMeta.max}`;
+        lg.innerHTML = (j.logs || []).length ? j.logs.map(l => `<li><b>${escapeHtml(l.username || '?')}</b> · ${escapeHtml(l.action || '')}${l.detail ? ` <span>(${escapeHtml(l.detail)})</span>` : ''} · <span>${escapeHtml(l.at || '')}</span></li>`).join('')
+            : '<li><span>Chưa có thao tác nào được ghi.</span></li>';
+    }
+    async function clcsUploadImg(input) {
+        let r = clcsEditing, list = [...(input.files || [])].filter(f => /^image\//.test(f.type)); input.value = '';
+        if (!r || !list.length) return;
+        let msg = document.getElementById('clcsImgMsg'), room = clcsImgMeta.max - clcsImgMeta.n, errs = [], done = 0;
+        if (list.length > room) list = list.slice(0, room);
+        for (let f of list) {
+            msg.textContent = `Đang tải ảnh ${done + 1}/${list.length}…`;
+            try {
+                let c = await prepaidCompress(f);
+                let j = await (await apiFetch(clcsApi(r.loai, 'image/upload'), { method: 'POST', body: JSON.stringify({ id: r.id, mime: c.mime, data: c.data }) })).json();
+                if (!j.success) errs.push(`${f.name}: ${j.error || 'lỗi'}`);
+            } catch (e) { errs.push(`${f.name}: ${e.message}`); }
+            done++;
+        }
+        msg.textContent = `Đã tải ${done - errs.length}/${list.length} ảnh` + (errs.length ? ' — lỗi: ' + errs.join('; ') : '');
+        if (clcsEditing === r) clcsLoadImgs();
+    }
+    async function clcsDelImg(id) {
+        let r = clcsEditing; if (!r) return;
+        if (await deleteRowConfirmed(clcsApi(r.loai, 'image/delete'), id, 'ảnh xử lý này')) { if (clcsEditing === r) clcsLoadImgs(); }
+    }
+    document.getElementById('clcsModal').addEventListener('hidden.bs.modal', clcsRevokeImgs);
     // ---- KH nguy cơ rời mạng ở CLL3 (11/12/2026 22:25) ----
     function clRiskChip(r) {
         let cls = r.chamSoc ? 'is-done' : (r.nguyCo === 'Cao' ? 'is-cao' : 'is-tb');
@@ -9708,7 +9981,16 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const RM_LOI = [['CLDV', 'Chất lượng dịch vụ'], ['CLPV', 'Chất lượng phục vụ'], ['CUOC', 'Cước'], ['KH', 'Từ phía khách hàng'], ['KHAC', 'KH không chia sẻ'],
         ['CSAT', 'CSAT 1-2'], ['TREHEN', 'Trễ hẹn HTKT'], ['CL30', 'Checklist lặp 30N'], ['CL3_90', 'Checklist lặp 3 trong 90N'], ['SR', 'SR khiếu nại'], ['SUCO', 'Sự cố 90N']];
     const RM_LOI_LABEL = Object.fromEntries(RM_LOI);
-    let rmData = [], rmFiltered = [], rmLoaded = false, rmCan = { note: false, import: false, map: false }, rmPage = 1, rmEditing = null;
+    // 14/12/2026 — nhãn trách nhiệm (trùng Worker RM_DT_CODES): lỗi kỹ thuật → bên Đối tác / Đội trưởng; còn lại (hoặc không ghi lỗi) → bên DVKH
+    const RM_DT_CODES = ['CLDV', 'CL30', 'SUCO', 'TREHEN', 'CL3_90'];
+    function rmLabels(r) {
+        let c = String(r.loiNhom || '').split('|').map(x => x.trim()).filter(Boolean);
+        return { dt: c.some(x => RM_DT_CODES.includes(x)), dvkh: c.some(x => !RM_DT_CODES.includes(x)) || !c.length };
+    }
+    const rmFilled = (a, b) => !!(String(a || '').trim() && String(b || '').trim());
+    const rmSideDone = (r, side) => side === 'dvkh' ? rmFilled(r.dvkhNguyenNhan, r.dvkhGiaiPhap) : rmFilled(r.tamSu, r.giaiPhap);
+    const rmSideTodo = (r, side) => rmLabels(r)[side] && !rmSideDone(r, side);
+    let rmData = [], rmFiltered = [], rmLoaded = false, rmCan = { note: false, noteDt: false, noteDvkh: false, import: false, map: false }, rmPage = 1, rmEditing = null;
     const rmMonth = d => { let m = String(d || '').match(/^\d{2}\/(\d{2})\/(\d{4})/); return m ? `${m[1]}/${m[2]}` : ''; };
     const rmMonthKey = t => { let m = String(t || '').match(/^(\d{2})\/(\d{4})$/); return m ? +m[2] * 100 + +m[1] : 0; };
     // Ô ngày Excel đọc dạng số serial rồi đổi bằng SSF (không qua Date → tránh lệch 1 ngày do múi giờ)
@@ -9784,7 +10066,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let j = await (await apiFetch('api/rm/data', { method: 'GET' })).json();
             if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
             let first = !rmLoaded && !rmData.length;
-            rmData = j.data || []; rmCan = { note: !!j.canNote, import: !!j.canImport, map: !!j.canMap }; rmLoaded = true;
+            rmData = j.data || []; rmCan = { note: !!j.canNote, noteDt: j.canNoteDt === undefined ? !!j.canNote : !!j.canNoteDt, noteDvkh: !!j.canNoteDvkh, import: !!j.canImport, map: !!j.canMap }; rmLoaded = true;
             let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${rmData.length.toLocaleString('vi-VN')} dòng`;
             rmFillFilters(first || force === 'first'); rmApply();
         } catch (e) { console.error('Lỗi tải RM đáng tiếc:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
@@ -9823,7 +10105,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // Lọc dữ liệu RM theo bộ lọc; skipMonth = bỏ qua Tháng (dùng cho biểu đồ xu hướng theo tháng)
     function rmFilterRows(skipMonth) {
         const v = id => document.getElementById(id).value;
-        let m = skipMonth ? '' : v('rmThang'), p = v('rmDoiTac'), t = v('rmDoiTruong'), loi = v('rmLoi'), gt = v('rmGT'), q = hiNorm(v('rmSearch')), mp = rmCan.map ? v('rmMap') : '';
+        let m = skipMonth ? '' : v('rmThang'), p = v('rmDoiTac'), t = v('rmDoiTruong'), loi = v('rmLoi'), gt = v('rmGT'), nh = v('rmNhan'), q = hiNorm(v('rmSearch')), mp = rmCan.map ? v('rmMap') : '';
         let ph = v('rmPhuong'), nv = v('rmNvAU'), tu = v('rmTuoi');
         return rmData.filter(r => {
             if (m && rmMonth(r.ngayRM) !== m) return false;
@@ -9833,8 +10115,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if (p && r.doiTacQuanLy !== p) return false;
             if (t && r.doiTruong !== t) return false;
             if (loi && !String(r.loiNhom || '').split('|').includes(loi)) return false;
+            if (nh && !rmLabels(r)[nh]) return false;
             if (gt === 'da' && !rmDone(r)) return false;
             if (gt === 'chua' && rmDone(r)) return false;
+            if (gt === 'chua_dt' && !rmSideTodo(r, 'dt')) return false;
+            if (gt === 'chua_dvkh' && !rmSideTodo(r, 'dvkh')) return false;
             if (mp === '__UNMAPPED__' && r.doiTruong) return false;
             if (mp === '__NOKTV__' && String(r.ktvAU || '').trim()) return false;
             if (q && !hiNorm([r.soHopDong, r.phuongXa, r.ktvAU, r.nvAU].join(' ')).includes(q)) return false;
@@ -9851,6 +10136,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('rmKpiTotal').textContent = fmt(f.length);
         document.getElementById('rmKpiDone').textContent = fmt(done);
         document.getElementById('rmKpiTodo').textContent = fmt(f.length - done);
+        document.getElementById('rmKpiTodoDt').textContent = fmt(f.filter(r => rmSideTodo(r, 'dt')).length);
+        document.getElementById('rmKpiTodoDvkh').textContent = fmt(f.filter(r => rmSideTodo(r, 'dvkh')).length);
+        let dvBy = new Map(); f.filter(r => rmSideTodo(r, 'dvkh')).forEach(r => { let k = r.doiTacQuanLy || 'Chưa map'; dvBy.set(k, (dvBy.get(k) || 0) + 1); });
+        document.getElementById('rmDvkhAlert').innerHTML = dvBy.size ? `<span class="rm-top-label">Bên DVKH chưa giải trình</span>` + [...dvBy].sort((a, b) => b[1] - a[1]).map(([k, n]) =>
+            `<button type="button" class="rm-top-chip" onclick="document.getElementById('rmGT').value='chua_dvkh'; rmApply();"><b>${fmt(n)}</b> ${escapeHtml(k)}</button>`).join('') : '';
         let cnt = new Map(); f.forEach(r => String(r.loiNhom || '').split('|').filter(Boolean).forEach(c => cnt.set(c, (cnt.get(c) || 0) + 1)));
         let top = [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 3);
         document.getElementById('rmKpiTop').innerHTML = top.length ? `<span class="rm-top-label">Nhóm lỗi nhiều nhất</span>` + top.map(([c, n]) =>
@@ -9860,13 +10150,16 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let rows = f.slice((rmPage - 1) * CLCS_PAGE, rmPage * CLCS_PAGE);
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
         let tb = document.getElementById('rmTable');
-        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Thời gian dùng</th><th>Lỗi</th><th>Nguyên nhân / Khó khăn</th><th>Giải pháp / Bài học</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Phường/Xã</th><th>NV AU</th><th>KTV AU</th><th>Đội trưởng · Đối tác</th><th>Tháng RM</th><th>Thời gian dùng</th><th>Lỗi</th><th>Nhãn</th><th>Nguyên nhân / Khó khăn</th><th>Giải pháp / Bài học</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
             (rows.length ? rows.map(r => {
                 let ktv = r.ktvAU ? `<span class="mono small">${escapeHtml(r.ktvAU)}</span>${r.ktvTay ? ' <span class="clcs-sub" title="SuperAdmin gán">(gán)</span>' : ''}`
                     : (rmCan.map ? `<button type="button" class="filter-reset-btn rm-map-btn" onclick="rmOpen(${r.id})"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Gán KTV</button>` : '<span class="clcs-empty">Thiếu</span>');
                 let team = r.doiTruong ? escapeHtml(r.doiTruong) + (r.mapTay ? ' <span class="clcs-sub">(chọn tay)</span>' : '') : '<span class="bt-unmapped-chip">Chưa map</span>';
-                let ts = String(r.tamSu || '').trim(), gp = String(r.giaiPhap || '').trim();
-                const rmNote = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
+                let L = rmLabels(r), both = L.dt && L.dvkh;
+                const rmNote = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, both ? 90 : 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
+                const sideCell = (dtV, dvV) => (L.dt ? (both ? '<span class="rm-nhan is-dt">Đối tác</span>' : '') + rmNote(String(dtV || '').trim()) : '')
+                    + (L.dvkh ? (both ? '<span class="rm-nhan is-dvkh">DVKH</span>' : '') + rmNote(String(dvV || '').trim()) : '');
+                let nhan = (L.dt ? '<span class="rm-nhan is-dt">Đối tác</span>' : '') + (L.dvkh ? '<span class="rm-nhan is-dvkh">DVKH</span>' : '');
                 return `<tr>
                     <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span><div class="clcs-sub">${escapeHtml(r.ngayRM)}</div></td>
                     <td class="small">${escapeHtml(r.phuongXa || '')}</td>
@@ -9876,17 +10169,19 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <td class="mono small text-nowrap">${escapeHtml(rmMonth(r.ngayRM))}</td>
                     <td class="small text-nowrap">${rmUseText(r) ? `<b>${escapeHtml(rmUseText(r))}</b><div class="clcs-sub">${escapeHtml(String(r.soNgaySD))} ngày</div>` : '<span class="clcs-empty">—</span>'}</td>
                     <td class="small"><div class="clcs-note">${escapeHtml(cut(r.loi, 160)) || '<span class="clcs-empty">—</span>'}</div></td>
-                    <td class="small">${rmNote(ts)}</td><td class="small">${rmNote(gp)}</td>
+                    <td class="rm-nhan-cell">${nhan}</td><td class="small">${sideCell(r.tamSu, r.dvkhNguyenNhan)}</td><td class="small">${sideCell(r.giaiPhap, r.dvkhGiaiPhap)}</td>
                     <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="rmOpen(${r.id})"><i class="bi ${rmDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${rmDone(r) ? 'Xem' : 'Ghi'}</button>${rmCan.map ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá RM ${escapeHtml(r.soHopDong)}" onclick="rmDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
-            }).join('') : `<tr><td colspan="11" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+            }).join('') : `<tr><td colspan="12" class="text-center py-4" style="color:var(--slate);">${rmData.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu RM đáng tiếc — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
         document.getElementById('rmPager').innerHTML = pages > 1
             ? `<span class="small" style="color:var(--slate);">Trang ${rmPage}/${pages}</span><div class="d-flex gap-2">
                 <button class="filter-reset-btn" ${rmPage <= 1 ? 'disabled' : ''} onclick="rmPage--; rmRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
                 <button class="filter-reset-btn" ${rmPage >= pages ? 'disabled' : ''} onclick="rmPage++; rmRender();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
     }
     function rmPaintModal(r) {
-        let can = rmCanEditRowSafe(r);
+        let L = rmLabels(r), canDt = L.dt && rmCanEditRowSafe(r), canDv = L.dvkh && rmCanEditDvkh(r), can = canDt || canDv;
+        document.getElementById('rmSideDt').classList.toggle('d-none', !L.dt);
+        document.getElementById('rmSideDvkh').classList.toggle('d-none', !L.dvkh);
         document.getElementById('rmMTitle').textContent = `RM · ${r.soHopDong}`;
         document.getElementById('rmMSub').textContent = `Ngày rời mạng ${r.ngayRM} · ${r.phanLoaiRM || ''}`;
         const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
@@ -9894,23 +10189,33 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             + kv('Đội trưởng', r.doiTruong || 'Chưa map') + kv('Đối tác', r.doiTacQuanLy || '—') + kv('Tháng RM', rmMonth(r.ngayRM))
             + kv('Số ngày sử dụng', r.soNgaySD ?? '') + kv('Thời gian dùng', rmUseText(r));
         document.getElementById('rmMLoi').textContent = r.loi || '—';
-        ['rmTamSu', 'rmGiaiPhap'].forEach(id => document.getElementById(id).readOnly = !can);
+        ['rmTamSu', 'rmGiaiPhap'].forEach(id => document.getElementById(id).readOnly = !canDt);
+        ['rmDvNN', 'rmDvGP'].forEach(id => document.getElementById(id).readOnly = !canDv);
+        document.getElementById('rmDvBy').textContent = r.dvkhBy ? `Cập nhật gần nhất: ${r.dvkhBy} · ${r.dvkhAt || ''}` : '';
         document.getElementById('rmSave').classList.toggle('d-none', !can);
         document.getElementById('rmMRo').classList.toggle('d-none', can);
         document.getElementById('rmMBy').textContent = r.tamSuBy ? `Cập nhật gần nhất: ${r.tamSuBy} · ${r.tamSuAt || ''}` : '';
     }
     // Quyền ghi giải trình (Worker là nơi kiểm thật): dòng phải có Đối tác; Admin / SA mọi dòng; Đối tác: dòng Đối tác mình; Đội trưởng: đúng đội
     function rmCanEditRowSafe(r) {
-        if (!rmCan.note || !currentUser || !r.doiTacQuanLy) return false;
+        if (!rmCan.noteDt || !currentUser || !r.doiTacQuanLy) return false;
         if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
         if (r.doiTacQuanLy !== currentUser.doiTac) return false;
         return !(currentUser.doiTruong || '').trim() || r.doiTruong === currentUser.doiTruong;
+    }
+    // Bên DVKH: TP-DVKH / DVKH trong Đối tác mình, Admin / SA mọi dòng (Worker kiểm thật)
+    function rmCanEditDvkh(r) {
+        if (!rmCan.noteDvkh || !currentUser) return false;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
+        return r.doiTacQuanLy === currentUser.doiTac;
     }
     async function rmOpen(id) {
         let r = rmData.find(x => x.id === id); if (!r) return;
         rmEditing = r;
         document.getElementById('rmTamSu').value = r.tamSu || '';
         document.getElementById('rmGiaiPhap').value = r.giaiPhap || '';
+        document.getElementById('rmDvNN').value = r.dvkhNguyenNhan || '';
+        document.getElementById('rmDvGP').value = r.dvkhGiaiPhap || '';
         document.getElementById('rmMErr').textContent = '';
         rmPaintModal(r);
         let box = document.getElementById('rmMapBox');
@@ -9972,11 +10277,22 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     async function rmSave() {
         let r = rmEditing; if (!r) return;
         let btn = document.getElementById('rmSave'), err = document.getElementById('rmMErr'), tamSu = document.getElementById('rmTamSu').value.trim(), giaiPhap = document.getElementById('rmGiaiPhap').value.trim();
+        let dvNN = document.getElementById('rmDvNN').value.trim(), dvGP = document.getElementById('rmDvGP').value.trim(), L = rmLabels(r);
+        // 14/12: mỗi bên lưu riêng, chỉ bên mình được ghi và có thay đổi
+        let doDt = L.dt && rmCanEditRowSafe(r) && (tamSu !== String(r.tamSu || '').trim() || giaiPhap !== String(r.giaiPhap || '').trim());
+        let doDv = L.dvkh && rmCanEditDvkh(r) && (dvNN !== String(r.dvkhNguyenNhan || '').trim() || dvGP !== String(r.dvkhGiaiPhap || '').trim());
         btn.disabled = true; err.textContent = '';
         try {
-            let j = await (await apiFetch('api/rm/note', { method: 'POST', body: JSON.stringify({ id: r.id, tamSu, giaiPhap }) })).json();
-            if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
-            Object.assign(r, { tamSu, giaiPhap, tamSuBy: j.tamSuBy, tamSuAt: j.tamSuAt });
+            if (doDt) {
+                let j = await (await apiFetch('api/rm/note', { method: 'POST', body: JSON.stringify({ id: r.id, tamSu, giaiPhap }) })).json();
+                if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
+                Object.assign(r, { tamSu, giaiPhap, tamSuBy: j.tamSuBy, tamSuAt: j.tamSuAt });
+            }
+            if (doDv) {
+                let j = await (await apiFetch('api/rm/note', { method: 'POST', body: JSON.stringify({ id: r.id, side: 'dvkh', nguyenNhan: dvNN, giaiPhap: dvGP }) })).json();
+                if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
+                Object.assign(r, { dvkhNguyenNhan: dvNN, dvkhGiaiPhap: dvGP, dvkhBy: j.dvkhBy, dvkhAt: j.dvkhAt });
+            }
             bootstrap.Modal.getOrCreateInstance(document.getElementById('rmModal')).hide();
             let page = rmPage; rmApply(); rmPage = Math.min(page, Math.max(1, Math.ceil(rmFiltered.length / CLCS_PAGE))); rmRender();
         } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
@@ -9988,11 +10304,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     function rmExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
-        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Người cập nhật', 'Lúc']]
+        let aoa = [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Chi nhánh', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Nhãn', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Người cập nhật', 'Lúc', 'DVKH — Nguyên nhân / Khó khăn', 'DVKH — Giải pháp / Bài học', 'DVKH cập nhật', 'Lúc (DVKH)']]
             .concat(rmFiltered.map(r => [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.soNgaySD ?? '', rmUse(r) === null ? '' : Math.round(rmUse(r) * 10) / 10, r.chiNhanh || '', r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map',
-                r.doiTacQuanLy || '', r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.giaiPhap || '', r.tamSuBy || '', r.tamSuAt || '']));
+                r.doiTacQuanLy || '', r.phanLoaiRM || '', r.loi || '', rmNhanText(r), r.tamSu || '', r.giaiPhap || '', r.tamSuBy || '', r.tamSuAt || '', r.dvkhNguyenNhan || '', r.dvkhGiaiPhap || '', r.dvkhBy || '', r.dvkhAt || '']));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [13, 12, 9, 10, 12, 9, 20, 12, 16, 18, 9, 10, 50, 50, 55, 12, 18].map(w => ({ wch: w }));
+        ws['!cols'] = [13, 12, 9, 10, 12, 9, 20, 12, 16, 18, 9, 10, 50, 14, 50, 55, 12, 18, 50, 55, 12, 18].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, 'RM dang tiec');
         XLSX.writeFile(wb, `RM_dang_tiec_${lichIso(new Date())}.xlsx`);
     }
@@ -10064,11 +10380,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // Gom nhóm theo field (bỏ Chưa map: Đội trưởng trống / Đối tác trống)
     function rptGroups(rows, field, cfg) {
         let m = new Map();
+        const isDone = cfg.groupDone || cfg.done;
         rows.forEach(r => {
+            if (cfg.groupRow && !cfg.groupRow(r)) return;
             let k = String(r[field] || '').trim(); if (!k || (field === 'doiTruong' && !String(r.doiTruong || '').trim())) return;
             if (!m.has(k)) m.set(k, { key: k, doiTac: r.doiTacQuanLy || '', total: 0, done: 0, oldest: 0 });
             let g = m.get(k); g.total++;
-            if (cfg.done(r)) g.done++; else g.oldest = Math.max(g.oldest, rptDays(cfg.date(r)));
+            if (isDone(r)) g.done++; else g.oldest = Math.max(g.oldest, rptDays(cfg.date(r)));
         });
         return [...m.values()].map(g => Object.assign(g, { todo: g.total - g.done, rate: g.total ? g.done / g.total * 100 : null }))
             .sort((a, b) => b.total - a.total || a.key.localeCompare(b.key, 'vi'));
@@ -10236,7 +10554,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const rmUse = r => (r.soNgaySD === null || r.soNgaySD === undefined || r.soNgaySD === '' || !Number.isFinite(Number(r.soNgaySD))) ? null : Number(r.soNgaySD) / 30;
     const rmUseText = r => { let m = rmUse(r); return m === null ? '' : m.toFixed(1).replace('.', ',') + ' tháng'; };
     const rmTuoi = r => { let m = rmUse(r); return m === null ? '' : m < 6 ? 'lt6' : m < 12 ? '6_12' : m < 24 ? '12_24' : 'ge24'; };
-    const rmDone = r => !!(String(r.tamSu || '').trim() && String(r.giaiPhap || '').trim());   // 12/12: đủ 2 cột
+    // 14/12: Đã giải trình = mọi bên mang nhãn đều ghi đủ 2 ô của mình
+    const rmDone = r => { let L = rmLabels(r); return (!L.dt || rmSideDone(r, 'dt')) && (!L.dvkh || rmSideDone(r, 'dvkh')); };
     function rmScopeText() {
         let parts = [], v = id => document.getElementById(id).value;
         if (v('rmThang')) parts.push('Tháng ' + v('rmThang'));
@@ -10253,6 +10572,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         else { document.getElementById('rmDoiTac').value = g.doiTac; rmFillTeams(); document.getElementById('rmDoiTruong').value = g.key; }
         rmApply(); document.getElementById('rmTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    const rmNhanText = r => { let L = rmLabels(r); return [L.dt ? 'Đối tác' : '', L.dvkh ? 'DVKH' : ''].filter(Boolean).join(' + '); };
     const rmLoiKeys = r => String(r.loiNhom || '').split('|').filter(Boolean).map(c => RM_LOI_LABEL[c] || c);
     function rmRptCfg() {
         let rows = rmFiltered;
@@ -10261,7 +10581,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             done: rmDone, date: r => clcsParseTime(r.ngayRM), scope: rmScopeText(),
             gaugeTitle: 'Tỉ lệ đã giải trình', gaugeSub: 'ca đủ Nguyên nhân / Khó khăn + Giải pháp / Bài học / tổng ca RM', doneLbl: 'Đã giải trình', todoLbl: 'Chưa giải trình',
             donutTitle: 'Cơ cấu theo Nhóm lỗi', donutKeys: rmLoiKeys, donutFoot: rows => `1 ca có thể thuộc nhiều nhóm lỗi · ${rows.filter(r => !rmLoiKeys(r).length).length} ca không ghi lỗi`,
-            alertTitle: 'Cảnh báo Đội trưởng — ca RM chưa giải trình', drill: rmRptDrill,
+            alertTitle: 'Cảnh báo Đội trưởng — ca RM chưa giải trình (bên Đối tác)', drill: rmRptDrill,
+            // 14/12: xếp hạng + cảnh báo theo Đội trưởng / Đối tác chỉ tính ca nhãn Đối tác, xong = bên Đối tác đã đủ 2 ô
+            groupRow: r => rmLabels(r).dt, groupDone: r => rmSideDone(r, 'dt'),
             spot: ({ rows, fmt }) => {
                 const empty = '<li class="small" style="color:var(--slate-soft);">Chưa có dữ liệu</li>';
                 let loi = rptCount(rows, rmLoiKeys)[0], ward = rptCount(rows, r => [String(r.phuongXa || '').trim()])[0], ktv = rptCount(rows, r => [String(r.ktvAU || '').trim()])[0];
@@ -10302,14 +10624,397 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 ['Phường - Xã', ['Phường/Xã', 'Số ca', 'Đã giải trình', 'Chưa giải trình'], rptCount(rows, r => [String(r.phuongXa || '').trim() || '(trống)']).map(([k, n]) => { let d = rows.filter(r => (String(r.phuongXa || '').trim() || '(trống)') === k && rmDone(r)).length; return [k, n, d, n - d]; }), [28, 10, 14, 14]],
                 ['Thời gian dùng', ['Thời gian KH đã dùng (1 tháng = 30 ngày)', 'Số ca'], RM_TUOI.map(([k, l]) => [l, rows.filter(r => rmTuoi(r) === k).length]).concat([['Không có số ngày', rows.filter(r => !rmTuoi(r)).length]]), [40, 10]]
             ],
-            list: rows => ({ aoa: [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Trạng thái', 'Tồn (ngày)']]
+            list: rows => ({ aoa: [['Số HĐ', 'Ngày rời mạng', 'Tháng RM', 'Số ngày sử dụng', 'Thời gian dùng (tháng)', 'Phường/Xã', 'NV AU', 'KTV AU', 'Đội trưởng', 'Đối tác', 'Phân loại RM', 'Lỗi', 'Nhãn', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'DVKH — Nguyên nhân / Khó khăn', 'DVKH — Giải pháp / Bài học', 'Trạng thái', 'Tồn (ngày)']]
                 .concat(rows.map(r => { let m = rmUse(r); return [r.soHopDong, r.ngayRM, rmMonth(r.ngayRM), r.soNgaySD ?? '', m === null ? '' : Math.round(m * 10) / 10, r.phuongXa || '', r.nvAU || '', r.ktvAU || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '',
-                    r.phanLoaiRM || '', r.loi || '', r.tamSu || '', r.giaiPhap || '', rmDone(r) ? 'Đã giải trình' : 'Chưa giải trình', rmDone(r) ? '' : rptDays(clcsParseTime(r.ngayRM))]; })), widths: [13, 12, 9, 10, 12, 20, 12, 16, 18, 9, 10, 50, 50, 55, 14, 9] }),
+                    r.phanLoaiRM || '', r.loi || '', rmNhanText(r), r.tamSu || '', r.giaiPhap || '', r.dvkhNguyenNhan || '', r.dvkhGiaiPhap || '', rmDone(r) ? 'Đã giải trình' : 'Chưa giải trình', rmDone(r) ? '' : rptDays(clcsParseTime(r.ngayRM))]; })), widths: [13, 12, 9, 10, 12, 20, 12, 16, 18, 9, 10, 50, 14, 50, 55, 50, 55, 14, 9] }),
             file: 'BaoCao_RM_dang_tiec'
         };
     }
     function rmRptRender() { rptMount('rmRpt', { cfg: rmRptCfg, refresh: rmRptRender, extra: true }); rptRender('rmRpt', rmRptCfg()); }
 
+    // ================== TKM (14/12/2026): Tổng quan tồn + Tồn / HT CNB — chuyển từ trang TKM ==================
+    // Dữ liệu: GET api/tkm/data (Worker tính sẵn mức cảnh báo + loại triển khai). Tải file ở tab Dữ liệu. Nhân sự lấy từ tab Nhân Sự (api/ns/data).
+    // Ngày trong dữ liệu TKM dạng "YYYY-MM-DD HH:MM:SS" giờ VN (như trang TKM gốc).
+    const TKM_BLOCK_KV = {
+        'Phuong Trang Dai-001': 'Bien Hoa 01', 'Phuong Bien Hoa-001': 'Bien Hoa 01', 'Phuong Tan Trieu-002': 'Bien Hoa 01', 'Phuong Trang Dai-002': 'Bien Hoa 01',
+        'Phuong Tran Bien-003': 'Bien Hoa 01', 'Phuong Tan Trieu-001': 'Bien Hoa 01', 'Phuong Tran Bien-002': 'Bien Hoa 01',
+        'Phuong Tam Hiep-001': 'Bien Hoa 02', 'Phuong Long Binh-003': 'Bien Hoa 02', 'Phuong Long Binh-002': 'Bien Hoa 02', 'Phuong Phuoc Tan-001': 'Bien Hoa 02',
+        'Phuong Tam Hiep-003': 'Bien Hoa 02', 'Phuong Long Hung-001': 'Bien Hoa 02', 'Phuong Tam Phuoc-001': 'Bien Hoa 02', 'Phuong Tam Phuoc-002': 'Bien Hoa 02',
+        'Phuong Long Binh-001': 'Bien Hoa 02', 'Phuong Ho Nai-001': 'Bien Hoa 02', 'Phuong Long Hung-002': 'Bien Hoa 02', 'Phuong Ho Nai-002': 'Bien Hoa 02', 'Phuong Tam Hiep-002': 'Bien Hoa 02',
+        'Xa Long Thanh-001': 'H.Long Thanh', 'Xa Phuoc Thai-001': 'H.Long Thanh', 'Xa Binh An-001': 'H.Long Thanh', 'Xa An Phuoc-001': 'H.Long Thanh', 'Xa Long Thanh-002': 'H.Long Thanh',
+        'Xa Nhon Trach-002': 'H.Nhon Trach', 'Xa Dai Phuoc-003': 'H.Nhon Trach', 'Xa Phuoc An-001': 'H.Nhon Trach',
+        'Xa Binh Minh-001': 'H.Trang Bom', 'Xa Trang Bom-001': 'H.Trang Bom', 'Xa Tri An-001': 'H.Trang Bom', 'Xa Hung Thinh-001': 'H.Trang Bom',
+        'Phuong Bao Vinh-001': 'TP.Long Khanh', 'Phuong Long Khanh-001': 'TP.Long Khanh',
+        'Xa Cam My-002': 'H.Cam My', 'Xa Xuan Dong-002': 'H.Cam My', 'Xa Xuan Dinh-001': 'H.Cam My',
+        'Xa Xuan Hoa-001': 'H.Xuan Loc', 'Xa Xuan Loc-001': 'H.Xuan Loc', 'Xa Xuan Thanh-001': 'H.Xuan Loc',
+        'Xa Tan Phu-001': 'H.Tan Phu', 'Xa Phu Lam-001': 'H.Tan Phu', 'Xa Dinh Quan-001': 'H.Dinh Quan', 'Xa La Nga-002': 'H.Dinh Quan',
+        'Xa Gia Kiem-001': 'H.Thong Nhat', 'Xa Thong Nhat-001': 'H.Thong Nhat',
+        'Phuong Binh Phuoc-001': 'Binh Phuoc', 'Phuong Chon Thanh-001': 'Binh Phuoc', 'Phuong Phuoc Long-001': 'Binh Phuoc'
+    };
+    const TKM_KV_ORDER = ['Bien Hoa 01', 'Bien Hoa 02', 'H.Trang Bom', 'H.Long Thanh', 'H.Nhon Trach', 'TP.Long Khanh', 'H.Xuan Loc', 'H.Cam My', 'H.Tan Phu', 'H.Dinh Quan', 'H.Thong Nhat', 'Binh Phuoc'];
+    const TKM_KV_PARENT = { 'Bien Hoa 01': 'Phuong Nam DNI-01', 'Bien Hoa 02': 'Phuong Nam DNI-01', 'H.Trang Bom': 'Phuong Nam DNI-02', 'H.Long Thanh': 'Phuong Nam DNI-02', 'H.Nhon Trach': 'Phuong Nam DNI-02',
+        'TP.Long Khanh': 'Phuong Nam DNI-03', 'H.Xuan Loc': 'Phuong Nam DNI-03', 'H.Cam My': 'Phuong Nam DNI-03', 'H.Tan Phu': 'Phuong Nam DNI-04', 'H.Dinh Quan': 'Phuong Nam DNI-04', 'H.Thong Nhat': 'Phuong Nam DNI-04', 'Binh Phuoc': 'Phuong Nam BPC' };
+    const TKM_TARGETS = { 'Bien Hoa 01': 35, 'Bien Hoa 02': 36, 'H.Trang Bom': 17, 'H.Long Thanh': 17, 'H.Nhon Trach': 18, 'TP.Long Khanh': 11, 'H.Xuan Loc': 11, 'H.Cam My': 11, 'H.Tan Phu': 11, 'H.Dinh Quan': 11, 'H.Thong Nhat': 11, 'Binh Phuoc': 17 };
+    const TKM_ALERT_LABEL = { overdue: 'Quá hạn', today: 'Hôm nay', t1: 'T+1', t2: 'T+2', far: 'Tồn xa', done: 'Đã xong' };
+    const TKM_ALERT_COLOR = { overdue: '#AC2B22', today: '#C77C12', t1: '#2F6FB3', t2: '#2F8F7A', far: '#9AA3AD' };
+    const TKM_ALERTS = ['overdue', 'today', 't1', 't2', 'far'];
+    const TKM_CNB = 'Triển khai mới - CNB', TKM_NT = 'Triển khai mới - Ngoại tỉnh', TKM_PRIORITY = [TKM_CNB, TKM_NT, 'TK - Gsafe'];
+    const TKM_OVERLOAD = 4, TKM_PAGE = 50;
+    let tkmTon = [], tkmDone = [], tkmMap = { block: {}, to: {}, target: {} }, tkmInfo = { ton: {}, done: {} }, tkmCanUp = false, tkmLoaded = false, tkmLoading = null;
+    let tkmCat = '', tkmPage = 1, tkmChart = null, tkmToAuto = {}, tkmToAutoBlock = {}, tkmLoad = {}, tkmStaff = null;
+    let tkmNsState = { dtr: '', nv: '', closed: {}, init: false };
+    const tkmBlockKey = raw => { let t = String(raw || '').trim(), m = t.match(/^(.*-\d{3})/); return m ? m[1] : t; };
+    const tkmLookupBlock = (key, full) => tkmMap.block[key] || (full && tkmMap.block[full]) || TKM_BLOCK_KV[key] || '';
+    const tkmToKv = t => { let k = String(t || '').trim().toUpperCase(); return tkmMap.to[k] || tkmToAuto[k] || 'Khu vực khác'; };
+    const tkmTarget = kv => Object.prototype.hasOwnProperty.call(tkmMap.target, kv) ? Number(tkmMap.target[kv]) || 0 : (TKM_TARGETS[kv] || 0);
+    const tkmPartnerKey = v => String(v == null ? '' : v).replace(/^phuong\s*nam\s*/i, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const tkmFmt = t => { let m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(t || ''); return m ? `${m[3]}/${m[2]} ${m[4]}:${m[5]}` : (t || ''); };
+    const tkmFmtDay = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+    const tkmTodayVn = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    const tkmKvSort = list => [...TKM_KV_ORDER.filter(k => list.includes(k)), ...list.filter(k => !TKM_KV_ORDER.includes(k)).sort()];
+    const tkmActive = () => tkmTon.filter(r => !r.isDone && (!tkmCat || r.tkCategory === tkmCat));
+
+    async function tkmFetch(force) {
+        if (tkmLoading) return tkmLoading;
+        if (tkmLoaded && !force) { tkmRenderAll(); return; }
+        if (force) tkmStaff = null;   // Tải lại: lấy lại cả Nhân Sự (thêm / sửa nhân sự hiện ngay)
+        tkmLoading = (async () => {
+            try {
+                let res = await apiFetch('api/tkm/data', { method: 'GET' }), j = await res.json();
+                if (!res.ok || !j.success) throw new Error(j.error || 'HTTP ' + res.status);
+                tkmTon = j.ton || []; tkmDone = j.done || []; tkmMap = Object.assign({ block: {}, to: {}, target: {} }, j.map || {}); tkmInfo = j.info || { ton: {}, done: {} }; tkmCanUp = !!j.canUpload;
+                tkmPrepare(); tkmLoaded = true;
+            } catch (e) {
+                ['tkmTonInfo', 'tkmKvInfo'].forEach(id => { document.getElementById(id).innerHTML = `<span style="color:var(--red);">Không tải được dữ liệu TKM: ${escapeHtml(e.message)}</span>`; });
+            } finally { tkmLoading = null; }
+            if (tkmLoaded) tkmRenderAll();
+        })();
+        return tkmLoading;
+    }
+    function tkmPrepare() {
+        tkmTon.forEach(r => { r.blockKey = tkmBlockKey(r.block); r.khuVuc = tkmLookupBlock(r.blockKey, String(r.block || '').trim()) || 'Khu vực khác'; });
+        // Tổ (Mobinet) → Khu vực tự suy: Tổ = Nhân sự trong file Tồn → Block nhân sự (cắt đuôi) xuất hiện nhiều nhất → Khu vực
+        let votes = {}; tkmToAuto = {}; tkmToAutoBlock = {};
+        tkmTon.forEach(r => { let t = String(r.nhanSu || '').trim().toUpperCase(), bk = tkmBlockKey(r.blockNhanSu); if (!t || !bk) return; (votes[t] = votes[t] || {})[bk] = (votes[t][bk] || 0) + 1; });
+        Object.keys(votes).forEach(t => { let best = Object.entries(votes[t]).sort((a, b) => b[1] - a[1])[0][0]; tkmToAutoBlock[t] = best; let kv = tkmLookupBlock(best); if (kv) tkmToAuto[t] = kv; });
+        tkmDone.forEach(d => { d.khuVuc = tkmToKv(d.toMa); });
+        tkmLoad = {}; tkmTon.filter(r => !r.isDone).forEach(r => { let k = String(r.nhanSu || '').trim(); if (k) tkmLoad[k] = (tkmLoad[k] || 0) + 1; });
+    }
+    function tkmInfoText() {
+        let t = tkmInfo.ton || {}, d = tkmInfo.done || {};
+        let a = t.at ? `Tồn: <b>${escapeHtml(t.file || '')}</b> · ${escapeHtml(t.at)} · ${escapeHtml(t.by || '')}` : 'Chưa có file Tồn';
+        let b = d.at ? `Hoàn tất: <b>${escapeHtml(d.file || '')}</b>${d.from ? ` (${escapeHtml(tkmFmtDay(d.from))}${d.to && d.to !== d.from ? ' – ' + escapeHtml(tkmFmtDay(d.to)) : ''})` : ''} · ${escapeHtml(d.at)} · ${escapeHtml(d.by || '')}` : 'chưa có file Hoàn tất';
+        return `<i class="bi bi-database me-1" aria-hidden="true"></i>${a} · ${b}${tkmCanUp ? '' : ''}`;
+    }
+    function tkmRenderAll() {
+        document.getElementById('tkmTonInfo').innerHTML = tkmInfoText();
+        document.getElementById('tkmKvInfo').innerHTML = tkmInfoText();
+        document.getElementById('tkmMapBtn').classList.toggle('d-none', !tkmCanUp);
+        let t = tkmInfo.ton || {}, d = tkmInfo.done || {};
+        document.getElementById('tkmDlTonSt').textContent = t.at ? `Đang có: ${t.file || ''} · ${t.n || 0} dòng · ${t.at} · ${t.by || ''}` : 'Chưa có dữ liệu.';
+        document.getElementById('tkmDlDoneSt').textContent = d.at ? `Đang có: ${d.file || ''} · ${d.n || 0} dòng · ${d.at} · ${d.by || ''}` : 'Chưa có dữ liệu.';
+        tkmRenderCats(); tkmRenderKpis(); tkmFillFilters(); tkmRenderTable(); tkmRenderUnmatched();
+        if (document.getElementById('tkmTonContent').classList.contains('active')) tkmRenderChart();
+        tkmRenderKv();
+        if (document.getElementById('tkmKvContent').classList.contains('active')) tkmLoadStaff().then(tkmRenderNs);
+    }
+    function tkmRenderCats() {
+        let act = tkmTon.filter(r => !r.isDone), cnt = {};
+        act.forEach(r => { cnt[r.tkCategory] = (cnt[r.tkCategory] || 0) + 1; });
+        let cats = [...TKM_PRIORITY.filter(k => cnt[k]), ...Object.keys(cnt).filter(k => !TKM_PRIORITY.includes(k)).sort()];
+        if (tkmCat && !cnt[tkmCat]) tkmCat = '';
+        const chip = (val, label, n) => `<button type="button" class="tk-chip${tkmCat === val ? ' is-on' : ''}" aria-pressed="${tkmCat === val}" data-c="${escapeHtml(val)}" onclick="tkmSetCat(this.dataset.c)">${escapeHtml(label)} <span class="tk-chip-n">${n.toLocaleString('vi-VN')}</span></button>`;
+        document.getElementById('tkmCatRow').innerHTML = chip('', 'Tất cả', act.length) + cats.map(c => chip(c, c, cnt[c])).join('');
+    }
+    function tkmSetCat(c) { tkmCat = c || ''; tkmPage = 1; tkmRenderCats(); tkmRenderKpis(); tkmRenderTable(); tkmRenderChart(); }
+    function tkmRenderKpis() {
+        let a = tkmActive(), n = k => a.filter(r => r.alert === k).length.toLocaleString('vi-VN');
+        document.getElementById('tkmKpiTotal').textContent = a.length.toLocaleString('vi-VN');
+        [['Overdue', 'overdue'], ['Today', 'today'], ['T1', 't1'], ['T2', 't2'], ['Far', 'far']].forEach(([id, k]) => { document.getElementById('tkmKpi' + id).textContent = n(k); });
+    }
+    function tkmRenderChart() {
+        let a = tkmActive(), by = {}, dtOf = {};
+        a.forEach(r => { let kv = r.khuVuc; if (!by[kv]) { by[kv] = { overdue: 0, today: 0, t1: 0, t2: 0, far: 0 }; dtOf[kv] = TKM_KV_PARENT[kv] || (r.doiTac || 'Không rõ'); } by[kv][r.alert] = (by[kv][r.alert] || 0) + 1; });
+        let kvs = tkmKvSort(Object.keys(by));
+        if (tkmChart) { tkmChart.destroy(); tkmChart = null; }
+        let cv = document.getElementById('tkmChartCv'); if (!cv || typeof Chart === 'undefined') return;
+        document.querySelector('#tkmTonContent .tkm-chart-box').style.minWidth = Math.max(320, kvs.length * 70) + 'px';
+        tkmChart = new Chart(cv, {
+            type: 'bar', plugins: [ChartDataLabels],
+            data: { labels: kvs.map(k => [k, tkmPartnerKey(dtOf[k]) || '']), datasets: TKM_ALERTS.map(k => ({ label: TKM_ALERT_LABEL[k], data: kvs.map(kv => by[kv][k] || 0), backgroundColor: TKM_ALERT_COLOR[k], stack: 's', maxBarThickness: 46, borderRadius: 4 })) },
+            options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                datalabels: { display: c => c.dataset.data[c.dataIndex] > 0, color: '#fff', font: { weight: '700', size: 11 } } },
+                scales: { x: { stacked: true, ticks: { font: { size: 11 } } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grace: '8%' } } }
+        });
+    }
+    function tkmFillFilters() {
+        const fill = (id, vals, ph) => { let s = document.getElementById(id), cur = s.value; s.innerHTML = `<option value="">${ph}</option>` + vals.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join(''); s.value = vals.includes(cur) ? cur : ''; };
+        let dt = document.getElementById('tkmFDoiTac').value, kv = document.getElementById('tkmFKv').value;
+        fill('tkmFDoiTac', [...new Set(tkmTon.map(r => r.doiTac).filter(Boolean))].sort(), 'Tất cả');
+        let r1 = dt ? tkmTon.filter(r => r.doiTac === dt) : tkmTon;
+        fill('tkmFKv', tkmKvSort([...new Set(r1.map(r => r.khuVuc))]), 'Tất cả');
+        let r2 = kv ? r1.filter(r => r.khuVuc === kv) : r1;
+        fill('tkmFNs', [...new Set(r2.map(r => r.nhanSu).filter(Boolean))].sort(), 'Tất cả');
+    }
+    function tkmRenderTable() {
+        let q = hiNorm(document.getElementById('tkmSearch').value), al = document.getElementById('tkmFAlert').value, dt = document.getElementById('tkmFDoiTac').value,
+            kv = document.getElementById('tkmFKv').value, ns = document.getElementById('tkmFNs').value, over = document.getElementById('tkmFOver').checked;
+        let rows = tkmTon.filter(r => {
+            if (al ? r.alert !== al : r.isDone) return false;
+            if (tkmCat && r.tkCategory !== tkmCat) return false;
+            if (dt && r.doiTac !== dt) return false;
+            if (kv && r.khuVuc !== kv) return false;
+            if (ns && r.nhanSu !== ns) return false;
+            if (over && (tkmLoad[String(r.nhanSu || '').trim()] || 0) <= TKM_OVERLOAD) return false;
+            if (q && !hiNorm([r.soHopDong, r.tenKH, r.nhanSu, r.doiTac].join(' ')).includes(q)) return false;
+            return true;
+        }).sort((a, b) => TKM_ALERTS.indexOf(a.alert) - TKM_ALERTS.indexOf(b.alert) || String(a.henDo || a.henXanh).localeCompare(String(b.henDo || b.henXanh)));
+        let pages = Math.max(1, Math.ceil(rows.length / TKM_PAGE)); if (tkmPage > pages) tkmPage = pages;
+        let view = rows.slice((tkmPage - 1) * TKM_PAGE, tkmPage * TKM_PAGE);
+        document.getElementById('tkmCount').textContent = `· ${rows.length.toLocaleString('vi-VN')} dòng`;
+        const load = ns => { let k = String(ns || '').trim(), n = k ? (tkmLoad[k] || 0) : 0; return n > 1 ? ` <span class="tkm-load${n > TKM_OVERLOAD ? ' is-over' : ''}" title="${escapeHtml(k)} đang cầm ${n} ca tồn">${n} ca</span>` : ''; };
+        document.getElementById('tkmTable').innerHTML = `<thead><tr><th>Số HĐ</th><th>Đối tác · Khu vực</th><th>Sale HĐ</th><th>Nhân sự</th><th>Hẹn xanh</th><th>Hẹn đỏ</th><th>Cảnh báo</th><th>Ghi chú</th></tr></thead><tbody>` +
+            (view.length ? view.map(r => `<tr><td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span><div class="clcs-sub">${escapeHtml(r.tkCategory || '')}</div></td>
+                <td class="small">${escapeHtml(r.doiTac || '')}<div class="clcs-sub">${escapeHtml(r.khuVuc)}</div></td><td class="small">${escapeHtml(r.saleHD || '')}</td>
+                <td class="small text-nowrap">${escapeHtml(r.nhanSu || '')}${load(r.nhanSu)}</td><td class="mono small text-nowrap">${escapeHtml(tkmFmt(r.henXanh))}</td><td class="mono small text-nowrap">${escapeHtml(tkmFmt(r.henDo))}</td>
+                <td><span class="tkm-badge is-${r.alert}">${escapeHtml(TKM_ALERT_LABEL[r.alert] || r.alert)}</span></td><td class="small tkm-note">${escapeHtml(r.ghiChu || '')}</td></tr>`).join('')
+                : `<tr><td colspan="8" class="text-center py-4" style="color:var(--slate);">${tkmTon.length ? 'Không có dòng nào khớp bộ lọc.' : 'Chưa có dữ liệu Tồn — tải file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
+        document.getElementById('tkmPager').innerHTML = pages > 1 ? `<div class="d-flex justify-content-end align-items-center gap-2 p-3 pt-2 small">
+            <button class="filter-reset-btn" ${tkmPage <= 1 ? 'disabled' : ''} onclick="tkmPage--; tkmRenderTable();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
+            <span>Trang ${tkmPage}/${pages}</span><button class="filter-reset-btn" ${tkmPage >= pages ? 'disabled' : ''} onclick="tkmPage++; tkmRenderTable();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
+    }
+    function tkmRenderUnmatched() {
+        let box = document.getElementById('tkmUnmatched');
+        let bl = {}; tkmTon.filter(r => !r.isDone && r.khuVuc === 'Khu vực khác' && r.blockKey).forEach(r => { bl[r.blockKey] = (bl[r.blockKey] || 0) + 1; });
+        let to = {}; tkmDone.filter(d => d.cat && d.khuVuc === 'Khu vực khác').forEach(d => { let k = String(d.toMa || '').trim().toUpperCase() || '(trống)'; to[k] = (to[k] || 0) + 1; });
+        let bk = Object.entries(bl).sort((a, b) => b[1] - a[1]), tk = Object.entries(to).sort((a, b) => b[1] - a[1]);
+        if (!tkmCanUp || (!bk.length && !tk.length)) { box.classList.add('d-none'); return; }
+        const item = (k, n, kind, unit) => `<button type="button" class="rm-top-chip" data-k="${escapeHtml(k)}" onclick="tkmOpenMap(this.dataset.k, '${kind}')"><b>${n}</b> ${escapeHtml(k)} <span class="clcs-sub">${unit} · gán →</span></button>`;
+        box.innerHTML = `<div class="fw-bold mb-1" style="color:var(--red);"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>Block / Tổ chưa khớp Khu vực</div>
+            <div class="small mb-2" style="color:var(--slate);">Đang tạm xếp vào "Khu vực khác". Bấm để gán Khu vực.</div>
+            <div class="rm-top">${bk.map(([k, n]) => item(k, n, 'block', 'dòng tồn')).join('')}${tk.map(([k, n]) => item(k, n, 'to', 'hoàn tất')).join('')}</div>`;
+        box.classList.remove('d-none');
+    }
+    // ---- Tồn / HT CNB theo Khu vực ----
+    function tkmRenderKv() {
+        const empty = () => ({ overdue: 0, today: 0, t1: 0, t2: 0, far: 0, ngoai: 0, cnb: 0, nt: 0, kpdv: 0, target: 0 });
+        let by = {}, ignored = 0;
+        const touch = (dt, kv) => { by[dt] = by[dt] || {}; if (!by[dt][kv]) { by[dt][kv] = empty(); by[dt][kv].target = tkmTarget(kv); } return by[dt][kv]; };
+        const parent = (kv, dt) => TKM_KV_PARENT[kv] || String(dt || 'Không rõ').trim() || 'Không rõ';
+        tkmTon.filter(r => !r.isDone && r.tkCategory === TKM_CNB).forEach(r => { touch(parent(r.khuVuc, r.doiTac), r.khuVuc)[r.alert]++; });
+        tkmTon.filter(r => !r.isDone && r.tkCategory === TKM_NT).forEach(r => { touch(parent(r.khuVuc, r.doiTac), r.khuVuc).ngoai++; });
+        tkmDone.forEach(d => { if (!d.cat) { ignored++; return; } touch(parent(d.khuVuc, d.doiTac), d.khuVuc)[d.cat]++; });
+        const add = (a, b) => Object.keys(a).forEach(k => a[k] += b[k] || 0);
+        const cells = c => {
+            let ton = TKM_ALERTS.reduce((s, k) => s + (c[k] || 0), 0), got = c.cnb + c.kpdv, lack = Math.max(0, c.target - got);
+            let pct = c.target > 0 ? (Math.round(got / c.target * 1000) / 10).toString().replace('.', ',') + '%' : '-';
+            return `<td class="is-bad">${c.overdue}</td><td class="is-warn">${c.today}</td><td>${c.t1}</td><td>${c.t2 + c.far}</td><td class="fw-bold">${ton}</td>`
+                + `<td class="tkm-sep">${c.target || '-'}</td><td class="is-good">${got}</td><td class="fw-bold">${pct}</td><td class="${lack > 0 ? 'is-bad' : ''}">${c.target ? (lack > 0 ? '(' + lack + ')' : '0') : '-'}</td>`
+                + `<td class="tkm-sep">${c.ngoai}</td><td>${c.nt}</td>`;
+        };
+        let grand = empty(), body = '';
+        Object.keys(by).sort().forEach(dt => {
+            let kvs = tkmKvSort(Object.keys(by[dt])), sub = empty(); kvs.forEach(k => add(sub, by[dt][k])); add(grand, sub);
+            body += `<tr class="tkm-kv-grp"><td>${escapeHtml(dt)}</td>${cells(sub)}</tr>` + kvs.map(k => `<tr><td class="tkm-kv-name">${escapeHtml(k)}</td>${cells(by[dt][k])}</tr>`).join('');
+        });
+        document.getElementById('tkmKvWrap').innerHTML = `<table class="table table-sm align-middle mb-0 tkm-kv"><thead>
+            <tr><th rowspan="2">Khu vực</th><th colspan="5" class="text-center">Tồn CNB</th><th colspan="4" class="text-center tkm-sep">Hoàn tất CNB</th><th colspan="2" class="text-center tkm-sep">TKM Ngoại tỉnh</th></tr>
+            <tr><th>Quá hạn</th><th>Hôm nay</th><th>T+1</th><th>T+2 trở đi</th><th>Tổng</th><th class="tkm-sep">KH CNB</th><th>HT</th><th>% thực hiện</th><th>SL còn thiếu</th><th class="tkm-sep">Tồn</th><th>Hoàn tất</th></tr></thead><tbody>`
+            + (body ? body + `<tr class="tkm-kv-total"><td>TỔNG CỘNG</td>${cells(grand)}</tr>` : `<tr><td colspan="12" class="text-center py-4" style="color:var(--slate);">Chưa có dữ liệu Tồn CNB / Hoàn tất — tải file ở tab Dữ liệu.</td></tr>`) + '</tbody></table>';
+        let d = tkmInfo.done || {};
+        document.getElementById('tkmKvNote').textContent = d.at ? `Hoàn tất${d.from ? ' ngày ' + tkmFmtDay(d.from) + (d.to && d.to !== d.from ? ' – ' + tkmFmtDay(d.to) : '') : ''}: ${tkmDone.length} giao dịch${ignored ? ` (${ignored} giao dịch loại khác không tính)` : ''}. Khu vực của hoàn tất lấy theo Tổ.` : 'Chưa có file Hoàn tất.';
+    }
+    // ---- Theo nhân sự (Nhân Sự của dash; mỗi Đối tác xem đội mình) ----
+    async function tkmLoadStaff() {
+        if (tkmStaff) return tkmStaff;
+        try { let j = await (await apiFetch('api/ns/data', { method: 'GET' })).json(); tkmStaff = (j && j.dataNS) || []; } catch (e) { tkmStaff = []; }
+        return tkmStaff;
+    }
+    function tkmNsToggle(nv) { tkmNsState.closed[nv] = !tkmNsState.closed[nv]; tkmRenderNs(); }
+    function tkmNsAll(open) { tkmNsState.closed = {}; if (!open) document.querySelectorAll('#tkmNsTable tr.tkm-ns-st').forEach(tr => { tkmNsState.closed[tr.dataset.nv] = true; }); tkmRenderNs(); }
+    function tkmRenderNs() {
+        let staffAll = (tkmStaff || []).filter(s => String(s.dvkh || '').toUpperCase() !== 'OFF' && s.mobinet);
+        let u = currentUser || {}, full = ['admin', 'superadmin', 'viewer'].includes(u.role) || !u.doiTac || u.doiTac === 'ALL';
+        let dtSel = document.getElementById('tkmNsDt');
+        let partners = [...new Set(staffAll.map(s => tkmPartnerKey(s.doiTacQuanLy)).filter(Boolean))].sort();
+        if (!full && u.doiTac && !partners.includes(tkmPartnerKey(u.doiTac))) partners.push(tkmPartnerKey(u.doiTac));
+        let cur = dtSel.value || (!full ? tkmPartnerKey(u.doiTac) : (partners.includes('DNI02') ? 'DNI02' : partners[0] || ''));
+        dtSel.innerHTML = partners.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        dtSel.value = partners.includes(cur) ? cur : (partners[0] || ''); dtSel.disabled = !full;
+        if (!tkmNsState.init) { tkmNsState.init = true; if ((u.doiTruong || '').trim()) tkmNsState.dtr = u.doiTruong.trim(); }
+        let P = dtSel.value;
+        let today = tkmTodayVn(), last = (tkmInfo.done || {}).to || '', day = last && last < today ? last : today, dayL = tkmFmtDay(day).slice(0, 5), stale = day !== today;
+        let staff = {};
+        staffAll.filter(s => tkmPartnerKey(s.doiTacQuanLy) === P).forEach(s => { let m = String(s.mobinet).trim().toUpperCase(); staff[m] = { nv: m, ten: s.ten || '', dtr: s.doiTruong || 'Chưa rõ', t: [], ht: 0 }; });
+        const stray = m => staff[m] || (staff[m] = { nv: m, ten: '', dtr: 'Chưa map nhân sự', t: [], ht: 0, stray: true });
+        tkmTon.forEach(r => {
+            if (r.isDone || r.tkCategory !== TKM_CNB) return;
+            let m = String(r.nhanSu || '').trim().toUpperCase() || '(chưa phân tuyến)', inKv = tkmPartnerKey(TKM_KV_PARENT[r.khuVuc]) === P;
+            if (!staff[m] && !inKv) return; stray(m).t.push(r);
+        });
+        tkmDone.forEach(d => {
+            if (d.cat !== 'cnb' || String(d.ngayHoanTat || '').slice(0, 10) !== day) return;
+            let m = String(d.toMa || '').trim().toUpperCase();
+            if (staff[m]) staff[m].ht++; else if (m && tkmPartnerKey(TKM_KV_PARENT[d.khuVuc]) === P) stray(m).ht++;
+        });
+        let all = Object.values(staff), roster = all.filter(o => !o.stray), avg = roster.length ? roster.reduce((a, o) => a + o.t.length, 0) / roster.length : 0;
+        const heavy = o => o.t.length >= 3 && o.t.length > avg * 1.5;
+        let dtrs = [...new Set(all.map(o => o.dtr))].sort((a, b) => a.startsWith('Chưa') - b.startsWith('Chưa') || a.localeCompare(b, 'vi'));
+        if (tkmNsState.dtr && !dtrs.includes(tkmNsState.dtr)) tkmNsState.dtr = '';
+        let nvs = all.filter(o => !tkmNsState.dtr || o.dtr === tkmNsState.dtr).sort((a, b) => a.nv.localeCompare(b.nv));
+        if (tkmNsState.nv && !nvs.some(o => o.nv === tkmNsState.nv)) tkmNsState.nv = '';
+        const fillSel = (id, opts, ph, v) => { let s = document.getElementById(id); s.innerHTML = `<option value="">${ph}</option>` + opts.map(o => `<option value="${escapeHtml(o[0])}">${escapeHtml(o[1])}</option>`).join(''); s.value = v; };
+        fillSel('tkmNsDtr', dtrs.map(d => [d, d]), 'Tất cả đội trưởng', tkmNsState.dtr);
+        fillSel('tkmNsNv', nvs.map(o => [o.nv, o.nv + (o.ten ? ' · ' + o.ten : '')]), 'Tất cả nhân sự', tkmNsState.nv);
+        let only = document.getElementById('tkmNsOnly').checked;
+        let view = all.filter(o => (!tkmNsState.dtr || o.dtr === tkmNsState.dtr) && (!tkmNsState.nv || o.nv === tkmNsState.nv) && (!only || o.ht < 1));
+        let sum = view.reduce((a, o) => { a.ton += o.t.length; a.ht += o.ht; a.no += o.ht < 1 ? 1 : 0; a.qh += o.t.filter(r => r.alert === 'overdue').length; return a; }, { ton: 0, ht: 0, no: 0, qh: 0 });
+        const kpi = (v, l, c) => `<div class="stat-item ${c || 'accent-neutral'}"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`;
+        document.getElementById('tkmNsKpis').innerHTML = `<div class="stat-strip">${kpi(sum.ton, 'PHIẾU TỒN CNB')}${kpi(sum.qh, 'TRONG ĐÓ QUÁ HẠN', sum.qh ? 'accent-red' : '')}${kpi(sum.ht, 'CNB HOÀN TẤT ' + dayL)}${kpi(sum.no + '/' + view.length, 'CHƯA CÓ CNB ' + dayL, sum.no ? 'accent-red' : 'accent-brand')}${kpi(avg.toFixed(1).replace('.', ','), 'TỒN TB / NGƯỜI')}</div>`;
+        let heavyL = view.filter(heavy).sort((a, b) => b.t.length - a.t.length), light = view.filter(o => !o.stray && !o.t.length).length;
+        document.getElementById('tkmNsHint').innerHTML = `<div class="tkm-hint">${stale ? `<div><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Cột HT CNB đang là ngày <b>${escapeHtml(dayL)}</b> (file Hoàn tất mới nhất chưa có hôm nay).</div>` : ''}${heavyL.length ? '<b>Ôm nhiều phiếu:</b> ' + heavyL.map(o => escapeHtml(o.nv) + ' (' + o.t.length + ')').join(', ') + '. ' : 'Chưa có nhân sự ôm quá nhiều phiếu. '}${light ? `<b>${light} nhân sự đang không có phiếu tồn</b> — có thể chia bớt sang.` : ''}</div>`;
+        let grp = {}; view.forEach(o => (grp[o.dtr] = grp[o.dtr] || []).push(o));
+        let body = '';
+        Object.keys(grp).sort((a, b) => a.startsWith('Chưa') - b.startsWith('Chưa') || a.localeCompare(b, 'vi')).forEach(dtr => {
+            let list = grp[dtr].sort((a, b) => b.t.length - a.t.length || a.nv.localeCompare(b.nv)), ton = list.reduce((a, o) => a + o.t.length, 0), ht = list.reduce((a, o) => a + o.ht, 0), okN = list.filter(o => o.ht >= 1).length;
+            body += `<tr class="tkm-ns-dtr"><td>${escapeHtml(dtr)}<div class="clcs-sub">${list.length} nhân sự</div></td><td>${ton}</td><td>${list.length ? (ton / list.length).toFixed(1).replace('.', ',') : 0}</td><td>${ht}</td><td class="${okN === list.length ? 'is-good' : 'is-bad'}">${okN}/${list.length}</td><td></td></tr>`;
+            list.forEach(o => {
+                let n = o.t.length, diff = n - avg, cnt = {}; o.t.forEach(r => { cnt[r.alert] = (cnt[r.alert] || 0) + 1; });
+                let parts = TKM_ALERTS.filter(k => cnt[k]).map(k => `<span class="tkm-badge is-${k}">${TKM_ALERT_LABEL[k]} ${cnt[k]}</span>`).join(' ');
+                let tag = heavy(o) ? '<span class="tkm-badge is-overdue">Ôm nhiều</span> ' : (!n && !o.stray ? '<span class="tkm-badge is-good">Không có tồn</span> ' : '');
+                let open = !tkmNsState.closed[o.nv] && n > 0;
+                body += `<tr class="tkm-ns-st" data-nv="${escapeHtml(o.nv)}" ${n ? 'onclick="tkmNsToggle(this.dataset.nv)" style="cursor:pointer;"' : ''}><td class="tkm-ns-name">${n ? (open ? '▾ ' : '▸ ') : ''}${escapeHtml(o.nv)}${o.ten ? `<div class="clcs-sub">${escapeHtml(o.ten)}</div>` : ''}</td>`
+                    + `<td class="${heavy(o) ? 'is-bad fw-bold' : ''}">${n}</td><td class="${diff > 0 ? 'is-bad' : diff < 0 ? 'is-good' : ''}">${o.stray ? '' : (diff > 0 ? '+' : '') + diff.toFixed(1).replace('.', ',')}</td>`
+                    + `<td class="${o.ht >= 1 ? 'is-good' : 'is-bad'}">${o.ht}</td><td class="${o.ht >= 1 ? 'is-good' : 'is-bad'}">${o.ht >= 1 ? 'Đạt' : 'Chưa'}</td><td class="small">${tag}${parts}</td></tr>`;
+                if (open) body += `<tr class="tkm-ns-sub"><td colspan="6"><table class="table table-sm mb-0"><thead><tr><th>Số HĐ</th><th>Khu vực / Block</th><th>Tạo PTC</th><th>Hẹn xanh</th><th>Hẹn đỏ</th><th>Mức</th><th>Ghi chú</th></tr></thead><tbody>`
+                    + o.t.slice().sort((a, b) => TKM_ALERTS.indexOf(a.alert) - TKM_ALERTS.indexOf(b.alert)).map(r => `<tr><td class="mono">${escapeHtml(r.soHopDong)}</td><td>${escapeHtml(r.khuVuc)}<div class="clcs-sub">${escapeHtml(r.block || '')}</div></td>
+                        <td class="mono text-nowrap">${escapeHtml(tkmFmt(r.tgTaoPTC))}</td><td class="mono text-nowrap">${escapeHtml(tkmFmt(r.henXanh))}</td><td class="mono text-nowrap">${escapeHtml(tkmFmt(r.henDo))}</td><td><span class="tkm-badge is-${r.alert}">${TKM_ALERT_LABEL[r.alert] || r.alert}</span></td><td class="tkm-note">${escapeHtml(String(r.ghiChu || '').slice(0, 140))}</td></tr>`).join('') + '</tbody></table></td></tr>';
+            });
+        });
+        document.getElementById('tkmNsTable').innerHTML = `<thead><tr><th>Đội trưởng / Nhân sự</th><th>Tồn CNB</th><th>So với TB</th><th>HT CNB ${escapeHtml(dayL)}</th><th>Mục tiêu 1/ngày</th><th>Chi tiết tồn</th></tr></thead><tbody>`
+            + (body || `<tr><td colspan="6" class="text-center py-4" style="color:var(--slate);">${tkmStaff && tkmStaff.length ? 'Không có nhân sự nào theo bộ lọc.' : 'Chưa có dữ liệu Nhân Sự.'}</td></tr>`) + '</tbody>';
+        document.getElementById('tkmNsNote').textContent = `Tồn: phiếu Triển khai mới - CNB của nhân sự Đối tác ${P} (theo tab Nhân Sự, bỏ người đã OFF) dù ở khu vực nào, cộng phiếu thuộc khu vực của ${P} giao cho người chưa có trong Nhân Sự (dòng "Chưa map nhân sự"). HT CNB: file Hoàn tất, cột Tổ = Mobinet, loại Triển khai mới - CNB đúng ngày (không tính NT, KPDV). "So với TB" = số phiếu trừ trung bình của Đối tác; "Ôm nhiều" = từ 3 phiếu và hơn 1,5 lần trung bình. Bấm dòng nhân sự để mở / thu gọn phiếu.`;
+    }
+    // ---- Map Block / Tổ / KH CNB (người được tải file) ----
+    let tkmMapKind = 'block';
+    function tkmOpenMap(prefill, kind) {
+        if (!tkmCanUp) return;
+        tkmMapKind = kind || 'block';
+        document.getElementById('tkmMapQ').value = prefill || ''; document.getElementById('tkmMapIssues').checked = false; document.getElementById('tkmMapMsg').textContent = '';
+        tkmRenderMap();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('tkmMapModal')).show();
+    }
+    function tkmMapTab(k) { tkmMapKind = k; document.getElementById('tkmMapQ').value = ''; tkmRenderMap(); }
+    function tkmRenderMap() {
+        ['Block', 'To', 'Target'].forEach(x => document.getElementById('tkmMapTab' + x).classList.toggle('active', tkmMapKind === x.toLowerCase()));
+        document.getElementById('tkmMapAdd').classList.toggle('d-none', tkmMapKind === 'target');
+        let kvs = new Set([...TKM_KV_ORDER, ...Object.values(tkmMap.block), ...Object.values(tkmMap.to)]);
+        document.getElementById('tkmKvList').innerHTML = [...kvs].map(n => `<option value="${escapeHtml(n)}">`).join('');
+        let q = hiNorm(document.getElementById('tkmMapQ').value), issues = document.getElementById('tkmMapIssues').checked, items = [];
+        const help = { block: 'Block (đã cắt đuôi, VD <b>Phuong Tam Hiep-003</b>) → Khu vực. Sửa ô để ghi đè bảng có sẵn; xoá trống để về mặc định.',
+            to: 'Tổ (Mobinet, VD <b>DNI01.THANGND8</b>) → Khu vực. Mặc định tự suy từ Nhân sự + Block nhân sự trong file Tồn; sửa khi sai / thiếu.', target: 'KH CNB (đã gồm KPDV) của từng Khu vực. Xoá trống để về mặc định.' };
+        document.getElementById('tkmMapHelp').innerHTML = help[tkmMapKind];
+        if (tkmMapKind === 'target') {
+            [...new Set([...TKM_KV_ORDER, ...Object.keys(tkmMap.target)])].forEach(k => items.push({ k, v: String(tkmTarget(k)), custom: Object.prototype.hasOwnProperty.call(tkmMap.target, k), base: String(TKM_TARGETS[k] || 0) }));
+            document.getElementById('tkmMapHead').innerHTML = '<tr><th>Khu vực</th><th>KH CNB</th><th>Nguồn</th><th></th></tr>';
+        } else if (tkmMapKind === 'block') {
+            let use = {}; tkmTon.forEach(r => { if (r.blockKey) use[r.blockKey] = (use[r.blockKey] || 0) + 1; });
+            new Set([...Object.keys(TKM_BLOCK_KV), ...Object.keys(tkmMap.block), ...Object.keys(use)]).forEach(k => items.push({ k, v: tkmMap.block[k] || TKM_BLOCK_KV[k] || '', custom: !!tkmMap.block[k], base: TKM_BLOCK_KV[k] || '', n: use[k] || 0 }));
+            document.getElementById('tkmMapHead').innerHTML = '<tr><th>Block</th><th>Khu vực</th><th>Nguồn</th><th>Dòng tồn</th><th></th></tr>';
+        } else {
+            let use = {}; tkmDone.forEach(d => { let t = String(d.toMa || '').trim().toUpperCase(); if (t) use[t] = (use[t] || 0) + 1; });
+            new Set([...Object.keys(tkmToAutoBlock), ...Object.keys(tkmMap.to), ...Object.keys(use)]).forEach(k => items.push({ k, v: tkmMap.to[k] || tkmToAuto[k] || '', custom: !!tkmMap.to[k], base: tkmToAuto[k] || '', n: use[k] || 0 }));
+            document.getElementById('tkmMapHead').innerHTML = '<tr><th>Tổ</th><th>Khu vực</th><th>Nguồn</th><th>Hoàn tất</th><th></th></tr>';
+        }
+        items = items.filter(it => (!q || hiNorm(it.k + ' ' + it.v).includes(q)) && (!issues || !it.v || it.custom))
+            .sort((a, b) => (a.v ? 1 : 0) - (b.v ? 1 : 0) || (b.custom ? 1 : 0) - (a.custom ? 1 : 0) || a.k.localeCompare(b.k));
+        document.getElementById('tkmMapBody').innerHTML = items.slice(0, 300).map(it => `<tr><td class="mono small">${escapeHtml(it.k)}</td>
+            <td><input class="form-control form-control-sm${it.v ? '' : ' is-invalid'}" ${tkmMapKind === 'target' ? 'type="number" min="0"' : 'list="tkmKvList"'} value="${escapeHtml(it.v)}" data-key="${escapeHtml(it.k)}" data-base="${escapeHtml(it.base)}" aria-label="Khu vực của ${escapeHtml(it.k)}" onchange="tkmMapEdit(this)"></td>
+            <td><span class="tkm-badge ${!it.v ? 'is-overdue' : it.custom ? 'is-t1' : 'is-far'}">${!it.v ? 'Chưa khớp' : it.custom ? 'Đã sửa' : 'Mặc định'}</span></td>${tkmMapKind === 'target' ? '' : `<td>${it.n}</td>`}
+            <td class="text-end">${it.custom ? `<button type="button" class="filter-reset-btn" data-key="${escapeHtml(it.k)}" onclick="tkmMapSave(this.dataset.key, '')">Đặt lại</button>` : ''}</td></tr>`).join('')
+            || '<tr><td colspan="5" style="color:var(--slate);">Không có mục nào.</td></tr>';
+    }
+    function tkmMapEdit(inp) { let v = inp.value.trim(); tkmMapSave(inp.dataset.key, v === inp.dataset.base ? '' : v); }
+    function tkmMapAddNew() { let k = document.getElementById('tkmMapNewK').value.trim(), v = document.getElementById('tkmMapNewV').value.trim(); if (!k || !v) { document.getElementById('tkmMapMsg').textContent = 'Nhập đủ khoá và Khu vực.'; return; } document.getElementById('tkmMapQ').value = k; tkmMapSave(k, v); }
+    async function tkmMapSave(k, v) {
+        let msg = document.getElementById('tkmMapMsg'); msg.style.color = 'var(--slate)'; msg.textContent = 'Đang lưu…';
+        try {
+            let j = await (await apiFetch('api/tkm/map', { method: 'POST', body: JSON.stringify({ kind: tkmMapKind, k, v }) })).json();
+            if (!j.success) throw new Error(j.error || 'Không lưu được');
+            let key = tkmMapKind === 'to' ? k.toUpperCase() : k;
+            if (v === '') delete tkmMap[tkmMapKind][key]; else tkmMap[tkmMapKind][key] = tkmMapKind === 'target' ? Number(v) : v;
+            tkmPrepare(); tkmRenderAll(); tkmRenderMap(); msg.style.color = 'var(--good)'; msg.textContent = 'Đã lưu.';
+        } catch (e) { msg.style.color = 'var(--red)'; msg.textContent = 'Lưu thất bại: ' + e.message; }
+    }
+    // ---- Nhập file Tồn / Hoàn tất (tab Dữ liệu) — đọc cột theo TÊN như trang TKM ----
+    const TKM_TON_ALIASES = { soHopDong: ['số hđ', 'số hd', 'sohd'], doiTac: ['đối tác'], block: ['block'], tenKH: ['tên kh', 'tên khách hàng'], goiDichVu: ['gói dịch vụ'], tinhTrang: ['tinh trạng', 'tình trạng'],
+        tgTaoPTC: ['tg tạo ptc', 'thời gian tạo ptc'], loaiTrienKhai: ['loại triển khai'], saleHD: ['sale hđ', 'sale hd'], blockNhanSu: ['block nhân sự'], nhanSu: ['nhân sự'], henXanh: ['tg hẹn xanh', 'hẹn xanh'], henDo: ['tg hẹn đỏ', 'hẹn đỏ'],
+        ghiChu: ['ghi chú triển khai tin/pnc', 'ghi chú triển khai', 'ghi chú'] };
+    const TKM_DONE_ALIASES = { soHopDong: ['số hợp đồng', 'số hđ', 'số hd'], ngayTaoPTC: ['ngày tạo ptc'], doiTac: ['đối tác'], toMa: ['tổ'], tenKH: ['tên khách hàng', 'tên kh'], ngayHoanTat: ['ngày hoàn tất'],
+        loaiGiaoDich: ['loại giao dịch'], tinhTrangPTC: ['tình trạng ptc'], saleBan: ['sale bán'], accountTaoPTC: ['account tạo ptc'], ghiChu: ['ghi chú'] };
+    const tkmNorm = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    function tkmParseDate(v) {
+        const p2 = n => String(n).padStart(2, '0');
+        if (v == null || v === '') return '';
+        if (typeof v === 'number') { let d = new Date(Math.round((v - 25569) * 86400000)); return `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`; }
+        let s = String(v).trim(), m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (m) return `${m[3]}-${p2(m[2])}-${p2(m[1])} ${p2(m[4] || 0)}:${p2(m[5] || 0)}:${p2(m[6] || 0)}`;
+        m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+        if (m) return `${m[1]}-${m[2]}-${m[3]} ${p2(m[4] || 0)}:${p2(m[5] || 0)}:${p2(m[6] || 0)}`;
+        return s;
+    }
+    function tkmParseSheet(kind, grid) {
+        const al = kind === 'ton' ? TKM_TON_ALIASES : TKM_DONE_ALIASES, dates = kind === 'ton' ? ['tgTaoPTC', 'henXanh', 'henDo'] : ['ngayTaoPTC', 'ngayHoanTat'];
+        const find = (hn, a) => { let x = a.map(tkmNorm); return hn.findIndex(h => x.includes(h)); };
+        let hr = -1;
+        for (let r = 0; r < Math.min(grid.length, 15); r++) {
+            let hn = grid[r].map(tkmNorm);
+            if (kind === 'ton' ? (find(hn, al.soHopDong) >= 0 && find(hn, TKM_DONE_ALIASES.ngayHoanTat) < 0) : (find(hn, al.soHopDong) >= 0 && find(hn, al.ngayHoanTat) >= 0)) { hr = r; break; }
+        }
+        if (hr < 0) throw new Error(kind === 'ton' ? 'Không thấy cột "Số HĐ" — đây không phải file Tồn (báo cáo chi tiết tồn).' : 'Không thấy cột "Số hợp đồng" + "Ngày hoàn tất" — đây không phải file Hoàn tất.');
+        let hn = grid[hr].map(tkmNorm), col = {};
+        Object.keys(al).forEach(f => { let c = find(hn, al[f]); if (c >= 0) col[f] = c; });
+        if (kind === 'done') ['loaiGiaoDich', 'toMa'].forEach(f => { if (col[f] === undefined) throw new Error('File Hoàn tất thiếu cột: ' + al[f][0]); });
+        let by = {}, skipped = 0, from = '', to = '';
+        for (let r = hr + 1; r < grid.length; r++) {
+            let row = grid[r], rec = {};
+            Object.keys(col).forEach(f => { let v = row[col[f]]; rec[f] = dates.includes(f) ? tkmParseDate(v) : String(v == null ? '' : v).trim(); });
+            if (!rec.soHopDong || (kind === 'done' && !rec.ngayHoanTat)) { skipped++; continue; }
+            if (kind === 'done') { let d = rec.ngayHoanTat.slice(0, 10); if (/^\d{4}-/.test(d)) { if (!from || d < from) from = d; if (!to || d > to) to = d; } by[rec.soHopDong + '|' + rec.ngayHoanTat + '|' + (rec.loaiGiaoDich || '')] = rec; }
+            else by[rec.soHopDong] = rec;
+        }
+        return { rows: Object.values(by), skipped, from, to };
+    }
+    async function tkmImportFile(kind, ev) {
+        let input = ev.target, f = input.files && input.files[0]; input.value = '';
+        if (!f) return;
+        let st = document.getElementById(kind === 'ton' ? 'tkmDlTonSt' : 'tkmDlDoneSt'), label = kind === 'ton' ? 'Tồn' : 'Hoàn tất';
+        let p;
+        try {
+            if (typeof XLSX === 'undefined') throw new Error('Thư viện Excel chưa tải xong');
+            let wb = XLSX.read(await f.arrayBuffer(), { type: 'array' }), ws = wb.Sheets[wb.SheetNames[0]];
+            p = tkmParseSheet(kind, XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' }));
+        } catch (e) { alert('Không đọc được file: ' + e.message); return; }
+        if (!p.rows.length) { alert('File không có dòng dữ liệu nào.'); return; }
+        let cur = kind === 'ton' ? tkmTon.length : tkmDone.length, warn = [];
+        if (p.skipped > p.rows.length * 0.2) warn.push(`${p.skipped} dòng bị bỏ qua (thiếu Số HĐ${kind === 'done' ? ' / Ngày hoàn tất' : ''}).`);
+        if (cur && p.rows.length < cur * 0.5) warn.push(`File chỉ có ${p.rows.length} dòng, ít hơn một nửa dữ liệu đang có (${cur}) — kiểm tra đúng file chưa.`);
+        if (kind === 'done' && p.to) { let gap = Math.round((new Date(tkmTodayVn()) - new Date(p.to)) / 86400000); if (gap > 20) warn.push(`Ngày hoàn tất mới nhất là ${tkmFmtDay(p.to)} — có thể là file cũ.`); }
+        if (!confirm(`File ${label}: ${f.name} — ${p.rows.length} dòng.\nDữ liệu ${label} hiện có của CẢ CHI NHÁNH (${cur} dòng) sẽ bị THAY bằng file này.${warn.length ? '\n\nLưu ý:\n- ' + warn.join('\n- ') : ''}\n\nTiếp tục?`)) return;
+        let batchId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), CH = 200, total = p.rows.length, bad = 0;
+        try {
+            for (let i = 0; i < total; i += CH) {
+                st.textContent = `Đang nhập ${Math.min(i + CH, total)}/${total} dòng…`;
+                let j = await (await apiFetch('api/tkm/import', { method: 'POST', body: JSON.stringify({ kind, rows: p.rows.slice(i, i + CH), batchId, last: i + CH >= total, filename: f.name, total, from: p.from, to: p.to }) })).json();
+                if (!j.success) throw new Error(j.error || 'lỗi');
+                bad += j.bad || 0;
+            }
+            st.textContent = `Đã nhập ${total - bad}/${total} dòng ${label}${bad ? ` (${bad} dòng ngày sai bị bỏ qua)` : ''}.`;
+            tkmLoaded = false; await tkmFetch(true);
+        } catch (e) { st.textContent = 'Nhập thất bại: ' + e.message; alert('Nhập dữ liệu thất bại: ' + e.message); }
+    }
+    document.getElementById('tkmton-tab').addEventListener('shown.bs.tab', () => tkmFetch(false).then(() => { if (tkmLoaded) tkmRenderChart(); }));
+    document.getElementById('tkmkv-tab').addEventListener('shown.bs.tab', async () => { await tkmFetch(false); await tkmLoadStaff(); tkmRenderNs(); });
     document.getElementById('rm-tab').addEventListener('shown.bs.tab', () => rmFetch(false));
     document.getElementById('cll3-tab').addEventListener('shown.bs.tab', () => clcsActivate('CLL3'));
     document.getElementById('csat-tab').addEventListener('shown.bs.tab', () => clcsActivate('CSAT'));
