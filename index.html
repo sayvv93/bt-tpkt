@@ -340,6 +340,9 @@
             #bgdReport tr, #bgdReport .bgd-block { break-inside: avoid; }
             #bgdReport tr.bgd-noprint, #bgdReport tr.bgd-sub { display: none !important; }
             #bgdReport .bgd-gcard { break-inside: avoid; }
+            /* 15/12/2026: khung bảng 70vh tự cuộn → khi in chỉ ra phần đang thấy; bỏ giới hạn để in đủ, tiêu đề bảng lặp mỗi trang */
+            #bgdReport .table-responsive { max-height: none !important; overflow: visible !important; }
+            #bgdReport thead { display: table-header-group; }
         }
         .th-ck { width: 16px; height: 16px; accent-color: var(--brand); vertical-align: -3px; margin: 0 6px 0 0; }
         .pc-table td.pc-merge { background: #FAF9FE; font-weight: 600; vertical-align: middle; }
@@ -963,6 +966,67 @@
 .ua-chip.is-warn { background:#FFF1E2; color:#8A4B0B; } .ua-chip.is-perm { background:#EDEBFA; color:#4C3D99; cursor:help; }
 .ua-role { font-size:12px; font-weight:600; border:1px solid var(--line); border-radius:8px; padding:2px 8px; white-space:nowrap; }
 .ua-role-superadmin { border-color:#C24E03; color:#8A4B0B; } .ua-role-admin { border-color:var(--brand); color:var(--brand); }
+/* Bán hàng · KPDV (15/12/2026) */
+.tkm-kv th.tkm-ht, .tkm-kv td.tkm-ht { background: #E3F4EA !important; border-left: 2px solid #9BD3B3; border-right: 2px solid #9BD3B3; text-align: center; }
+.tkm-kv th.tkm-ht { color: #17603D; font-weight: 800; font-size: 13px; }
+.tkm-kv td.tkm-ht { font-weight: 800; font-size: 15px; }
+.tkm-kv td.tkm-ht .tkm-ht-v { display: inline-block; min-width: 30px; padding: 1px 8px; border-radius: 999px; }
+.tkm-kv td.tkm-ht.is-pos .tkm-ht-v { background: #1F8A5F; color: #fff; }
+.tkm-kv td.tkm-ht.is-zero .tkm-ht-v { background: #FBE3E0; color: #B42318; }
+.tkm-kv tr.tkm-kv-total td.tkm-ht { background: #1F5E3A !important; } .tkm-kv tr.tkm-kv-total td.tkm-ht .tkm-ht-v { background: #fff; color: #17603D; }
+.tkm-note-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px 16px; }
+.tkm-note-box section { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card, #fff); }
+.tkm-note-box h3 { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+#tkmNoteTon h3 { color: #B4372C; } #tkmNoteHt h3 { color: #17603D; }
+.tkm-note-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; } .tkm-note-box li + li { margin-top: 3px; }
+@media (max-width: 767.98px) { .tkm-note-box { grid-template-columns: 1fr; } }
+.sp-kpis .sp-k-sub { font-size: 12px; color: var(--slate-soft); margin-top: 2px; }
+.sp-kpis .stat-item:first-child .sp-k-sub { color: rgba(255,255,255,.88); }
+#spPlanBody input:not(:placeholder-shown) { border-color: var(--brand); font-weight: 700; }
+#spPlanBody tr.is-tay td:nth-child(2)::after { content: " ✎ tay"; font-size: 11px; font-weight: 700; color: var(--brand); }
+.stat-value.sp-ok { color: var(--good); } .stat-value.sp-mid { color: var(--amber); } .stat-value.sp-low { color: #C0392B; }
+.sp-tbl { font-size: 13.5px; } .sp-tbl th { font-size: 12px; white-space: nowrap; color: var(--slate); }
+.sp-tbl td { white-space: nowrap; font-variant-numeric: tabular-nums; } .sp-tbl td:first-child { white-space: normal; min-width: 190px; }
+.sp-tbl .sp-dt-row td { background: var(--brand-soft, #EEEAFD); font-weight: 700; }
+.sp-tbl .sp-team-row { cursor: pointer; } .sp-tbl .sp-team-row td:first-child { padding-left: 22px; font-weight: 600; }
+.sp-tbl .sp-team-row:hover td { background: #F6F5FB; }
+.sp-tbl .sp-nv-row td:first-child { padding-left: 42px; } .sp-tbl .sp-nv-row .sub { display: block; font-size: 11.5px; color: var(--slate-soft); }
+.sp-tbl .sp-low td { background: #FFF6D6; } .sp-tbl .sp-low td:first-child { color: #B3262E; }
+.sp-low-key { display: inline-block; width: 12px; height: 12px; background: #FFF6D6; border: 1px solid #E8C65A; border-radius: 3px; vertical-align: -2px; }
+.sp-tbl .sp-grand td { font-weight: 800; border-top: 2px solid var(--line); }
+.sp-tbl .sp-unmap-row td { color: var(--amber); font-style: italic; }
+.sp-tay { color: var(--brand); font-weight: 800; cursor: help; }
+.sp-ht span { display: inline-block; min-width: 40px; font-weight: 700; }
+.sp-bar { display: inline-block; width: 56px; height: 6px; border-radius: 4px; background: #ECEAF3; vertical-align: middle; margin-left: 6px; overflow: hidden; }
+.sp-bar b { display: block; height: 100%; } .sp-bar.ok b { background: var(--good); } .sp-bar.mid b { background: #E0A100; } .sp-bar.low b { background: #D9483A; }
+.sp-d.up { color: var(--good); } .sp-d.down { color: #C0392B; } .sp-prev { color: var(--slate-soft); }
+.sp-rk-teams { display: grid; gap: 8px; margin-bottom: 10px; }
+.sp-rk-team { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 8px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--card, #fff); border-radius: 12px; padding: 8px 10px; font: inherit; }
+.sp-rk-team.is-sel { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft, #ECE8FE); } .sp-rk-team.is-mine .sp-rk-n::after { content: " · đội bạn"; font-size: 11px; color: var(--brand); }
+.sp-rk-m { grid-row: span 3; font-size: 18px; text-align: center; font-weight: 800; color: var(--slate); }
+.sp-rk-n { font-weight: 700; } .sp-rk-t { font-weight: 800; font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.sp-rk-s { grid-column: 2 / -1; font-size: 12px; color: var(--slate-soft); }
+.sp-rk-bar { grid-column: 2 / -1; display: block; height: 5px; border-radius: 4px; background: #ECEAF3; overflow: hidden; } .sp-rk-bar i { display: block; height: 100%; background: var(--brand); }
+.sp-rk-seg { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 8px; scrollbar-width: thin; }
+.sp-rk-seg button { flex: none; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; color: var(--slate); }
+.sp-rk-seg button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.sp-rk-list { list-style: none; padding: 0; margin: 0; }
+.sp-rk-list li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sp-rk-who { min-width: 0; } .sp-rk-who small, .sp-rk-list .sp-rk-t small { display: block; font-size: 11.5px; font-weight: 500; color: var(--slate-soft); }
+.sp-rk-list .sp-rk-t { font-size: 15px; } .sp-rk-list .sp-rk-m { grid-row: auto; font-size: 15px; } .sp-rk-who .sp-rk-bar { margin-top: 3px; }
+.sp-chart svg { width: 100%; height: auto; display: block; }
+.sp-grid { stroke: #ECEAF3; } .sp-ax { font-size: 11px; fill: #8A879C; } .sp-lbl { font-size: 12px; font-weight: 700; fill: var(--ink, #222); } .sp-lbl.muted { fill: #8A879C; }
+.sp-l-cur { fill: none; stroke: var(--brand); stroke-width: 2.5; } .sp-l-prev { fill: none; stroke: #A9A6B8; stroke-width: 2; stroke-dasharray: 5 4; }
+.sp-dot-cur { fill: var(--brand); } .sp-dot-prev { fill: #A9A6B8; }
+.sp-legend { display: flex; gap: 14px; font-size: 12px; color: var(--slate); margin-bottom: 4px; } .sp-legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.sp-legend .c-cur { background: var(--brand); } .sp-legend .c-prev { background: #A9A6B8; }
+.sp-nosop summary { cursor: pointer; color: #8A5A08; } .sp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sp-chips span { background: #FCF0DC; border-radius: 8px; padding: 3px 8px; font-size: 12.5px; font-weight: 600; } .sp-chips small { display: block; font-weight: 400; font-size: 11px; color: var(--slate-soft); }
+.sp-kind { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; } .sp-kind.ban { background: #E4F5EC; color: var(--good); } .sp-kind.kpdv { background: #E3EEFB; color: #1F6FA8; }
+.sp-unmap { color: var(--amber); font-weight: 700; font-size: 12.5px; }
+.sp-imp-opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+.sp-imp-opt small { display: block; color: var(--slate-soft); }
+.theme-xmas .sp-l-cur { stroke: #1E5B41; } .theme-xmas .sp-dot-cur { fill: #1E5B41; }
 .ua-grp { border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; margin-bottom: 8px; }
 .ua-grp > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 2px 0; }
 .ua-grp > summary::-webkit-details-marker { display: none; }
@@ -1159,14 +1223,8 @@ input, textarea { caret-color: var(--brand); }
 .tkm-kv .tkm-sep { border-left: 1px solid var(--line, #e3dff2); }
 .tkm-kv tr.tkm-kv-grp td { background: var(--brand-soft, #ece8fe); color: var(--brand-dark); font-weight: 700; }
 .tkm-kv tr.tkm-kv-total td { background: var(--ink); color: #fff; font-weight: 800; }
-.tkm-kv .is-bad, .tkm-ns-table .is-bad { color: var(--red); } .tkm-kv .is-warn { color: var(--amber); } .tkm-kv .is-good, .tkm-ns-table .is-good { color: var(--good); }
+.tkm-kv .is-bad { color: var(--red); } .tkm-kv .is-warn { color: var(--amber); } .tkm-kv .is-good { color: var(--good); }
 .tkm-kv tr.tkm-kv-total td.is-bad, .tkm-kv tr.tkm-kv-total td.is-good, .tkm-kv tr.tkm-kv-total td.is-warn { color: #fff; }
-.tkm-ns-table { font-variant-numeric: tabular-nums; }
-.tkm-ns-table > tbody > tr > td:not(:first-child):not(:last-child), .tkm-ns-table > thead > tr > th:not(:first-child):not(:last-child) { text-align: center; }
-.tkm-ns-table tr.tkm-ns-sub table td, .tkm-ns-table tr.tkm-ns-sub table th { text-align: left; }
-.tkm-ns-table tr.tkm-ns-dtr td { background: #f4f2fb; font-weight: 700; }
-.tkm-ns-table .tkm-ns-name { padding-left: 22px; }
-.tkm-ns-table tr.tkm-ns-sub > td { background: #fafafe; padding-left: 34px; }
 .tkm-hint { font-size: 13px; background: #fff7ec; border: 1px solid #f3dfbf; border-radius: 12px; padding: 9px 12px; margin: 10px 0; line-height: 1.5; }
 .tkm-unmatched { border: 1px solid #f0cfc9; }
 .tkm-map-scroll { max-height: 48vh; overflow: auto; }
@@ -1557,7 +1615,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     </div>
                 </div>
                 <button type="button" class="nav-bell d-none" id="navBell" onclick="navOpenTab('chat-tab')" aria-label="Log" title="Log — nhật ký thao tác"><i class="bi bi-bell" aria-hidden="true"></i><span class="nav-bell-n d-none"></span></button>
-                <button class="ops-btn is-primary" id="btnManualRefresh" onclick="refreshData(); tkmRefreshIfActive()" title="Làm mới dữ liệu ngay"><i class="bi bi-arrow-clockwise me-1"></i>Làm mới</button>
+                <button class="ops-btn is-primary" id="btnManualRefresh" onclick="refreshData(); tkmRefreshIfActive(); spRefreshIfActive()" title="Làm mới dữ liệu ngay"><i class="bi bi-arrow-clockwise me-1"></i>Làm mới</button>
             </div>
         </header>
         <!-- Tab con của nhóm đang mở (14/12/2026): các nút tab cũ, chỉ hiện nút thuộc nhóm -->
@@ -1629,7 +1687,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="go-sales-tab" data-bs-toggle="tab" data-bs-target="#goSalesContent" type="button" role="tab">
+            <button class="nav-link" id="sales-tab" data-bs-toggle="tab" data-bs-target="#salesContent" type="button" role="tab">
                 <i class="bi bi-graph-up-arrow me-1"></i> Bán hàng · KPDV
             </button>
         </li>
@@ -2705,25 +2763,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <div class="small mt-1" style="color:var(--slate);">Tồn: Triển khai mới - CNB theo mức độ khẩn (Ngoại tỉnh đếm riêng, không cộng vào Tổng) · Hoàn tất: CNB đã gồm KPDV · % thực hiện và SL còn thiếu so với KH CNB.</div></div>
                 <div class="table-responsive" id="tkmKvWrap"></div>
                 <div class="small p-3 pt-2" id="tkmKvNote" style="color:var(--slate-soft);"></div>
-            </div>
-            <div class="table-panel mb-4" id="tkmNsCap">
-                <div class="p-3 pb-2">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><div class="fw-bold me-auto"><i class="bi bi-people me-2" style="color:var(--brand);" aria-hidden="true"></i>Tồn và hoàn tất CNB trong ngày theo nhân sự</div>
-                        <button class="filter-reset-btn no-capture" id="tkmShotNs" onclick="tkmShot('tkmNsCap', 'ns', this)"><i class="bi bi-camera me-1" aria-hidden="true"></i>Chụp hình theo bộ lọc</button></div>
-                    <div class="row g-2 align-items-end no-capture">
-                        <div class="col-md-2 col-6 f-group"><label for="tkmNsDt">Đối tác</label><select id="tkmNsDt" class="form-select form-select-sm" onchange="tkmNsState.dtr = ''; tkmNsState.nv = ''; tkmRenderNs()"></select></div>
-                        <div class="col-md-3 col-6 f-group"><label for="tkmNsDtr">Đội trưởng</label><select id="tkmNsDtr" class="form-select form-select-sm" onchange="tkmNsState.dtr = this.value; tkmNsState.nv = ''; tkmRenderNs()"></select></div>
-                        <div class="col-md-3 col-12 f-group"><label for="tkmNsNv">Nhân sự</label><select id="tkmNsNv" class="form-select form-select-sm" onchange="tkmNsState.nv = this.value; tkmRenderNs()"></select></div>
-                        <div class="col-md-4 col-12 d-flex flex-wrap gap-2 align-items-center">
-                            <label class="small d-flex align-items-center gap-1"><input type="checkbox" id="tkmNsOnly" onchange="tkmRenderNs()"> Chỉ người chưa có CNB</label>
-                            <button class="filter-reset-btn" onclick="tkmNsAll(true)">Mở hết phiếu</button><button class="filter-reset-btn" onclick="tkmNsAll(false)">Thu gọn</button>
-                        </div>
-                    </div>
+                <!-- 15/12/2026: Nhận xét nhanh tự sinh (thay khung theo nhân sự) — nằm trong vùng Chụp hình -->
+                <div class="tkm-note-box" id="tkmNote">
+                    <section id="tkmNoteTon"><h3><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Tồn CNB</h3><ul></ul></section>
+                    <section id="tkmNoteHt"><h3><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Hoàn tất CNB</h3><ul></ul></section>
                 </div>
-                <div class="px-3" id="tkmNsKpis"></div>
-                <div class="px-3" id="tkmNsHint"></div>
-                <div class="table-responsive"><table class="table align-middle mb-0 clcs-table tkm-ns-table" id="tkmNsTable"></table></div>
-                <div class="small p-3 pt-2 no-capture" id="tkmNsNote" style="color:var(--slate-soft);"></div>
             </div>
         </div>
 
@@ -2739,15 +2783,87 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="go-lock small mb-3 d-none" role="status"></div>
             <div class="go-err-line small d-none"><i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i><span class="go-err" role="alert"></span></div>
         </div>
-        <div class="tab-pane fade" id="goSalesContent" role="tabpanel">
-            <div class="go-hero mb-3">
-                <div><div class="go-hero-title">Bán hàng · KPDV</div>
-                    <div class="go-hero-sub">Mở app Bán - KPDV ở tab mới bằng tài khoản đã gán — <b>chỉ xem</b>, không cần đăng nhập lại.</div></div>
-                <span class="go-hero-ro"><i class="bi bi-shield-lock" aria-hidden="true"></i> Chế độ chỉ xem</span>
+        <!-- Bán hàng · KPDV (15/12/2026): trang thật trong dash — chuyển từ trang Thu Bill; dữ liệu sales_rows, map Nhân Sự lúc đọc -->
+        <div class="tab-pane fade" id="salesContent" role="tabpanel">
+            <div class="filter-strip mb-3">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-2 col-6 f-group"><label for="spMonth">Tháng</label><select id="spMonth" class="form-select form-select-sm" onchange="spPage = 1; spRenderAll()"></select></div>
+                    <div class="col-md-2 col-6 f-group"><label for="spDt">Đối tác</label><select id="spDt" class="form-select form-select-sm" onchange="document.getElementById('spTeam').value = ''; spPage = 1; spRenderAll()"></select></div>
+                    <div class="col-md-3 col-12 f-group"><label for="spTeam">Đội trưởng</label><select id="spTeam" class="form-select form-select-sm" onchange="spPage = 1; spRenderAll()"></select></div>
+                    <div class="col-md-5 col-12 d-flex flex-wrap gap-2 justify-content-md-end">
+                        <button class="filter-reset-btn d-none" id="spPlanBtn" onclick="spOpenPlan()"><i class="bi bi-bullseye me-1" aria-hidden="true"></i>Kế hoạch NET</button>
+                        <button class="filter-reset-btn" id="spShotBtn" onclick="tkmShot('spCap', 'sales', this)"><i class="bi bi-camera me-1" aria-hidden="true"></i>Chụp hình</button>
+                        <button class="filter-reset-btn" id="spExcel" onclick="spExport()"><i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Xuất Excel</button>
+                    </div>
+                </div>
+                <div class="small mt-2" id="spInfo" style="color:var(--slate-soft);"></div>
             </div>
-            <div class="go-picks mb-3" data-apps="sales" role="group" aria-label="Mở app Bán hàng · KPDV"></div>
-            <div class="go-lock small mb-3 d-none" role="status"></div>
-            <div class="go-err-line small d-none"><i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i><span class="go-err" role="alert"></span></div>
+            <div id="spCap">
+                <div class="stat-strip sp-kpis">
+                    <div class="stat-item accent-brand"><div class="stat-label">BÁN LŨY KẾ</div><div class="stat-value" id="spKBan">0</div><div class="sp-k-sub" id="spKBanP"></div></div>
+                    <div class="stat-item accent-neutral"><div class="stat-label">KPDV LŨY KẾ</div><div class="stat-value" id="spKKpdv">0</div><div class="sp-k-sub" id="spKKpdvP"></div></div>
+                    <div class="stat-item accent-neutral"><div class="stat-label">TỔNG</div><div class="stat-value" id="spKTot">0</div><div class="sp-k-sub" id="spKTotP"></div></div>
+                    <div class="stat-item accent-neutral"><div class="stat-label">% HOÀN THÀNH KH NET</div><div class="stat-value" id="spKHt">–</div><div class="sp-k-sub" id="spKHtP"></div></div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-lg-5"><div class="table-panel p-3 h-100">
+                        <div class="fw-bold mb-1"><i class="bi bi-trophy me-2" style="color:var(--brand);" aria-hidden="true"></i>Xếp hạng</div>
+                        <div class="small mb-2" id="spRankNote" style="color:var(--slate-soft);"></div>
+                        <div id="spRankTeams" class="sp-rk-teams"></div>
+                        <div id="spRankSeg" class="sp-rk-seg" role="group" aria-label="Phạm vi xếp hạng"></div>
+                        <ol id="spRankList" class="sp-rk-list"></ol>
+                    </div></div>
+                    <div class="col-lg-7"><div class="table-panel p-3 h-100">
+                        <div class="fw-bold mb-1"><i class="bi bi-graph-up me-2" style="color:var(--brand);" aria-hidden="true"></i>Lũy kế theo ngày</div>
+                        <div id="spChart" class="sp-chart"></div>
+                    </div></div>
+                </div>
+                <div class="table-panel mb-3">
+                    <div class="p-3 pb-1"><div class="fw-bold"><i class="bi bi-table me-2" style="color:var(--brand);" aria-hidden="true"></i>Lũy kế theo Đối tác · Đội trưởng</div>
+                        <div class="small" id="spReportHint" style="color:var(--slate-soft);"></div></div>
+                    <div class="table-responsive" id="spReport"></div>
+                    <div class="small px-3 pb-3 pt-2" id="spReportNote" style="color:var(--slate-soft);"></div>
+                </div>
+            </div>
+            <div class="table-panel p-3 mb-3 d-none sp-nosop" id="spNoSop"></div>
+            <div class="table-panel mb-4">
+                <div class="p-3 pb-2">
+                    <div class="fw-bold mb-2"><i class="bi bi-list-ul me-2" style="color:var(--brand);" aria-hidden="true"></i>Danh sách hợp đồng <span class="small fw-normal" id="spCount" style="color:var(--slate-soft);"></span></div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-4 col-12 f-group"><label for="spSearch">Tìm Số HĐ / tên KH / nhân sự</label>
+                            <input type="search" id="spSearch" name="q-spSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: SGA012345" oninput="clearTimeout(window._spT); window._spT = setTimeout(() => { spPage = 1; spRenderList(); }, 200)"></div>
+                        <div class="col-md-2 col-6 f-group"><label for="spKind">Loại</label>
+                            <select id="spKind" class="form-select form-select-sm" onchange="spPage = 1; spRenderList()"><option value="">Tất cả</option><option value="ban">Bán</option><option value="kpdv">KPDV</option></select></div>
+                    </div>
+                </div>
+                <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="spList"></table></div>
+                <div id="spPager"></div>
+            </div>
+        </div>
+        <div class="modal fade" id="spPlanModal" tabindex="-1" aria-labelledby="spPlanTitle" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title" id="spPlanTitle">Kế hoạch NET</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+                <div class="modal-body">
+                    <p class="small" style="color:var(--slate);">Ô để trống = dùng <b>mặc định</b> (số KTV × 2; KTV = nhân sự của đội, Trạng thái khác OFF). Nhập số để chỉnh tay cho tháng này.</p>
+                    <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Đối tác</th><th>Đội trưởng</th><th class="text-end">KTV</th><th class="text-end">Mặc định</th><th style="width:130px;">Kế hoạch</th><th></th></tr></thead><tbody id="spPlanBody"></tbody></table></div>
+                    <div class="small" id="spPlanErr" style="color:var(--red);" role="alert"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Huỷ</button><button type="button" class="btn btn-primary" id="spPlanSave" onclick="spSavePlan()">Lưu</button></div>
+            </div></div>
+        </div>
+        <div class="modal fade" id="spImpModal" tabindex="-1" aria-labelledby="spImpTitle" aria-hidden="true">
+            <div class="modal-dialog"><div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title" id="spImpTitle">Nhập file Bán / KPDV</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+                <div class="modal-body">
+                    <div id="spImpSum" class="small"></div>
+                    <div class="mt-3">
+                        <label class="sp-imp-opt"><input type="radio" name="spImpMode" id="spImpMerge" value="merge" checked> <span><b>Gộp</b><small>Thêm hợp đồng mới, cập nhật hợp đồng trùng; giữ dữ liệu đang có.</small></span></label>
+                        <label class="sp-imp-opt"><input type="radio" name="spImpMode" id="spImpReplace" value="replace"> <span><b>Thay toàn bộ loại này</b><small id="spImpReplaceNote">Xoá các hợp đồng cùng loại không có trong file.</small></span></label>
+                    </div>
+                    <div class="small mt-2" id="spImpSt" role="status"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Huỷ</button><button type="button" class="btn btn-primary" id="spImpRun" onclick="spRunImport()">Nhập</button></div>
+            </div></div>
         </div>
         <div class="tab-pane fade" id="phanTichContent" role="tabpanel">
             <div class="table-panel text-center py-5" style="max-width:560px; margin:40px auto;">
@@ -3132,6 +3248,17 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <div class="dl-actions">
                         <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
                             <input type="file" id="rmImportInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="rmImportFile(event)">
+                        </label>
+                    </div>
+                </section>
+                <section class="dl-card d-none" id="dlCardSales" aria-labelledby="dlTSales">
+                    <div class="dl-ico"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></div>
+                    <h2 id="dlTSales">Bán hàng · KPDV</h2>
+                    <p>File <b>Bán</b> (cột Hợp đồng, Mã NV, Ngày tạo HĐ) hoặc <b>KPDV</b> (cột Số hợp đồng, Account tạo PTC, Ngày hoàn tất PTC) — tự nhận loại. Bán map theo <b>Mã NV</b>, KPDV theo <b>Sale Club</b> ở Nhân Sự.</p>
+                    <p class="small mb-0" id="spDlSt" style="color:var(--slate-soft);"></p>
+                    <div class="dl-actions">
+                        <label class="dl-primary mb-0"><i class="bi bi-upload me-1"></i>Nhập file
+                            <input type="file" id="salesInput" accept=".xlsx,.xls,.csv" class="d-none" onchange="spImportFile(event)">
                         </label>
                     </div>
                 </section>
@@ -4780,7 +4907,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-14.4";
+    const APP_BUILD = "2026-12-15.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -4905,7 +5032,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         requestAnimationFrame(() => { roLockQueued = false; roLockControls(); });
     }).observe(document.body, { childList: true, subtree: true });
     // Quyền theo tab (19/11/2026): currentUser.perms = {tab: 'off'|'ro'|'view'} do SuperAdmin đặt ở QL Tài khoản.
-    const PERM_TAB_IDS = { ccdc: 'go-ccdc-tab', sales: 'go-sales-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
+    const PERM_TAB_IDS = { ccdc: 'go-ccdc-tab', sales: 'sales-tab', bt: 'bt-tab', hi: 'hifpt-tab', rkn: 'rkn-tab', iqc: 'iqc-tab', prepaid: 'prepaid-tab', ns: 'ns-tab', lich: 'lich-tab', chat: 'chat-tab', phanvung: 'linhthu-tab', shd: 'phantich-tab', cll3: 'cll3-tab', csat: 'csat-tab', rm: 'rm-tab', th: 'th-tab', tkm: 'tkmton-tab' };
     // perms cũ còn khoá "clcs" (phiên đăng nhập trước 03/12/2026) → áp cho cả cll3 + csat như Worker
     const userPerm = tab => { let p = (currentUser && currentUser.perms) || {}; return p[tab] || ((tab === 'cll3' || tab === 'csat') ? p.clcs : '') || ((tab === 'ccdc' || tab === 'sales') ? p.lienket : '') || ''; };   // khoá cũ: clcs, lienket
     // Bảo Trì / HI FPT: cus + HR mặc định không thấy, trừ khi được "Cho xem"; "Ẩn" thì không tải
@@ -5232,7 +5359,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         // Tab "QL Tài khoản" — chỉ SuperAdmin (thay tab "Tài khoản cus" từ 19/11/2026)
         document.getElementById('accounts-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
         document.getElementById('bot-tab').classList.toggle('d-none', currentUser.role !== 'superadmin');
-        ['go-ccdc-tab', 'go-sales-tab'].forEach(id => document.getElementById(id).classList.toggle('d-none', isViewer));   // Chỉ xem: không có tab mở app
+        document.getElementById('go-ccdc-tab').classList.toggle('d-none', isViewer);   // Chỉ xem: không có tab mở app (Bán hàng · KPDV là trang thật từ 15/12 — Chỉ xem xem được, đã che)
         goRender();
 
         // Role "petonly" (hiển thị là tài khoản cus) — KHÔNG được
@@ -5254,7 +5381,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('th-tab').classList.toggle('d-none', isHr);
         if (isThOnlyRole()) {
             // DVKH / GĐ Xã: ẩn mọi tab trừ Thu hồi, Log, Phân tích SHD (applyTabPerms vẫn mở lại tab được "Cho xem")
-            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab', 'go-ccdc-tab', 'go-sales-tab'].includes(b.id)));
+            document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.toggle('d-none', !['th-tab', 'chat-tab', 'phantich-tab', 'go-ccdc-tab', 'sales-tab'].includes(b.id)));
         }
         applyTabPerms();
         dlInit();
@@ -8148,7 +8275,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         { name: 'Chất lượng', sec: 'Vận hành', icon: 'bi-patch-check', tabs: ['bt-tab', 'cll3-tab', 'csat-tab', 'rm-tab', 'hifpt-tab', 'rkn-tab', 'iqc-tab'], badge: 'kpiTotalLoi' },
         { name: 'Tiến độ', sec: 'Vận hành', icon: 'bi-speedometer2', tabs: ['tkmton-tab', 'tkmkv-tab'] },
         { name: 'Nghiệp vụ', sec: 'Vận hành', icon: 'bi-briefcase', tabs: ['th-tab', 'go-ccdc-tab', 'ns-tab', 'lich-tab'] },
-        { name: 'Bán hàng', sec: 'Vận hành', icon: 'bi-graph-up-arrow', tabs: ['go-sales-tab'] },
+        { name: 'Bán hàng', sec: 'Vận hành', icon: 'bi-graph-up-arrow', tabs: ['sales-tab'] },
         { name: 'Hạ tầng', sec: 'Vận hành', icon: 'bi-hdd-network', tabs: ['prepaid-tab', 'linhthu-tab'] },
         { name: 'Tool', sec: 'Vận hành', icon: 'bi-wrench-adjustable', tabs: ['phantich-tab'] },
         { name: 'Dữ liệu', sec: 'Quản trị', icon: 'bi-cloud-arrow-up', tabs: ['data-tab'], single: true },
@@ -9861,6 +9988,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             dlCardTh: (sa || role === 'admin') && edit('th'),
             dlCardNs: (sa || role === 'admin' || role === 'hr' || partner) && edit('ns'),
             dlCardPp: (sa || partner) && edit('prepaid'),
+            dlCardSales: (sa || role === 'admin') && edit('sales'),
             dlCardTkmTon: ['user', 'admin', 'superadmin'].includes(role) && edit('tkm'),
             dlCardTkmDone: ['user', 'admin', 'superadmin'].includes(role) && edit('tkm'),
         };
@@ -10920,8 +11048,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const TKM_CNB = 'Triển khai mới - CNB', TKM_NT = 'Triển khai mới - Ngoại tỉnh', TKM_PRIORITY = [TKM_CNB, TKM_NT, 'TK - Gsafe'];
     const TKM_OVERLOAD = 4, TKM_PAGE = 50;
     let tkmTon = [], tkmDone = [], tkmMap = { block: {}, to: {}, target: {} }, tkmInfo = { ton: {}, done: {} }, tkmCanUp = false, tkmLoaded = false, tkmLoading = null;
-    let tkmCat = '', tkmPage = 1, tkmChart = null, tkmToAuto = {}, tkmToAutoBlock = {}, tkmLoad = {}, tkmStaff = null;
-    let tkmNsState = { dtr: '', nv: '', closed: {}, init: false };
+    let tkmCat = '', tkmPage = 1, tkmChart = null, tkmToAuto = {}, tkmToAutoBlock = {}, tkmLoad = {};
     const tkmBlockKey = raw => { let t = String(raw || '').trim(), m = t.match(/^(.*-\d{3})/); return m ? m[1] : t; };
     const tkmLookupBlock = (key, full) => tkmMap.block[key] || (full && tkmMap.block[full]) || TKM_BLOCK_KV[key] || '';
     const tkmToKv = t => { let k = String(t || '').trim().toUpperCase(); return tkmMap.to[k] || tkmToAuto[k] || 'Khu vực khác'; };
@@ -10936,7 +11063,6 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     async function tkmFetch(force) {
         if (tkmLoading) return tkmLoading;
         if (tkmLoaded && !force) { tkmRenderAll(); return; }
-        if (force) tkmStaff = null;   // Tải lại: lấy lại cả Nhân Sự (thêm / sửa nhân sự hiện ngay)
         tkmLoading = (async () => {
             try {
                 let res = await apiFetch('api/tkm/data', { method: 'GET' }), j = await res.json();
@@ -10975,7 +11101,6 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         tkmRenderCats(); tkmRenderKpis(); tkmFillFilters(); tkmRenderTable(); tkmRenderUnmatched();
         if (document.getElementById('tkmTonContent').classList.contains('active')) tkmRenderChart();
         tkmRenderKv();
-        if (document.getElementById('tkmKvContent').classList.contains('active')) tkmLoadStaff().then(tkmRenderNs);
     }
     function tkmRenderCats() {
         let act = tkmTon.filter(r => !r.isDone), cnt = {};
@@ -10991,19 +11116,31 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('tkmKpiTotal').textContent = a.length.toLocaleString('vi-VN');
         [['Overdue', 'overdue'], ['Today', 'today'], ['T1', 't1'], ['T2', 't2'], ['Far', 'far']].forEach(([id, k]) => { document.getElementById('tkmKpi' + id).textContent = n(k); });
     }
+    // Số tổng trên đỉnh mỗi cột chồng — như totalLabelPlugin của trang TKM gốc (chỉ cộng mức đang hiện, đặt trên phần cao nhất)
+    const TKM_TOTAL_LABEL = { id: 'tkmTotalLabel', afterDatasetsDraw(chart) {
+        let ctx = chart.ctx, sets = chart.data.datasets;
+        chart.data.labels.forEach((lb, i) => {
+            let total = 0, top = null;
+            sets.forEach((ds, k) => { let m = chart.getDatasetMeta(k); if (m.hidden || !chart.isDatasetVisible(k)) return; let v = ds.data[i] || 0; total += v; let el = m.data[i]; if (v && el && (top === null || el.y < top)) top = el.y; });
+            if (!total || top === null) return;
+            ctx.save(); ctx.fillStyle = '#1c2430'; ctx.font = '700 13px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(total.toLocaleString('vi-VN'), chart.getDatasetMeta(0).data[i].x, top - 8); ctx.restore();
+        });
+    } };
     function tkmRenderChart() {
         let a = tkmActive(), by = {}, dtOf = {};
-        a.forEach(r => { let kv = r.khuVuc; if (!by[kv]) { by[kv] = { overdue: 0, today: 0, t1: 0, t2: 0, far: 0 }; dtOf[kv] = TKM_KV_PARENT[kv] || (r.doiTac || 'Không rõ'); } by[kv][r.alert] = (by[kv][r.alert] || 0) + 1; });
+        // 15/12/2026 (đối chiếu trang gốc): nhãn dòng 2 = Đối tác ghi trong file của dòng đầu tiên thuộc Khu vực đó, để nguyên tên (không rút gọn)
+        a.forEach(r => { let kv = r.khuVuc; if (!by[kv]) { by[kv] = { overdue: 0, today: 0, t1: 0, t2: 0, far: 0 }; dtOf[kv] = String(r.doiTac || 'Không rõ').trim() || 'Không rõ'; } by[kv][r.alert] = (by[kv][r.alert] || 0) + 1; });
         let kvs = tkmKvSort(Object.keys(by));
         if (tkmChart) { tkmChart.destroy(); tkmChart = null; }
         let cv = document.getElementById('tkmChartCv'); if (!cv || typeof Chart === 'undefined') return;
         document.querySelector('#tkmTonContent .tkm-chart-box').style.minWidth = Math.max(320, kvs.length * 70) + 'px';
         tkmChart = new Chart(cv, {
-            type: 'bar', plugins: [ChartDataLabels],
-            data: { labels: kvs.map(k => [k, tkmPartnerKey(dtOf[k]) || '']), datasets: TKM_ALERTS.map(k => ({ label: TKM_ALERT_LABEL[k], data: kvs.map(kv => by[kv][k] || 0), backgroundColor: TKM_ALERT_COLOR[k], stack: 's', maxBarThickness: 46, borderRadius: 4 })) },
+            type: 'bar', plugins: [ChartDataLabels, TKM_TOTAL_LABEL],
+            data: { labels: kvs.map(k => [k, dtOf[k] || '']), datasets: TKM_ALERTS.map(k => ({ label: TKM_ALERT_LABEL[k], data: kvs.map(kv => by[kv][k] || 0), backgroundColor: TKM_ALERT_COLOR[k], stack: 's', maxBarThickness: 46, borderRadius: 4 })) },
             options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } },
                 datalabels: { display: c => c.dataset.data[c.dataIndex] > 0, color: '#fff', font: { weight: '700', size: 11 } } },
-                scales: { x: { stacked: true, ticks: { font: { size: 11 } } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grace: '8%' } } }
+                scales: { x: { stacked: true, ticks: { font: { size: 11 } } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grace: '10%' } } }
         });
     }
     function tkmFillFilters() {
@@ -11068,7 +11205,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let ton = TKM_ALERTS.reduce((s, k) => s + (c[k] || 0), 0), got = c.cnb + c.kpdv, lack = Math.max(0, c.target - got);
             let pct = c.target > 0 ? (Math.round(got / c.target * 1000) / 10).toString().replace('.', ',') + '%' : '-';
             return `<td class="is-bad">${c.overdue}</td><td class="is-warn">${c.today}</td><td>${c.t1}</td><td>${c.t2 + c.far}</td><td class="fw-bold">${ton}</td>`
-                + `<td class="tkm-sep">${c.target || '-'}</td><td class="is-good">${got}</td><td class="fw-bold">${pct}</td><td class="${lack > 0 ? 'is-bad' : ''}">${c.target ? (lack > 0 ? '(' + lack + ')' : '0') : '-'}</td>`
+                + `<td class="tkm-sep">${c.target || '-'}</td><td class="tkm-ht ${got > 0 ? 'is-pos' : 'is-zero'}"><span class="tkm-ht-v">${got}</span></td><td class="fw-bold">${pct}</td><td class="${lack > 0 ? 'is-bad' : ''}">${c.target ? (lack > 0 ? '(' + lack + ')' : '0') : '-'}</td>`
                 + `<td class="tkm-sep">${c.ngoai}</td><td>${c.nt}</td>`;
         };
         let grand = empty(), body = '';
@@ -11078,83 +11215,45 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
         document.getElementById('tkmKvWrap').innerHTML = `<table class="table table-sm align-middle mb-0 tkm-kv"><thead>
             <tr><th rowspan="2">Khu vực</th><th colspan="5" class="text-center">Tồn CNB</th><th colspan="4" class="text-center tkm-sep">Hoàn tất CNB</th><th colspan="2" class="text-center tkm-sep">TKM Ngoại tỉnh</th></tr>
-            <tr><th>Quá hạn</th><th>Hôm nay</th><th>T+1</th><th>T+2 trở đi</th><th>Tổng</th><th class="tkm-sep">KH CNB</th><th>HT</th><th>% thực hiện</th><th>SL còn thiếu</th><th class="tkm-sep">Tồn</th><th>Hoàn tất</th></tr></thead><tbody>`
+            <tr><th>Quá hạn</th><th>Hôm nay</th><th>T+1</th><th>T+2 trở đi</th><th>Tổng</th><th class="tkm-sep">KH CNB</th><th class="tkm-ht">HT</th><th>% thực hiện</th><th>SL còn thiếu</th><th class="tkm-sep">Tồn</th><th>Hoàn tất</th></tr></thead><tbody>`
             + (body ? body + `<tr class="tkm-kv-total"><td>TỔNG CỘNG</td>${cells(grand)}</tr>` : `<tr><td colspan="12" class="text-center py-4" style="color:var(--slate);">Chưa có dữ liệu Tồn CNB / Hoàn tất — tải file ở tab Dữ liệu.</td></tr>`) + '</tbody></table>';
+        tkmRenderNote(by, grand);
         let d = tkmInfo.done || {};
         document.getElementById('tkmKvNote').textContent = d.at ? `Hoàn tất${d.from ? ' ngày ' + tkmFmtDay(d.from) + (d.to && d.to !== d.from ? ' – ' + tkmFmtDay(d.to) : '') : ''}: ${tkmDone.length} giao dịch${ignored ? ` (${ignored} giao dịch loại khác không tính)` : ''}. Khu vực của hoàn tất lấy theo Tổ.` : 'Chưa có file Hoàn tất.';
     }
-    // ---- Theo nhân sự (Nhân Sự của dash; mỗi Đối tác xem đội mình) ----
-    async function tkmLoadStaff() {
-        if (tkmStaff) return tkmStaff;
-        try { let j = await (await apiFetch('api/ns/data', { method: 'GET' })).json(); tkmStaff = (j && j.dataNS) || []; } catch (e) { tkmStaff = []; }
-        return tkmStaff;
+    // ---- Nhận xét nhanh (15/12/2026): tự sinh từ bảng Khu vực + danh sách Tồn; câu ngắn, không đổ lỗi ----
+    function tkmRenderNote(by, G) {
+        let rows = []; Object.keys(by).forEach(dt => Object.keys(by[dt]).forEach(kv => rows.push({ dt, kv, c: by[dt][kv] })));
+        const B = v => `<b>${Number(v).toLocaleString('vi-VN')}</b>`, E = escapeHtml, li = (k, html) => `<li data-k="${k}">${html}</li>`;
+        let tonOf = c => TKM_ALERTS.reduce((s, k) => s + (c[k] || 0), 0), ton = tonOf(G), T = [], H = [];
+        if (!tkmTon.length) T.push(li('ton-total', 'Chưa có file Tồn — tải ở tab Dữ liệu.'));
+        else {
+            T.push(li('ton-total', `Tồn CNB ${B(ton)} phiếu, quá hạn ${B(G.overdue)}${ton ? ` (${Math.round(G.overdue / ton * 100)}%)` : ''}.`));
+            let od = rows.filter(r => r.c.overdue > 0).sort((a, b) => b.c.overdue - a.c.overdue).slice(0, 3);
+            T.push(li('ton-overdue-kv', od.length ? `Quá hạn nhiều nhất: ${od.map((r, i) => `${i ? '' : '<b>'}${E(r.kv)}${i ? '' : '</b>'} (${r.c.overdue})`).join(', ')}.` : 'Không còn phiếu CNB quá hạn — giữ nhịp anh em nhé.'));
+            let td = rows.filter(r => r.c.today > 0).sort((a, b) => b.c.today - a.c.today);
+            T.push(li('ton-today', G.today ? `Cần xong trong hôm nay ${B(G.today)} phiếu${td[0] ? ` — nhiều nhất ${E(td[0].kv)} (${td[0].c.today})` : ''}.` : 'Không có phiếu đến hạn hôm nay.'));
+            T.push(li('ton-next', `Sắp đến hạn: T+1 ${B(G.t1)}, T+2 trở đi ${B(G.t2 + G.far)}.`));
+            if (G.ngoai) T.push(li('ton-nt', `Ngoại tỉnh tồn ${B(G.ngoai)} phiếu (đếm riêng, không cộng vào tổng).`));
+            let ld = {}; tkmTon.filter(r => !r.isDone && r.tkCategory === TKM_CNB && String(r.nhanSu || '').trim()).forEach(r => { let k = String(r.nhanSu).trim(); ld[k] = (ld[k] || 0) + 1; });
+            let top = Object.entries(ld).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            if (top.length) T.push(li('ton-load', `Đang cầm nhiều phiếu CNB: ${top.map(([k, n]) => `<b>${E(k)}</b> (${n})`).join(', ')} — đội trưởng xem chia bớt nếu cần.`));
+        }
+        let d = tkmInfo.done || {}, got = G.cnb + G.kpdv;
+        if (!d.at) H.push(li('ht-rate', 'Chưa có file Hoàn tất — tải ở tab Dữ liệu.'));
+        else {
+            let day = d.from ? tkmFmtDay(d.from) + (d.to && d.to !== d.from ? ' – ' + tkmFmtDay(d.to) : '') : '';
+            H.push(li('ht-rate', G.target ? `Hoàn tất${day ? ' ' + E(day) : ''}: ${B(got)}/${B(G.target)} KH CNB — đạt <b>${(Math.round(got / G.target * 1000) / 10).toLocaleString('vi-VN')}%</b>, còn thiếu ${B(Math.max(0, G.target - got))}.` : `Hoàn tất${day ? ' ' + E(day) : ''}: ${B(got)} (chưa đặt KH CNB).`));
+            let zero = rows.filter(r => r.c.target > 0 && r.c.cnb + r.c.kpdv === 0).map(r => r.kv);
+            H.push(li('ht-zero', zero.length ? `Chưa có hoàn tất (HT = 0): <b>${zero.map(E).join(', ')}</b>.` : 'Khu vực nào cũng đã có hoàn tất.'));
+            let rated = rows.filter(r => r.c.target > 0).map(r => ({ kv: r.kv, p: (r.c.cnb + r.c.kpdv) / r.c.target })).sort((a, b) => b.p - a.p);
+            if (rated.length && rated[0].p > 0) H.push(li('ht-best', `Cao nhất: <b>${E(rated[0].kv)}</b> (${(Math.round(rated[0].p * 1000) / 10).toLocaleString('vi-VN')}%)${rated.length > 1 ? ` · thấp nhất: ${E(rated[rated.length - 1].kv)} (${(Math.round(rated[rated.length - 1].p * 1000) / 10).toLocaleString('vi-VN')}%)` : ''}.`));
+            if (G.overdue > got) H.push(li('ht-vs', `Quá hạn ${B(G.overdue)} phiếu nhưng mới hoàn tất ${B(got)} — ưu tiên dọn phiếu quá hạn trước.`));
+            if (G.nt) H.push(li('ht-nt', `Ngoại tỉnh hoàn tất ${B(G.nt)}.`));
+        }
+        document.querySelector('#tkmNoteTon ul').innerHTML = T.join('');
+        document.querySelector('#tkmNoteHt ul').innerHTML = H.join('');
     }
-    function tkmNsToggle(nv) { tkmNsState.closed[nv] = !tkmNsState.closed[nv]; tkmRenderNs(); }
-    function tkmNsAll(open) { tkmNsState.closed = {}; if (!open) document.querySelectorAll('#tkmNsTable tr.tkm-ns-st').forEach(tr => { tkmNsState.closed[tr.dataset.nv] = true; }); tkmRenderNs(); }
-    function tkmRenderNs() {
-        let staffAll = (tkmStaff || []).filter(s => String(s.dvkh || '').toUpperCase() !== 'OFF' && s.mobinet);
-        let u = currentUser || {}, full = ['admin', 'superadmin', 'viewer'].includes(u.role) || !u.doiTac || u.doiTac === 'ALL';
-        let dtSel = document.getElementById('tkmNsDt');
-        let partners = [...new Set(staffAll.map(s => tkmPartnerKey(s.doiTacQuanLy)).filter(Boolean))].sort();
-        if (!full && u.doiTac && !partners.includes(tkmPartnerKey(u.doiTac))) partners.push(tkmPartnerKey(u.doiTac));
-        let cur = dtSel.value || (!full ? tkmPartnerKey(u.doiTac) : (partners.includes('DNI02') ? 'DNI02' : partners[0] || ''));
-        dtSel.innerHTML = partners.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-        dtSel.value = partners.includes(cur) ? cur : (partners[0] || ''); dtSel.disabled = !full;
-        if (!tkmNsState.init) { tkmNsState.init = true; if ((u.doiTruong || '').trim()) tkmNsState.dtr = u.doiTruong.trim(); }
-        let P = dtSel.value;
-        let today = tkmTodayVn(), last = (tkmInfo.done || {}).to || '', day = last && last < today ? last : today, dayL = tkmFmtDay(day).slice(0, 5), stale = day !== today;
-        let staff = {};
-        staffAll.filter(s => tkmPartnerKey(s.doiTacQuanLy) === P).forEach(s => { let m = String(s.mobinet).trim().toUpperCase(); staff[m] = { nv: m, ten: s.ten || '', dtr: s.doiTruong || 'Chưa rõ', t: [], ht: 0 }; });
-        const stray = m => staff[m] || (staff[m] = { nv: m, ten: '', dtr: 'Chưa map nhân sự', t: [], ht: 0, stray: true });
-        tkmTon.forEach(r => {
-            if (r.isDone || r.tkCategory !== TKM_CNB) return;
-            let m = String(r.nhanSu || '').trim().toUpperCase() || '(chưa phân tuyến)', inKv = tkmPartnerKey(TKM_KV_PARENT[r.khuVuc]) === P;
-            if (!staff[m] && !inKv) return; stray(m).t.push(r);
-        });
-        tkmDone.forEach(d => {
-            if (d.cat !== 'cnb' || String(d.ngayHoanTat || '').slice(0, 10) !== day) return;
-            let m = String(d.toMa || '').trim().toUpperCase();
-            if (staff[m]) staff[m].ht++; else if (m && tkmPartnerKey(TKM_KV_PARENT[d.khuVuc]) === P) stray(m).ht++;
-        });
-        let all = Object.values(staff), roster = all.filter(o => !o.stray), avg = roster.length ? roster.reduce((a, o) => a + o.t.length, 0) / roster.length : 0;
-        const heavy = o => o.t.length >= 3 && o.t.length > avg * 1.5;
-        let dtrs = [...new Set(all.map(o => o.dtr))].sort((a, b) => a.startsWith('Chưa') - b.startsWith('Chưa') || a.localeCompare(b, 'vi'));
-        if (tkmNsState.dtr && !dtrs.includes(tkmNsState.dtr)) tkmNsState.dtr = '';
-        let nvs = all.filter(o => !tkmNsState.dtr || o.dtr === tkmNsState.dtr).sort((a, b) => a.nv.localeCompare(b.nv));
-        if (tkmNsState.nv && !nvs.some(o => o.nv === tkmNsState.nv)) tkmNsState.nv = '';
-        const fillSel = (id, opts, ph, v) => { let s = document.getElementById(id); s.innerHTML = `<option value="">${ph}</option>` + opts.map(o => `<option value="${escapeHtml(o[0])}">${escapeHtml(o[1])}</option>`).join(''); s.value = v; };
-        fillSel('tkmNsDtr', dtrs.map(d => [d, d]), 'Tất cả đội trưởng', tkmNsState.dtr);
-        fillSel('tkmNsNv', nvs.map(o => [o.nv, o.nv + (o.ten ? ' · ' + o.ten : '')]), 'Tất cả nhân sự', tkmNsState.nv);
-        let only = document.getElementById('tkmNsOnly').checked;
-        let view = all.filter(o => (!tkmNsState.dtr || o.dtr === tkmNsState.dtr) && (!tkmNsState.nv || o.nv === tkmNsState.nv) && (!only || o.ht < 1));
-        let sum = view.reduce((a, o) => { a.ton += o.t.length; a.ht += o.ht; a.no += o.ht < 1 ? 1 : 0; a.qh += o.t.filter(r => r.alert === 'overdue').length; return a; }, { ton: 0, ht: 0, no: 0, qh: 0 });
-        const kpi = (v, l, c) => `<div class="stat-item ${c || 'accent-neutral'}"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`;
-        document.getElementById('tkmNsKpis').innerHTML = `<div class="stat-strip">${kpi(sum.ton, 'PHIẾU TỒN CNB')}${kpi(sum.qh, 'TRONG ĐÓ QUÁ HẠN', sum.qh ? 'accent-red' : '')}${kpi(sum.ht, 'CNB HOÀN TẤT ' + dayL)}${kpi(sum.no + '/' + view.length, 'CHƯA CÓ CNB ' + dayL, sum.no ? 'accent-red' : 'accent-brand')}${kpi(avg.toFixed(1).replace('.', ','), 'TỒN TB / NGƯỜI')}</div>`;
-        let heavyL = view.filter(heavy).sort((a, b) => b.t.length - a.t.length), light = view.filter(o => !o.stray && !o.t.length).length;
-        document.getElementById('tkmNsHint').innerHTML = `<div class="tkm-hint">${stale ? `<div><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Cột HT CNB đang là ngày <b>${escapeHtml(dayL)}</b> (file Hoàn tất mới nhất chưa có hôm nay).</div>` : ''}${heavyL.length ? '<b>Ôm nhiều phiếu:</b> ' + heavyL.map(o => escapeHtml(o.nv) + ' (' + o.t.length + ')').join(', ') + '. ' : 'Chưa có nhân sự ôm quá nhiều phiếu. '}${light ? `<b>${light} nhân sự đang không có phiếu tồn</b> — có thể chia bớt sang.` : ''}</div>`;
-        let grp = {}; view.forEach(o => (grp[o.dtr] = grp[o.dtr] || []).push(o));
-        let body = '';
-        Object.keys(grp).sort((a, b) => a.startsWith('Chưa') - b.startsWith('Chưa') || a.localeCompare(b, 'vi')).forEach(dtr => {
-            let list = grp[dtr].sort((a, b) => b.t.length - a.t.length || a.nv.localeCompare(b.nv)), ton = list.reduce((a, o) => a + o.t.length, 0), ht = list.reduce((a, o) => a + o.ht, 0), okN = list.filter(o => o.ht >= 1).length;
-            body += `<tr class="tkm-ns-dtr"><td>${escapeHtml(dtr)}<div class="clcs-sub">${list.length} nhân sự</div></td><td>${ton}</td><td>${list.length ? (ton / list.length).toFixed(1).replace('.', ',') : 0}</td><td>${ht}</td><td class="${okN === list.length ? 'is-good' : 'is-bad'}">${okN}/${list.length}</td><td></td></tr>`;
-            list.forEach(o => {
-                let n = o.t.length, diff = n - avg, cnt = {}; o.t.forEach(r => { cnt[r.alert] = (cnt[r.alert] || 0) + 1; });
-                let parts = TKM_ALERTS.filter(k => cnt[k]).map(k => `<span class="tkm-badge is-${k}">${TKM_ALERT_LABEL[k]} ${cnt[k]}</span>`).join(' ');
-                let tag = heavy(o) ? '<span class="tkm-badge is-overdue">Ôm nhiều</span> ' : (!n && !o.stray ? '<span class="tkm-badge is-good">Không có tồn</span> ' : '');
-                let open = !tkmNsState.closed[o.nv] && n > 0;
-                body += `<tr class="tkm-ns-st" data-nv="${escapeHtml(o.nv)}" ${n ? 'onclick="tkmNsToggle(this.dataset.nv)" style="cursor:pointer;"' : ''}><td class="tkm-ns-name">${n ? (open ? '▾ ' : '▸ ') : ''}${escapeHtml(o.nv)}${o.ten ? `<div class="clcs-sub">${escapeHtml(o.ten)}</div>` : ''}</td>`
-                    + `<td class="${heavy(o) ? 'is-bad fw-bold' : ''}">${n}</td><td class="${diff > 0 ? 'is-bad' : diff < 0 ? 'is-good' : ''}">${o.stray ? '' : (diff > 0 ? '+' : '') + diff.toFixed(1).replace('.', ',')}</td>`
-                    + `<td class="${o.ht >= 1 ? 'is-good' : 'is-bad'}">${o.ht}</td><td class="${o.ht >= 1 ? 'is-good' : 'is-bad'}">${o.ht >= 1 ? 'Đạt' : 'Chưa'}</td><td class="small">${tag}${parts}</td></tr>`;
-                if (open) body += `<tr class="tkm-ns-sub"><td colspan="6"><table class="table table-sm mb-0"><thead><tr><th>Số HĐ</th><th>Khu vực / Block</th><th>Tạo PTC</th><th>Hẹn xanh</th><th>Hẹn đỏ</th><th>Mức</th><th>Ghi chú</th></tr></thead><tbody>`
-                    + o.t.slice().sort((a, b) => TKM_ALERTS.indexOf(a.alert) - TKM_ALERTS.indexOf(b.alert)).map(r => `<tr><td class="mono">${escapeHtml(r.soHopDong)}</td><td>${escapeHtml(r.khuVuc)}<div class="clcs-sub">${escapeHtml(r.block || '')}</div></td>
-                        <td class="mono text-nowrap">${escapeHtml(tkmFmt(r.tgTaoPTC))}</td><td class="mono text-nowrap">${escapeHtml(tkmFmt(r.henXanh))}</td><td class="mono text-nowrap">${escapeHtml(tkmFmt(r.henDo))}</td><td><span class="tkm-badge is-${r.alert}">${TKM_ALERT_LABEL[r.alert] || r.alert}</span></td><td class="tkm-note">${escapeHtml(String(r.ghiChu || '').slice(0, 140))}</td></tr>`).join('') + '</tbody></table></td></tr>';
-            });
-        });
-        document.getElementById('tkmNsTable').innerHTML = `<thead><tr><th>Đội trưởng / Nhân sự</th><th>Tồn CNB</th><th>So với TB</th><th>HT CNB ${escapeHtml(dayL)}</th><th>Mục tiêu 1/ngày</th><th>Chi tiết tồn</th></tr></thead><tbody>`
-            + (body || `<tr><td colspan="6" class="text-center py-4" style="color:var(--slate);">${tkmStaff && tkmStaff.length ? 'Không có nhân sự nào theo bộ lọc.' : 'Chưa có dữ liệu Nhân Sự.'}</td></tr>`) + '</tbody>';
-        document.getElementById('tkmNsNote').textContent = `Tồn: phiếu Triển khai mới - CNB của nhân sự Đối tác ${P} (theo tab Nhân Sự, bỏ người đã OFF) dù ở khu vực nào, cộng phiếu thuộc khu vực của ${P} giao cho người chưa có trong Nhân Sự (dòng "Chưa map nhân sự"). HT CNB: file Hoàn tất, cột Tổ = Mobinet, loại Triển khai mới - CNB đúng ngày (không tính NT, KPDV). "So với TB" = số phiếu trừ trung bình của Đối tác; "Ôm nhiều" = từ 3 phiếu và hơn 1,5 lần trung bình. Bấm dòng nhân sự để mở / thu gọn phiếu.`;
-    }
-    // ---- Map Block / Tổ / KH CNB (người được tải file) ----
     let tkmMapKind = 'block';
     function tkmOpenMap(prefill, kind) {
         if (!tkmCanUp) return;
@@ -11291,10 +11390,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let el = document.getElementById(targetId); if (!el) return;
         let old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Đang chụp…';
         let head = document.createElement('div'), now = new Date(), pad = n => String(n).padStart(2, '0');
-        let d = tkmInfo.done || {}, t = tkmInfo.ton || {}, P = document.getElementById('tkmNsDt').value;
-        let title = { ton: 'Tổng quan tồn triển khai', kv: 'Tồn / Hoàn tất CNB theo Khu vực', ns: `Tồn / HT CNB theo nhân sự · ${P}` }[kind];
+        let d = tkmInfo.done || {}, t = tkmInfo.ton || {};
+        if (kind === 'sales') return spShotRun(el, btn, old);
+        let title = { ton: 'Tổng quan tồn triển khai', kv: 'Tồn / Hoàn tất CNB theo Khu vực' }[kind];
         let sub = kind === 'ton' ? 'Loại triển khai: ' + (tkmCat || 'Tất cả')
-            : kind === 'ns' ? [tkmNsState.dtr ? 'Đội trưởng ' + tkmNsState.dtr : 'Tất cả đội trưởng', tkmNsState.nv ? 'Nhân sự ' + tkmNsState.nv : '', document.getElementById('tkmNsOnly').checked ? 'chỉ người chưa có CNB' : ''].filter(Boolean).join(' · ')
             : (d.from ? 'Hoàn tất ngày ' + tkmFmtDay(d.from) + (d.to && d.to !== d.from ? ' – ' + tkmFmtDay(d.to) : '') : '');
         head.className = 'tkm-cap-head';
         head.innerHTML = `<div><small>CHI NHÁNH ĐỒNG NAI</small><b>${escapeHtml(title)}</b></div><div class="tkm-cap-meta">${sub ? `<strong>${escapeHtml(sub)}</strong><br>` : ''}Dữ liệu Tồn lúc ${escapeHtml(t.at || '—')}<br>Chụp lúc ${pad(now.getHours())}:${pad(now.getMinutes())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}</div>`;
@@ -11308,7 +11407,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 // Bản sao để chụp: mở hết khung cuộn / chiều cao cố định bao ngoài (khung trang dài hơn màn hình thì không bị cắt)
                 onclone: doc => { for (let n = doc.getElementById(targetId).parentElement; n && n !== doc.documentElement; n = n.parentElement) { n.style.overflow = 'visible'; n.style.height = 'auto'; n.style.maxHeight = 'none'; } } });
             let slug = v => hiNorm(v).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-            let name = 'DNI_' + { ton: 'Tong-quan-ton', kv: 'Ton-HT-CNB-khu-vuc', ns: 'Ton-HT-CNB-' + P + (tkmNsState.nv || tkmNsState.dtr ? '-' + slug(tkmNsState.nv || tkmNsState.dtr) : '') }[kind]
+            let name = 'DNI_' + { ton: 'Tong-quan-ton', kv: 'Ton-HT-CNB-khu-vuc' }[kind]
                 + `_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.png`;
             let blob = await new Promise(r => canvas.toBlob(r, 'image/png')), file = new File([blob], name, { type: 'image/png' });
             el.classList.remove('tkm-cap-on'); head.remove(); if (kind === 'ton' && tkmChart) tkmChart.resize();
@@ -11321,10 +11420,350 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         finally { el.classList.remove('tkm-cap-on'); head.remove(); btn.disabled = false; btn.innerHTML = old; }
     }
     document.getElementById('tkmton-tab').addEventListener('shown.bs.tab', () => tkmFetch(false).then(() => { if (tkmLoaded) tkmRenderChart(); }));
-    document.getElementById('tkmkv-tab').addEventListener('shown.bs.tab', async () => { await tkmFetch(false); await tkmLoadStaff(); tkmRenderNs(); });
+    document.getElementById('tkmkv-tab').addEventListener('shown.bs.tab', () => tkmFetch(false));
     document.getElementById('rm-tab').addEventListener('shown.bs.tab', () => rmFetch(false));
     document.getElementById('cll3-tab').addEventListener('shown.bs.tab', () => clcsActivate('CLL3'));
     document.getElementById('csat-tab').addEventListener('shown.bs.tab', () => clcsActivate('CSAT'));
+
+    // ================== BÁN HÀNG · KPDV (15/12/2026) — chuyển từ trang Thu Bill ==================
+    // Worker trả: rows (HĐ theo phạm vi, nv = nhân sự đã map | null), rank (NV/ngày, mọi đội), roster (KTV: nhân sự có Đội trưởng, ≠ OFF), plans (KH NET chỉnh tay).
+    // Kế hoạch NET đội = số tay (sales_plan) ?? số KTV × SP_KH_PER_KTV. % HTKH = Tổng lũy kế ÷ Kế hoạch. So cùng kỳ = tháng trước cùng số ngày.
+    const SP_KH_PER_KTV = 2, SP_PAGE = 50;
+    let spData = null, spLoading = null, spPage = 1, spRkScope = '', spOpenTeams = new Set(), spPending = null;
+    const spPad = n => String(n).padStart(2, '0');
+    const spMonthLen = ym => new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate();
+    const spPrevM = ym => { let y = +ym.slice(0, 4), m = +ym.slice(5, 7); return m === 1 ? `${y - 1}-12` : `${y}-${spPad(m - 1)}`; };
+    const spMLabel = ym => ym ? `T${+ym.slice(5, 7)}/${ym.slice(0, 4)}` : '';
+    const spN = v => Number(v || 0).toLocaleString('vi-VN');
+    const spFull = () => { let u = currentUser || {}; return ['admin', 'superadmin', 'viewer'].includes(u.role) || !u.doiTacQuanLy || u.doiTacQuanLy === 'ALL'; };
+    const spInUser = (dt, team) => { let u = currentUser || {}; return spFull() || (dt === u.doiTacQuanLy && (!u.doiTruong || team === u.doiTruong)); };
+    async function spFetch(force) {
+        if (spLoading) return spLoading;
+        if (spData && !force) { spRenderAll(); return; }
+        spLoading = (async () => {
+            try {
+                let res = await apiFetch('api/sales/data', { method: 'GET' }), j = await res.json();
+                if (!res.ok || !j.success) throw new Error(j.error || 'HTTP ' + res.status);
+                spData = j;
+            } catch (e) { document.getElementById('spInfo').innerHTML = `<span style="color:var(--red);">Không tải được dữ liệu Bán / KPDV: ${escapeHtml(e.message)}</span>`; }
+            finally { spLoading = null; }
+            if (spData) spRenderAll();
+        })();
+        return spLoading;
+    }
+    function spRefreshIfActive() { if (document.getElementById('salesContent').classList.contains('active')) spFetch(true); }
+    document.getElementById('sales-tab').addEventListener('shown.bs.tab', () => spFetch(false));
+    // Kỳ: tháng mới nhất có dữ liệu → tính tới ngày có số mới nhất; tháng cũ = cả tháng. Cùng kỳ tháng trước = cùng số ngày.
+    function spPeriod() {
+        let D = spData, ms = new Set();
+        (D.rows || []).forEach(r => { let m = String(r.ngay || '').slice(0, 7); if (/^\d{4}-\d{2}$/.test(m)) ms.add(m); });
+        (D.rank || []).forEach(x => { let m = String(x[4] || '').slice(0, 7); if (/^\d{4}-\d{2}$/.test(m)) ms.add(m); });
+        let months = [...ms].sort().reverse(), sel = document.getElementById('spMonth'), now = new Date(), cur = `${now.getFullYear()}-${spPad(now.getMonth() + 1)}`;
+        if (!months.length) months = [cur];
+        let m = months.includes(sel.value) ? sel.value : months[0];
+        sel.innerHTML = months.map(x => `<option value="${x}" ${x === m ? 'selected' : ''}>${spMLabel(x)}</option>`).join('');
+        let days = [];
+        (D.rank || []).forEach(x => { if (String(x[4]).startsWith(m)) days.push(+String(x[4]).slice(8, 10)); });
+        (D.rows || []).forEach(r => { if (String(r.ngay || '').startsWith(m)) days.push(+String(r.ngay).slice(8, 10)); });
+        let full = m !== months[0] || !days.length, Dd = full ? spMonthLen(m) : Math.max(...days);
+        let pm = spPrevM(m), pD = Math.min(Dd, spMonthLen(pm));
+        return { months, m, D: Dd, pm, pD, full: Dd === spMonthLen(m) };
+    }
+    const spIn = (ngay, ym, d) => String(ngay || '').startsWith(ym) && +String(ngay).slice(8, 10) <= d;
+    // Bộ lọc Đối tác / Đội trưởng (theo phạm vi tài khoản)
+    function spFillFilters() {
+        let teams = new Map();
+        (spData.roster || []).forEach(x => { if (spInUser(x[2], x[3])) teams.set(x[2] + '|' + x[3], [x[2], x[3]]); });
+        (spData.rows || []).forEach(r => { if (r.nv && r.nv.doiTruong) teams.set(r.nv.doiTacQuanLy + '|' + r.nv.doiTruong, [r.nv.doiTacQuanLy, r.nv.doiTruong]); });
+        let dts = [...new Set([...teams.values()].map(x => x[0]))].sort((a, b) => a.localeCompare(b, 'vi'));
+        let sd = document.getElementById('spDt'), st = document.getElementById('spTeam'), dv = sd.value, tv = st.value;
+        sd.innerHTML = '<option value="">Tất cả</option>' + dts.map(d => `<option ${d === dv ? 'selected' : ''}>${escapeHtml(d)}</option>`).join('');
+        if (!dts.includes(dv)) sd.value = '';
+        let tl = [...teams.values()].filter(x => !sd.value || x[0] === sd.value).map(x => x[1]).sort((a, b) => a.localeCompare(b, 'vi'));
+        tl = [...new Set(tl)];
+        st.innerHTML = '<option value="">Tất cả</option>' + tl.map(t => `<option ${t === tv ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('');
+        if (!tl.includes(tv)) st.value = '';
+        sd.closest('.f-group').classList.toggle('d-none', dts.length <= 1 && !spFull());
+        return { dt: sd.value, team: st.value, teams };
+    }
+    const spKeep = (F, dt, team) => (!F.dt || dt === F.dt) && (!F.team || team === F.team);
+    // Gom lũy kế: Đối tác → Đội trưởng → NV; KH theo đội
+    function spAggregate(P, F) {
+        let z = () => ({ ban: 0, kpdv: 0, pban: 0, pkpdv: 0 }), T = z(), Dm = new Map(), U = z();
+        let team = (dt, t) => { if (!Dm.has(dt)) Dm.set(dt, { ...z(), name: dt, teams: new Map() }); let D = Dm.get(dt); if (!D.teams.has(t)) D.teams.set(t, { ...z(), name: t, dt, ktv: 0, nvs: new Map() }); return D.teams.get(t); };
+        (spData.roster || []).forEach(x => { if (spInUser(x[2], x[3]) && spKeep(F, x[2], x[3])) { let Tt = team(x[2], x[3]); Tt.ktv++; if (!Tt.nvs.has(x[0])) Tt.nvs.set(x[0], { ...z(), key: x[0], sub: x[1] }); } });
+        (spData.rows || []).forEach(r => {
+            let c = spIn(r.ngay, P.m, P.D), p = spIn(r.ngay, P.pm, P.pD); if (!c && !p) return;
+            let k = (p ? 'p' : '') + r.kind;
+            if (!r.nv || !r.nv.doiTruong) { if (!F.dt && !F.team) U[k]++; return; }
+            if (!spKeep(F, r.nv.doiTacQuanLy, r.nv.doiTruong)) return;
+            let Tt = team(r.nv.doiTacQuanLy, r.nv.doiTruong), D = Dm.get(r.nv.doiTacQuanLy);
+            if (!Tt.nvs.has(r.nv.mobinet)) Tt.nvs.set(r.nv.mobinet, { ...z(), key: r.nv.mobinet, sub: r.nv.ten });
+            [T, D, Tt, Tt.nvs.get(r.nv.mobinet)].forEach(o => o[k]++);
+        });
+        let planOf = (dt, t) => (spData.plans || []).find(x => x.ym === P.m && x.doiTacQuanLy === dt && x.doiTruong === t);
+        T.kh = 0;
+        Dm.forEach(D => { D.kh = 0; D.teams.forEach(Tt => { Tt.def = Tt.ktv * SP_KH_PER_KTV; Tt.plan = planOf(D.name, Tt.name) || null; Tt.kh = Tt.plan ? Tt.plan.kh : Tt.def; D.kh += Tt.kh; }); T.kh += D.kh; });
+        return { T, Dm, U };
+    }
+    const spTot = o => o.ban + o.kpdv, spPtot = o => o.pban + o.pkpdv;
+    const spPct = o => o.kh ? Math.round(spTot(o) / o.kh * 100) : null;
+    function spRenderAll() {
+        if (!spData) return;
+        let P = spPeriod(), F = spFillFilters(), A = spAggregate(P, F), inf = spData.info || {};
+        let iv = k => { let x = inf[k] || {}; return x.at ? `${k === 'ban' ? 'Bán' : 'KPDV'}: <b>${escapeHtml(x.file || '')}</b> · ${escapeHtml(x.at)} · ${escapeHtml(x.by || '')}` : `${k === 'ban' ? 'Bán' : 'KPDV'}: chưa nhập`; };
+        document.getElementById('spInfo').innerHTML = `<i class="bi bi-database me-1" aria-hidden="true"></i>${iv('ban')} · ${iv('kpdv')}`;
+        let st = document.getElementById('spDlSt'); if (st && !st.dataset.busy) st.innerHTML = `${iv('ban')}<br>${iv('kpdv')}`;
+        document.getElementById('spPlanBtn').classList.toggle('d-none', !spData.canPlan);
+        let T = A.T, set = (id, v) => document.getElementById(id).textContent = v;
+        set('spKBan', spN(T.ban)); set('spKKpdv', spN(T.kpdv)); set('spKTot', spN(spTot(T)));
+        set('spKBanP', `${spMLabel(P.pm)} cùng kỳ: ${spN(T.pban)}`); set('spKKpdvP', `${spMLabel(P.pm)} cùng kỳ: ${spN(T.pkpdv)}`);
+        let d = spTot(T) - spPtot(T); set('spKTotP', `${d > 0 ? '▲ +' : d < 0 ? '▼ ' : '± '}${d} so cùng kỳ`);
+        let pc = spPct(T); set('spKHt', pc == null ? '–' : pc + '%'); set('spKHtP', `Kế hoạch NET ${spN(T.kh)}`);
+        document.getElementById('spKHt').className = 'stat-value ' + (pc == null ? '' : pc >= 100 ? 'sp-ok' : pc >= 70 ? 'sp-mid' : 'sp-low');
+        document.getElementById('spReportHint').textContent = `Lũy kế 1–${P.D}/${+P.m.slice(5, 7)} so với 1–${P.pD}/${+P.pm.slice(5, 7)}${P.full ? ' (cả tháng)' : ' (cùng kỳ)'} · chỉ cộng nhân sự đã map có Đội trưởng · bấm đội để xem nhân viên`;
+        spRenderReport(P, A); spRenderRank(P); spRenderChart(P, F); spRenderNoSop(P); spRenderList();
+    }
+    function spCells(o, isTeam) {
+        let p = spPct(o), d = spTot(o) - spPtot(o), dp = spPtot(o) ? Math.round(d / spPtot(o) * 100) : null, cls = d > 0 ? 'up' : d < 0 ? 'down' : 'eq';
+        let tay = isTeam && o.plan ? ` <span class="sp-tay" title="Chỉnh tay bởi ${escapeHtml(o.plan.updatedBy || '')} lúc ${escapeHtml(o.plan.updatedAt || '')} · mặc định ${o.def}">✎</span>` : '';
+        let kh = o.kh === undefined ? '–' : spN(o.kh);
+        return `<td class="text-end sp-kh">${kh}${tay}</td><td class="text-end">${spN(o.ban)}</td><td class="text-end">${spN(o.kpdv)}</td>
+            <td class="text-end sp-ht">${p == null ? '–' : `<span>${p}%</span><i class="sp-bar ${p >= 100 ? 'ok' : p >= 70 ? 'mid' : 'low'}"><b style="width:${Math.min(100, p)}%"></b></i>`}</td>
+            <td class="text-end sp-tot"><b>${spN(spTot(o))}</b></td><td class="text-end sp-prev">${spN(spPtot(o))}</td>
+            <td class="text-end sp-d ${cls}">${d > 0 ? '▲ +' : d < 0 ? '▼ ' : ''}${d}</td><td class="text-end sp-d ${cls}">${dp == null ? (spTot(o) ? 'mới' : '–') : (dp > 0 ? '+' : '') + dp + '%'}</td>`;
+    }
+    function spRenderReport(P, A) {
+        let list = [...A.Dm.values()].sort((a, b) => a.name.localeCompare(b.name, 'vi')), low = new Set(), all = [];
+        list.forEach(D => D.teams.forEach(Tt => { if (Tt.kh) all.push(Tt); }));
+        if (all.length >= 4) all.sort((a, b) => spPct(a) - spPct(b) || spTot(a) - spTot(b)).slice(0, 3).forEach(t => low.add(t.dt + '|' + t.name));
+        let body = list.map(D => {
+            let tl = [...D.teams.values()].sort((a, b) => spTot(b) - spTot(a) || a.name.localeCompare(b.name, 'vi'));
+            return `<tr class="sp-dt-row"><td><i class="bi bi-buildings me-1" aria-hidden="true"></i>${escapeHtml(D.name)} <span class="small">(${tl.length} đội)</span></td>${spCells(D)}</tr>` + tl.map(Tt => {
+                let k = D.name + '|' + Tt.name, op = spOpenTeams.has(k);
+                return `<tr class="sp-team-row${low.has(k) ? ' sp-low' : ''}" data-team="${escapeHtml(k)}" onclick="spToggleTeam(this.dataset.team)"${low.has(k) ? ' title="1 trong 3 đội có % HTKH thấp nhất"' : ''}><td>${op ? '▾' : '▸'} ${escapeHtml(Tt.name)} <span class="small">(${Tt.ktv} KTV)</span></td>${spCells(Tt, true)}</tr>`
+                    + (op ? [...Tt.nvs.values()].sort((a, b) => spTot(b) - spTot(a)).map(N => `<tr class="sp-nv-row"><td>${escapeHtml(N.key)}${N.sub ? `<span class="sub">${escapeHtml(N.sub)}</span>` : ''}</td>${spCells(N)}</tr>`).join('') : '');
+            }).join('');
+        }).join('');
+        let U = A.U, un = spTot(U) + spPtot(U);
+        let unRow = un ? `<tr class="sp-unmap-row"><td><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>Chưa map nhân sự <span class="small">(không cộng vào tổng)</span></td>${spCells(U)}</tr>` : '';
+        document.getElementById('spReport').innerHTML = list.length || un ? `<table class="table align-middle mb-0 sp-tbl"><thead><tr><th>Đối tác / Đội trưởng / Nhân viên</th><th class="text-end" title="Số tay hoặc số KTV × ${SP_KH_PER_KTV}">Kế hoạch NET</th><th class="text-end">Bán</th><th class="text-end">KPDV</th><th class="text-end">% HTKH</th><th class="text-end">Tổng ${spMLabel(P.m)}</th><th class="text-end">${spMLabel(P.pm)} cùng kỳ</th><th class="text-end">±</th><th class="text-end">%</th></tr></thead>
+            <tbody>${body}<tr class="sp-grand"><td>Tổng</td>${spCells(A.T)}</tr>${unRow}</tbody></table>` : '<div class="p-3 small" style="color:var(--slate-soft);">Không có dữ liệu trong tháng / bộ lọc này.</div>';
+        document.getElementById('spReportNote').innerHTML = `${low.size ? '<span class="sp-low-key"></span> 3 đội có % HTKH thấp nhất · ' : ''}Kế hoạch NET = số chỉnh tay (<span class="sp-tay">✎</span>) hoặc số KTV × ${SP_KH_PER_KTV} · % HTKH = Tổng ÷ Kế hoạch NET · ± so cùng kỳ tháng trước`;
+    }
+    function spToggleTeam(k) { spOpenTeams.has(k) ? spOpenTeams.delete(k) : spOpenTeams.add(k); spRenderAll(); }
+    // Xếp hạng: mọi đội (số tổng do Worker trả), cả tháng đang chọn; đội = n NV có số / N KTV
+    function spRenderRank(P) {
+        let agg = new Map();
+        (spData.rank || []).forEach(([nv, ten, dt, team, d, ban, kpdv]) => { if (!String(d).startsWith(P.m)) return; let a = agg.get(nv) || { nv, ten, dt, team, ban: 0, kpdv: 0 }; a.ban += ban; a.kpdv += kpdv; agg.set(nv, a); });
+        let nvs = [...agg.values()].map(a => ({ ...a, tot: a.ban + a.kpdv })).sort((a, b) => b.tot - a.tot || b.ban - a.ban || a.nv.localeCompare(b.nv));
+        let tm = new Map(), T = k => { if (!tm.has(k)) tm.set(k, { team: k, ban: 0, kpdv: 0, n: 0, staff: new Set() }); return tm.get(k); };
+        (spData.roster || []).forEach(x => T(x[3]).staff.add(x[0]));
+        nvs.forEach(x => { let t = T(x.team); t.ban += x.ban; t.kpdv += x.kpdv; if (x.tot) t.n++; t.staff.add(x.nv); });
+        let teams = [...tm.values()].map(t => ({ ...t, tot: t.ban + t.kpdv, total: t.staff.size })).sort((a, b) => b.tot - a.tot || a.team.localeCompare(b.team, 'vi'));
+        const rk = list => { list.forEach((x, i) => { x.rank = i && x.tot === list[i - 1].tot ? list[i - 1].rank : i + 1; }); return list; };
+        rk(teams); rk(nvs);
+        const MED = ['🥇', '🥈', '🥉'], me = currentUser || {};
+        document.getElementById('spRankNote').textContent = `${spMLabel(P.m)} · chỉ tính nhân sự đã map có Đội trưởng · ${nvs.filter(x => x.tot).length} NV có số`;
+        let max = teams[0] ? teams[0].tot || 1 : 1;
+        if (spRkScope && !teams.some(t => t.team === spRkScope)) spRkScope = '';
+        document.getElementById('spRankTeams').innerHTML = teams.length ? teams.map(t => `<button type="button" class="sp-rk-team${t.rank <= 3 ? ' top' : ''}${spRkScope === t.team ? ' is-sel' : ''}${me.doiTruong === t.team ? ' is-mine' : ''}" data-team="${escapeHtml(t.team)}" onclick="spRkScope = spRkScope === this.dataset.team ? '' : this.dataset.team; spRenderRank(spPeriod())">
+            <span class="sp-rk-m">${MED[t.rank - 1] || '#' + t.rank}</span><span class="sp-rk-n">${escapeHtml(t.team)}</span><span class="sp-rk-t">${spN(t.tot)}</span>
+            <span class="sp-rk-s">Bán ${spN(t.ban)} · KPDV ${spN(t.kpdv)} · <b>${t.n}/${t.total}</b> NV có số · BQ ${t.total ? (Math.round(t.tot / t.total * 10) / 10).toLocaleString('vi-VN') : 0}/NV</span>
+            <span class="sp-rk-bar"><i style="width:${Math.max(3, Math.round(t.tot / max * 100))}%"></i></span></button>`).join('') : '<div class="small" style="color:var(--slate-soft);">Chưa có số trong tháng này.</div>';
+        document.getElementById('spRankSeg').innerHTML = teams.length ? [['', 'Toàn chi nhánh'], ...teams.map(t => [t.team, t.team])].map(([k, l]) => `<button type="button" class="${spRkScope === k ? 'active' : ''}" data-team="${escapeHtml(k)}" onclick="spRkScope = this.dataset.team; spRenderRank(spPeriod())">${escapeHtml(l)}</button>`).join('') : '';
+        let list = spRkScope ? rk(nvs.filter(x => x.team === spRkScope).map(x => ({ ...x }))) : nvs, mx = list[0] ? list[0].tot || 1 : 1;
+        document.getElementById('spRankList').innerHTML = list.filter(x => x.tot).slice(0, 10).map(x => `<li class="${x.rank <= 3 ? 'top' : ''}" data-nv="${escapeHtml(x.nv)}"><span class="sp-rk-m">${MED[x.rank - 1] || x.rank}</span>
+            <span class="sp-rk-who"><b>${escapeHtml(x.nv)}</b><small>${escapeHtml([x.ten, spRkScope ? '' : x.team].filter(Boolean).join(' · '))}</small><span class="sp-rk-bar"><i style="width:${Math.round(x.tot / mx * 100)}%"></i></span></span>
+            <span class="sp-rk-t">${spN(x.tot)}<small>Bán ${spN(x.ban)} · KPDV ${spN(x.kpdv)}</small></span></li>`).join('');
+    }
+    // Biểu đồ lũy kế theo ngày (SVG): tháng đang chọn vs tháng trước
+    function spRenderChart(P, F) {
+        let keep = r => r.nv && r.nv.doiTruong && spKeep(F, r.nv.doiTacQuanLy, r.nv.doiTruong);
+        let cum = (ym, n) => { let a = Array(n).fill(0); (spData.rows || []).forEach(r => { if (keep(r) && String(r.ngay || '').startsWith(ym)) { let d = +String(r.ngay).slice(8, 10); if (d >= 1 && d <= n) a[d - 1]++; } }); for (let i = 1; i < n; i++) a[i] += a[i - 1]; return a; };
+        let nP = spMonthLen(P.pm), A = cum(P.m, P.D), B = cum(P.pm, nP), W = 640, H = 210, L = 36, R = 44, Tm = 12, Bm = 24, xMax = Math.max(spMonthLen(P.m), nP);
+        let yMax = Math.max(1, ...A, ...B), step = Math.max(1, Math.ceil(yMax / 4 / 5) * 5), yTop = Math.ceil(yMax / step) * step;
+        let x = d => L + (d - 1) / (xMax - 1) * (W - L - R), y = v => Tm + (1 - v / yTop) * (H - Tm - Bm);
+        let path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join('');
+        let grid = Array.from({ length: Math.floor(yTop / step) + 1 }, (_, i) => i * step).map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="sp-grid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="sp-ax">${v}</text>`).join('');
+        let xt = [1, 5, 10, 15, 20, 25, xMax].filter((d, i, a) => a.indexOf(d) === i).map(d => `<text x="${x(d)}" y="${H - 6}" text-anchor="middle" class="sp-ax">${d}</text>`).join('');
+        let la = A[A.length - 1] || 0, lb = B[P.pD - 1] || 0;
+        document.getElementById('spChart').innerHTML = `<div class="sp-legend"><span><i class="c-cur"></i>${spMLabel(P.m)} (đến ngày ${P.D})</span><span><i class="c-prev"></i>${spMLabel(P.pm)}</span></div>
+            <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Lũy kế Bán + KPDV theo ngày: ${spMLabel(P.m)} ${la}, ${spMLabel(P.pm)} cùng kỳ ${lb}">${grid}${xt}
+            <path d="${path(B)}" class="sp-l-prev"/><path d="${path(A)}" class="sp-l-cur"/>
+            <circle cx="${x(P.D)}" cy="${y(la)}" r="4" class="sp-dot-cur"/><text x="${x(P.D) + 7}" y="${y(la) + 4}" class="sp-lbl">${la}</text>
+            <circle cx="${x(P.pD)}" cy="${y(lb)}" r="3.5" class="sp-dot-prev"/>${Math.abs(y(lb) - y(la)) > 12 ? `<text x="${x(P.pD) + 7}" y="${y(lb) + 4}" class="sp-lbl muted">${lb}</text>` : ''}</svg>`;
+    }
+    // SA / Admin: nhân sự chưa có Sale Club (KPDV không map được) + account KPDV chưa map tháng đang xem
+    function spRenderNoSop(P) {
+        let box = document.getElementById('spNoSop'), L = spData.nosop;
+        if (!L) { box.classList.add('d-none'); return; }
+        let un = {}; (spData.rows || []).forEach(r => { if (r.kind === 'kpdv' && !r.nv && String(r.ngay || '').startsWith(P.m)) { let k = r.account || '(trống)'; un[k] = (un[k] || 0) + 1; } });
+        let ul = Object.entries(un).sort((a, b) => b[1] - a[1]);
+        if (!L.length && !ul.length) { box.classList.add('d-none'); return; }
+        box.classList.remove('d-none');
+        box.innerHTML = `<details><summary><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i><b>${L.length}</b> nhân sự chưa có <b>Sale Club</b>${ul.length ? ` · <b>${ul.reduce((n, x) => n + x[1], 0)}</b> dòng KPDV ${spMLabel(P.m)} chưa map (${ul.length} account)` : ''} — KPDV của họ chưa được cộng. Bổ sung cột Sale Club ở tab Nhân Sự.</summary>
+            ${L.length ? `<div class="sp-chips">${L.map(x => `<span>${escapeHtml(x.mobinet)}<small>${escapeHtml(x.doiTruong)}</small></span>`).join('')}</div>` : ''}
+            ${ul.length ? `<p class="small mt-2 mb-0"><b>Account tạo PTC chưa khớp Sale Club nào:</b> ${ul.slice(0, 40).map(([a, n]) => `${escapeHtml(a)} (${n})`).join(', ')}${ul.length > 40 ? ' …' : ''}</p>` : ''}</details>`;
+    }
+    function spListRows() {
+        let P = spPeriod(), F = { dt: document.getElementById('spDt').value, team: document.getElementById('spTeam').value };
+        let q = hiNorm(document.getElementById('spSearch').value), kind = document.getElementById('spKind').value;
+        return (spData.rows || []).filter(r => String(r.ngay || '').startsWith(P.m) && (!kind || r.kind === kind)
+            && (r.nv ? spKeep(F, r.nv.doiTacQuanLy, r.nv.doiTruong) : !F.dt && !F.team)
+            && (!q || [r.soHopDong, r.tenKH, r.maNV, r.account, r.nv && r.nv.mobinet, r.nv && r.nv.ten].some(v => hiNorm(v).includes(q))));
+    }
+    function spFmtD(v) { let m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}${m[4] ? ' ' + m[4] + ':' + m[5] : ''}` : escapeHtml(v || ''); }
+    function spRenderList() {
+        if (!spData) return;
+        let rows = spListRows(), pages = Math.max(1, Math.ceil(rows.length / SP_PAGE)); spPage = Math.min(spPage, pages);
+        document.getElementById('spCount').textContent = `(${spN(rows.length)} hợp đồng)`;
+        document.getElementById('spList').innerHTML = `<thead><tr><th>Loại</th><th>Số HĐ</th><th>Khách hàng</th><th>Ngày</th><th>Nhân sự</th><th>Đội trưởng</th><th>Mã NV / Account</th></tr></thead><tbody>` +
+            (rows.slice((spPage - 1) * SP_PAGE, spPage * SP_PAGE).map(r => `<tr><td><span class="sp-kind ${r.kind}">${r.kind === 'ban' ? 'Bán' : 'KPDV'}</span></td><td class="fw-bold">${escapeHtml(r.soHopDong)}</td><td>${escapeHtml(r.tenKH)}</td><td>${spFmtD(r.ngay)}</td>
+                <td>${r.nv ? `${escapeHtml(r.nv.mobinet)}<div class="small" style="color:var(--slate-soft);">${escapeHtml(r.nv.ten)}</div>` : '<span class="sp-unmap">Chưa map</span>'}</td><td>${r.nv ? escapeHtml(r.nv.doiTruong || '—') : ''}</td>
+                <td class="small">${escapeHtml(r.kind === 'ban' ? r.maNV : r.account)}</td></tr>`).join('') || '<tr><td colspan="7" class="text-center small py-3" style="color:var(--slate-soft);">Không có hợp đồng.</td></tr>') + '</tbody>';
+        document.getElementById('spPager').innerHTML = pages > 1 ? `<div class="d-flex justify-content-between align-items-center p-2 small"><button class="filter-reset-btn" ${spPage <= 1 ? 'disabled' : ''} onclick="spPage--; spRenderList()">‹ Trước</button><span>Trang ${spPage}/${pages}</span><button class="filter-reset-btn" ${spPage >= pages ? 'disabled' : ''} onclick="spPage++; spRenderList()">Sau ›</button></div>` : '';
+    }
+    // ---- Kế hoạch NET (SA / Admin) ----
+    let spPlanRows = [];
+    function spOpenPlan() {
+        let P = spPeriod(), A = spAggregate(P, { dt: '', team: '' });
+        spPlanRows = []; A.Dm.forEach(D => D.teams.forEach(Tt => spPlanRows.push(Tt)));
+        spPlanRows.sort((a, b) => a.dt.localeCompare(b.dt, 'vi') || a.name.localeCompare(b.name, 'vi'));
+        document.getElementById('spPlanTitle').textContent = `Kế hoạch NET ${spMLabel(P.m)}`;
+        document.getElementById('spPlanErr').textContent = '';
+        document.getElementById('spPlanBody').innerHTML = spPlanRows.map(t => `<tr data-team="${escapeHtml(t.dt + '|' + t.name)}"${t.plan ? ' class="is-tay"' : ''}><td>${escapeHtml(t.dt)}</td><td>${escapeHtml(t.name)}</td><td class="text-end">${t.ktv}</td><td class="text-end sp-def">${t.def}</td>
+            <td><input type="number" min="0" step="1" inputmode="numeric" class="form-control form-control-sm" value="${t.plan ? t.plan.kh : ''}" placeholder="${t.def}" aria-label="Kế hoạch NET ${escapeHtml(t.name)}" data-orig="${t.plan ? t.plan.kh : ''}"></td>
+            <td><button type="button" class="btn btn-sm btn-link p-0" onclick="this.closest('tr').querySelector('input').value = ''">Về mặc định</button></td></tr>`).join('') || '<tr><td colspan="6" class="small">Chưa có đội nào (cần Nhân Sự có Đội trưởng).</td></tr>';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('spPlanModal')).show();
+    }
+    async function spSavePlan() {
+        let items = [], err = document.getElementById('spPlanErr'), P = spPeriod();
+        for (let tr of document.querySelectorAll('#spPlanBody tr[data-team]')) {
+            let inp = tr.querySelector('input'), v = inp.value.trim(), [dt, ...rest] = tr.dataset.team.split('|');
+            if (v === inp.dataset.orig) continue;
+            if (v !== '' && !/^\d+$/.test(v)) { err.textContent = 'Kế hoạch phải là số nguyên từ 0.'; inp.focus(); return; }
+            items.push({ doiTacQuanLy: dt, doiTruong: rest.join('|'), kh: v === '' ? '' : +v });
+        }
+        if (!items.length) { bootstrap.Modal.getOrCreateInstance(document.getElementById('spPlanModal')).hide(); return; }
+        let btn = document.getElementById('spPlanSave'); btn.disabled = true;
+        try {
+            let j = await (await apiFetch('api/sales/plan', { method: 'POST', body: JSON.stringify({ ym: P.m, items }) })).json();
+            if (!j.success) throw new Error(j.error || 'lỗi');
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('spPlanModal')).hide();
+            await spFetch(true);
+        } catch (e) { err.textContent = 'Lưu thất bại: ' + e.message; }
+        finally { btn.disabled = false; }
+    }
+    // ---- Nhập file (tab Dữ liệu, SA / Admin) — đọc cột theo tên như trang Thu Bill ----
+    const SP_BAN_MAP = { hopdong: 'hopDong', sohopdong: 'hopDong', shd: 'hopDong', tenkhachhang: 'tenKH', tenkh: 'tenKH', ngaytaohd: 'ngay', ngaytaohopdong: 'ngay', nvtaohopdong: 'nvTao', nvtaohd: 'nvTao', manv: 'maNV', ngayonline: 'ngayOnline', salesman: 'salesman' };
+    const SP_KPDV_MAP = { sohopdong: 'hopDong', hopdong: 'hopDong', shd: 'hopDong', tenkhachhang: 'tenKH', tenkh: 'tenKH', ngayhoantatptc: 'ngay', ngayhoantat: 'ngay', loaigiaodich: 'loaiGD', accounttaoptc: 'account' };
+    const spHead = v => hiNorm(v).replace(/[^a-z0-9]/g, '');
+    function spDate(v) {
+        if (v == null || v === '') return '';
+        if (typeof v === 'number' && v > 20000 && v < 80000) { let d = new Date(Math.round((v - 25569) * 864e5)); return `${d.getUTCFullYear()}-${spPad(d.getUTCMonth() + 1)}-${spPad(d.getUTCDate())} ${spPad(d.getUTCHours())}:${spPad(d.getUTCMinutes())}:${spPad(d.getUTCSeconds())}`; }
+        let s = String(v).trim(), m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (m) return `${m[3]}-${spPad(m[2])}-${spPad(m[1])} ${spPad(m[4] || 0)}:${m[5] || '00'}:${m[6] || '00'}`;
+        m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (m) return `${m[1]}-${spPad(m[2])}-${spPad(m[3])} ${spPad(m[4] || 0)}:${m[5] || '00'}:${m[6] || '00'}`;
+        return s;
+    }
+    async function spImportFile(ev) {
+        let input = ev.target, f = input.files && input.files[0]; input.value = '';
+        if (!f) return;
+        try {
+            if (typeof XLSX === 'undefined') throw new Error('Thư viện Excel chưa tải xong');
+            let wb = /\.csv$/i.test(f.name) ? XLSX.read(await f.text(), { type: 'string', raw: true }) : XLSX.read(await f.arrayBuffer(), { type: 'array' }), tb = null;
+            for (let name of wb.SheetNames) {
+                let aoa = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: true, defval: '' });
+                for (let i = 0; i < Math.min(15, aoa.length) && !tb; i++) {
+                    let keys = aoa[i].map(spHead), kind = keys.includes('accounttaoptc') ? 'kpdv' : (keys.includes('hopdong') || keys.includes('sohopdong')) && keys.includes('manv') ? 'ban' : '';
+                    if (kind) tb = { kind, keys, rows: aoa.slice(i + 1) };
+                }
+                if (tb) break;
+            }
+            if (!tb) throw new Error('Không nhận ra file: file Bán cần cột "Hợp đồng" + "Mã NV", file KPDV cần cột "Account tạo PTC"');
+            let map = tb.kind === 'ban' ? SP_BAN_MAP : SP_KPDV_MAP, idx = {};
+            tb.keys.forEach((k, i) => { let fd = map[k]; if (fd && idx[fd] === undefined) idx[fd] = i; });
+            let by = new Map();
+            tb.rows.forEach(r => {
+                let o = {}; for (let fd in idx) o[fd] = r[idx[fd]];
+                o.hopDong = String(o.hopDong ?? '').trim().toUpperCase(); if (!o.hopDong || o.hopDong === '#N/A') return;
+                o.ngay = spDate(o.ngay);
+                if (tb.kind === 'ban') { o.ngayOnline = spDate(o.ngayOnline); o.maNV = String(o.maNV ?? '').trim().toUpperCase(); } else o.account = String(o.account ?? '').trim().toLowerCase();
+                ['tenKH', 'nvTao', 'salesman', 'loaiGD'].forEach(k => { if (o[k] != null) o[k] = String(o[k]).trim(); });
+                by.set(o.hopDong, o);
+            });
+            let rows = [...by.values()];
+            if (!rows.length) throw new Error('File không có dòng hợp đồng nào');
+            await nsFetchData(false);
+            let ns = nsData || [], cnt = new Map(), key = x => tb.kind === 'ban' ? String(x.maNhanVien || '').trim().toUpperCase() : String(x.saleClub || '').trim().toLowerCase();
+            ns.forEach(x => { let k = key(x); if (k) cnt.set(k, (cnt.get(k) || 0) + 1); });
+            let un = new Map(); rows.forEach(r => { let k = tb.kind === 'ban' ? r.maNV : r.account; if (cnt.get(k) !== 1) un.set(k || '(trống)', (un.get(k || '(trống)') || 0) + 1); });
+            let unN = [...un.values()].reduce((a, b) => a + b, 0), ds = rows.map(r => r.ngay).filter(d => /^\d{4}-/.test(d)).sort(), bad = rows.filter(r => !/^\d{4}-\d{2}-\d{2} /.test(r.ngay)).length;
+            let label = tb.kind === 'ban' ? 'Bán' : 'KPDV', has = (spData && spData.rows || []).filter(r => r.kind === tb.kind).length;
+            spPending = { kind: tb.kind, rows, file: f.name };
+            document.getElementById('spImpSum').innerHTML = `<div>File <b>${escapeHtml(f.name)}</b> → <b>${label}</b>: <b>${spN(rows.length)}</b> hợp đồng${ds.length ? `, ngày ${spFmtD(ds[0]).slice(0, 10)} – ${spFmtD(ds[ds.length - 1]).slice(0, 10)}` : ''}.</div>
+                ${bad ? `<div class="mt-1" style="color:var(--amber);">${bad} dòng có ngày không đọc được — Worker sẽ bỏ qua.</div>` : ''}
+                <div class="mt-1">${unN ? `<span style="color:var(--amber);font-weight:700;">${spN(unN)} dòng chưa map được nhân sự</span> (${tb.kind === 'ban' ? 'Mã NV chưa có / trùng trong Nhân Sự' : 'Account chưa có / trùng ở cột Sale Club'}): ${[...un].sort((a, b) => b[1] - a[1]).slice(0, 20).map(([k, n]) => `${escapeHtml(k)} (${n})`).join(', ')} — vẫn nhập được, bổ sung Nhân Sự sau là số tự đúng.` : '<span style="color:var(--good);font-weight:700;">Tất cả dòng đều map được nhân sự.</span>'}</div>`;
+            document.getElementById('spImpReplaceNote').textContent = `Xoá các hợp đồng ${label} không có trong file (đang có ${spN(has)} dòng ${label}). Không đụng dữ liệu ${tb.kind === 'ban' ? 'KPDV' : 'Bán'}.`;
+            document.getElementById('spImpMerge').checked = true; document.getElementById('spImpSt').textContent = ''; document.getElementById('spImpRun').disabled = false;
+            document.getElementById('spImpRun').textContent = `Nhập ${spN(rows.length)} dòng ${label}`;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('spImpModal')).show();
+        } catch (e) { alert('Không đọc được file: ' + e.message); }
+    }
+    async function spRunImport() {
+        let pv = spPending; if (!pv) return;
+        let mode = document.getElementById('spImpReplace').checked ? 'replace' : 'merge', st = document.getElementById('spImpSt'), btn = document.getElementById('spImpRun'), dl = document.getElementById('spDlSt');
+        let batchId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), CH = 500, total = pv.rows.length, bad = 0;
+        btn.disabled = true; dl.dataset.busy = '1';
+        try {
+            for (let i = 0; i < total; i += CH) {
+                st.textContent = `Đang nhập ${Math.min(i + CH, total)}/${total} dòng…`;
+                let j = await (await apiFetch('api/sales/import', { method: 'POST', body: JSON.stringify({ kind: pv.kind, rows: pv.rows.slice(i, i + CH), batchId, last: i + CH >= total, mode, filename: pv.file, total }) })).json();
+                if (!j.success) throw new Error(j.error || 'lỗi');
+                bad += j.bad || 0;
+            }
+            dl.textContent = `Đã nhập ${spN(total - bad)}/${spN(total)} dòng ${pv.kind === 'ban' ? 'Bán' : 'KPDV'}${bad ? ` (${bad} dòng ngày sai bị bỏ qua)` : ''}.`;
+            spPending = null; bootstrap.Modal.getOrCreateInstance(document.getElementById('spImpModal')).hide();
+            delete dl.dataset.busy; spData = null; spFetch(true);
+        } catch (e) { st.textContent = 'Nhập thất bại: ' + e.message; btn.disabled = false; delete dl.dataset.busy; }
+    }
+    // ---- Xuất Excel + chụp hình ----
+    function spExport() {
+        if (!spData || typeof XLSX === 'undefined') return;
+        let P = spPeriod(), F = { dt: document.getElementById('spDt').value, team: document.getElementById('spTeam').value }, A = spAggregate(P, F), now = new Date(), wb = XLSX.utils.book_new();
+        let head = ['Đối tác', 'Đội trưởng', 'Nhân viên', 'KTV', 'Kế hoạch NET', 'KH chỉnh tay', 'Bán', 'KPDV', '% HTKH', `Tổng ${spMLabel(P.m)}`, `${spMLabel(P.pm)} cùng kỳ`, 'Chênh lệch'];
+        let row = (dt, t, nv, o, ktv) => [dt, t, nv, ktv ?? '', o.kh ?? '', o.plan ? 'Có' : '', o.ban, o.kpdv, spPct(o) == null ? '' : spPct(o) / 100, spTot(o), spPtot(o), spTot(o) - spPtot(o)];
+        let aoa = [[`BÁN · KPDV — LŨY KẾ 1–${P.D}/${+P.m.slice(5, 7)}/${P.m.slice(0, 4)}`], [`Xuất lúc ${now.toLocaleString('vi-VN')} bởi ${(currentUser || {}).username || ''}`], [], head];
+        A.Dm.forEach(D => { aoa.push(row(D.name, '', '', D)); D.teams.forEach(Tt => { aoa.push(row(D.name, Tt.name, '', Tt, Tt.ktv)); Tt.nvs.forEach(N => aoa.push(row(D.name, Tt.name, N.key, N))); }); });
+        aoa.push(row('Tổng', '', '', A.T));
+        let ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [14, 22, 18, 6, 12, 10, 8, 8, 9, 10, 12, 10].map(w => ({ wch: w }));
+        for (let i = 4; i < aoa.length; i++) { let c = ws[XLSX.utils.encode_cell({ r: i, c: 8 })]; if (c && c.t === 'n') c.z = '0%'; }
+        XLSX.utils.book_append_sheet(wb, ws, 'Lũy kế');
+        let det = [['Loại', 'Số HĐ', 'Tên KH', 'Ngày', 'Ngày online', 'NV tạo', 'Mã NV', 'Salesman', 'Loại GD', 'Account tạo PTC', 'Nhân sự (Mobinet)', 'Tên', 'Đội trưởng', 'Đối tác']].concat(spListRows().map(r =>
+            [r.kind === 'ban' ? 'Bán' : 'KPDV', r.soHopDong, r.tenKH, r.ngay, r.ngayOnline, r.nvTao, r.maNV, r.salesman, r.loaiGD, r.account, r.nv ? r.nv.mobinet : 'Chưa map', r.nv ? r.nv.ten : '', r.nv ? r.nv.doiTruong : '', r.nv ? r.nv.doiTacQuanLy : '']));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(det), 'Chi tiết');
+        XLSX.writeFile(wb, `BanKPDV_${P.m.replace('-', '')}_${now.getFullYear()}${spPad(now.getMonth() + 1)}${spPad(now.getDate())}.xlsx`);
+    }
+    async function spShotRun(el, btn, old) {
+        let P = spPeriod(), now = new Date(), F = [document.getElementById('spDt').value, document.getElementById('spTeam').value].filter(Boolean).join(' · ');
+        let head = document.createElement('div'); head.className = 'tkm-cap-head';
+        head.innerHTML = `<div><small>CHI NHÁNH ĐỒNG NAI</small><b>Bán hàng · KPDV — ${escapeHtml(spMLabel(P.m))}</b></div><div class="tkm-cap-meta">${F ? `<strong>${escapeHtml(F)}</strong><br>` : ''}Lũy kế 1–${P.D}/${+P.m.slice(5, 7)}<br>Chụp lúc ${spPad(now.getHours())}:${spPad(now.getMinutes())} ${spPad(now.getDate())}/${spPad(now.getMonth() + 1)}/${now.getFullYear()}</div>`;
+        try {
+            await tkmLoadH2c();
+            el.insertBefore(head, el.firstChild); el.classList.add('tkm-cap-on');
+            await new Promise(r => setTimeout(r, 120));
+            let canvas = await html2canvas(el, { scale: Math.min(2, window.devicePixelRatio || 2), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight, windowHeight: Math.max(window.innerHeight, el.scrollHeight + 400),
+                onclone: doc => { for (let n = doc.getElementById('spCap').parentElement; n && n !== doc.documentElement; n = n.parentElement) { n.style.overflow = 'visible'; n.style.height = 'auto'; n.style.maxHeight = 'none'; } } });
+            let name = `DNI_Ban-KPDV_${P.m.replace('-', '')}_${now.getFullYear()}${spPad(now.getMonth() + 1)}${spPad(now.getDate())}_${spPad(now.getHours())}${spPad(now.getMinutes())}.png`;
+            let blob = await new Promise(r => canvas.toBlob(r, 'image/png')), file = new File([blob], name, { type: 'image/png' });
+            el.classList.remove('tkm-cap-on'); head.remove();
+            if (window.matchMedia('(max-width: 991px)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+            let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        } catch (e) { alert('Chụp hình thất bại: ' + e.message); }
+        finally { el.classList.remove('tkm-cap-on'); head.remove(); btn.disabled = false; btn.innerHTML = old; }
+    }
 
     // ================== THU HỒI + PHÂN CÔNG ĐẦU MỤC (07/12/2026) ==================
     // Worker đã map liên hoàn (lô → phân công → KTV → Nhân Sự) và chọn người thu theo luật; giao diện tính trạng thái thiết bị, báo cáo, file gán.
