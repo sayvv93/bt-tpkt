@@ -967,13 +967,16 @@
 .ua-role { font-size:12px; font-weight:600; border:1px solid var(--line); border-radius:8px; padding:2px 8px; white-space:nowrap; }
 .ua-role-superadmin { border-color:#C24E03; color:#8A4B0B; } .ua-role-admin { border-color:var(--brand); color:var(--brand); }
 /* Bán hàng · KPDV (15/12/2026) */
-.tkm-kv th.tkm-ht, .tkm-kv td.tkm-ht { background: #E3F4EA !important; border-left: 2px solid #9BD3B3; border-right: 2px solid #9BD3B3; text-align: center; }
-.tkm-kv th.tkm-ht { color: #17603D; font-weight: 800; font-size: 13px; }
-.tkm-kv td.tkm-ht { font-weight: 800; font-size: 15px; }
-.tkm-kv td.tkm-ht .tkm-ht-v { display: inline-block; min-width: 30px; padding: 1px 8px; border-radius: 999px; }
-.tkm-kv td.tkm-ht.is-pos .tkm-ht-v { background: #1F8A5F; color: #fff; }
+.tkm-kv th.tkm-ht, .tkm-kv td.tkm-ht { background: #F1F9F4 !important; border-left: 1px solid #CFE8DA; border-right: 1px solid #CFE8DA; text-align: center; }
+.tkm-kv th.tkm-ht { color: #17603D; font-weight: 800; }
+.tkm-kv td.tkm-ht { font-weight: 800; color: #17603D; }
+.tkm-kv td.tkm-ht .tkm-ht-v { display: inline-block; min-width: 26px; padding: 0 7px; border-radius: 999px; }
 .tkm-kv td.tkm-ht.is-zero .tkm-ht-v { background: #FBE3E0; color: #B42318; }
-.tkm-kv tr.tkm-kv-total td.tkm-ht { background: #1F5E3A !important; } .tkm-kv tr.tkm-kv-total td.tkm-ht .tkm-ht-v { background: #fff; color: #17603D; }
+.tkm-kv tr.tkm-kv-total td.tkm-ht { background: #1F5E3A !important; color: #fff; border-color: #1F5E3A; }
+.tkm-kv tr.tkm-kv-total td.tkm-ht .tkm-ht-v { background: transparent; color: #fff; }
+.tkm-kv tr.tkm-low td { background: #FFF6D6 !important; } .tkm-kv tr.tkm-low td.tkm-ht { background: #F6F0CF !important; }
+.tkm-kv tr.tkm-low td.tkm-kv-name { color: #A3361F; font-weight: 700; } .tkm-kv tr.tkm-low td.tkm-kv-name i { color: #D4881C; font-size: 12px; }
+.tkm-note-warn { color: #A3361F; font-weight: 700; }
 .tkm-note-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px 16px; }
 .tkm-note-box section { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card, #fff); }
 .tkm-note-box h3 { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
@@ -4928,7 +4931,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-15.3";
+    const APP_BUILD = "2026-12-15.5";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -11213,6 +11216,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         box.classList.remove('d-none');
     }
     // ---- Tồn / HT CNB theo Khu vực ----
+    let tkmLowKv = new Set();
     function tkmRenderKv() {
         const empty = () => ({ overdue: 0, today: 0, t1: 0, t2: 0, far: 0, ngoai: 0, cnb: 0, nt: 0, kpdv: 0, target: 0 });
         let by = {}, ignored = 0;
@@ -11226,13 +11230,20 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let ton = TKM_ALERTS.reduce((s, k) => s + (c[k] || 0), 0), got = c.cnb + c.kpdv, lack = Math.max(0, c.target - got);
             let pct = c.target > 0 ? (Math.round(got / c.target * 1000) / 10).toString().replace('.', ',') + '%' : '-';
             return `<td class="is-bad">${c.overdue}</td><td class="is-warn">${c.today}</td><td>${c.t1}</td><td>${c.t2 + c.far}</td><td class="fw-bold">${ton}</td>`
-                + `<td class="tkm-sep">${c.target || '-'}</td><td class="tkm-ht ${got > 0 ? 'is-pos' : 'is-zero'}"><span class="tkm-ht-v">${got}</span></td><td class="fw-bold">${pct}</td><td class="${lack > 0 ? 'is-bad' : ''}">${c.target ? (lack > 0 ? '(' + lack + ')' : '0') : '-'}</td>`
+                + `<td class="tkm-sep">${c.target || '-'}</td><td class="tkm-ht ${got > 0 ? 'is-pos' : c.target > 0 ? 'is-zero' : 'is-na'}"><span class="tkm-ht-v">${got}</span></td><td class="fw-bold">${pct}</td><td class="${lack > 0 ? 'is-bad' : ''}">${c.target ? (lack > 0 ? '(' + lack + ')' : '0') : '-'}</td>`
                 + `<td class="tkm-sep">${c.ngoai}</td><td>${c.nt}</td>`;
         };
+        // 15/12/2026 16:08: cảnh báo 3 khu vực có % thực hiện thấp nhất (chỉ khu vực có KH CNB; cần ≥ 4 khu vực để so; cùng % → thiếu nhiều hơn xếp trước)
+        let lowKv = new Set();
+        if ((tkmInfo.done || {}).at) {
+            let rated = []; Object.keys(by).forEach(dt => Object.keys(by[dt]).forEach(kv => { let c = by[dt][kv]; if (c.target > 0) rated.push({ kv, p: (c.cnb + c.kpdv) / c.target, lack: c.target - c.cnb - c.kpdv }); }));
+            if (rated.length >= 4) rated.sort((a, b) => a.p - b.p || b.lack - a.lack).slice(0, 3).forEach(x => lowKv.add(x.kv));
+        }
+        tkmLowKv = lowKv;
         let grand = empty(), body = '';
         Object.keys(by).sort().forEach(dt => {
             let kvs = tkmKvSort(Object.keys(by[dt])), sub = empty(); kvs.forEach(k => add(sub, by[dt][k])); add(grand, sub);
-            body += `<tr class="tkm-kv-grp"><td>${escapeHtml(dt)}</td>${cells(sub)}</tr>` + kvs.map(k => `<tr><td class="tkm-kv-name">${escapeHtml(k)}</td>${cells(by[dt][k])}</tr>`).join('');
+            body += `<tr class="tkm-kv-grp"><td>${escapeHtml(dt)}</td>${cells(sub)}</tr>` + kvs.map(k => lowKv.has(k) ? `<tr class="tkm-low" title="1 trong 3 khu vực có % thực hiện thấp nhất"><td class="tkm-kv-name"><i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i>${escapeHtml(k)}</td>${cells(by[dt][k])}</tr>` : `<tr><td class="tkm-kv-name">${escapeHtml(k)}</td>${cells(by[dt][k])}</tr>`).join('');
         });
         document.getElementById('tkmKvWrap').innerHTML = `<table class="table table-sm align-middle mb-0 tkm-kv"><thead>
             <tr><th rowspan="2">Khu vực</th><th colspan="5" class="text-center">Tồn CNB</th><th colspan="4" class="text-center tkm-sep">Hoàn tất CNB</th><th colspan="2" class="text-center tkm-sep">TKM Ngoại tỉnh</th></tr>
@@ -11241,6 +11252,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         tkmRenderNote(by, grand);
         let d = tkmInfo.done || {};
         document.getElementById('tkmKvNote').textContent = d.at ? `Hoàn tất${d.from ? ' ngày ' + tkmFmtDay(d.from) + (d.to && d.to !== d.from ? ' – ' + tkmFmtDay(d.to) : '') : ''}: ${tkmDone.length} giao dịch${ignored ? ` (${ignored} giao dịch loại khác không tính)` : ''}. Khu vực của hoàn tất lấy theo Tổ.` : 'Chưa có file Hoàn tất.';
+        if (tkmLowKv.size) document.getElementById('tkmKvNote').textContent += ` · Dòng tô vàng ⚠: ${tkmLowKv.size} khu vực có % thực hiện thấp nhất.`;
     }
     // ---- Nhận xét nhanh (15/12/2026): tự sinh từ bảng Khu vực + danh sách Tồn; câu ngắn, không đổ lỗi ----
     function tkmRenderNote(by, G) {
@@ -11268,7 +11280,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let zero = rows.filter(r => r.c.target > 0 && r.c.cnb + r.c.kpdv === 0).map(r => r.kv);
             H.push(li('ht-zero', zero.length ? `Chưa có hoàn tất (HT = 0): <b>${zero.map(E).join(', ')}</b>.` : 'Khu vực nào cũng đã có hoàn tất.'));
             let rated = rows.filter(r => r.c.target > 0).map(r => ({ kv: r.kv, p: (r.c.cnb + r.c.kpdv) / r.c.target })).sort((a, b) => b.p - a.p);
-            if (rated.length && rated[0].p > 0) H.push(li('ht-best', `Cao nhất: <b>${E(rated[0].kv)}</b> (${(Math.round(rated[0].p * 1000) / 10).toLocaleString('vi-VN')}%)${rated.length > 1 ? ` · thấp nhất: ${E(rated[rated.length - 1].kv)} (${(Math.round(rated[rated.length - 1].p * 1000) / 10).toLocaleString('vi-VN')}%)` : ''}.`));
+            const pc = p => (Math.round(p * 1000) / 10).toLocaleString('vi-VN') + '%';
+            if (rated.length && rated[0].p > 0) H.push(li('ht-best', `Cao nhất: <b>${E(rated[0].kv)}</b> (${pc(rated[0].p)}).`));
+            if (tkmLowKv.size) { let lw = rated.filter(r => tkmLowKv.has(r.kv)).reverse();
+                H.push(li('ht-low', `<span class="tkm-note-warn">⚠ ${lw.length} khu vực % thực hiện thấp nhất:</span> ${lw.map(r => `<b>${E(r.kv)}</b> (${pc(r.p)})`).join(', ')} — cần đẩy hoàn tất.`)); }
+            else if (rated.length > 1) H.push(li('ht-worst', `Thấp nhất: ${E(rated[rated.length - 1].kv)} (${pc(rated[rated.length - 1].p)}).`));
             if (G.overdue > got) H.push(li('ht-vs', `Quá hạn ${B(G.overdue)} phiếu nhưng mới hoàn tất ${B(got)} — ưu tiên dọn phiếu quá hạn trước.`));
             if (G.nt) H.push(li('ht-nt', `Ngoại tỉnh hoàn tất ${B(G.nt)}.`));
         }
@@ -11399,6 +11415,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // ---- Chụp hình (14/12/2026): html2canvas tải khi cần, ghim phiên bản + SRI ----
     const TKM_H2C = { src: 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', sri: 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H' };
     let tkmH2cP = null;
+    // 15/12/2026: hệ số chụp không theo tỉ lệ màn hình nữa (máy tính tỉ lệ 1 → ảnh 1× bị mờ). Mặc định 3×;
+    // điện thoại giới hạn ~16,7 triệu điểm ảnh (canvas iPhone), máy tính ~100 triệu và cạnh ≤ 32.000px (Chrome).
+    function shotScale(w, h) {
+        let mobile = window.matchMedia('(max-width: 991px)').matches, area = Math.max(1, w * h), cap = mobile ? 16.7e6 : 100e6;
+        let s = Math.min(3, Math.sqrt(cap / area), 32000 / Math.max(w, h, 1));
+        return Math.max(1, Math.floor(s * 100) / 100);
+    }
     function tkmLoadH2c() {
         if (window.html2canvas) return Promise.resolve();
         return tkmH2cP || (tkmH2cP = new Promise((ok, no) => {
@@ -11423,7 +11446,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             el.insertBefore(head, el.firstChild); el.classList.add('tkm-cap-on');
             if (kind === 'ton' && tkmChart) tkmChart.resize();
             await new Promise(r => setTimeout(r, 120));
-            let canvas = await html2canvas(el, { scale: Math.min(2, window.devicePixelRatio || 2), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight,
+            let canvas = await html2canvas(el, { scale: shotScale(el.scrollWidth, el.scrollHeight + 120), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight,
                 windowHeight: Math.max(window.innerHeight, el.scrollHeight + 400),
                 // Bản sao để chụp: mở hết khung cuộn / chiều cao cố định bao ngoài (khung trang dài hơn màn hình thì không bị cắt)
                 onclone: doc => { for (let n = doc.getElementById(targetId).parentElement; n && n !== doc.documentElement; n = n.parentElement) { n.style.overflow = 'visible'; n.style.height = 'auto'; n.style.maxHeight = 'none'; } } });
@@ -11781,7 +11804,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             await tkmLoadH2c();
             el.insertBefore(head, el.firstChild); el.classList.add('tkm-cap-on');
             await new Promise(r => setTimeout(r, 120));
-            let canvas = await html2canvas(el, { scale: Math.min(2, window.devicePixelRatio || 2), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight, windowHeight: Math.max(window.innerHeight, el.scrollHeight + 400),
+            let canvas = await html2canvas(el, { scale: shotScale(el.scrollWidth, el.scrollHeight + 120), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight, windowHeight: Math.max(window.innerHeight, el.scrollHeight + 400),
                 onclone: doc => { for (let n = doc.getElementById('spCap').parentElement; n && n !== doc.documentElement; n = n.parentElement) { n.style.overflow = 'visible'; n.style.height = 'auto'; n.style.maxHeight = 'none'; } } });
             let name = `DNI_Ban-KPDV_${P.m.replace('-', '')}_${now.getFullYear()}${spPad(now.getMonth() + 1)}${spPad(now.getDate())}_${spPad(now.getHours())}${spPad(now.getMinutes())}.png`;
             let blob = await new Promise(r => canvas.toBlob(r, 'image/png')), file = new File([blob], name, { type: 'image/png' });
