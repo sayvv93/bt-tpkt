@@ -1000,6 +1000,23 @@
 .sp-bar { display: inline-block; width: 56px; height: 6px; border-radius: 4px; background: #ECEAF3; vertical-align: middle; margin-left: 6px; overflow: hidden; }
 .sp-bar b { display: block; height: 100%; } .sp-bar.ok b { background: var(--good); } .sp-bar.mid b { background: #E0A100; } .sp-bar.low b { background: #D9483A; }
 .sp-d.up { color: var(--good); } .sp-d.down { color: #C0392B; } .sp-prev { color: var(--slate-soft); }
+.sp-ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; min-height: 32px; }
+.sp-scope { width: auto; max-width: 52%; }
+.sp-panel { display: flex; flex-direction: column; } .sp-panel .sp-chart { flex: 1; display: flex; flex-direction: column; }
+#spReport { max-height: none; overflow-y: visible; }
+.sp-team-tbl { font-size: 13.5px; } .sp-team-tbl th { font-size: 12px; color: var(--slate); white-space: nowrap; }
+.sp-team-tbl td { font-variant-numeric: tabular-nums; padding-top: 7px; padding-bottom: 7px; } .sp-team-tbl tbody tr { cursor: pointer; }
+.sp-team-tbl tbody tr:hover td { background: #F6F5FB; } .sp-team-tbl tr.is-sel td { background: var(--brand-soft, #EEEAFD); }
+.sp-team-tbl tbody tr:nth-child(-n+3) td:first-child { font-size: 17px; }
+.sp-rk-cell { display: flex; align-items: center; gap: 10px; } .sp-rk-cell .sp-rk-bar { flex: 1; height: 8px; margin: 0; } .sp-rk-cell b { min-width: 34px; text-align: right; }
+.sp-mine { font-size: 11px; font-weight: 700; color: var(--brand); background: var(--brand-soft, #EEEAFD); border-radius: 999px; padding: 1px 7px; margin-left: 4px; }
+.sp-rk-empty { color: var(--slate-soft); font-size: 13px; padding: 8px 0; }
+#spTopPanel .sp-rk-list li { padding: 3px 0; gap: 6px; }
+#spTopPanel .sp-rk-who b { font-size: 13.5px; } #spTopPanel .sp-rk-who small { font-size: 11px; line-height: 1.2; }
+#spTopPanel .sp-rk-who .sp-rk-bar { height: 3px; margin-top: 2px; }
+#spTopPanel .sp-rk-t { font-size: 15px; line-height: 1.1; } #spTopPanel .sp-rk-t small { font-size: 10.5px; }
+#spTopPanel .sp-rk-m { font-size: 14px; }
+.sp-team-wrap { max-height: none; }
 .sp-rk-teams { display: grid; gap: 8px; margin-bottom: 10px; }
 .sp-rk-team { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 8px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--card, #fff); border-radius: 12px; padding: 8px 10px; font: inherit; }
 .sp-rk-team.is-sel { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft, #ECE8FE); } .sp-rk-team.is-mine .sp-rk-n::after { content: " · đội bạn"; font-size: 11px; color: var(--brand); }
@@ -1011,7 +1028,8 @@
 .sp-rk-seg button { flex: none; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; color: var(--slate); }
 .sp-rk-seg button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 .sp-rk-list { list-style: none; padding: 0; margin: 0; }
-.sp-rk-list li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sp-rk-list li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.sp-rk-list li:last-child { border-bottom: 0; }
 .sp-rk-who { min-width: 0; } .sp-rk-who small, .sp-rk-list .sp-rk-t small { display: block; font-size: 11.5px; font-weight: 500; color: var(--slate-soft); }
 .sp-rk-list .sp-rk-t { font-size: 15px; } .sp-rk-list .sp-rk-m { grid-row: auto; font-size: 15px; } .sp-rk-who .sp-rk-bar { margin-top: 3px; }
 .sp-chart svg { width: 100%; height: auto; display: block; }
@@ -2796,7 +2814,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                         <button class="filter-reset-btn" id="spExcel" onclick="spExport()"><i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Xuất Excel</button>
                     </div>
                 </div>
-                <div class="small mt-2" id="spInfo" style="color:var(--slate-soft);"></div>
+                <div class="d-none" id="spInfo"></div>
             </div>
             <div id="spCap">
                 <div class="stat-strip sp-kpis">
@@ -2805,18 +2823,21 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <div class="stat-item accent-neutral"><div class="stat-label">TỔNG</div><div class="stat-value" id="spKTot">0</div><div class="sp-k-sub" id="spKTotP"></div></div>
                     <div class="stat-item accent-neutral"><div class="stat-label">% HOÀN THÀNH KH NET</div><div class="stat-value" id="spKHt">–</div><div class="sp-k-sub" id="spKHtP"></div></div>
                 </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-lg-5"><div class="table-panel p-3 h-100">
-                        <div class="fw-bold mb-1"><i class="bi bi-trophy me-2" style="color:var(--brand);" aria-hidden="true"></i>Xếp hạng</div>
-                        <div class="small mb-2" id="spRankNote" style="color:var(--slate-soft);"></div>
-                        <div id="spRankTeams" class="sp-rk-teams"></div>
-                        <div id="spRankSeg" class="sp-rk-seg" role="group" aria-label="Phạm vi xếp hạng"></div>
-                        <ol id="spRankList" class="sp-rk-list"></ol>
-                    </div></div>
-                    <div class="col-lg-7"><div class="table-panel p-3 h-100">
-                        <div class="fw-bold mb-1"><i class="bi bi-graph-up me-2" style="color:var(--brand);" aria-hidden="true"></i>Lũy kế theo ngày</div>
+                <div class="row g-3 mb-3 sp-row2">
+                    <div class="col-lg-8"><div class="table-panel p-3 h-100 sp-panel" id="spChartPanel">
+                        <div class="sp-ph"><div class="fw-bold"><i class="bi bi-graph-up me-2" style="color:var(--brand);" aria-hidden="true"></i>Lũy kế Bán + KPDV theo ngày</div></div>
                         <div id="spChart" class="sp-chart"></div>
                     </div></div>
+                    <div class="col-lg-4"><div class="table-panel p-3 h-100 sp-panel" id="spTopPanel">
+                        <div class="sp-ph"><div class="fw-bold"><i class="bi bi-person-badge me-2" style="color:var(--brand);" aria-hidden="true"></i>Top 10 nhân viên</div>
+                            <select id="spRankScope" class="form-select form-select-sm sp-scope" aria-label="Phạm vi Top 10" onchange="spRkScope = this.value; spRenderRank(spPeriod())"></select></div>
+                        <ol id="spRankList" class="sp-rk-list"></ol>
+                    </div></div>
+                </div>
+                <div class="table-panel mb-3" id="spTeamPanel">
+                    <div class="p-3 pb-1"><div class="fw-bold"><i class="bi bi-trophy me-2" style="color:var(--brand);" aria-hidden="true"></i>Xếp hạng đội</div>
+                        <div class="small" id="spRankNote" style="color:var(--slate-soft);"></div></div>
+                    <div class="table-responsive sp-team-wrap"><table class="table align-middle mb-0 sp-team-tbl" id="spRankTeams"></table></div>
                 </div>
                 <div class="table-panel mb-3">
                     <div class="p-3 pb-1"><div class="fw-bold"><i class="bi bi-table me-2" style="color:var(--brand);" aria-hidden="true"></i>Lũy kế theo Đối tác · Đội trưởng</div>
@@ -4907,7 +4928,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-15.2";
+    const APP_BUILD = "2026-12-15.3";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -11567,21 +11588,27 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('spRankNote').textContent = `${spMLabel(P.m)} · chỉ tính nhân sự đã map có Đội trưởng · ${nvs.filter(x => x.tot).length} NV có số`;
         let max = teams[0] ? teams[0].tot || 1 : 1;
         if (spRkScope && !teams.some(t => t.team === spRkScope)) spRkScope = '';
-        document.getElementById('spRankTeams').innerHTML = teams.length ? teams.map(t => `<button type="button" class="sp-rk-team${t.rank <= 3 ? ' top' : ''}${spRkScope === t.team ? ' is-sel' : ''}${me.doiTruong === t.team ? ' is-mine' : ''}" data-team="${escapeHtml(t.team)}" onclick="spRkScope = spRkScope === this.dataset.team ? '' : this.dataset.team; spRenderRank(spPeriod())">
-            <span class="sp-rk-m">${MED[t.rank - 1] || '#' + t.rank}</span><span class="sp-rk-n">${escapeHtml(t.team)}</span><span class="sp-rk-t">${spN(t.tot)}</span>
-            <span class="sp-rk-s">Bán ${spN(t.ban)} · KPDV ${spN(t.kpdv)} · <b>${t.n}/${t.total}</b> NV có số · BQ ${t.total ? (Math.round(t.tot / t.total * 10) / 10).toLocaleString('vi-VN') : 0}/NV</span>
-            <span class="sp-rk-bar"><i style="width:${Math.max(3, Math.round(t.tot / max * 100))}%"></i></span></button>`).join('') : '<div class="small" style="color:var(--slate-soft);">Chưa có số trong tháng này.</div>';
-        document.getElementById('spRankSeg').innerHTML = teams.length ? [['', 'Toàn chi nhánh'], ...teams.map(t => [t.team, t.team])].map(([k, l]) => `<button type="button" class="${spRkScope === k ? 'active' : ''}" data-team="${escapeHtml(k)}" onclick="spRkScope = this.dataset.team; spRenderRank(spPeriod())">${escapeHtml(l)}</button>`).join('') : '';
+        // Bảng xếp hạng đội (gọn, 1 dòng / đội) — bấm dòng để xem Top 10 của đội đó
+        document.getElementById('spRankTeams').innerHTML = teams.length ? `<thead><tr><th class="text-center" style="width:56px;">Hạng</th><th>Đội trưởng</th><th style="width:34%;">Tổng Bán + KPDV</th><th class="text-end">Bán</th><th class="text-end">KPDV</th><th class="text-end">NV có số</th><th class="text-end">BQ / NV</th></tr></thead><tbody>` +
+            teams.map(t => `<tr data-team="${escapeHtml(t.team)}" class="${spRkScope === t.team ? 'is-sel' : ''}${me.doiTruong === t.team ? ' is-mine' : ''}" onclick="spRkScope = spRkScope === this.dataset.team ? '' : this.dataset.team; spRenderRank(spPeriod())">
+                <td class="text-center sp-rk-m">${MED[t.rank - 1] || t.rank}</td><td class="fw-bold">${escapeHtml(t.team)}${me.doiTruong === t.team ? ' <span class="sp-mine">đội bạn</span>' : ''}</td>
+                <td><div class="sp-rk-cell"><span class="sp-rk-bar"><i style="width:${Math.max(2, Math.round(t.tot / max * 100))}%"></i></span><b>${spN(t.tot)}</b></div></td>
+                <td class="text-end">${spN(t.ban)}</td><td class="text-end">${spN(t.kpdv)}</td><td class="text-end"><b>${t.n}</b>/${t.total}</td>
+                <td class="text-end">${t.total ? (Math.round(t.tot / t.total * 10) / 10).toLocaleString('vi-VN') : 0}</td></tr>`).join('') + '</tbody>'
+            : '<tbody><tr><td class="small p-3" style="color:var(--slate-soft);">Chưa có số trong tháng này.</td></tr></tbody>';
+        let sc = document.getElementById('spRankScope');
+        sc.innerHTML = '<option value="">Toàn chi nhánh</option>' + teams.map(t => `<option value="${escapeHtml(t.team)}" ${spRkScope === t.team ? 'selected' : ''}>${escapeHtml(t.team)}</option>`).join('');
+        sc.value = spRkScope;
         let list = spRkScope ? rk(nvs.filter(x => x.team === spRkScope).map(x => ({ ...x }))) : nvs, mx = list[0] ? list[0].tot || 1 : 1;
-        document.getElementById('spRankList').innerHTML = list.filter(x => x.tot).slice(0, 10).map(x => `<li class="${x.rank <= 3 ? 'top' : ''}" data-nv="${escapeHtml(x.nv)}"><span class="sp-rk-m">${MED[x.rank - 1] || x.rank}</span>
+        document.getElementById('spRankList').innerHTML = (list.filter(x => x.tot).slice(0, 10).map(x => `<li class="${x.rank <= 3 ? 'top' : ''}" data-nv="${escapeHtml(x.nv)}"><span class="sp-rk-m">${MED[x.rank - 1] || x.rank}</span>
             <span class="sp-rk-who"><b>${escapeHtml(x.nv)}</b><small>${escapeHtml([x.ten, spRkScope ? '' : x.team].filter(Boolean).join(' · '))}</small><span class="sp-rk-bar"><i style="width:${Math.round(x.tot / mx * 100)}%"></i></span></span>
-            <span class="sp-rk-t">${spN(x.tot)}<small>Bán ${spN(x.ban)} · KPDV ${spN(x.kpdv)}</small></span></li>`).join('');
+            <span class="sp-rk-t">${spN(x.tot)}<small>Bán ${spN(x.ban)} · KPDV ${spN(x.kpdv)}</small></span></li>`).join('')) || '<li class="sp-rk-empty">Chưa có số.</li>';
     }
     // Biểu đồ lũy kế theo ngày (SVG): tháng đang chọn vs tháng trước
     function spRenderChart(P, F) {
         let keep = r => r.nv && r.nv.doiTruong && spKeep(F, r.nv.doiTacQuanLy, r.nv.doiTruong);
         let cum = (ym, n) => { let a = Array(n).fill(0); (spData.rows || []).forEach(r => { if (keep(r) && String(r.ngay || '').startsWith(ym)) { let d = +String(r.ngay).slice(8, 10); if (d >= 1 && d <= n) a[d - 1]++; } }); for (let i = 1; i < n; i++) a[i] += a[i - 1]; return a; };
-        let nP = spMonthLen(P.pm), A = cum(P.m, P.D), B = cum(P.pm, nP), W = 640, H = 210, L = 36, R = 44, Tm = 12, Bm = 24, xMax = Math.max(spMonthLen(P.m), nP);
+        let nP = spMonthLen(P.pm), A = cum(P.m, P.D), B = cum(P.pm, nP), W = 640, H = 350, L = 36, R = 44, Tm = 12, Bm = 24, xMax = Math.max(spMonthLen(P.m), nP);
         let yMax = Math.max(1, ...A, ...B), step = Math.max(1, Math.ceil(yMax / 4 / 5) * 5), yTop = Math.ceil(yMax / step) * step;
         let x = d => L + (d - 1) / (xMax - 1) * (W - L - R), y = v => Tm + (1 - v / yTop) * (H - Tm - Bm);
         let path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join('');
