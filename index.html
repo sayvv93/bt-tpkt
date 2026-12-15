@@ -4931,7 +4931,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-15.5";
+    const APP_BUILD = "2026-12-15.6";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -11310,7 +11310,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             to: 'Tổ (Mobinet, VD <b>DNI01.THANGND8</b>) → Khu vực. Mặc định tự suy từ Nhân sự + Block nhân sự trong file Tồn; sửa khi sai / thiếu.', target: 'KH CNB (đã gồm KPDV) của từng Khu vực. Xoá trống để về mặc định.' };
         document.getElementById('tkmMapHelp').innerHTML = help[tkmMapKind];
         if (tkmMapKind === 'target') {
-            [...new Set([...TKM_KV_ORDER, ...Object.keys(tkmMap.target)])].forEach(k => items.push({ k, v: String(tkmTarget(k)), custom: Object.prototype.hasOwnProperty.call(tkmMap.target, k), base: String(TKM_TARGETS[k] || 0) }));
+            // 15/12/2026: gồm cả Khu vực mới tạo qua map Block / Tổ và Khu vực đang có trong dữ liệu — để nhập được KH (trước chỉ có bảng mặc định)
+            let all = [...TKM_KV_ORDER, ...Object.keys(TKM_TARGETS), ...Object.keys(tkmMap.target), ...Object.values(tkmMap.block), ...Object.values(tkmMap.to), ...Object.values(TKM_BLOCK_KV),
+                ...tkmTon.map(r => r.khuVuc), ...tkmDone.map(d => d.khuVuc)].map(k => String(k || '').trim()).filter(k => k && k !== 'Khu vực khác');
+            [...new Set(all)].forEach(k => { let has = Object.prototype.hasOwnProperty.call(tkmMap.target, k) || Object.prototype.hasOwnProperty.call(TKM_TARGETS, k);
+                items.push({ k, v: has ? String(tkmTarget(k)) : '', custom: Object.prototype.hasOwnProperty.call(tkmMap.target, k), base: TKM_TARGETS[k] !== undefined ? String(TKM_TARGETS[k]) : '' }); });
             document.getElementById('tkmMapHead').innerHTML = '<tr><th>Khu vực</th><th>KH CNB</th><th>Nguồn</th><th></th></tr>';
         } else if (tkmMapKind === 'block') {
             let use = {}; tkmTon.forEach(r => { if (r.blockKey) use[r.blockKey] = (use[r.blockKey] || 0) + 1; });
@@ -11325,7 +11329,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             .sort((a, b) => (a.v ? 1 : 0) - (b.v ? 1 : 0) || (b.custom ? 1 : 0) - (a.custom ? 1 : 0) || a.k.localeCompare(b.k));
         document.getElementById('tkmMapBody').innerHTML = items.slice(0, 300).map(it => `<tr><td class="mono small">${escapeHtml(it.k)}</td>
             <td><input class="form-control form-control-sm${it.v ? '' : ' is-invalid'}" ${tkmMapKind === 'target' ? 'type="number" min="0"' : 'list="tkmKvList"'} value="${escapeHtml(it.v)}" data-key="${escapeHtml(it.k)}" data-base="${escapeHtml(it.base)}" aria-label="Khu vực của ${escapeHtml(it.k)}" onchange="tkmMapEdit(this)"></td>
-            <td><span class="tkm-badge ${!it.v ? 'is-overdue' : it.custom ? 'is-t1' : 'is-far'}">${!it.v ? 'Chưa khớp' : it.custom ? 'Đã sửa' : 'Mặc định'}</span></td>${tkmMapKind === 'target' ? '' : `<td>${it.n}</td>`}
+            <td><span class="tkm-badge ${!it.v ? 'is-overdue' : it.custom ? 'is-t1' : 'is-far'}">${!it.v ? (tkmMapKind === 'target' ? 'Chưa có KH' : 'Chưa khớp') : it.custom ? 'Đã sửa' : 'Mặc định'}</span></td>${tkmMapKind === 'target' ? '' : `<td>${it.n}</td>`}
             <td class="text-end">${it.custom ? `<button type="button" class="filter-reset-btn" data-key="${escapeHtml(it.k)}" onclick="tkmMapSave(this.dataset.key, '')">Đặt lại</button>` : ''}</td></tr>`).join('')
             || '<tr><td colspan="5" style="color:var(--slate);">Không có mục nào.</td></tr>';
     }
