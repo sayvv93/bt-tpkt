@@ -1226,7 +1226,7 @@ input, textarea { caret-color: var(--brand); }
 .tkm-note { min-width: 260px; max-width: 420px; white-space: normal; }
 .tkm-kv { min-width: 860px; font-variant-numeric: tabular-nums; }
 /* 14/12 14:34: bảng TKM không cuộn dọc trong khung + tiêu đề không "dính" (2 hàng tiêu đề dính cùng mép trên đè nhau) */
-#tkmKvWrap { overflow-y: hidden; }
+#tkmKvWrap { max-height: none; overflow-y: visible; }   /* 16/12/2026: bỏ khung 70vh của .table-responsive — trước đây bị cắt mất dòng Tổng cộng ở 100% */
 #tkmTonContent .table thead th, #tkmKvContent .table thead th { position: static; }
 #tkmKvContent .tkm-kv thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 3; }
 /* Khung chụp hình (html2canvas): rộng cố định, bỏ nút / bộ lọc, mở hết vùng cuộn */
@@ -2784,8 +2784,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <div class="small mt-1" style="color:var(--slate);">Tồn: Triển khai mới - CNB theo mức độ khẩn (Ngoại tỉnh đếm riêng, không cộng vào Tổng) · Hoàn tất: CNB đã gồm KPDV · % thực hiện và SL còn thiếu so với KH CNB.</div></div>
                 <div class="table-responsive" id="tkmKvWrap"></div>
                 <div class="small p-3 pt-2" id="tkmKvNote" style="color:var(--slate-soft);"></div>
-                <!-- 15/12/2026: Nhận xét nhanh tự sinh (thay khung theo nhân sự) — nằm trong vùng Chụp hình -->
-                <div class="tkm-note-box" id="tkmNote">
+                <!-- 15/12/2026: Nhận xét nhanh tự sinh (thay khung theo nhân sự); 16/12: không đưa vào ảnh chụp -->
+                <div class="tkm-note-box no-capture" id="tkmNote">
                     <section id="tkmNoteTon"><h3><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Tồn CNB</h3><ul></ul></section>
                     <section id="tkmNoteHt"><h3><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Hoàn tất CNB</h3><ul></ul></section>
                 </div>
@@ -3571,6 +3571,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="modal-footer"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Đóng</button><button type="button" class="btn btn-sm btn-primary" id="pcE_save" onclick="pcSave()">Lưu phân công</button></div>
         </div>
     </div>
+</div>
+<div class="modal fade" id="tkmShotWarn" tabindex="-1" aria-labelledby="tkmShotWarnTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold mb-0" id="tkmShotWarnTitle"><i class="bi bi-exclamation-triangle-fill me-2" style="color:#D4881C;" aria-hidden="true"></i>Còn Khu vực chưa map</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body small" id="tkmShotWarnBody"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" id="tkmShotWarnGo">Vẫn chụp</button><button type="button" class="btn btn-primary" id="tkmShotWarnMap"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>Map khu vực ngay</button></div>
+    </div></div>
 </div>
 <div class="modal fade" id="tkmMapModal" tabindex="-1" aria-labelledby="tkmMapTitle">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
@@ -4931,7 +4938,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-15.6";
+    const APP_BUILD = "2026-12-16.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -11203,11 +11210,14 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <button class="filter-reset-btn" ${tkmPage <= 1 ? 'disabled' : ''} onclick="tkmPage--; tkmRenderTable();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
             <span>Trang ${tkmPage}/${pages}</span><button class="filter-reset-btn" ${tkmPage >= pages ? 'disabled' : ''} onclick="tkmPage++; tkmRenderTable();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
     }
-    function tkmRenderUnmatched() {
-        let box = document.getElementById('tkmUnmatched');
+    // Block (tồn) / Tổ (hoàn tất) đang rơi vào "Khu vực khác" — dùng cho khung cảnh báo và cảnh báo trước khi chụp hình
+    function tkmUnmapped() {
         let bl = {}; tkmTon.filter(r => !r.isDone && r.khuVuc === 'Khu vực khác' && r.blockKey).forEach(r => { bl[r.blockKey] = (bl[r.blockKey] || 0) + 1; });
         let to = {}; tkmDone.filter(d => d.cat && d.khuVuc === 'Khu vực khác').forEach(d => { let k = String(d.toMa || '').trim().toUpperCase() || '(trống)'; to[k] = (to[k] || 0) + 1; });
-        let bk = Object.entries(bl).sort((a, b) => b[1] - a[1]), tk = Object.entries(to).sort((a, b) => b[1] - a[1]);
+        return { bk: Object.entries(bl).sort((a, b) => b[1] - a[1]), tk: Object.entries(to).sort((a, b) => b[1] - a[1]) };
+    }
+    function tkmRenderUnmatched() {
+        let box = document.getElementById('tkmUnmatched'), { bk, tk } = tkmUnmapped();
         if (!tkmCanUp || (!bk.length && !tk.length)) { box.classList.add('d-none'); return; }
         const item = (k, n, kind, unit) => `<button type="button" class="rm-top-chip" data-k="${escapeHtml(k)}" onclick="tkmOpenMap(this.dataset.k, '${kind}')"><b>${n}</b> ${escapeHtml(k)} <span class="clcs-sub">${unit} · gán →</span></button>`;
         box.innerHTML = `<div class="fw-bold mb-1" style="color:var(--red);"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>Block / Tổ chưa khớp Khu vực</div>
@@ -11292,10 +11302,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.querySelector('#tkmNoteHt ul').innerHTML = H.join('');
     }
     let tkmMapKind = 'block';
-    function tkmOpenMap(prefill, kind) {
+    function tkmOpenMap(prefill, kind, issuesOnly) {
         if (!tkmCanUp) return;
         tkmMapKind = kind || 'block';
-        document.getElementById('tkmMapQ').value = prefill || ''; document.getElementById('tkmMapIssues').checked = false; document.getElementById('tkmMapMsg').textContent = '';
+        document.getElementById('tkmMapQ').value = prefill || ''; document.getElementById('tkmMapIssues').checked = !!issuesOnly; document.getElementById('tkmMapMsg').textContent = '';
         tkmRenderMap();
         bootstrap.Modal.getOrCreateInstance(document.getElementById('tkmMapModal')).show();
     }
@@ -11434,8 +11444,25 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             document.head.appendChild(sc);
         }));
     }
-    async function tkmShot(targetId, kind, btn) {
+    // 16/12/2026: còn Block / Tổ chưa map (rơi vào "Khu vực khác") → cảnh báo trước khi chụp, đưa tới cửa sổ Map (lọc chưa khớp)
+    function tkmShotGuard(targetId, kind, btn) {
+        let { bk, tk } = tkmUnmapped();
+        if (kind === 'sales' || (!bk.length && !tk.length)) return false;
+        let nb = bk.reduce((a, x) => a + x[1], 0), nt = tk.reduce((a, x) => a + x[1], 0), E = escapeHtml;
+        const list = (arr, unit) => arr.slice(0, 8).map(([k, n]) => `<li><b>${E(k)}</b> — ${n} ${unit}</li>`).join('') + (arr.length > 8 ? `<li>… và ${arr.length - 8} mục khác</li>` : '');
+        document.getElementById('tkmShotWarnBody').innerHTML = `<p class="mb-2">Có ${bk.length ? `<b>${bk.length} Block</b> (${nb} dòng tồn)` : ''}${bk.length && tk.length ? ' và ' : ''}${tk.length ? `<b>${tk.length} Tổ</b> (${nt} hoàn tất)` : ''} chưa map Khu vực — đang bị dồn vào "Khu vực khác", số trong ảnh sẽ <b>thiếu ở khu vực thật</b>.</p>
+            ${bk.length ? `<div class="fw-bold mt-2">Block chưa map</div><ul class="mb-1">${list(bk, 'dòng tồn')}</ul>` : ''}${tk.length ? `<div class="fw-bold mt-2">Tổ chưa map</div><ul class="mb-1">${list(tk, 'hoàn tất')}</ul>` : ''}
+            ${tkmCanUp ? '<p class="mb-0 mt-2">Nên map xong rồi chụp lại.</p>' : '<p class="mb-0 mt-2">Tài khoản này không sửa được map — báo SA / Đối tác quản lý map giúp.</p>'}`;
+        let m = bootstrap.Modal.getOrCreateInstance(document.getElementById('tkmShotWarn')), bMap = document.getElementById('tkmShotWarnMap'), bGo = document.getElementById('tkmShotWarnGo');
+        bMap.classList.toggle('d-none', !tkmCanUp);
+        bMap.onclick = () => { m.hide(); setTimeout(() => tkmOpenMap('', bk.length ? 'block' : 'to', true), 350); };
+        bGo.onclick = () => { m.hide(); tkmShot(targetId, kind, btn, true); };
+        m.show();
+        return true;
+    }
+    async function tkmShot(targetId, kind, btn, force) {
         let el = document.getElementById(targetId); if (!el) return;
+        if (!force && tkmShotGuard(targetId, kind, btn)) return;
         let old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Đang chụp…';
         let head = document.createElement('div'), now = new Date(), pad = n => String(n).padStart(2, '0');
         let d = tkmInfo.done || {}, t = tkmInfo.ton || {};
