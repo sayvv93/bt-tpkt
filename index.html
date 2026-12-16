@@ -1058,7 +1058,27 @@
 .ua-grp > summary select.is-custom { color: var(--amber); font-weight: 600; }
 .ua-grp .ua-perm-grid { margin-top: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #uaE_perms:has(> .ua-grp) { display: block; }
-#uaE_perms .ua-perm-row select { width: 128px; flex-shrink: 0; }
+#uaT_perms:has(> .ua-grp) { display: block; }
+/* 16/12/2026: chọn nhiều Đối tác + mẫu quyền */
+.ua-parts { display: flex; flex-wrap: wrap; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fff; max-height: 168px; overflow-y: auto; }
+.ua-part { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px 4px 9px; font-size: 13px; cursor: pointer; user-select: none; background: #FBFAFF; }
+.ua-part input { margin: 0; accent-color: var(--brand); }
+.ua-part:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-weight: 600; }
+.ua-part.is-all { font-weight: 700; }
+.ua-part:focus-within { outline: 3px solid #B7A8FF; outline-offset: 1px; }
+.ua-perm-row.is-own label { color: var(--brand-dark); }
+.ua-perm-row.is-own label::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); margin-left: 5px; vertical-align: middle; }
+.ua-perm-row { flex-wrap: wrap; }
+.ua-perm-row:not(.is-own) .ua-reset { display: none; }
+.ua-perm-row .ua-reset { flex-basis: 100%; text-align: right; margin-top: -2px; }
+.ua-reset { border: 0; background: none; color: var(--brand-dark); font-size: 11.5px; padding: 0; text-decoration: underline; cursor: pointer; }
+.ua-tplchip { display: inline-block; font-size: 11.5px; font-weight: 600; color: var(--brand-dark); background: var(--brand-soft); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.ua-tplchip.is-def { color: var(--slate); background: #F1F0F6; font-weight: 500; }
+.ua-tpl tr.is-sub td:first-child { padding-left: 22px; }
+.ua-tpl tr.is-sub td:first-child::before { content: "↳ "; color: var(--slate-soft); }
+.ua-tpl .ua-tpl-n { font-size: 12px; color: var(--slate); white-space: nowrap; }
+.ua-tpl-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; }
+#uaE_perms .ua-perm-row select, #uaT_perms .ua-perm-row select { width: 128px; flex-shrink: 0; }
 @media (max-width: 767.98px) { .ua-grp .ua-perm-grid { grid-template-columns: 1fr; } }
 .ua-tpl { font-size: 13px; } .ua-tpl th, .ua-tpl td { white-space: nowrap; vertical-align: top; }
 .ua-lv { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
@@ -3432,7 +3452,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
 
         <div class="tab-pane fade" id="accountsContent" role="tabpanel">
             <details class="table-panel p-3 mb-3 ua-tpl-wrap" open>
-                <summary class="fw-bold"><i class="bi bi-grid-3x3 me-2" style="color:var(--brand);" aria-hidden="true"></i>Mẫu quyền theo vai trò <span class="small fw-normal" style="color:var(--slate-soft);">— quyền mặc định của mỗi vai trò theo nhóm; chỉnh riêng từng tài khoản bằng ✎</span></summary>
+                <summary class="fw-bold"><i class="bi bi-grid-3x3 me-2" style="color:var(--brand);" aria-hidden="true"></i>Mẫu quyền <span class="small fw-normal" style="color:var(--slate-soft);">— mỗi vai trò có 1 mẫu mặc định + các mẫu đặt tên; sửa mẫu → mọi tài khoản dùng mẫu đổi theo</span></summary>
+                <div class="ua-tpl-bar"><span class="small" style="color:var(--slate-soft);">Bấm ✎ để sửa mẫu. Tài khoản chỉnh riêng tab nào thì tab đó giữ nguyên khi sửa mẫu.</span>
+                    <button type="button" class="btn btn-sm text-white" style="background:var(--brand);" id="uaTplAdd" onclick="uaTplOpen()"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm mẫu</button></div>
                 <div class="table-responsive mt-2"><table class="table table-sm align-middle mb-0 ua-tpl" id="uaTemplate"></table></div>
             </details>
             <div class="filter-strip row g-2 mb-3 align-items-end">
@@ -3889,10 +3911,14 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                         <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_role">Vai trò *</label>
                             <select class="form-select form-select-sm" id="uaE_role"></select>
                             <div class="small mt-1" id="uaE_roleDesc" style="color:var(--slate-soft);"></div></div>
-                        <div class="col-md-6 ua-scope"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_doiTac">Đối tác quản lý *</label>
-                            <select class="form-select form-select-sm" id="uaE_doiTac"></select></div>
+                        <div class="col-12 ua-scope"><div class="small fw-bold mb-1" style="color:var(--slate);" id="uaE_partLbl">Đối tác quản lý *</div>
+                            <div class="ua-parts" id="uaE_partners" role="group" aria-labelledby="uaE_partLbl"></div>
+                            <div class="small mt-1" id="uaE_partHint" style="color:var(--slate-soft);"></div></div>
                         <div class="col-md-6 ua-scope ua-scope-team"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_doiTruong">Đội trưởng</label>
                             <select class="form-select form-select-sm" id="uaE_doiTruong"></select></div>
+                        <div class="col-md-6" id="uaE_tplWrap"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_tpl">Mẫu quyền</label>
+                            <select class="form-select form-select-sm" id="uaE_tpl"></select>
+                            <div class="small mt-1" style="color:var(--slate-soft);">Sửa mẫu ở khung "Mẫu quyền" → mọi tài khoản dùng mẫu đổi theo.</div></div>
                         <div class="col-md-6" id="uaE_pwWrap"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaE_password">Mật khẩu *</label>
                             <div class="input-group input-group-sm"><input class="form-control mono" id="uaE_password" type="text" autocomplete="new-password" maxlength="200" spellcheck="false">
                             <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('uaE_password').value = uaGenPw()" title="Tạo mật khẩu ngẫu nhiên">Tạo</button></div>
@@ -3908,7 +3934,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     </div>
                     <div class="mt-3">
                         <div class="fw-bold small mb-1">Quyền theo tab</div>
-                        <div class="small mb-2" style="color:var(--slate-soft);">Để "Theo vai trò" là dùng quyền mặc định (nhãn cạnh tên tab). <b>Ẩn</b> chặn hẳn tab · <b>Xem</b> chỉ xem, không ghi · <b>Sửa</b> ghi như Đối tác quản lý trong phạm vi Đối tác của tài khoản (xoá vẫn chỉ SuperAdmin). Dữ liệu luôn theo phạm vi của tài khoản. Bấm 👁 ở danh sách để xem như tài khoản đó.</div>
+                        <div class="small mb-2" style="color:var(--slate-soft);">Để "Theo mẫu" là dùng quyền của mẫu đã chọn (nhãn cạnh tên tab); tab có chấm tím là chỉnh riêng tài khoản này. Để "Theo vai trò" là dùng quyền mặc định (nhãn cạnh tên tab). <b>Ẩn</b> chặn hẳn tab · <b>Xem</b> chỉ xem, không ghi · <b>Sửa</b> ghi như Đối tác quản lý trong phạm vi Đối tác của tài khoản (xoá vẫn chỉ SuperAdmin). Dữ liệu luôn theo phạm vi của tài khoản. Bấm 👁 ở danh sách để xem như tài khoản đó.</div>
                         <div class="ua-perm-grid" id="uaE_perms"></div>
                         <div class="small mt-2" id="uaE_permNote" role="status" style="color:#8A4B0B;"></div>
                     </div>
@@ -3917,6 +3943,37 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <span class="small me-auto" id="uaE_err" role="alert" style="color:var(--red);"></span>
                     <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
                     <button type="submit" class="btn btn-sm text-white" style="background:var(--brand);" id="uaSaveBtn">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- MODAL: mẫu quyền (16/12/2026) -->
+    <div class="modal fade" id="uaTplModal" tabindex="-1" aria-labelledby="uaTplTitle">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+            <form class="modal-content" autocomplete="off" onsubmit="event.preventDefault(); uaTplSave();">
+                <div class="modal-header"><h6 class="modal-title fw-bold" id="uaTplTitle">Mẫu quyền</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+                <div class="modal-body">
+                    <div class="row g-2">
+                        <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaT_name">Tên mẫu *</label>
+                            <input class="form-control form-control-sm" id="uaT_name" maxlength="60" placeholder="VD: TP-DVKH Biên Hòa"></div>
+                        <div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaT_role">Vai trò *</label>
+                            <select class="form-select form-select-sm" id="uaT_role"></select></div>
+                        <div class="col-md-6" id="uaT_copyWrap"><label class="small fw-bold mb-1" style="color:var(--slate);" for="uaT_copy">Sao chép quyền từ mẫu</label>
+                            <select class="form-select form-select-sm" id="uaT_copy"></select></div>
+                        <div class="col-12 small" id="uaT_info" style="color:var(--slate);"></div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="fw-bold small mb-1">Quyền theo tab</div>
+                        <div class="ua-perm-grid" id="uaT_perms"></div>
+                        <div class="small mt-2" id="uaT_permNote" role="status" style="color:#8A4B0B;"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <span class="small me-auto" id="uaT_err" role="alert" style="color:var(--red);"></span>
+                    <button type="button" class="btn btn-sm btn-outline-danger d-none" id="uaT_del" onclick="uaTplDelete()"><i class="bi bi-trash me-1" aria-hidden="true"></i>Xoá mẫu</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
+                    <button type="submit" class="btn btn-sm text-white" style="background:var(--brand);" id="uaT_save">Lưu mẫu</button>
                 </div>
             </form>
         </div>
@@ -4305,10 +4362,17 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
 
     // Tài khoản thường (role != admin/superadmin, và không phải doiTac='ALL')
     // bị khoá vào đúng 1 Đối tác (doiTacQuanLy).
+    // 16/12/2026: tài khoản nhiều Đối tác ("A,B") — khoá ô lọc chỉ khi đúng 1 Đối tác; nhiều Đối tác thì dữ liệu
+    // đã được Worker lọc theo phạm vi, ô lọc liệt kê đúng các Đối tác đó.
+    function myPartners() {
+        let v = String((currentUser && (currentUser.doiTac || currentUser.doiTacQuanLy)) || '').trim();
+        if (!v || v === 'ALL') return null;
+        return [...new Set(v.split(',').map(x => x.normalize('NFC').replace(/\s+/g, ' ').trim()).filter(Boolean))];
+    }
+    const myHasPartner = dt => { let p = myPartners(); return !p || p.includes(String(dt || '').trim()); };
+    const myOnePartner = () => { let p = myPartners(); return p && p.length === 1 ? p[0] : null; };
     function isDoiTacLocked() {
-        return currentUser
-            && currentUser.role !== 'admin' && currentUser.role !== 'superadmin'
-            && currentUser.doiTac && currentUser.doiTac.trim() !== "" && currentUser.doiTac !== "ALL";
+        return !!(currentUser && currentUser.role !== 'admin' && currentUser.role !== 'superadmin' && myOnePartner());
     }
 
     // Tài khoản cấp Đội trưởng (role = 'doitruong') còn bị khoá hẹp hơn nữa,
@@ -4975,7 +5039,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-16.3";
+    const APP_BUILD = "2026-12-16.4";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -5408,8 +5472,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             : currentUser.role === 'hr' ? "Tất cả (HR)"
             : currentUser.role === 'viewer' ? "Tất cả (Chỉ xem)"
             : currentUser.role === 'petonly'
-            ? (currentUser.doiTac && currentUser.doiTac !== "ALL" ? `${currentUser.doiTac} (TP-DVKH)` : "Tất cả (TP-DVKH)")
-            : (currentUser.doiTac && currentUser.doiTac.trim() !== "" && currentUser.doiTac !== "ALL") ? currentUser.doiTac : "Tất cả (Full quyền)";
+            ? (myPartners() ? `${myPartners().join(', ')} (TP-DVKH)` : "Tất cả (TP-DVKH)")
+            : myPartners() ? myPartners().join(', ') : "Tất cả (Full quyền)";
         document.getElementById('lblCurrentDoiTac').innerText = `Đối tác: ${dtLabel}`;
 
         let dtrPill = document.getElementById('lblCurrentDoiTruong');
@@ -6040,15 +6104,15 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     function ltPartnerColor(dt) { let i = ltPartnerList().indexOf(dt); return i < 0 ? LT_UNASSIGNED : LT_PARTNER_COLORS[i % LT_PARTNER_COLORS.length]; }
     // Vùng của đội / đối tác mình (viền xanh trên bản đồ)
     function pvMyZoneCodes() {
-        if (!currentUser || !currentUser.doiTac || currentUser.doiTac === 'ALL') return [];
-        return [...ltAssign.values()].filter(a => a.doiTacQuanLy === currentUser.doiTac
+        if (!currentUser || !myPartners()) return [];
+        return [...ltAssign.values()].filter(a => myHasPartner(a.doiTacQuanLy)
             && (!isDoiTruongLocked() || ltNorm(a.doiTruong) === ltNorm(currentUser.doiTruong))).map(a => a.code);
     }
     // Ai sửa được liên hệ của (Đối tác, Đội trưởng) — khớp inWriteScope ở Worker
     function pvCanEditContact(dt, dtr) {
         if (!currentUser || ['petonly', 'hr', 'viewer'].includes(currentUser.role)) return false;
-        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
-        if (dt !== currentUser.doiTac) return false;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !myPartners()) return true;
+        if (!myHasPartner(dt)) return false;
         return isDoiTruongLocked() ? ltNorm(dtr) === ltNorm(currentUser.doiTruong) : true;
     }
     async function fetchLinhThuWards() {
@@ -6170,7 +6234,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             p.classList.toggle('unassigned', !a);
             p.classList.toggle('zone', zone.has(c));
             p.classList.toggle('sel', c === ltSelWard);
-            p.classList.toggle('dim', ltAssignMode && ltWardsMeta.canAssign === 'partner' && !(a && a.doiTacQuanLy === currentUser.doiTac));
+            p.classList.toggle('dim', ltAssignMode && ltWardsMeta.canAssign === 'partner' && !(a && myHasPartner(a.doiTacQuanLy)));
         });
         let parts = ltPartnerList().filter(dt => [...ltAssign.values()].some(a => a.doiTacQuanLy === dt));
         document.getElementById('ltLegend').innerHTML = parts.map(dt => `<span><i style="background:${ltPartnerColor(dt)}"></i>${escapeHtml(dt)}</span>`).join('')
@@ -6189,7 +6253,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             return;
         }
         let a = ltAssign.get(w.code), ca = ltWardsMeta.canAssign, asg = '';
-        if (ca === 'admin' || (ca === 'partner' && a && a.doiTacQuanLy === currentUser.doiTac)) {
+        if (ca === 'admin' || (ca === 'partner' && a && myHasPartner(a.doiTacQuanLy))) {
             let dt = a ? a.doiTacQuanLy : '';
             let dtOpts = ca === 'admin' ? `<option value="">— Bỏ gán —</option>` + ltPartnerList().map(x => `<option ${x === dt ? 'selected' : ''}>${escapeHtml(x)}</option>`).join('') : `<option selected>${escapeHtml(dt)}</option>`;
             asg = `<div class="lt-wp-asg"><div class="lt-label">Chia vùng quản lý</div>
@@ -6240,8 +6304,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         if (!ltAssignMode) return;
         let dtSel = document.getElementById('ltAsgDt');
         let keepDt = dtSel.value;
-        dtSel.innerHTML = ca === 'admin' ? `<option value="">— Bỏ gán (xoá vùng) —</option>` + ltPartnerList().map(x => `<option>${escapeHtml(x)}</option>`).join('') : `<option>${escapeHtml(currentUser.doiTac)}</option>`;
-        dtSel.value = ca === 'admin' ? (keepDt || ltPartnerList()[0] || '') : currentUser.doiTac;
+        dtSel.innerHTML = ca === 'admin' ? `<option value="">— Bỏ gán (xoá vùng) —</option>` + ltPartnerList().map(x => `<option>${escapeHtml(x)}</option>`).join('') : (myPartners() || []).map(x => `<option>${escapeHtml(x)}</option>`).join('');
+        dtSel.value = ca === 'admin' ? (keepDt || ltPartnerList()[0] || '') : (myHasPartner(keepDt) && keepDt ? keepDt : (myPartners() || [''])[0]);
         dtSel.disabled = ca !== 'admin';
         ltFillDtrSelect('ltAsgDtr', dtSel.value, document.getElementById('ltAsgDtr').value);
         document.getElementById('ltAsgHint').textContent = ca === 'admin' ? 'Chọn Đối tác (và Đội trưởng nếu muốn), rồi bấm từng phường/xã trên bản đồ để gán.' : 'Chọn Đội trưởng rồi bấm các phường/xã của đối tác bạn (vùng mờ là của đối tác khác).';
@@ -7980,11 +8044,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     function nsRenderAll() {
         document.getElementById('nsAdminBar').classList.toggle('d-none', !nsIsAdmin());
         // Đội trưởng / Đối tác quản lý: thêm + sửa nhân sự trong đội / đối tác mình (Worker /api/ns/add, /api/ns/update)
-        let teamBar = nsCanEdit() && !nsIsAdmin() && !!currentUser.doiTac && currentUser.doiTac !== 'ALL';
+        let teamBar = nsCanEdit() && !nsIsAdmin() && !!myPartners();
         document.getElementById('nsTeamBar').classList.toggle('d-none', !teamBar);
         if (teamBar) document.getElementById('nsTeamBarText').textContent = isDoiTruongLocked()
             ? `Bạn được thêm và sửa nhân sự của đội ${currentUser.doiTruong} (${currentUser.doiTac}).`
-            : `Bạn được thêm và sửa nhân sự thuộc đối tác ${currentUser.doiTac}.`;
+            : `Bạn được thêm và sửa nhân sự thuộc đối tác ${myPartners().join(', ')}.`;
         document.querySelectorAll('#nsGroupSeg button').forEach(b => b.classList.toggle('active', b.dataset.group === nsGroupBy));
         let rows = nsFiltered;
         document.getElementById('nsKpiTotal').textContent = rows.length.toLocaleString('vi-VN');
@@ -8068,13 +8132,17 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let isAdmin = nsIsAdmin();
         document.getElementById('nsEditTitle').textContent = row ? `Sửa nhân sự — ${row.ten || row.maNhanVien}` : 'Thêm nhân sự';
         document.getElementById('nsEditFields').innerHTML = NS_FIELDS.map(f => {
-            let v = row ? (row[f] ?? '') : (f === 'doiTacQuanLy' && currentUser.doiTac !== 'ALL' ? currentUser.doiTac || ''
+            let v = row ? (row[f] ?? '') : (f === 'doiTacQuanLy' ? myOnePartner() || ''
                 : f === 'doiTruong' && isDoiTruongLocked() ? currentUser.doiTruong : '');
+            // 16/12/2026: tài khoản nhiều Đối tác thêm nhân sự → chọn 1 trong các Đối tác của mình
+            if (!row && !isAdmin && f === 'doiTacQuanLy' && (myPartners() || []).length > 1)
+                return `<div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);">${NS_LABELS[f]} *</label>
+                    <select class="form-select form-select-sm" data-nsfield="doiTacQuanLy" onchange="nsPartnerTeams(this.value)"><option value="">— Chọn Đối tác —</option>${myPartners().map(x => `<option>${escapeHtml(x)}</option>`).join('')}</select></div>`;
             // Thêm mới: Đối tác quản lý được chọn Đội trưởng trong đối tác mình; Đội trưởng luôn gắn vào đội mình
             let partnerNew = !row && !isAdmin && !isDoiTruongLocked() && f === 'doiTruong';
             let locked = (f === 'maNhanVien' && row) || (!isAdmin && !partnerNew && (f === 'doiTacQuanLy' || f === 'doiTruong'));
             if (partnerNew) {
-                let teams = [...new Set(nsData.filter(r => r.doiTacQuanLy === currentUser.doiTac).map(r => r.doiTruong).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+                let teams = [...new Set(nsData.filter(r => r.doiTacQuanLy === myOnePartner()).map(r => r.doiTruong).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
                 return `<div class="col-md-6"><label class="small fw-bold mb-1" style="color:var(--slate);">${NS_LABELS[f]}</label>
                     <select class="form-select form-select-sm" data-nsfield="doiTruong"><option value="">— Chưa giao Đội trưởng —</option>${teams.map(t => `<option>${escapeHtml(t)}</option>`).join('')}</select></div>`;
             }
@@ -8088,6 +8156,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         }).join('') + (row ? `<div class="col-12 small" style="color:var(--slate-soft);">Thâm niên hiện tại: <b>${nsTenureText(row.ngayVaoCT) || '--'}</b>${row.updatedBy ? ` · Sửa lần cuối: ${escapeHtml(row.updatedBy)} lúc ${formatDateTime(row.ngayCapNhat)}` : ''}</div>` : '');
         let ta = document.querySelector('#nsEditFields textarea'); document.getElementById('nsNoteCount').textContent = ta.value.length + '/' + NS_NOTE_MAX;
         bootstrap.Modal.getOrCreateInstance(document.getElementById('nsEditModal')).show();
+    }
+    // 16/12/2026: thêm NS khi tài khoản nhiều Đối tác — đổi Đối tác thì nạp lại Đội trưởng của Đối tác đó
+    function nsPartnerTeams(dt) {
+        let sel = document.querySelector('#nsEditFields select[data-nsfield="doiTruong"]'); if (!sel) return;
+        let teams = [...new Set(nsData.filter(r => r.doiTacQuanLy === dt).map(r => r.doiTruong).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+        sel.innerHTML = '<option value="">— Chưa giao Đội trưởng —</option>' + teams.map(t => `<option>${escapeHtml(t)}</option>`).join('');
     }
     async function nsSaveEdit() {
         let row = {};
@@ -8145,8 +8219,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         if (!raw.length) { alert("File không có dữ liệu!"); return; }
         let colMap = {};
         Object.keys(raw[0]).forEach(h => { let f = NS_HEADER_MAP[hiNorm(h).replace(/[^a-z0-9]/g, '')]; if (f) colMap[h] = f; });
-        let ownPartner = isPartnerMgrUi() ? currentUser.doiTac : '';
+        let ownList = isPartnerMgrUi() ? (myPartners() || []) : [], ownPartner = ownList.length === 1 ? ownList[0] : '';
         let missing = (ownPartner ? ['maNhanVien'] : ['doiTacQuanLy', 'maNhanVien']).filter(f => !Object.values(colMap).includes(f));
+        if (missing.includes('doiTacQuanLy') && ownList.length > 1) { alert(`Tài khoản quản lý nhiều Đối tác (${ownList.join(', ')}) — file Nhân sự cần cột Đối tác quản lý.`); return; }
         if (missing.length) { alert(`File thiếu cột: ${missing.map(f => NS_LABELS[f]).join(', ')}`); return; }
         let rows = [], errors = [], seen = new Set(), dctx = {};
         Object.keys(colMap).forEach(h => dctx[h] = hiDateCtx(raw.map(r => r[h]), txt.map(r => (r || {})[h])));
@@ -8206,8 +8281,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const LICH_WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     function lichCanEditRow(dt, dtr) {
         if (!currentUser || currentUser.role === 'petonly' || isViewerRole() || !lichCanWrite) return false;
-        if (rknIsAdmin() || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
-        if (dt !== currentUser.doiTac) return false;
+        if (rknIsAdmin() || !myPartners()) return true;
+        if (!myHasPartner(dt)) return false;
         return isDoiTruongLocked() ? dtr === currentUser.doiTruong : true;
     }
     function lichMonthRange() {
@@ -9592,6 +9667,19 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     ];
     const UA_LEVEL = { edit: 'Sửa', view: 'Xem', none: 'Không thấy' };
     let uaData = { accounts: [], partners: [], teams: [], tabDefaults: {}, me: '' }, uaEditing = null, uaPwUser = null;
+    // 16/12/2026: nhiều Đối tác + mẫu quyền
+    const uaPartText = a => a.doiTacQuanLy === 'ALL' || (!a.doiTacQuanLy && ['petonly', 'dvkh', 'gdxa', 'hr', 'viewer'].includes(a.role)) ? 'Tất cả' : (a.partners && a.partners.length ? a.partners.join(', ') : (a.doiTacQuanLy || '—'));
+    const uaTplOf = a => a && a.tplId ? (uaData.templates || []).find(t => t.id === a.tplId) || null : null;
+    const uaTplDefault = role => (uaData.templates || []).find(t => t.role === role && t.isDefault) || null;
+    const uaRoleLabel = role => (UA_ROLES.find(r => r[0] === role) || [0, role])[1];
+    function uaBaseOv(role, tplId) {
+        let d = uaTplDefault(role), t = tplId ? (uaData.templates || []).find(x => x.id === +tplId && !x.isDefault && x.role === role) : null;
+        return { ...(d ? d.perms : {}), ...(t ? t.perms : {}) };
+    }
+    // Bộ chỉnh quyền dùng chung cho cửa sổ tài khoản + cửa sổ mẫu: box / note / role() / base() (ghi đè nền của mẫu) / baseName
+    let uaPE = null;
+    const uaPEAcc = () => ({ box: 'uaE_perms', note: 'uaE_permNote', role: () => document.getElementById('uaE_role').value,
+        base: () => uaBaseOv(document.getElementById('uaE_role').value, document.getElementById('uaE_tpl').value), baseName: 'Theo mẫu' });
     const uaRoleName = a => a.role === 'user' ? ((a.doiTruong || '').trim() ? 'Đội trưởng' : 'Đối tác quản lý') : (UA_ROLES.find(r => r[0] === a.role) || [0, a.role])[1];
     function uaGenPw() {
         const c = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint32Array(10));
@@ -9617,7 +9705,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             p = document.getElementById('uaFilterPartner').value, st = document.getElementById('uaFilterStatus').value;
         return uaData.accounts.filter(a => {
             if (r && a.role !== r) return false;
-            if (p && a.doiTacQuanLy !== p) return false;
+            if (p && !(a.partners || [a.doiTacQuanLy]).includes(p)) return false;   // 16/12: tài khoản nhiều Đối tác
             if (st === 'active' && (a.disabled || uaLocked(a))) return false;
             if (st === 'disabled' && !a.disabled) return false;
             if (st === 'locked' && !uaLocked(a)) return false;
@@ -9635,7 +9723,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         set('uaKpiDisabled', all.filter(a => a.disabled).length); set('uaKpiOldPw', all.filter(a => a.oldPassword).length);
         set('uaCount', `— ${rows.length} tài khoản`);
         const permText = a => Object.entries(a.perms || {}).map(([t, v]) => `${(UA_TABS.find(x => x[0] === t) || [t, t])[1]}: ${{ off: 'Ẩn', ro: 'Chỉ xem', view: 'Cho xem' }[v] || v}`).join(', ');
-        document.getElementById('uaTable').innerHTML = '<thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Đối tác</th><th>Đội trưởng</th><th>Quyền riêng</th><th>Trạng thái</th><th>Hoạt động gần nhất</th><th class="text-end">Thao tác</th></tr></thead><tbody>' +
+        document.getElementById('uaTable').innerHTML = '<thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Đối tác</th><th>Đội trưởng</th><th>Mẫu quyền</th><th>Trạng thái</th><th>Hoạt động gần nhất</th><th class="text-end">Thao tác</th></tr></thead><tbody>' +
             (rows.length ? rows.map(a => {
                 let me = a.username === uaData.me, u = escapeHtml(a.username), pc = Object.keys(a.perms || {}).length;
                 let status = (a.disabled ? '<span class="ua-chip is-off">Đã khoá</span>' : uaLocked(a) ? `<span class="ua-chip is-warn" title="Nhập sai mật khẩu / mã quá nhiều lần">Khoá đăng nhập tới ${new Date(a.lockedUntil).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>` : '<span class="ua-chip is-ok">Hoạt động</span>')
@@ -9643,9 +9731,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 return `<tr data-user="${u}">
                     <td><div class="fw-semibold mono">${u}${me ? ' <span class="ua-chip">bạn</span>' : ''}${a.ssoUser ? ` <span class="ua-chip ua-sso" title="Mã liên kết: ${escapeHtml(a.ssoUser)}">🔗</span>` : ''}</div>${a.note ? `<div class="small" style="color:var(--slate-soft);">${escapeHtml(a.note)}</div>` : ''}</td>
                     <td><span class="ua-role ua-role-${escapeHtml(a.role)}">${escapeHtml(uaRoleName(a))}</span></td>
-                    <td class="small">${escapeHtml(a.doiTacQuanLy === 'ALL' ? 'Tất cả' : (a.doiTacQuanLy || '—'))}</td>
+                    <td class="small">${escapeHtml(uaPartText(a))}</td>
                     <td class="small">${escapeHtml(a.doiTruong || '—')}</td>
-                    <td class="small">${pc ? `<span class="ua-chip is-perm" title="${escapeHtml(permText(a))}">${pc} tab</span>` : '<span style="color:var(--slate-soft);">—</span>'}</td>
+                    <td class="small">${a.role === 'superadmin' ? '<span style="color:var(--slate-soft);">Toàn quyền</span>' : `<span class="ua-tplchip${uaTplOf(a) ? '' : ' is-def'}" title="${escapeHtml(permText(a))}">${escapeHtml(uaTplOf(a) ? uaTplOf(a).name : 'Mặc định')}${pc ? ` + ${pc} chỉnh riêng` : ''}</span>`}</td>
                     <td class="small">${status}</td>
                     <td class="small mono">${escapeHtml(a.lastActive || a.lastLogin || '—')}</td>
                     <td class="text-end text-nowrap">
@@ -9881,9 +9969,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let rs = document.getElementById('uaE_role');
         rs.innerHTML = UA_ROLES.map(r => `<option value="${r[0]}">${escapeHtml(r[1])}</option>`).join('');
         rs.value = a ? a.role : 'user'; rs.disabled = !!me;
-        document.getElementById('uaE_doiTac').innerHTML = '<option value="">— Chọn Đối tác —</option>' + uaData.partners.map(p => `<option>${escapeHtml(p)}</option>`).join('');
-        document.getElementById('uaE_doiTac').value = a && a.doiTacQuanLy !== 'ALL' ? (a.doiTacQuanLy || '') : '';
+        let parts = a ? (a.partners || (a.doiTacQuanLy && a.doiTacQuanLy !== 'ALL' ? a.doiTacQuanLy.split(',') : [])) : [];
+        let pl = [...new Set([...uaData.partners, ...parts])];
+        document.getElementById('uaE_partners').innerHTML = `<label class="ua-part is-all"><input type="checkbox" value="ALL" ${a && !parts.length ? 'checked' : ''}>Tất cả Đối tác</label>`
+            + pl.map(p => `<label class="ua-part"><input type="checkbox" name="uaPart" value="${escapeHtml(p)}" ${parts.includes(p) ? 'checked' : ''}>${escapeHtml(p)}</label>`).join('');
         uaFillTeams(a ? (a.doiTruong || '') : '');
+        let ts = document.getElementById('uaE_tpl'); ts.dataset.keep = a && a.tplId ? String(a.tplId) : '';
         document.getElementById('uaE_pwWrap').classList.toggle('d-none', !!a);
         document.getElementById('uaE_password').value = a ? '' : uaGenPw();
         let dz = document.getElementById('uaE_disabled'); dz.checked = !!(a && a.disabled); dz.disabled = !!me;
@@ -9894,37 +9985,71 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         uaRoleChanged(false);
         bootstrap.Modal.getOrCreateInstance(document.getElementById('uaModal')).show();
     }
+    const uaPartGet = () => { let v = [...document.querySelectorAll('#uaE_partners input:checked')].map(i => i.value); return v.includes('ALL') ? ['ALL'] : v; };
+    function uaPartSync() {
+        let role = document.getElementById('uaE_role').value, v = uaPartGet(), one = v.length === 1 && v[0] !== 'ALL';
+        document.querySelector('#uaModal .ua-scope-team').classList.toggle('d-none', role !== 'user' || !one);
+        document.getElementById('uaE_partHint').textContent = role === 'user' ? 'Đội trưởng: chỉ 1 Đối tác. Đối tác quản lý: tích được nhiều Đối tác.' : 'Tích nhiều Đối tác, hoặc Tất cả.';
+    }
+    document.getElementById('uaE_partners').addEventListener('change', ev => {
+        let inp = ev.target, box = document.getElementById('uaE_partners'); if (!inp.matches('input')) return;
+        let role = document.getElementById('uaE_role').value, team = document.getElementById('uaE_doiTruong').value;
+        if (inp.value === 'ALL') { if (inp.checked) box.querySelectorAll('input[name="uaPart"]').forEach(i => i.checked = false); }
+        else if (inp.checked) {
+            box.querySelector('input[value="ALL"]').checked = false;
+            if (role === 'user' && team) box.querySelectorAll('input[name="uaPart"]').forEach(i => { if (i !== inp) i.checked = false; });   // Đội trưởng: 1 Đối tác
+        }
+        uaFillTeams(''); uaPartSync();
+    });
     function uaFillTeams(keep) {
-        let dt = document.getElementById('uaE_doiTac').value, sel = document.getElementById('uaE_doiTruong');
+        let v = uaPartGet(), dt = v.length === 1 && v[0] !== 'ALL' ? v[0] : '', sel = document.getElementById('uaE_doiTruong');
         let teams = uaData.teams.filter(t => t.doiTacQuanLy === dt).map(t => t.doiTruong);
         if (keep && !teams.includes(keep)) teams.push(keep);
         sel.innerHTML = '<option value="">— Không gắn đội (Đối tác quản lý) —</option>' + teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
         sel.value = teams.includes(keep) ? keep : '';
     }
-    document.getElementById('uaE_doiTac').addEventListener('change', () => uaFillTeams(''));
     document.getElementById('uaE_role').addEventListener('change', () => uaRoleChanged(true));
+    document.getElementById('uaE_tpl').addEventListener('change', () => uaRenderPerms(false));
+    const UA_PART_ROLES = ['user', 'petonly', 'dvkh', 'gdxa'];
     function uaRoleChanged(fromUser) {
-        let role = document.getElementById('uaE_role').value, def = uaData.tabDefaults[role] || {};
+        let role = document.getElementById('uaE_role').value;
+        uaPE = uaPEAcc();
         document.getElementById('uaE_roleDesc').textContent = (UA_ROLES.find(r => r[0] === role) || [])[2] || '';
-        document.querySelectorAll('#uaModal .ua-scope').forEach(el => el.classList.toggle('d-none', !['user', 'petonly'].includes(role)));
-        document.querySelector('#uaModal .ua-scope-team').classList.toggle('d-none', role !== 'user');
+        document.querySelectorAll('#uaModal .ua-scope').forEach(el => el.classList.toggle('d-none', !UA_PART_ROLES.includes(role)));
+        uaPartSync();
+        // Ô mẫu quyền: mặc định của vai trò + các mẫu đặt tên cùng vai trò
+        let ts = document.getElementById('uaE_tpl'), keep = fromUser ? '' : (ts.dataset.keep || '');
+        ts.innerHTML = `<option value="">Mặc định — ${escapeHtml(uaRoleLabel(role))}</option>` + (uaData.templates || []).filter(t => t.role === role && !t.isDefault).map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        ts.value = [...ts.options].some(o => o.value === keep) ? keep : '';
+        document.getElementById('uaE_tplWrap').classList.toggle('d-none', role === 'superadmin');
+        uaRenderPerms(fromUser);
+    }
+    function uaRenderPerms(fromUser) {
+        let role = uaPE.role(), def = uaData.tabDefaults[role] || {}, base = uaPE.base();
         let dropped = [];
         Object.keys(uaPermState).forEach(t => { if (!uaPermAllowed(def[t], role).includes(uaPermState[t])) { dropped.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]); delete uaPermState[t]; } });
-        let box = document.getElementById('uaE_perms');
+        let box = document.getElementById(uaPE.box);
         if (role === 'superadmin') box.innerHTML = '<div class="small" style="color:var(--slate);">SuperAdmin luôn đủ quyền mọi tab — không áp quyền riêng.</div>';
         else box.innerHTML = UA_GROUPS.map(([g, keys], gi) => {
             let rows = keys.map(t => {
-                let d = def[t] || 'none', opts = uaPermOpts(t, d, role), label = (UA_TABS.find(x => x[0] === t) || [t, t])[1];
-                return `<div class="ua-perm-row"><label for="uaP_${t}">${escapeHtml(label)} <span class="ua-def ua-def-${d}">${UA_LEVEL[d]}</span></label>
-                <select class="form-select form-select-sm" id="uaP_${t}" data-perm="${t}">${opts.map(v => `<option value="${v}" ${uaPermState[t] === v || (!uaPermState[t] && !v) ? 'selected' : ''}>${{ '': 'Theo vai trò', ro: 'Xem', off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[v]}</option>`).join('')}</select></div>`;
+                let d = def[t] || 'none', opts = uaPermOpts(t, d, role), label = (UA_TABS.find(x => x[0] === t) || [t, t])[1], lv = base[t] ? uaOvLevel(base[t]) : d, pid = uaPE.box === 'uaE_perms' ? 'uaP_' + t : 'uaTP_' + t;
+                return `<div class="ua-perm-row${uaPermState[t] ? ' is-own' : ''}"><label for="${pid}">${escapeHtml(label)} <span class="ua-def ua-def-${lv}">${UA_LEVEL[lv]}</span></label>
+                <select class="form-select form-select-sm" id="${pid}" data-perm="${t}">${opts.map(v => `<option value="${v}" ${uaPermState[t] === v || (!uaPermState[t] && !v) ? 'selected' : ''}>${{ '': uaPE.baseName, ro: 'Xem', off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[v]}</option>`).join('')}</select>
+                <button type="button" class="ua-reset" data-reset="${t}">Về ${uaPE.baseName === 'Theo mẫu' ? 'theo mẫu' : 'mặc định'}</button></div>`;
             }).join('');
-            return `<details class="ua-grp" id="uaGrp${gi}"><summary><span class="ua-grp-name">${escapeHtml(g)}</span>
+            return `<details class="ua-grp" id="${uaPE.box}Grp${gi}"><summary><span class="ua-grp-name">${escapeHtml(g)}</span>
                 <select class="form-select form-select-sm" data-grp="${escapeHtml(g)}" aria-label="Quyền cả nhóm ${escapeHtml(g)}" onclick="event.stopPropagation()">
                 <option value="">Theo mẫu</option><option value="off">Ẩn</option><option value="view">Xem</option><option value="edit">Sửa</option><option value="mixed" disabled>Tuỳ chỉnh</option></select></summary>
                 <div class="ua-perm-grid">${rows}</div></details>`;
         }).join('');
         box.querySelectorAll('select[data-perm]').forEach(sel => sel.addEventListener('change', () => {
             if (sel.value) uaPermState[sel.dataset.perm] = sel.value; else delete uaPermState[sel.dataset.perm];
+            sel.closest('.ua-perm-row').classList.toggle('is-own', !!sel.value);
+            uaSyncGroups(); uaPermNote([]);
+        }));
+        box.querySelectorAll('.ua-reset').forEach(btn => btn.addEventListener('click', () => {
+            let t = btn.dataset.reset, sel = box.querySelector(`select[data-perm="${t}"]`);
+            delete uaPermState[t]; if (sel) sel.value = ''; btn.closest('.ua-perm-row').classList.remove('is-own');
             uaSyncGroups(); uaPermNote([]);
         }));
         box.querySelectorAll('select[data-grp]').forEach(sel => sel.addEventListener('change', () => uaSetGroup(sel.dataset.grp, sel.value)));
@@ -9933,9 +10058,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     const uaPermOpts = (t, d, role) => uaPermAllowed(d, role).filter(v => !(UA_NO_EDIT.includes(t) && v === 'edit'));   // tab mở app: không có Sửa
     // Mức hiệu lực của 1 tab với tài khoản đang sửa: ghi đè ?? mặc định vai trò
-    function uaEffLevel(t) { let def = uaData.tabDefaults[document.getElementById('uaE_role').value] || {}; return uaPermState[t] ? uaOvLevel(uaPermState[t]) : (def[t] || 'none'); }
+    function uaEffLevel(t) { let def = uaData.tabDefaults[uaPE.role()] || {}, base = uaPE.base(); return uaPermState[t] ? uaOvLevel(uaPermState[t]) : base[t] ? uaOvLevel(base[t]) : (def[t] || 'none'); }
     function uaSyncGroups() {
-        document.querySelectorAll('#uaE_perms select[data-grp]').forEach(sel => {
+        document.querySelectorAll(`#${uaPE.box} select[data-grp]`).forEach(sel => {
             let keys = (UA_GROUPS.find(x => x[0] === sel.dataset.grp) || [0, []])[1], vis = keys.filter(t => !UA_HIDDEN_KEYS.includes(t)) ;
             let any = keys.some(t => uaPermState[t]), lv = [...new Set(vis.map(uaEffLevel))];
             sel.value = !any ? '' : lv.length === 1 ? (lv[0] === 'none' ? 'off' : lv[0]) : 'mixed';
@@ -9945,35 +10070,104 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     // Đặt cả nhóm: đổi thành ghi đè từng tab hợp lệ với mặc định của vai trò; tab không cho mức đó → giữ mặc định + báo
     function uaSetGroup(g, val) {
-        let role = document.getElementById('uaE_role').value, def = uaData.tabDefaults[role] || {}, keys = (UA_GROUPS.find(x => x[0] === g) || [0, []])[1], skip = [];
+        let role = uaPE.role(), def = uaData.tabDefaults[role] || {}, keys = (UA_GROUPS.find(x => x[0] === g) || [0, []])[1], skip = [], base = uaPE.base();
         let want = { off: 'none', view: 'view', edit: 'edit' }[val];
         keys.forEach(t => {
-            let d = def[t] || 'none';
-            if (!val || d === want) { delete uaPermState[t]; return; }
+            let d = def[t] || 'none', bl = base[t] ? uaOvLevel(base[t]) : d;
+            if (!val || bl === want) { delete uaPermState[t]; return; }
+            if (d === want) { if (!UA_HIDDEN_KEYS.includes(t)) skip.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]); return; }   // mẫu khác mặc định vai trò: không có ghi đè "về mặc định"
             let ov = want === 'none' ? 'off' : want === 'view' ? (d === 'edit' ? 'ro' : 'view') : 'edit';
             if (uaPermOpts(t, d, role).includes(ov)) uaPermState[t] = ov;
             else if (!UA_HIDDEN_KEYS.includes(t)) skip.push((UA_TABS.find(x => x[0] === t) || [t, t])[1]);
         });
-        keys.forEach(t => { let s = document.getElementById('uaP_' + t); if (s) s.value = uaPermState[t] || ''; });
+        keys.forEach(t => { let s = document.querySelector(`#${uaPE.box} select[data-perm="${t}"]`); if (s) { s.value = uaPermState[t] || ''; s.closest('.ua-perm-row').classList.toggle('is-own', !!uaPermState[t]); } });
         uaSyncGroups();
         uaPermNote([]);
-        if (skip.length) document.getElementById('uaE_permNote').textContent = `Không áp được mức "${{ off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[val]}" cho: ${skip.join(', ')} — giữ theo mẫu.` + (document.getElementById('uaE_permNote').textContent ? ' ' + document.getElementById('uaE_permNote').textContent : '');
+        if (skip.length) document.getElementById(uaPE.note).textContent = `Không áp được mức "${{ off: 'Ẩn', view: 'Xem', edit: 'Sửa' }[val]}" cho: ${skip.join(', ')} — giữ theo mẫu.` + (document.getElementById(uaPE.note).textContent ? ' ' + document.getElementById('uaE_permNote').textContent : '');
     }
-    // Bảng mẫu quyền: vai trò × nhóm (bỏ SuperAdmin — luôn đủ quyền; bỏ tab đang ẩn với mọi người)
+    // Bảng mẫu quyền (16/12/2026): mỗi vai trò 1 dòng mẫu mặc định + các mẫu đặt tên × 7 nhóm (bỏ SuperAdmin; bỏ tab đang ẩn)
+    function uaTplLevels(role, ov) {
+        let def = uaData.tabDefaults[role] || {};
+        return Object.fromEntries(Object.keys(def).map(k => [k, ov[k] ? uaOvLevel(ov[k]) : def[k] || 'none']));
+    }
     function uaRenderTemplate() {
         let t = document.getElementById('uaTemplate'); if (!t || !uaData) return;
         const L = { edit: 'Sửa', view: 'Xem', none: 'Ẩn' };
-        t.innerHTML = `<thead><tr><th>Vai trò</th>${UA_GROUPS.map(g => `<th>${escapeHtml(g[0])}</th>`).join('')}</tr></thead><tbody>` + UA_ROLES.filter(r => r[0] !== 'superadmin').map(([role, label]) => {
-            let def = uaData.tabDefaults[role] || {};
-            return `<tr><td class="fw-bold">${escapeHtml(label)}</td>` + UA_GROUPS.map(([g, keys]) => {
-                let vis = keys.filter(k => !UA_HIDDEN_KEYS.includes(k)), lv = [...new Set(vis.map(k => def[k] || 'none'))];
-                if (lv.length === 1) return `<td><span class="ua-lv ua-lv-${lv[0]}">${L[lv[0]]}</span></td>`;
-                // Chú thích ngắn: gom tab theo mức — "Sửa: Thu hồi, Nhân Sự · Xem: CCDC"
-                const SHORT = { bt: 'Bảo Trì', cll3: 'CLL3', csat: 'CSAT', rm: 'RM', th: 'Thu hồi', ccdc: 'CCDC', ns: 'Nhân Sự', prepaid: 'Prepaid', phanvung: 'Phân Vùng' };
-                let tip = ['edit', 'view', 'none'].map(l => [l, vis.filter(k => (def[k] || 'none') === l)]).filter(x => x[1].length).map(([l, ks]) => `${L[l]}: ${ks.map(k => SHORT[k] || k).join(', ')}`).join(' · ');
-                return `<td><span class="ua-lv ua-lv-mix" title="${escapeHtml(tip)}">Một phần</span><div class="ua-lv-tip">${escapeHtml(tip)}</div></td>`;
-            }).join('') + '</tr>';
-        }).join('') + '</tbody>';
+        const SHORT = { bt: 'Bảo Trì', cll3: 'CLL3', csat: 'CSAT', rm: 'RM', th: 'Thu hồi', ccdc: 'CCDC', ns: 'Nhân Sự', prepaid: 'Prepaid', phanvung: 'Phân Vùng' };
+        const cells = lvs => UA_GROUPS.map(([g, keys]) => {
+            let vis = keys.filter(k => !UA_HIDDEN_KEYS.includes(k)), lv = [...new Set(vis.map(k => lvs[k] || 'none'))];
+            if (lv.length === 1) return `<td><span class="ua-lv ua-lv-${lv[0]}">${L[lv[0]]}</span></td>`;
+            // Chú thích ngắn: gom tab theo mức — "Sửa: Thu hồi, Nhân Sự · Xem: CCDC"
+            let tip = ['edit', 'view', 'none'].map(l => [l, vis.filter(k => (lvs[k] || 'none') === l)]).filter(x => x[1].length).map(([l, ks]) => `${L[l]}: ${ks.map(k => SHORT[k] || k).join(', ')}`).join(' · ');
+            return `<td><span class="ua-lv ua-lv-mix" title="${escapeHtml(tip)}">Một phần</span><div class="ua-lv-tip">${escapeHtml(tip)}</div></td>`;
+        }).join('');
+        const nAcc = (role, tid) => uaData.accounts.filter(a => a.role === role && (tid ? a.tplId === tid : !uaTplOf(a))).length;
+        t.innerHTML = `<thead><tr><th>Mẫu</th>${UA_GROUPS.map(g => `<th>${escapeHtml(g[0])}</th>`).join('')}<th>Tài khoản</th><th class="text-end"><span class="visually-hidden">Thao tác</span></th></tr></thead><tbody>`
+            + UA_ROLES.filter(r => r[0] !== 'superadmin').map(([role, label]) => {
+                let d = uaTplDefault(role), dov = d ? d.perms : {}, own = d && Object.keys(dov).length;
+                let row = `<tr data-role="${role}" data-tpl="${d ? d.id : ''}"><td class="fw-bold">${escapeHtml(label)}${own ? ' <span class="ua-tplchip" title="Đã sửa mẫu mặc định">đã chỉnh</span>' : ''}</td>${cells(uaTplLevels(role, dov))}
+                    <td class="ua-tpl-n">${nAcc(role, null)}</td><td class="text-end"><button type="button" class="row-act" title="Sửa mẫu mặc định ${escapeHtml(label)}" aria-label="Sửa mẫu mặc định ${escapeHtml(label)}" onclick="uaTplOpen(${d ? d.id : 'null'}, '${role}')"><i class="bi bi-pencil-square" aria-hidden="true"></i></button></td></tr>`;
+                return row + (uaData.templates || []).filter(x => x.role === role && !x.isDefault).map(x => `<tr class="is-sub" data-role="${role}" data-tpl="${x.id}"><td class="fw-semibold">${escapeHtml(x.name)}</td>${cells(uaTplLevels(role, { ...dov, ...x.perms }))}
+                    <td class="ua-tpl-n">${nAcc(role, x.id)}</td><td class="text-end"><button type="button" class="row-act" title="Sửa mẫu ${escapeHtml(x.name)}" aria-label="Sửa mẫu ${escapeHtml(x.name)}" onclick="uaTplOpen(${x.id})"><i class="bi bi-pencil-square" aria-hidden="true"></i></button></td></tr>`).join('');
+            }).join('') + '</tbody>';
+    }
+    // ---- Cửa sổ mẫu quyền ----
+    let uaTplEditing = null;
+    function uaTplOpen(id, role) {
+        let t = id ? (uaData.templates || []).find(x => x.id === id) : null;
+        let isDef = t ? !!t.isDefault : !!role;
+        role = t ? t.role : (role || 'petonly');
+        uaTplEditing = { id: t ? t.id : null, isDefault: isDef };
+        document.getElementById('uaTplTitle').textContent = t ? `Sửa mẫu — ${t.name}` : isDef ? `Mẫu mặc định — ${uaRoleLabel(role)}` : 'Thêm mẫu quyền';
+        let nm = document.getElementById('uaT_name'); nm.value = t ? t.name : isDef ? `Mặc định — ${uaRoleLabel(role)}` : ''; nm.disabled = isDef;
+        let rs = document.getElementById('uaT_role');
+        rs.innerHTML = UA_ROLES.filter(r => r[0] !== 'superadmin').map(r => `<option value="${r[0]}">${escapeHtml(r[1])}</option>`).join('');
+        rs.value = role; rs.disabled = isDef || !!(t && uaData.accounts.some(a => a.tplId === t.id));
+        document.getElementById('uaT_copyWrap').classList.toggle('d-none', !!t || isDef);
+        let n = t ? uaData.accounts.filter(a => a.role === role && (isDef ? !uaTplOf(a) : a.tplId === t.id)).length : isDef ? uaData.accounts.filter(a => a.role === role && !uaTplOf(a)).length : 0;
+        document.getElementById('uaT_info').textContent = isDef ? `Mẫu mặc định áp cho mọi tài khoản ${uaRoleLabel(role)} không chọn mẫu riêng (${n} tài khoản) và làm nền cho các mẫu riêng của vai trò.`
+            : t ? `Đang áp cho ${n} tài khoản. Lưu xong là áp ngay, không ai bị đăng xuất.` : '';
+        document.getElementById('uaT_del').classList.toggle('d-none', !t || isDef);
+        document.getElementById('uaT_err').textContent = '';
+        uaPermState = Object.assign({}, t ? t.perms : {});
+        uaPE = { box: 'uaT_perms', note: 'uaT_permNote', role: () => document.getElementById('uaT_role').value,
+            base: () => uaTplEditing && uaTplEditing.isDefault ? {} : ((uaTplDefault(document.getElementById('uaT_role').value) || {}).perms || {}),
+            baseName: isDef ? 'Theo vai trò' : 'Theo mẫu mặc định' };
+        uaTplFillCopy();
+        uaRenderPerms(false);
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('uaTplModal')).show();
+    }
+    function uaTplFillCopy() {
+        let role = document.getElementById('uaT_role').value, c = document.getElementById('uaT_copy');
+        c.innerHTML = '<option value="">— Không, bắt đầu từ mặc định —</option>' + (uaData.templates || []).filter(x => x.role === role).map(x => `<option value="${x.id}">${escapeHtml(x.isDefault ? 'Mặc định — ' + uaRoleLabel(role) : x.name)}</option>`).join('');
+    }
+    document.getElementById('uaT_role').addEventListener('change', () => { uaTplFillCopy(); uaRenderPerms(true); });
+    document.getElementById('uaT_copy').addEventListener('change', ev => {
+        let x = (uaData.templates || []).find(t => t.id === +ev.target.value);
+        uaPermState = Object.assign({}, x && !x.isDefault ? x.perms : {}); uaRenderPerms(false);
+    });
+    document.getElementById('uaTplModal').addEventListener('hidden.bs.modal', () => { uaPE = uaPEAcc(); });
+    async function uaTplSave() {
+        let err = document.getElementById('uaT_err'), btn = document.getElementById('uaT_save'), e = uaTplEditing || {};
+        let body = { name: document.getElementById('uaT_name').value.trim(), role: document.getElementById('uaT_role').value, isDefault: !!e.isDefault, perms: Object.assign({}, uaPermState) };
+        if (e.id) body.id = e.id;
+        if ([...body.name].length < 2) { err.textContent = 'Đặt tên mẫu (2–60 ký tự).'; return; }
+        btn.disabled = true; err.textContent = '';
+        try {
+            let r = await (await apiFetch('api/users/template/save', { method: 'POST', body: JSON.stringify(body) })).json();
+            if (!r.success) { err.textContent = r.error || 'Không lưu được.'; return; }
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('uaTplModal')).hide();
+            await uaFetch();
+        } catch (x) { console.error('Lỗi lưu mẫu:', x); err.textContent = 'Lỗi kết nối, vui lòng thử lại.'; }
+        finally { btn.disabled = false; }
+    }
+    async function uaTplDelete() {
+        let e = uaTplEditing; if (!e || !e.id || e.isDefault) return;
+        let t = (uaData.templates || []).find(x => x.id === e.id);
+        if (await deleteRowConfirmed('api/users/template/delete', e.id, `mẫu quyền "${t ? t.name : ''}" (tài khoản đang dùng sẽ về mẫu mặc định)`)) {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('uaTplModal')).hide();
+            await uaFetch();
+        }
     }
     // 11/12/2026: mọi tab chọn được Ẩn / Xem / Sửa (khác mặc định); Chỉ xem chỉ được Ẩn
     function uaPermAllowed(d, role) {
@@ -9981,19 +10175,20 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         return d === 'edit' ? ['', 'ro', 'off'] : d === 'view' ? ['', 'off', 'edit'] : ['', 'view', 'edit'];
     }
     function uaPermNote(dropped) {
-        let role = document.getElementById('uaE_role').value, msgs = [];
+        let role = uaPE.role(), msgs = [];
         if (dropped.length) msgs.push(`Đã bỏ quyền riêng không còn hợp lệ với vai trò mới: ${dropped.join(', ')}.`);
         if (role === 'hr' && Object.values(uaPermState).includes('view')) msgs.push('HR có phạm vi "Tất cả" → tab "Cho xem" sẽ thấy toàn bộ dữ liệu của mọi Đối tác.');
         if (role === 'viewer' && uaPermState.shd === 'view') msgs.push('Chỉ xem được Cho xem Phân tích SHD sẽ thấy link n8n.');
-        document.getElementById('uaE_permNote').textContent = msgs.join(' ');
+        document.getElementById(uaPE.note).textContent = msgs.join(' ');
     }
     async function uaSave() {
         let err = document.getElementById('uaE_err'), btn = document.getElementById('uaSaveBtn');
         let role = document.getElementById('uaE_role').value;
         let body = {
             mode: uaEditing ? 'edit' : 'add', username: document.getElementById('uaE_username').value.trim(), role,
-            doiTacQuanLy: ['user', 'petonly'].includes(role) ? document.getElementById('uaE_doiTac').value : '',
-            doiTruong: role === 'user' ? document.getElementById('uaE_doiTruong').value : '',
+            doiTacQuanLy: UA_PART_ROLES.includes(role) ? uaPartGet() : [],
+            doiTruong: role === 'user' && !document.querySelector('#uaModal .ua-scope-team').classList.contains('d-none') ? document.getElementById('uaE_doiTruong').value : '',
+            tplId: role === 'superadmin' ? null : (parseInt(document.getElementById('uaE_tpl').value, 10) || null),
             disabled: document.getElementById('uaE_disabled').checked, note: document.getElementById('uaE_note').value.trim(),
             perms: role === 'superadmin' ? {} : Object.assign({}, uaPermState),
             ssoUser: document.getElementById('uaE_sso').value.trim(),
@@ -10002,7 +10197,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         err.textContent = '';
         if (!/^[A-Za-z0-9._@-]{3,50}$/.test(body.username)) { err.textContent = 'Tên đăng nhập 3–50 ký tự: chữ, số, . _ @ -'; return; }
         if (!uaEditing && (body.password.length < 6 || body.password.toLowerCase() === body.username.toLowerCase())) { err.textContent = 'Mật khẩu ≥ 6 ký tự và khác tên đăng nhập.'; return; }
-        if (['user', 'petonly'].includes(role) && !body.doiTacQuanLy) { err.textContent = 'Chọn Đối tác quản lý.'; return; }
+        if (['user', 'petonly'].includes(role) && !body.doiTacQuanLy.length) { err.textContent = 'Chọn Đối tác quản lý (hoặc Tất cả).'; return; }
+        if (['dvkh', 'gdxa'].includes(role) && !body.doiTacQuanLy.length) body.doiTacQuanLy = ['ALL'];
         const send = pin => apiFetch('api/users/save', { method: 'POST', body: JSON.stringify(pin ? { ...body, pin } : body) }).then(r => r.json());
         btn.disabled = true;
         try {
@@ -10395,8 +10591,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // Ai được ghi ca này (Worker là nơi kiểm thật): Admin / SA mọi ca; Đối tác: ca Đối tác mình; Đội trưởng: đúng đội mình
     function clcsCanEditRow(r) {
         if (!clcsCan.note || !currentUser) return false;
-        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
-        if (r.doiTacQuanLy !== currentUser.doiTac) return false;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !myPartners()) return true;
+        if (!myHasPartner(r.doiTacQuanLy)) return false;
         return !(currentUser.doiTruong || '').trim() || r.doiTruong === currentUser.doiTruong;
     }
     async function clcsOpen(id) {
@@ -10778,15 +10974,15 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // Quyền ghi giải trình (Worker là nơi kiểm thật): dòng phải có Đối tác; Admin / SA mọi dòng; Đối tác: dòng Đối tác mình; Đội trưởng: đúng đội
     function rmCanEditRowSafe(r) {
         if (!rmCan.noteDt || !currentUser || !r.doiTacQuanLy) return false;
-        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
-        if (r.doiTacQuanLy !== currentUser.doiTac) return false;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !myPartners()) return true;
+        if (!myHasPartner(r.doiTacQuanLy)) return false;
         return !(currentUser.doiTruong || '').trim() || r.doiTruong === currentUser.doiTruong;
     }
     // Bên DVKH: TP-DVKH / DVKH trong Đối tác mình, Admin / SA mọi dòng (Worker kiểm thật)
     function rmCanEditDvkh(r) {
         if (!rmCan.noteDvkh || !currentUser) return false;
-        if (['admin', 'superadmin'].includes(currentUser.role) || !currentUser.doiTac || currentUser.doiTac === 'ALL') return true;
-        return r.doiTacQuanLy === currentUser.doiTac;
+        if (['admin', 'superadmin'].includes(currentUser.role) || !myPartners()) return true;
+        return myHasPartner(r.doiTacQuanLy);
     }
     async function rmOpen(id) {
         let r = rmData.find(x => x.id === id); if (!r) return;
@@ -11672,7 +11868,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const spMLabel = ym => ym ? `T${+ym.slice(5, 7)}/${ym.slice(0, 4)}` : '';
     const spN = v => Number(v || 0).toLocaleString('vi-VN');
     const spFull = () => { let u = currentUser || {}; return ['admin', 'superadmin', 'viewer'].includes(u.role) || !u.doiTacQuanLy || u.doiTacQuanLy === 'ALL'; };
-    const spInUser = (dt, team) => { let u = currentUser || {}; return spFull() || (dt === u.doiTacQuanLy && (!u.doiTruong || team === u.doiTruong)); };
+    const spInUser = (dt, team) => { let u = currentUser || {}; return spFull() || (myHasPartner(dt) && (!u.doiTruong || team === u.doiTruong)); };
     async function spFetch(force) {
         if (spLoading) return spLoading;
         if (spData && !force) { spRenderAll(); return; }
