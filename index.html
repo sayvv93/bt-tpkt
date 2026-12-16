@@ -1340,6 +1340,34 @@ input, textarea { caret-color: var(--brand); }
 .clcs-bad { color: var(--red); }
 .clcs-note { max-width: 260px; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .clcs-empty { color: #A3A0BC; font-style: italic; }
+/* 16/12: cột Xử lý gộp 2 dòng + cột Ảnh + nhãn Chưa có hình */
+.clcs-xl { max-width: 300px; min-width: 180px; }
+.clcs-xl-line { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; line-height: 1.45; }
+.clcs-xl-line b { display: inline-block; min-width: 24px; font-size: 10.5px; font-weight: 700; color: var(--slate-soft); letter-spacing: .03em; }
+.clcs-xl-line .clcs-empty { font-size: 12px; }
+.clcs-imgcell { min-width: 150px; }
+.clcs-thumbs { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.clcs-thumb { width: 44px; height: 44px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); padding: 0; background: #F4F3FA; flex: none; cursor: zoom-in; }
+.clcs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clcs-thumb.is-wait { display: grid; place-items: center; color: #A3A0BC; font-size: 15px; }
+.clcs-more { font-size: 12px; font-weight: 700; color: var(--slate); padding: 0 4px; }
+.clcs-noimg-box { display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 10px; border: 1.5px dashed #E8B27A; border-radius: 8px; color: #9A5A12; font-size: 12px; background: #FFF8EF; }
+.clcs-rowup { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: #fff; color: var(--brand-dark); border-radius: 8px; height: 30px; padding: 0 9px; font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 4px; flex: none; }
+.clcs-rowup:hover { background: var(--brand-soft); }
+.clcs-rowup:focus-visible, .clcs-thumb:focus-visible { outline: 3px solid #B7A8FF; outline-offset: 2px; }
+.clcs-imgcnt { font-size: 12.5px; color: var(--slate); }
+.clcs-noimg { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: #9A5A12; background: #FFEFD9; border: 1px solid #F5CFA0; border-radius: 999px; padding: 1px 8px; }
+.clcs-stat { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; }
+.clcs-stat span { display: inline-flex; align-items: center; gap: 4px; }
+.clcs-stat .is-ok { color: var(--good); } .clcs-stat .is-miss { color: #B4630F; }
+.clcs-stat .is-done { font-weight: 700; }
+.clcs-viewer { position: fixed; inset: 0; z-index: 2000; background: rgba(15,20,17,.92); display: flex; align-items: center; justify-content: center; }
+.clcs-viewer img { max-width: calc(100% - 120px); max-height: calc(100% - 80px); object-fit: contain; border-radius: 6px; }
+.clcs-viewer .cv-btn { position: absolute; border: 0; background: rgba(255,255,255,.14); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; display: grid; place-items: center; }
+.clcs-viewer .cv-btn:hover { background: rgba(255,255,255,.26); }
+.clcs-viewer .cv-prev { left: 16px; } .clcs-viewer .cv-next { right: 16px; } .clcs-viewer .cv-close { top: 14px; right: 16px; }
+.clcs-viewer .cv-cap { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #E8E6F4; font-size: 13px; }
+@media (max-width: 576px) { .clcs-viewer img { max-width: 100%; } .clcs-viewer .cv-prev, .clcs-viewer .cv-next { top: auto; bottom: 46px; } }
 .clcs-fields { display: grid; gap: 6px; }
 .clcs-fields label { font-weight: 700; font-size: 13px; margin-top: 6px; }
 .clcs-src-note { font-size: 13px; background: #F7F6FC; border-radius: 10px; padding: 10px 12px; white-space: pre-line; max-height: 160px; overflow-y: auto; overflow-wrap: anywhere; }
@@ -2936,7 +2964,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <div class="col-md-2 col-6 f-group"><label for="clcsDoiTruong">Đội trưởng</label>
                     <select id="clcsDoiTruong" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả Đội trưởng</option></select></div>
                 <div class="col-md-3 col-6 f-group"><label for="clcsXuLy">Xử lý</label>
-                    <select id="clcsXuLy" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="chua">Chưa xử lý (thiếu 1 trong 3 ô)</option><option value="da">Đã xử lý (đủ 3 ô)</option></select></div>
+                    <select id="clcsXuLy" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="chua">Chưa xử lý</option><option value="noimg">Đủ chữ, chưa có hình</option><option value="da">Đã xử lý (đủ 2 ô + ảnh)</option></select></div>
                 <div class="col-md-3 f-group"><label for="clcsSearch">Tìm Số HĐ / nhân viên / khách hàng</label>
                     <input type="search" id="clcsSearch" name="q-clcsSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAK2380" oninput="clearTimeout(window._clcsT); window._clcsT = setTimeout(clcsApply, 250);"></div>
                 <div class="col-md-2 col-6 f-group" id="clcsNguyCoGroup"><label for="clcsNguyCo">Nguy cơ rời mạng</label>
@@ -2952,7 +2980,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             </div>
             <div class="stat-strip">
                 <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA</div><div class="stat-value" id="clcsKpiTotal">0</div></div>
-                <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div></div>
+                <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div><div class="stat-sub" id="clcsKpiTodoSub"></div></div>
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div></div>
                 <div class="stat-item accent-amber"><div class="stat-label" id="clcsKpiExtraLabel">PHẦN TỬ LỖI NHIỀU NHẤT</div><div class="stat-value" id="clcsKpiExtra">—</div></div>
                 <button type="button" class="stat-item accent-risk text-start" id="clcsKpiRiskCard" onclick="clcsRiskFilterOn()" title="Lọc KH nguy cơ rời mạng cao">
@@ -2962,9 +2990,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-arrow-repeat me-2" style="color:var(--brand);"></i>Danh sách ca <span class="small fw-normal" id="clcsCount" style="color:var(--slate-soft);"></span></div>
-                    <div class="small" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân / Khó khăn và Giải pháp / Bài học. Đủ 2 ô = Đã xử lý.</div>
+                    <div class="small" id="clcsHint" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân / Giải pháp và úp ảnh (làm việc, biên bản, đào tạo…). Đủ 2 ô + ít nhất 1 ảnh = Đã xử lý.</div>
                 </div>
                 <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="clcsTable"></table></div>
+                <input type="file" accept="image/*" multiple class="d-none" id="clcsRowFile" aria-label="Chọn ảnh xử lý" onchange="clcsRowFileChange(this)">
                 <div class="d-flex justify-content-between align-items-center gap-2 p-3" id="clcsPager"></div>
             </div>
           </div>
@@ -3460,6 +3489,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body">
+                <section class="clcs-img-sec mb-3" id="clcsImgSec" aria-labelledby="clcsImgTitle">
+                    <div class="small fw-bold mb-2" id="clcsImgTitle"><i class="bi bi-images me-1" aria-hidden="true"></i>Ảnh xử lý <span class="fw-normal" id="clcsImgCount" style="color:var(--slate-soft);"></span>
+                        <span class="fw-normal ms-1" style="color:var(--slate-soft);">— ảnh làm việc, biên bản, đào tạo…</span></div>
+                    <div class="clcs-imgs" id="clcsImgs"></div>
+                    <div class="small mt-1" id="clcsImgMsg" role="status" style="color:var(--slate);"></div>
+                </section>
                 <div class="bt-res-grid clcs-info mb-3" id="clcsMInfo"></div>
                 <fieldset class="risk-care clcs-risk mb-3 d-none" id="clcsMRisk">
                     <legend class="small fw-bold mb-2"><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>Chăm sóc lại KH (nguy cơ rời mạng)</legend>
@@ -3480,21 +3515,22 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <label for="clcsGP">Giải pháp / Bài học</label>
                     <textarea id="clcsGP" class="form-control" rows="5" maxlength="2000" placeholder="VD: KTV theo dõi KH, modem còn treo thì chủ động đổi modem. Bài học: chỉ đóng phiếu khi đã xử lý xong; recare KH sau 1 ngày và 2–3 ngày."></textarea>
                 </div>
+                <div class="clcs-stat mt-2" id="clcsMStat" aria-live="polite"></div>
                 <div class="small mt-2" id="clcsMBy" style="color:var(--slate-soft);"></div>
                 <div class="small mt-2 d-none" id="clcsMRo" style="color:var(--slate);"><i class="bi bi-eye me-1" aria-hidden="true"></i>Bạn chỉ xem được ca này (ngoài đội / Đối tác của bạn hoặc tài khoản chỉ xem).</div>
                 <details class="mt-3"><summary class="small fw-bold">Thông tin gốc trong file</summary><div id="clcsMRaw" class="mt-2"></div></details>
-                <section class="clcs-img-sec mt-3" id="clcsImgSec" aria-labelledby="clcsImgTitle">
-                    <div class="small fw-bold mb-2" id="clcsImgTitle"><i class="bi bi-images me-1" aria-hidden="true"></i>Ảnh xử lý <span class="fw-normal" id="clcsImgCount" style="color:var(--slate-soft);"></span></div>
-                    <div class="clcs-imgs" id="clcsImgs"></div>
-                    <div class="small mt-1" id="clcsImgMsg" role="status" style="color:var(--slate);"></div>
-                    <div class="small fw-bold mt-3 mb-1"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Nhật ký thao tác</div>
+                <section class="clcs-log-sec mt-3" id="clcsLogSec" aria-labelledby="clcsLogTitle">
+                    <div class="small fw-bold mb-1" id="clcsLogTitle"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Nhật ký thao tác</div>
                     <ul class="clcs-logs" id="clcsLogs"></ul>
                 </section>
             </div>
             <div class="modal-footer">
                 <span class="small me-auto" id="clcsMErr" style="color:var(--red);" role="alert"></span>
+                <span class="small" id="clcsMOk" style="color:var(--good);" role="status"></span>
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
-                <button type="button" class="btn text-white" style="background:var(--brand);" id="clcsMSave" onclick="clcsSave()"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Lưu</button>
+                <button type="button" class="btn btn-outline-secondary" id="clcsMSave" onclick="clcsSave()" title="Lưu chữ — chưa đủ 2 ô vẫn lưu được"><i class="bi bi-save me-1" aria-hidden="true"></i>Lưu tạm</button>
+                <button type="button" class="btn text-white" style="background:var(--brand);" id="clcsMUp" onclick="document.getElementById('clcsMFile').click()"><i class="bi bi-camera me-1" aria-hidden="true"></i>Úp ảnh</button>
+                <input type="file" accept="image/*" multiple class="d-none" id="clcsMFile" aria-label="Chọn ảnh xử lý" onchange="clcsUploadImg(this)">
             </div>
         </div>
     </div>
@@ -4939,7 +4975,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-16.2";
+    const APP_BUILD = "2026-12-16.3";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -10071,8 +10107,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         gp = String(gp || '').trim(); bh = String(bh || '').trim();
         return bh ? (gp ? gp + '\nBài học: ' + bh : 'Bài học: ' + bh) : gp;
     }
-    function clcsNormRows(rows) { (rows || []).forEach(r => { if (String(r.baiHoc || '').trim()) { r.giaiPhap = clcsMergeBaiHoc(r.giaiPhap, r.baiHoc); } r.baiHoc = ''; }); return rows || []; }
-    const clcsDone = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim());
+    function clcsNormRows(rows) { (rows || []).forEach(r => { if (String(r.baiHoc || '').trim()) { r.giaiPhap = clcsMergeBaiHoc(r.giaiPhap, r.baiHoc); } r.baiHoc = ''; r.imgN = Number(r.imgN) || 0; }); return rows || []; }
+    // 16/12/2026: Đã xử lý = đủ 2 ô chữ + ít nhất 1 ảnh (anh Say chốt). Đủ chữ mà chưa ảnh = "Chưa có hình".
+    const clcsText = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim());
+    const clcsDone = r => clcsText(r) && (Number(r.imgN) || 0) > 0;
+    const clcsNoImg = r => clcsText(r) && !(Number(r.imgN) || 0);
     function clcsParseTime(v) {
         let m = String(v || '').match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2})(?::(\d{2}))?)?/);
         return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : null;
@@ -10155,7 +10194,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let loai = clcsLoai, j = await (await apiFetch(clcsApi(loai, 'data'), { method: 'GET' })).json();
             if (loai !== clcsLoai) return;   // đã chuyển tab trong lúc tải
             if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
-            clcsData = clcsNormRows(j.data); clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true; clcsCache[loai] = { data: clcsData, can: clcsCan };
+            Object.values(clcsThumbs).forEach(l => Array.isArray(l) && l.forEach(x => /^blob:/.test(x.src) && URL.revokeObjectURL(x.src))); clcsThumbs = {}; clcsData = clcsNormRows(j.data); clcsCan = { note: !!j.canNote, import: !!j.canImport }; clcsLoaded = true; clcsCache[loai] = { data: clcsData, can: clcsCan };
             let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${clcsData.length.toLocaleString('vi-VN')} ca`;
             clcsFillFilters(); clcsApply();
         } catch (e) { console.error('Lỗi tải CLL3 & CSAT:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
@@ -10197,6 +10236,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if (un && r.doiTruong) return false;
             if (xl === 'da' && !clcsDone(r)) return false;
             if (xl === 'chua' && clcsDone(r)) return false;
+            if (xl === 'noimg' && !clcsNoImg(r)) return false;
             if (ng === 'Cao' && r.nguyCo !== 'Cao') return false;
             if (ng === '__TODO__' && (!r.nguyCo || r.chamSoc)) return false;
             if (q && !hiNorm([r.soHopDong, r.nhanVien, r.khachHang].join(' ')).includes(q)) return false;
@@ -10214,6 +10254,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let done = f.filter(clcsDone).length;
         document.getElementById('clcsKpiDone').textContent = fmt(done);
         document.getElementById('clcsKpiTodo').textContent = fmt(f.length - done);
+        let noimg = f.filter(clcsNoImg).length;
+        document.getElementById('clcsKpiTodoSub').textContent = noimg ? `trong đó ${fmt(noimg)} ca chưa có hình` : '';
         document.getElementById('clcsCount').textContent = `· ${fmt(f.length)} ca`;
         // KH nguy cơ rời mạng (chỉ CLL3)
         let isCl = clcsLoai === 'CLL3', cao = f.filter(r => r.nguyCo === 'Cao');
@@ -10224,20 +10266,21 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let pages = Math.max(1, Math.ceil(f.length / CLCS_PAGE)); if (clcsPage > pages) clcsPage = pages;
         let rows = f.slice((clcsPage - 1) * CLCS_PAGE, clcsPage * CLCS_PAGE);
         const cut = (v, n) => { v = String(v || ''); return v.length > n ? v.slice(0, n) + '…' : v; };
-        const note = v => v ? `<div class="clcs-note">${escapeHtml(cut(v, 160))}</div>` : '<span class="clcs-empty">Chưa ghi</span>';
+        const xlLine = (k, v, t) => `<div class="clcs-xl-line" title="${escapeHtml(t)}"><b>${k}</b>${v ? escapeHtml(cut(String(v).replace(/\s+/g, ' '), 120)) : '<span class="clcs-empty">Chưa ghi</span>'}</div>`;
         let tb = document.getElementById('clcsTable');
-        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Nguyên nhân / Khó khăn</th><th>Giải pháp / Bài học</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
+        tb.innerHTML = `<thead><tr><th>Số HĐ</th><th>Ảnh</th><th>Thời gian</th><th>Nhân viên · Đội</th><th>Thông tin</th><th>Xử lý</th><th class="text-end">Thao tác</th></tr></thead><tbody>` +
             (rows.length ? rows.map(r => {
                 let info = r.loai === 'CLL3'
-                    ? `<b>Lặp ${r.soLanLap ?? '?'} lần</b>${r.nhom ? ` · ${escapeHtml(r.nhom)}` : ''}${r.moTa ? `<div class="clcs-sub">${escapeHtml(cut(r.moTa, 90))}</div>` : ''}`
-                    : `<b class="${Number(r.diem) <= 2 ? 'clcs-bad' : ''}">CSAT ${r.diem ?? '?'}</b>${r.nhom ? `<div class="clcs-sub">${escapeHtml(cut(r.nhom, 90))}</div>` : ''}`;
+                    ? `<b>Lặp ${r.soLanLap ?? '?'} lần</b>${r.nhom ? ` · ${escapeHtml(r.nhom)}` : ''}${r.moTa ? `<div class="clcs-sub">${escapeHtml(cut(r.moTa, 60))}</div>` : ''}`
+                    : `<b class="${Number(r.diem) <= 2 ? 'clcs-bad' : ''}">CSAT ${r.diem ?? '?'}</b>${r.nhom ? `<div class="clcs-sub">${escapeHtml(cut(r.nhom, 60))}</div>` : ''}`;
                 let team = r.doiTruong ? escapeHtml(r.doiTruong) : '<span class="bt-unmapped-chip">Chưa map</span>';
                 return `<tr class="${clcsDone(r) ? 'is-done' : ''}">
-                    <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}${r.loai === 'CLL3' && r.nguyCo ? clRiskChip(r) : ''}</td>
+                    <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}${r.loai === 'CLL3' && r.nguyCo ? clRiskChip(r) : ''}${clcsNoImg(r) ? '<div><span class="clcs-noimg"><i class="bi bi-camera" aria-hidden="true"></i>Chưa có hình</span></div>' : ''}</td>
+                    <td class="clcs-imgcell" data-id="${+r.id}">${clcsImgCell(r)}</td>
                     <td class="mono small text-nowrap">${escapeHtml(r.thoiGian)}</td>
                     <td><span class="mono small">${escapeHtml(r.nhanVien || '')}</span><div class="clcs-sub">${team} · ${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
                     <td class="small">${info}</td>
-                    <td class="small">${note(r.nguyenNhan)}</td><td class="small">${note(r.giaiPhap)}</td>
+                    <td class="small"><div class="clcs-xl">${xlLine('NN', r.nguyenNhan, 'Nguyên nhân / Khó khăn')}${xlLine('GP', r.giaiPhap, 'Giải pháp / Bài học')}</div></td>
                     <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn clcs-open" onclick="clcsOpen(${r.id})"><i class="bi ${clcsDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${clcsDone(r) ? 'Xem' : 'Xử lý'}</button>${isSuperAdmin() ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá ${escapeHtml(r.loai + ' ' + r.soHopDong)}" onclick="clcsDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
             }).join('') : `<tr><td colspan="7" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : `Chưa có dữ liệu ${clcsLoai} — nhập file ở tab Dữ liệu.`}</td></tr>`) + '</tbody>';
@@ -10245,7 +10288,110 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             ? `<span class="small" style="color:var(--slate);">Trang ${clcsPage}/${pages}</span><div class="d-flex gap-2">
                 <button class="filter-reset-btn" ${clcsPage <= 1 ? 'disabled' : ''} onclick="clcsPage--; clcsRender();"><i class="bi bi-chevron-left" aria-hidden="true"></i> Trước</button>
                 <button class="filter-reset-btn" ${clcsPage >= pages ? 'disabled' : ''} onclick="clcsPage++; clcsRender();">Sau <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>` : '';
+        clcsLoadThumbs(rows);
     }
+    // ---- 16/12/2026: cột Ảnh — hình nhỏ lưu sẵn lúc úp (clcs_images.thumb), lấy 1 lần cho cả trang; ảnh cũ chưa có thumb lấy ảnh gốc ----
+    let clcsThumbs = {}, clcsRowTarget = null;   // clcsThumbs[caseId] = [{ id, src }] | 'wait'
+    const clcsIsViewer = () => !!(currentUser && currentUser.role === 'viewer');
+    const clcsCanUpRow = r => clcsCanEditRow(r) && (Number(r.imgN) || 0) < 10;
+    function clcsImgCell(r) {
+        let n = Number(r.imgN) || 0;
+        if (clcsIsViewer()) return `<span class="clcs-imgcnt">${n ? `<i class="bi bi-camera me-1" aria-hidden="true"></i>${n}` : '—'}</span>`;
+        let up = clcsCanUpRow(r) ? `<button type="button" class="clcs-rowup" onclick="clcsRowUp(${+r.id})" title="Úp ảnh cho ca ${escapeHtml(r.soHopDong)}"><i class="bi bi-camera" aria-hidden="true"></i>${n ? '' : 'Úp ảnh'}</button>` : '';
+        if (!n) return `<div class="clcs-thumbs"><span class="clcs-noimg-box">Chưa có ảnh</span>${up}</div>`;
+        let t = clcsThumbs[r.id], list = Array.isArray(t) ? t : [];
+        let figs = list.length ? list.map((x, i) => `<button type="button" class="clcs-thumb" onclick="clcsView(${+r.id}, ${i})" aria-label="Xem ảnh ${i + 1} của ca ${escapeHtml(r.soHopDong)}">${x.src ? `<img src="${escapeHtml(x.src)}" alt="">` : ''}</button>`).join('')
+            : Array.from({ length: Math.min(3, n) }, () => '<span class="clcs-thumb is-wait"><i class="bi bi-image" aria-hidden="true"></i></span>').join('');
+        return `<div class="clcs-thumbs">${figs}${n > 3 ? `<span class="clcs-more">+${n - 3}</span>` : ''}${up}</div>`;
+    }
+    function clcsPaintCell(id) {
+        let r = clcsData.find(x => x.id === id), td = document.querySelector(`#clcsTable td.clcs-imgcell[data-id="${id}"]`);
+        if (r && td) td.innerHTML = clcsImgCell(r);
+    }
+    async function clcsLoadThumbs(rows) {
+        if (clcsIsViewer()) return;
+        let need = rows.filter(r => (Number(r.imgN) || 0) > 0 && !clcsThumbs[r.id]).map(r => r.id);
+        if (!need.length) return;
+        need.forEach(id => clcsThumbs[id] = 'wait');
+        let loai = clcsLoai, j = null;
+        try { j = await (await apiFetch(clcsApi(loai, 'thumbs') + '?ids=' + need.join(','), { method: 'GET' })).json(); } catch (e) { }
+        if (!j || !j.success) { need.forEach(id => delete clcsThumbs[id]); return; }
+        for (let id of need) {
+            let list = ((j.thumbs || {})[id] || []).map(x => ({ id: +x.id, src: x.thumb || '' }));
+            clcsThumbs[id] = list; clcsPaintCell(id);
+            for (let x of list.filter(x => !x.src)) {   // ảnh cũ (trước 16/12) chưa có ảnh nhỏ → lấy ảnh gốc
+                try { let res = await apiFetch(clcsApi(loai, 'image') + '?id=' + x.id, { method: 'GET' }); if (res.ok) { x.src = URL.createObjectURL(await res.blob()); clcsPaintCell(id); } } catch (e) { }
+            }
+        }
+    }
+    function clcsMakeThumb(file) {
+        return new Promise(resolve => {
+            let url = URL.createObjectURL(file), img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                let k = Math.min(1, 200 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)), c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+                let g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+                let d = c.toDataURL('image/jpeg', 0.7); resolve(d.length <= 40000 ? d : c.toDataURL('image/jpeg', 0.45));
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
+            img.src = url;
+        });
+    }
+    // Úp 1 loạt ảnh cho 1 ca (dùng chung cho dòng danh sách + cửa sổ). onStep(i, n) báo tiến độ. Trả { ok, errs }.
+    async function clcsUploadFiles(r, files, onStep) {
+        let list = [...(files || [])].filter(f => /^image\//.test(f.type)), room = 10 - (Number(r.imgN) || 0), errs = [], ok = 0;
+        if (list.length > room) list = list.slice(0, Math.max(0, room));
+        for (let i = 0; i < list.length; i++) {
+            let f = list[i]; if (onStep) onStep(i + 1, list.length);
+            try {
+                let c = await prepaidCompress(f), thumb = await clcsMakeThumb(f);
+                let j = await (await apiFetch(clcsApi(r.loai, 'image/upload'), { method: 'POST', body: JSON.stringify({ id: r.id, mime: c.mime, data: c.data, thumb }) })).json();
+                if (j && j.success) { ok++; r.imgN = (Number(r.imgN) || 0) + 1; } else errs.push(`${f.name}: ${(j && j.error) || 'lỗi'}`);
+            } catch (e) { errs.push(`${f.name}: ${e.message}`); }
+        }
+        delete clcsThumbs[r.id];
+        return { ok, errs, n: list.length };
+    }
+    function clcsRefreshList() { let page = clcsPage; clcsApply(); clcsPage = Math.min(page, Math.max(1, Math.ceil(clcsFiltered.length / CLCS_PAGE))); clcsRender(); }
+    function clcsRowUp(id) { clcsRowTarget = id; let inp = document.getElementById('clcsRowFile'); inp.value = ''; inp.click(); }
+    async function clcsRowFileChange(input) {
+        let r = clcsData.find(x => x.id === clcsRowTarget), files = [...(input.files || [])]; input.value = '';
+        if (!r || !files.length) return;
+        let td = document.querySelector(`#clcsTable td.clcs-imgcell[data-id="${r.id}"]`);
+        let res = await clcsUploadFiles(r, files, (i, n) => { if (td) td.innerHTML = `<span class="small" style="color:var(--slate);"><span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Đang tải ${i}/${n}…</span>`; });
+        if (res.errs.length) alert('Một số ảnh không tải được:\n' + res.errs.join('\n'));
+        clcsRefreshList();
+    }
+    // Xem ảnh lớn: ảnh gốc của ca, có trước / sau
+    let clcsView_ = null;
+    async function clcsView(caseId, idx) {
+        let r = clcsData.find(x => x.id === caseId); if (!r) return;
+        let j = null;
+        try { j = await (await apiFetch(clcsApi(r.loai, 'images') + '?id=' + caseId, { method: 'GET' })).json(); } catch (e) { }
+        if (!j || !j.success || !(j.images || []).length) return;
+        clcsViewClose();
+        let box = document.createElement('div'); box.className = 'clcs-viewer'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Xem ảnh xử lý'); box.tabIndex = -1;
+        box.innerHTML = `<img alt=""><button type="button" class="cv-btn cv-close" aria-label="Đóng"><i class="bi bi-x-lg" aria-hidden="true"></i></button>`
+            + (j.images.length > 1 ? `<button type="button" class="cv-btn cv-prev" aria-label="Ảnh trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></button><button type="button" class="cv-btn cv-next" aria-label="Ảnh sau"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>` : '')
+            + '<div class="cv-cap"></div>';
+        document.body.appendChild(box);
+        clcsView_ = { box, r, imgs: j.images, i: Math.min(idx || 0, j.images.length - 1), urls: {} };
+        box.querySelector('.cv-close').onclick = clcsViewClose;
+        box.addEventListener('click', e => { if (e.target === box) clcsViewClose(); });
+        box.addEventListener('keydown', e => { if (e.key === 'Escape') clcsViewClose(); if (e.key === 'ArrowLeft') clcsViewGo(-1); if (e.key === 'ArrowRight') clcsViewGo(1); });
+        if (j.images.length > 1) { box.querySelector('.cv-prev').onclick = () => clcsViewGo(-1); box.querySelector('.cv-next').onclick = () => clcsViewGo(1); }
+        box.focus(); clcsViewGo(0);
+    }
+    async function clcsViewGo(d) {
+        let v = clcsView_; if (!v) return;
+        v.i = (v.i + d + v.imgs.length) % v.imgs.length;
+        let im = v.imgs[v.i], el = v.box.querySelector('img');
+        v.box.querySelector('.cv-cap').textContent = `${v.r.soHopDong} · ảnh ${v.i + 1}/${v.imgs.length} · ${im.uploadedBy || '?'} · ${String(im.createdAt || '').slice(0, 16)}`;
+        if (!v.urls[im.id]) { try { let res = await apiFetch(clcsApi(v.r.loai, 'image') + '?id=' + im.id, { method: 'GET' }); if (res.ok) v.urls[im.id] = URL.createObjectURL(await res.blob()); } catch (e) { } }
+        if (clcsView_ === v && v.imgs[v.i] === im) el.src = v.urls[im.id] || '';
+    }
+    function clcsViewClose() { let v = clcsView_; if (!v) return; Object.values(v.urls).forEach(u => URL.revokeObjectURL(u)); v.box.remove(); clcsView_ = null; }
     // Ai được ghi ca này (Worker là nơi kiểm thật): Admin / SA mọi ca; Đối tác: ca Đối tác mình; Đội trưởng: đúng đội mình
     function clcsCanEditRow(r) {
         if (!clcsCan.note || !currentUser) return false;
@@ -10268,6 +10414,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('clcsMNoteWrap').classList.toggle('d-none', !r.ghiChu);
         [['clcsNN', 'nguyenNhan'], ['clcsGP', 'giaiPhap']].forEach(([el, f]) => { let t = document.getElementById(el); t.value = r[f] || ''; t.readOnly = !can; });
         document.getElementById('clcsMSave').classList.toggle('d-none', !can);
+        document.getElementById('clcsMUp').classList.toggle('d-none', !can);
+        document.getElementById('clcsMOk').textContent = '';
+        clcsStat(r);
         document.getElementById('clcsMRo').classList.toggle('d-none', can);
         document.getElementById('clcsMBy').textContent = r.xuLyBy ? `Cập nhật gần nhất: ${r.xuLyBy} · ${r.xuLyAt || ''}` : '';
         document.getElementById('clcsMErr').textContent = '';
@@ -10283,18 +10432,29 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // ---- Ảnh xử lý + nhật ký ca (14/12/2026) — Worker kiểm quyền thật; Chỉ xem không thấy ảnh ----
     let clcsImgUrls = [], clcsImgMeta = { canUpload: false, max: 10, n: 0 };
     function clcsRevokeImgs() { clcsImgUrls.forEach(u => URL.revokeObjectURL(u)); clcsImgUrls = []; }
+    function clcsStat(r) {
+        let el = document.getElementById('clcsMStat'); if (!el || !r) return;
+        let nn = String(r.nguyenNhan || '').trim(), gp = String(r.giaiPhap || '').trim(), n = Number(r.imgN) || 0;
+        const it = (okk, t) => `<span class="${okk ? 'is-ok' : 'is-miss'}"><i class="bi ${okk ? 'bi-check-circle-fill' : 'bi-x-circle'}" aria-hidden="true"></i>${t}</span>`;
+        el.innerHTML = it(nn, 'Nguyên nhân') + it(gp, 'Giải pháp') + it(n > 0, `Ảnh (${n})`)
+            + (clcsDone(r) ? '<span class="is-ok is-done"><i class="bi bi-patch-check-fill" aria-hidden="true"></i>Đã xử lý</span>' : '<span class="is-miss is-done">Chưa xử lý</span>');
+    }
     async function clcsLoadImgs() {
         let r = clcsEditing, box = document.getElementById('clcsImgs'), lg = document.getElementById('clcsLogs'), sec = document.getElementById('clcsImgSec');
         if (!r) return;
         clcsRevokeImgs();
-        if (currentUser && currentUser.role === 'viewer') { sec.classList.add('d-none'); return; }
-        sec.classList.remove('d-none');
+        let logSec = document.getElementById('clcsLogSec');
+        if (currentUser && currentUser.role === 'viewer') { sec.classList.add('d-none'); logSec.classList.add('d-none'); return; }
+        sec.classList.remove('d-none'); logSec.classList.remove('d-none');
         box.innerHTML = '<span class="small" style="color:var(--slate);">Đang tải ảnh…</span>'; lg.innerHTML = '';
         let j = null;
         try { j = await (await apiFetch(clcsApi(r.loai, 'images') + '?id=' + r.id, { method: 'GET' })).json(); } catch (e) { }
         if (clcsEditing !== r) return;
         if (!j || !j.success) { box.innerHTML = '<span class="small" style="color:var(--red);">Không tải được ảnh.</span>'; return; }
         clcsImgMeta = { canUpload: !!j.canUpload, max: j.max || 10, n: (j.images || []).length };
+        if (r.imgN !== clcsImgMeta.n) { r.imgN = clcsImgMeta.n; delete clcsThumbs[r.id]; clcsRefreshList(); }
+        clcsStat(r);
+        document.getElementById('clcsMUp').classList.toggle('d-none', !(j.canUpload && clcsImgMeta.n < clcsImgMeta.max));
         let html = '';
         for (let im of j.images || []) {
             let url = '';
@@ -10312,25 +10472,18 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             : '<li><span>Chưa có thao tác nào được ghi.</span></li>';
     }
     async function clcsUploadImg(input) {
-        let r = clcsEditing, list = [...(input.files || [])].filter(f => /^image\//.test(f.type)); input.value = '';
-        if (!r || !list.length) return;
-        let msg = document.getElementById('clcsImgMsg'), room = clcsImgMeta.max - clcsImgMeta.n, errs = [], done = 0;
-        if (list.length > room) list = list.slice(0, room);
-        for (let f of list) {
-            msg.textContent = `Đang tải ảnh ${done + 1}/${list.length}…`;
-            try {
-                let c = await prepaidCompress(f);
-                let j = await (await apiFetch(clcsApi(r.loai, 'image/upload'), { method: 'POST', body: JSON.stringify({ id: r.id, mime: c.mime, data: c.data }) })).json();
-                if (!j.success) errs.push(`${f.name}: ${j.error || 'lỗi'}`);
-            } catch (e) { errs.push(`${f.name}: ${e.message}`); }
-            done++;
-        }
-        msg.textContent = `Đã tải ${done - errs.length}/${list.length} ảnh` + (errs.length ? ' — lỗi: ' + errs.join('; ') : '');
-        if (clcsEditing === r) clcsLoadImgs();
+        let r = clcsEditing, files = [...(input.files || [])]; input.value = '';
+        if (!r || !files.length) return;
+        let msg = document.getElementById('clcsImgMsg');
+        r.imgN = clcsImgMeta.n;
+        let res = await clcsUploadFiles(r, files, (i, n) => { msg.textContent = `Đang tải ảnh ${i}/${n}…`; });
+        msg.textContent = `Đã tải ${res.ok}/${res.n} ảnh` + (res.errs.length ? ' — lỗi: ' + res.errs.join('; ') : '');
+        clcsRefreshList();
+        if (clcsEditing === r) { clcsStat(r); clcsLoadImgs(); }
     }
     async function clcsDelImg(id) {
         let r = clcsEditing; if (!r) return;
-        if (await deleteRowConfirmed(clcsApi(r.loai, 'image/delete'), id, 'ảnh xử lý này')) { if (clcsEditing === r) clcsLoadImgs(); }
+        if (await deleteRowConfirmed(clcsApi(r.loai, 'image/delete'), id, 'ảnh xử lý này')) { delete clcsThumbs[r.id]; if (clcsEditing === r) clcsLoadImgs(); }
     }
     document.getElementById('clcsModal').addEventListener('hidden.bs.modal', clcsRevokeImgs);
     // ---- KH nguy cơ rời mạng ở CLL3 (11/12/2026 22:25) ----
@@ -10375,8 +10528,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let j = await (await apiFetch(clcsApi(r.loai, 'note'), { method: 'POST', body: JSON.stringify(body) })).json();
             if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
             Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: '', xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt });
-            bootstrap.Modal.getOrCreateInstance(document.getElementById('clcsModal')).hide();
-            let page = clcsPage; clcsApply(); clcsPage = Math.min(page, Math.max(1, Math.ceil(clcsFiltered.length / CLCS_PAGE))); clcsRender();
+            // 16/12: Lưu tạm — cửa sổ vẫn mở để úp ảnh tiếp
+            document.getElementById('clcsMOk').textContent = clcsDone(r) ? '✓ Đã lưu — ca Đã xử lý' : (clcsText(r) ? '✓ Đã lưu tạm — còn thiếu ảnh' : '✓ Đã lưu tạm');
+            document.getElementById('clcsMBy').textContent = j.xuLyBy ? `Cập nhật gần nhất: ${j.xuLyBy} · ${j.xuLyAt || ''}` : '';
+            clcsStat(r); clcsRefreshList();
         } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
         finally { btn.disabled = false; }
     }
