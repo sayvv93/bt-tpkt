@@ -1267,6 +1267,7 @@ input, textarea { caret-color: var(--brand); }
 .nav-sec:first-child { padding-top: 4px; }
 .theme-xmas .nav-sec { color: rgba(220, 230, 223, 0.55); }
 .nav-grp { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; text-align: left; padding: 9px 12px; border-radius: 12px; font-weight: 600; font-size: 14.5px; color: var(--slate); }
+.nav-grp.nav-ext { text-decoration: none; } .nav-grp .nav-ext-ic { font-size: 12px; opacity: .65; margin-left: auto; flex-shrink: 0; }
 .nav-grp-body { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
 .nav-grp-sub { font-size: 11.5px; font-weight: 500; opacity: .72; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .nav-grp .nav-grp-badge { flex-shrink: 0; min-width: 24px; padding: 1px 7px; border-radius: 999px; background: #C9302C; color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
@@ -4938,7 +4939,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-16.1";
+    const APP_BUILD = "2026-12-16.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -8309,6 +8310,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         { name: 'Bán hàng', sec: 'Vận hành', icon: 'bi-graph-up-arrow', tabs: ['sales-tab'] },
         { name: 'Hạ tầng', sec: 'Vận hành', icon: 'bi-hdd-network', tabs: ['prepaid-tab', 'linhthu-tab'] },
         { name: 'Tool', sec: 'Vận hành', icon: 'bi-wrench-adjustable', tabs: ['phantich-tab'] },
+        // 16/12/2026: liên kết ngoài — mở trang Sức khỏe KTV ở thẻ mới, mọi tài khoản đều thấy (không phải tab trong dash)
+        { name: 'Sức khỏe KTV', sec: 'Vận hành', icon: 'bi-heart-pulse', tabs: [], href: 'https://sk.fteldni.com/', sub: 'sk.fteldni.com' },
         { name: 'Dữ liệu', sec: 'Quản trị', icon: 'bi-cloud-arrow-up', tabs: ['data-tab'], single: true },
         { name: 'Tài khoản và quyền', sec: 'Quản trị', icon: 'bi-person-gear', tabs: ['accounts-tab'], single: true },
         { name: 'Bot Zalo', sec: 'Quản trị', icon: 'bi-robot', tabs: ['bot-tab'], single: true },
@@ -8322,6 +8325,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let html = '', sec = '';
         NAV_GROUPS.forEach(g => {
             if (g.sec !== sec) { sec = g.sec; html += `<div class="nav-sec" data-sec="${sec}">${sec}</div>`; }
+            if (g.href) { html += `<a class="nav-grp nav-ext" data-grp="${g.name}" data-sec="${g.sec}" href="${g.href}" target="_blank" rel="noopener noreferrer" title="Mở ${g.sub || g.href} ở thẻ mới" onclick="if (document.getElementById('appShell').classList.contains('side-open')) appSide(false)">
+            <i class="bi ${g.icon}" aria-hidden="true"></i><span class="nav-grp-body"><span class="nav-grp-t">${g.name}</span><span class="nav-grp-sub">${g.sub || ''}</span></span><i class="bi bi-box-arrow-up-right nav-ext-ic" aria-hidden="true"></i><span class="visually-hidden">(mở thẻ mới)</span></a>`; return; }
             html += `<button type="button" class="nav-grp" data-grp="${g.name}" data-sec="${g.sec}" onclick="navOpen(this.dataset.grp)">
             <i class="bi ${g.icon}" aria-hidden="true"></i><span class="nav-grp-body"><span class="nav-grp-t">${g.name}</span><span class="nav-grp-sub"></span></span><span class="nav-grp-badge d-none" title="Ca Bảo trì chưa xử lý"></span></button>`;
         });
@@ -8334,6 +8339,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let act = document.querySelector('#mainTabs .nav-link.active'), cur = act && navGroupOf(act.id), secs = {};
             NAV_GROUPS.forEach(g => {
                 let btn = document.querySelector(`#navGroups .nav-grp[data-grp="${g.name}"]`); if (!btn) return;
+                if (g.href) { secs[g.sec] = 1; return; }   // liên kết ngoài: luôn hiện
                 let vis = g.tabs.filter(navTabVisible), on = cur === g;
                 btn.classList.toggle('d-none', !vis.length);
                 if (vis.length) secs[g.sec] = 1;
