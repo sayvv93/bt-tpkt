@@ -5039,7 +5039,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-16.4";
+    const APP_BUILD = "2026-12-17.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -12255,11 +12255,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let j = await (await apiFetch('api/th/data', { method: 'GET' })).json();
             if (!j.success) { lbl.textContent = j.error || 'Không tải được dữ liệu'; return; }
             thData = j.data || []; thCan = j; thLoaded = true;
-            let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${thData.length.toLocaleString('vi-VN')} HĐ`;
+            let d = new Date(); lbl.textContent = `Cập nhật lúc ${hiPad(d.getHours())}:${hiPad(d.getMinutes())} · ${new Set(thData.map(h => h.soHopDong)).size.toLocaleString('vi-VN')} HĐ`;
             document.getElementById('thAssignWrap').classList.toggle('d-none', !j.canEditPc);
             document.getElementById('thDedupeBtn').classList.toggle('d-none', !(currentUser && currentUser.role === 'superadmin'));
             thFillFilters(); thApply();
-            if (thCur) { let h = thData.find(x => x.id === thCur.id); if (h) { thCur = h; thPaintModal(); } }
+            if (thCur) { let h = thData.find(x => thKeyOf(x) === thKeyOf(thCur)) || thData.find(x => x.id === thCur.id); if (h) { thCur = h; thPaintModal(); } }
         } catch (e) { console.error('Lỗi tải Thu hồi:', e); lbl.textContent = 'Lỗi kết nối — bấm Tải lại'; }
     }
     function thFillSel(id, vals, all, label) {
@@ -12344,7 +12344,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     }
     function thRender() {
         let f = thFiltered, fmt = n => n.toLocaleString('vi-VN');
-        document.getElementById('thCount').textContent = `· ${fmt(f.length)} HĐ`;
+        let nHd = new Set(f.map(h => h.soHopDong)).size;
+        document.getElementById('thCount').textContent = `· ${fmt(nHd)} HĐ` + (nHd !== f.length ? ` (${fmt(f.length)} dòng theo tháng phiếu)` : '');
         let pages = Math.max(1, Math.ceil(f.length / CLCS_PAGE)); if (thPage > pages) thPage = pages;
         let rows = f.slice((thPage - 1) * CLCS_PAGE, thPage * CLCS_PAGE);
         let tb = document.getElementById('thTable');
@@ -12362,7 +12363,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <td class="small">${devs}</td>
                     <td class="small">${h.eval ? escapeHtml(TH_EV[h.eval] || h.eval) : thIsBack(h) ? '<span style="color:#1B6E47;">Không cần</span>' : '<span class="clcs-empty">Chưa</span>'}<div class="clcs-sub">${escapeHtml(TH_PHASE[thPhase(h)])}</div></td>
                     <td class="small">${thTag(khop[0], khop[1])}${h.khop === 'LECH' ? `<div class="clcs-sub">file: ${escapeHtml(h.nhanVien || '(trống)')}</div>` : ''}</td>
-                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="thOpen(${h.id})"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Mở</button></td>
+                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn" onclick="thOpen('${escapeHtml(thKeyOf(h))}')"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Mở</button></td>
                 </tr>`;
             }).join('') : `<tr><td colspan="9" class="text-center py-4" style="color:var(--slate);">${thData.length ? 'Không có HĐ nào khớp bộ lọc.' : 'Chưa có dữ liệu thu hồi — nhập file ở tab Dữ liệu.'}</td></tr>`) + '</tbody>';
         document.getElementById('thPager').innerHTML = pages > 1
@@ -12457,8 +12458,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         thApply(); document.getElementById('thTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     // ---- Hộp chi tiết HĐ ----
-    function thOpen(id) {
-        let h = thData.find(x => x.id === id); if (!h) return;
+    // 17/12/2026: 1 HĐ có thể có nhiều mục theo tháng — mở theo rid ("id-YYYY-MM"), vẫn nhận id số (bản cũ)
+    const thKeyOf = h => String(h.rid || h.id);
+    function thOpen(key) {
+        let h = thData.find(x => thKeyOf(x) === String(key)) || thData.find(x => x.id === +key); if (!h) return;
         thCur = h; document.getElementById('thMErr').textContent = '';
         document.getElementById('thMNote').value = h.note || '';
         thPaintModal(); thLoadImgs();
@@ -12467,7 +12470,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     function thPaintModal() {
         let h = thCur; if (!h) return;
         document.getElementById('thMTitle').textContent = `HĐ ${h.soHopDong}`;
-        document.getElementById('thMSub').textContent = `${h.tenKH || ''} · tạo ${h.ngayTao || ''} · ${h.lyDo || ''}`;
+        const kyL = k => `${k.slice(5)}/${k.slice(0, 4)}`;
+        document.getElementById('thMSub').textContent = `${h.tenKH || ''} · tạo ${h.ngayTao || ''} · ${h.lyDo || ''}` + (h.kys && h.kys.length > 1 ? ` · đang xem phiếu tháng ${kyL(h.ky)} (HĐ có phiếu các tháng ${h.kys.map(kyL).join(', ')})` : '');
         let rule = TH_RULE[h.rule], khop = TH_KHOP[h.khop] || TH_KHOP.NA;
         document.getElementById('thMTags').innerHTML = (rule ? thTag(rule[0], rule[1]) : '') + thTag(khop[0], khop[1]) + thTag('t-na', TH_PHASE[thPhase(h)]) + (h.chuaMap ? thTag('t-lech', 'Chưa map: ' + h.chuaMap) : '');
         const kv = (k, v) => v || v === 0 ? `<div><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
@@ -12649,27 +12653,31 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         const ok = await pinRun(`${j.count} phiếu trùng (${j.hds} HĐ)`, async pin => { res = await (await apiFetch('api/th/dedupe', { method: 'POST', body: JSON.stringify({ pin }) })).json(); return res; }, 'Xoá phiếu trùng');
         if (ok && res) { alert(`Đã xoá ${res.removed} phiếu trùng.`); thFetch(true); }
     }
-    async function thImportFile(ev) {
-        let wb = await thReadWb(ev); if (!wb) return;
-        let F = thFindSheet(wb, ['Số hợp đồng', 'Thiết bị thu hồi']);
-        if (!F) { alert('Không nhận ra file: cần "Báo cáo chi tiết thu hồi" (cột Số hợp đồng, Thiết bị thu hồi).'); return; }
+    // 17/12/2026: mỗi dòng = 1 phiếu — thiết bị mang Ngày tạo của chính dòng đó; Ngày tạo HĐ = phiếu sớm nhất (không theo thứ tự dòng trong file)
+    const thDk = d => { d = String(d || ''); return d.length >= 10 ? d.slice(6, 10) + d.slice(3, 5) + d.slice(0, 2) + d.slice(10) : '~'; };
+    function thFileHds(F) {
         const g = (r, n) => { let i = F.col(n); return i < 0 ? '' : String(r[i] ?? '').normalize('NFC').trim(); };
         const gd = (r, n) => { let i = F.col(n); return i < 0 ? '' : thDateText(r[i]); };
         let by = new Map(), swap = new Set(), bad = [];
         F.rows.forEach((r, i) => {
             let hd = g(r, 'Số hợp đồng').toUpperCase(); if (!hd) return;
             if (/doi\s*thiet\s*bi/.test(hiNorm(g(r, 'Lý do thu hồi')))) { swap.add(hd); return; }
-            if (!by.has(hd)) {
-                let nt = gd(r, 'Ngày tạo');
-                if (!nt) { bad.push(`Dòng ${i + 2} (${hd}): Ngày tạo "${g(r, 'Ngày tạo')}" không đọc được`); return; }
-                by.set(hd, { soHopDong: hd, tenKH: g(r, 'Tên khách hàng'), thongSo: g(r, 'Thông số thi công'), lyDo: g(r, 'Lý do thu hồi'), nhanVien: g(r, 'Nhân viên'), chiNhanh: g(r, 'Chi nhánh'), doiTacFile: g(r, 'Đối tác'), ngayTao: nt, items: [] });
-            }
+            let nt = gd(r, 'Ngày tạo');
+            if (!nt) { bad.push(`Dòng ${i + 2} (${hd}): Ngày tạo "${g(r, 'Ngày tạo')}" không đọc được`); return; }
+            if (!by.has(hd)) by.set(hd, { soHopDong: hd, tenKH: g(r, 'Tên khách hàng'), thongSo: g(r, 'Thông số thi công'), lyDo: g(r, 'Lý do thu hồi'), nhanVien: g(r, 'Nhân viên'), chiNhanh: g(r, 'Chi nhánh'), doiTacFile: g(r, 'Đối tác'), ngayTao: nt, items: [] });
             let h = by.get(hd);
+            if (thDk(nt) < thDk(h.ngayTao)) h.ngayTao = nt;
             if (!h.thongSo) h.thongSo = g(r, 'Thông số thi công');
             h.items.push({ thietBi: g(r, 'Thiết bị thu hồi'), mac: g(r, 'MAC'), tinhTrang: g(r, 'Tình trạng thu hồi'), lyDoKtc: g(r, 'Lý do thu hồi không thành công/Chưa thu hồi'), ttThietBi: g(r, 'Tình trạng thiết bị'),
-                nguoiThuHoi: g(r, 'Người thu hồi'), ngayCapNhat: gd(r, 'Ngày cập nhật'), ngayThuHoi: gd(r, 'Ngày thu hồi'), ngayNhapKho: gd(r, 'Ngày nhập kho'), soLuong: parseInt(g(r, 'Số lượng'), 10) || 1 });
+                nguoiThuHoi: g(r, 'Người thu hồi'), ngayCapNhat: gd(r, 'Ngày cập nhật'), ngayThuHoi: gd(r, 'Ngày thu hồi'), ngayNhapKho: gd(r, 'Ngày nhập kho'), ngayTao: nt, soLuong: parseInt(g(r, 'Số lượng'), 10) || 1 });
         });
-        let hds = [...by.values()], nIt = hds.reduce((s, h) => s + h.items.length, 0);
+        return { hds: [...by.values()], swap, bad };
+    }
+    async function thImportFile(ev) {
+        let wb = await thReadWb(ev); if (!wb) return;
+        let F = thFindSheet(wb, ['Số hợp đồng', 'Thiết bị thu hồi']);
+        if (!F) { alert('Không nhận ra file: cần "Báo cáo chi tiết thu hồi" (cột Số hợp đồng, Thiết bị thu hồi).'); return; }
+        let { hds, swap, bad } = thFileHds(F), nIt = hds.reduce((s, h) => s + h.items.length, 0);
         if (!hds.length) { alert((swap.size ? `Cả ${swap.size} HĐ trong file là "Đổi thiết bị tại nhà" — không phải thu hồi, không nhập.` : 'File không có dòng hợp lệ.') + (bad.length ? '\n' + bad.slice(0, 5).join('\n') : '')); return; }
         if (!confirm(`Báo cáo chi tiết thu hồi: ${hds.length} HĐ · ${nIt} thiết bị.` + (swap.size ? `\nBỏ qua ${swap.size} HĐ "Đổi thiết bị tại nhà".` : '')
             + (bad.length ? `\n\n${bad.length} dòng lỗi (bỏ qua):\n${bad.slice(0, 5).join('\n')}` : '') + `\n\nNhập = cập nhật (ô trống giữ cũ; giữ đánh dấu, ghi chú, ảnh). Nhập vào hệ thống?`)) return;
@@ -13099,7 +13107,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let rows = shown.map(h => {
             let c = { nk: 0, cnk: 0, ktc: 0, chua: 0 }; thTierItems(h, bgdTier()).forEach(it => c[thSt(it, h)]++);
             let st = Object.entries(c).filter(([, v]) => v).map(([k, v]) => `${v} ${TH_ST[k]}`).join(' · ') || '—';
-            return `<tr><td><button type="button" class="bgd-shd" onclick="event.stopPropagation(); thOpen(${+h.id})">${e(h.soHopDong)}</button></td><td>${e(h.ngayTao || '')}</td><td>${e(h.lo || '')}</td><td class="mono">${e(h.nguoiThu || '—')}</td><td>${e(st)}</td><td>${thIsBack(h) ? 'Không cần' : e(TH_EV[h.eval] || 'Chưa đánh dấu')}</td></tr>`;
+            return `<tr><td><button type="button" class="bgd-shd" onclick="event.stopPropagation(); thOpen('${e(thKeyOf(h))}')">${e(h.soHopDong)}</button></td><td>${e(h.ngayTao || '')}</td><td>${e(h.lo || '')}</td><td class="mono">${e(h.nguoiThu || '—')}</td><td>${e(st)}</td><td>${thIsBack(h) ? 'Không cần' : e(TH_EV[h.eval] || 'Chưa đánh dấu')}</td></tr>`;
         }).join('');
         return `<table class="bgd-hds"><thead><tr><th>Số HĐ</th><th>Ngày tạo</th><th>Lô</th><th>Người thu</th><th>Trạng thái thiết bị</th><th>Đánh dấu</th></tr></thead><tbody>${rows}</tbody></table>`
             + (list.length > n ? `<button type="button" class="filter-reset-btn mt-2" onclick="event.stopPropagation(); bgdOpenN += 50; bgdPaint();">Xem thêm (${list.length - n} HĐ)</button>` : '');
@@ -13171,7 +13179,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             list.sort(sc ? (a, b) => { let x = sc[3](a), y = sc[3](b); return (typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y) * bgdSort.dir; } : (a, b) => thDays(b) - thDays(a));
             html = '<thead><tr><th class="t">#</th>' + BGD_PART_COLS.map(c => bgdHeadCell(c[0], c[1], c[2])).join('') + '</tr></thead><tbody>'
                 + (list.length ? list.map((h, i) => { let lv = bgdLevel(thDays(h));
-                    return `<tr class="bgd-row${i >= 40 ? ' bgd-noprint' : ''}" onclick="thOpen(${+h.id})"><td class="t">${i + 1}</td><td class="t"><button type="button" class="bgd-shd" onclick="event.stopPropagation(); thOpen(${+h.id})">${e(h.soHopDong)}</button></td>`
+                    return `<tr class="bgd-row${i >= 40 ? ' bgd-noprint' : ''}" onclick="thOpen('${e(thKeyOf(h))}')"><td class="t">${i + 1}</td><td class="t"><button type="button" class="bgd-shd" onclick="event.stopPropagation(); thOpen('${e(thKeyOf(h))}')">${e(h.soHopDong)}</button></td>`
                         + BGD_PART_COLS.slice(1, 6).map(c => `<td class="t${c[0] === 'lo' || c[0] === 've' || c[0] === 'thieu' ? ' small' : ''}">${e(c[3](h)) || '—'}</td>`).join('') + `<td>${thDays(h)}</td><td class="t"><span class="bgd-lv ${lv[0]}">${lv[1]}</span></td></tr>`; }).join('')
                 : `<tr><td class="t" colspan="${BGD_PART_COLS.length + 1}" style="color:var(--slate);">Không có HĐ thu 1 phần trong phạm vi.</td></tr>`) + '</tbody>';
         } else {
