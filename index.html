@@ -1268,7 +1268,11 @@ input, textarea { caret-color: var(--brand); }
 /* Khung chụp hình (html2canvas): rộng cố định, bỏ nút / bộ lọc, mở hết vùng cuộn */
 .tkm-cap-on { width: 1120px !important; max-width: none !important; padding: 18px !important; background: var(--bg, #FBF8F1) !important; border-radius: 0 !important; }
 .tkm-cap-on .no-capture { display: none !important; }
-.bgd-cap-on .no-print { display: none !important; }
+.qs-cap-on { padding: 18px !important; background: var(--bg, #FBF8F1) !important; }
+.qs-cap-on > :not(.qs-keep):not(.tkm-cap-head) { display: none !important; }
+.qs-cap-on .hi-report-head button, .qs-cap-on .hi-report-head .hi-seg, .qs-cap-on .no-capture { display: none !important; }
+.qs-cap-on, .qs-cap-on * { box-shadow: none !important; }
+.bgd-cap-on .no-print, .bgd-cap-on .bgd-cap-skip { display: none !important; }   /* 18/12: ảnh chụp chỉ tới hết phần Tóm tắt */
 .bgd-cap-on .table-responsive { max-height: none !important; }
 .tkm-cap-on .table-responsive, .tkm-cap-on .tkm-chart-scroll, .tkm-cap-on #tkmKvWrap { overflow: visible !important; }
 .tkm-cap-on, .tkm-cap-on * { box-shadow: none !important; }
@@ -1904,7 +1908,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 </div>
             </div>
 
-            <div class="stat-strip">
+            <div class="stat-strip qs-keep">
                 <div class="stat-item accent-neutral">
                     <div class="stat-label">TỔNG CA BẢO TRÌ</div>
                     <div class="stat-value" id="kpiTotalCa">0</div>
@@ -1933,13 +1937,14 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             </div>
 
 
-            <div class="mb-4" id="btReport">
+            <div class="mb-4 qs-keep" id="btReport">
                 <div class="hi-report-head">
                     <div>
                         <span class="hi-report-title"><i class="bi bi-speedometer2 me-2" style="color:var(--brand);"></i>Báo cáo Bảo Trì</span>
                         <span class="hi-scope-chip" id="btScopeChip">Toàn bộ phạm vi</span>
                     </div>
-                    <button class="filter-reset-btn" id="btReportToggle" onclick="btToggleReport()"><i class="bi bi-chevron-up me-1"></i>Thu gọn báo cáo</button>
+                    <div class="d-flex flex-wrap gap-2"><button type="button" class="filter-reset-btn" id="btShot" onclick="qShot(this, 'Báo cáo Bảo trì', 'btReportToggle', 'btReportBody', 'btScopeChip')"><i class="bi bi-camera me-1" aria-hidden="true"></i>Chụp hình</button>
+                    <button class="filter-reset-btn" id="btReportToggle" onclick="btToggleReport()"><i class="bi bi-chevron-up me-1"></i>Thu gọn báo cáo</button></div>
                 </div>
                 <div id="btReportBody">
                     <div class="row g-3 mb-3">
@@ -3022,7 +3027,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <button class="filter-reset-btn" onclick="clcsExport()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Xuất Excel</button>
                 </div>
             </div>
-            <div class="stat-strip">
+            <div class="stat-strip qs-keep">
                 <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA</div><div class="stat-value" id="clcsKpiTotal">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div><div class="stat-sub" id="clcsKpiTodoSub"></div></div>
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div><div class="stat-sub" id="clcsKpiDoneSub"></div></div>
@@ -3030,7 +3035,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <button type="button" class="stat-item accent-risk text-start" id="clcsKpiRiskCard" onclick="clcsRiskFilterOn()" title="Lọc KH nguy cơ rời mạng cao">
                     <div class="stat-label">NGUY CƠ RỜI MẠNG CAO</div><div class="stat-value" id="clcsKpiRisk">0</div><div class="stat-sub" id="clcsKpiRiskSub">0 chưa chăm sóc</div></button>
             </div>
-            <div class="mb-4 rpt" id="clcsRpt"></div>
+            <div class="mb-4 rpt qs-keep" id="clcsRpt"></div>
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-arrow-repeat me-2" style="color:var(--brand);"></i>Danh sách ca <span class="small fw-normal" id="clcsCount" style="color:var(--slate-soft);"></span></div>
@@ -3076,16 +3081,16 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <button class="filter-reset-btn" onclick="rmExport()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Xuất Excel</button>
                 </div>
             </div>
-            <div class="stat-strip" id="rmKpis">
+            <div class="stat-strip qs-keep" id="rmKpis">
                 <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA RM</div><div class="stat-value" id="rmKpiTotal">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA GIẢI TRÌNH</div><div class="stat-value" id="rmKpiTodo">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA — BÊN ĐỐI TÁC</div><div class="stat-value" id="rmKpiTodoDt">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA — BÊN DVKH</div><div class="stat-value" id="rmKpiTodoDvkh">0</div></div>
                 <div class="stat-item accent-brand"><div class="stat-label">ĐÃ GIẢI TRÌNH</div><div class="stat-value" id="rmKpiDone">0</div></div>
             </div>
-            <div class="rm-top mb-3" id="rmKpiTop" aria-label="Nhóm lỗi nhiều nhất"></div>
-            <div class="rm-top mb-3" id="rmDvkhAlert" aria-label="Bên DVKH chưa giải trình theo Đối tác"></div>
-            <div class="mb-4 rpt" id="rmRpt"></div>
+            <div class="rm-top mb-3 qs-keep" id="rmKpiTop" aria-label="Nhóm lỗi nhiều nhất"></div>
+            <div class="rm-top mb-3 qs-keep" id="rmDvkhAlert" aria-label="Bên DVKH chưa giải trình theo Đối tác"></div>
+            <div class="mb-4 rpt qs-keep" id="rmRpt"></div>
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-door-open me-2" style="color:var(--brand);"></i>Khách hàng rời mạng đáng tiếc <span class="small fw-normal" id="rmCount" style="color:var(--slate-soft);"></span></div>
@@ -3230,10 +3235,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     <div class="bgd-kpi"><span>Không thành công</span><b id="bgdKKtc">0</b></div>
                 </div>
                 <section class="bgd-card"><h3 id="bgdCardsTitle">Tóm tắt</h3><div class="bgd-gcards" id="bgdCards"></div></section>
-                <section class="bgd-card"><h3 id="bgdTableTitle">Chi tiết</h3><div class="table-responsive"><table class="bgd-table" id="bgdTable"></table></div>
+                <section class="bgd-card bgd-cap-skip"><h3 id="bgdTableTitle">Chi tiết</h3><div class="table-responsive"><table class="bgd-table" id="bgdTable"></table></div>
                     <div class="small mt-1 no-print" style="color:var(--slate-soft);">Bấm 1 dòng để xem danh sách HĐ · bấm tiêu đề cột để sắp xếp · bản in: tối đa 40 dòng.</div></section>
-                <section class="bgd-card"><h3>Nhận định</h3><ul id="bgdNhanDinh"></ul></section>
-                <div class="small mt-2" style="color:var(--slate-soft);">Tỉ lệ = thiết bị đã nhập kho / tổng thiết bị · Màu: ≥ 50% xanh · 35–50% cam · &lt; 35% đỏ · HĐ quá 7 ngày = HĐ cần đi thu, tạo trên 7 ngày · Thu 1 phần: tồn ≥ 7 ngày mức cao, 3–6 vừa, &lt; 3 mới.</div>
+                <section class="bgd-card bgd-cap-skip"><h3>Nhận định</h3><ul id="bgdNhanDinh"></ul></section>
+                <div class="small mt-2 bgd-cap-skip" style="color:var(--slate-soft);">Tỉ lệ = thiết bị đã nhập kho / tổng thiết bị · Màu: ≥ 50% xanh · 35–50% cam · &lt; 35% đỏ · HĐ quá 7 ngày = HĐ cần đi thu, tạo trên 7 ngày · Thu 1 phần: tồn ≥ 7 ngày mức cao, 3–6 vừa, &lt; 3 mới.</div>
               </div>
             </div>
 
@@ -5074,7 +5079,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-18.3";
+    const APP_BUILD = "2026-12-18.4";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -11175,7 +11180,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         const card = (cls, title, body) => `<div class="${cls}"><div class="hi-card"><div class="hi-card-title">${title}</div>${body}</div></div>`;
         el.innerHTML = `<div class="hi-report-head"><div><span class="hi-report-title" id="${p}Title"><i class="bi bi-speedometer2 me-2" style="color:var(--brand);"></i>Báo cáo</span>
                 <span class="hi-scope-chip" id="${p}Scope">Toàn bộ phạm vi</span></div>
-            <div class="d-flex flex-wrap gap-2"><button type="button" class="filter-reset-btn" id="${p}Export"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo tổng hợp</button>
+            <div class="d-flex flex-wrap gap-2">${opt.shotTitle ? `<button type="button" class="filter-reset-btn" id="${p}Shot"><i class="bi bi-camera me-1" aria-hidden="true"></i>Chụp hình</button>` : ''}<button type="button" class="filter-reset-btn" id="${p}Export"><i class="bi bi-file-earmark-bar-graph me-1" aria-hidden="true"></i>Xuất báo cáo tổng hợp</button>
                 <button type="button" class="filter-reset-btn" id="${p}Toggle" aria-expanded="true"><i class="bi bi-chevron-up me-1" aria-hidden="true"></i>Thu gọn báo cáo</button></div></div>
             <div id="${p}Body">
               <div class="row g-3 mb-3">
@@ -11208,6 +11213,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <div class="small px-3 py-2" style="color:var(--slate-soft);">Mức độ theo ca tồn lâu nhất: ≤ 3 ngày Trong hạn · 4–7 ngày Cần nhắc · trên 7 ngày Quá hạn</div>
               </div>
             </div>`;
+        if (opt.shotTitle) document.getElementById(p + 'Shot').addEventListener('click', e => qShot(e.currentTarget, opt.shotTitle(), p + 'Toggle', p + 'Body', p + 'Scope'));
         document.getElementById(p + 'Toggle').addEventListener('click', () => {
             let c = !rptCollapsed(p);
             try { localStorage.setItem('tpkt_rpt_collapse_' + p, c ? '1' : '0'); } catch (e) { }
@@ -11407,7 +11413,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             file: `BaoCao_${clcsLoai}`
         };
     }
-    function clcsRptRender() { rptMount('clcsRpt', { cfg: clcsRptCfg, refresh: clcsRptRender }); rptRender('clcsRpt', clcsRptCfg()); }
+    function clcsRptRender() { rptMount('clcsRpt', { cfg: clcsRptCfg, refresh: clcsRptRender, shotTitle: () => 'Báo cáo ' + clcsLoai }); rptRender('clcsRpt', clcsRptCfg()); }
 
     // ---- RM đáng tiếc ----
     // Thời gian KH đã dùng = Số ngày sử dụng DV / 30 (1 tháng = 30 ngày), hiển thị 1 số lẻ
@@ -11491,7 +11497,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             file: 'BaoCao_RM_dang_tiec'
         };
     }
-    function rmRptRender() { rptMount('rmRpt', { cfg: rmRptCfg, refresh: rmRptRender, extra: true }); rptRender('rmRpt', rmRptCfg()); }
+    function rmRptRender() { rptMount('rmRpt', { cfg: rmRptCfg, refresh: rmRptRender, extra: true, shotTitle: () => 'Báo cáo RM đáng tiếc' }); rptRender('rmRpt', rmRptCfg()); }
 
     // ================== TKM (14/12/2026): Tổng quan tồn + Tồn / HT CNB — chuyển từ trang TKM ==================
     // Dữ liệu: GET api/tkm/data (Worker tính sẵn mức cảnh báo + loại triển khai). Tải file ở tab Dữ liệu. Nhân sự lấy từ tab Nhân Sự (api/ns/data).
@@ -13299,6 +13305,35 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         ['pcDoiTac', 'pcDoiTruong', 'pcGd', 'pcDvkh', 'pcIbb'].forEach(id => document.getElementById(id).value = '');
         document.querySelector('#thSeg button[data-view=pc]').click();
     }
+    // 18/12/2026: Chụp hình phần tóm tắt (thẻ KPI + báo cáo) ở Bảo trì / CLL3 / CSAT / RM — giữ các khối .qs-keep, ẩn bộ lọc + danh sách + nút;
+    // báo cáo đang thu gọn thì mở ra để chụp rồi thu lại như cũ. Nét 3× qua shotScale, dải CHI NHÁNH ĐỒNG NAI.
+    async function qShot(btn, title, toggleId, bodyId, scopeId) {
+        let body = document.getElementById(bodyId), el = body.closest('.qs-keep').parentElement;
+        let collapsed = body.classList.contains('d-none'), old = btn.innerHTML, now = new Date(), pad = n => String(n).padStart(2, '0');
+        let scope = ((document.getElementById(scopeId) || {}).textContent || '').trim();
+        btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Đang chụp…';
+        let head = document.createElement('div'); head.className = 'tkm-cap-head';
+        head.innerHTML = `<div><small>CHI NHÁNH ĐỒNG NAI</small><b>${escapeHtml(title)}</b></div><div class="tkm-cap-meta">${scope ? `<strong>${escapeHtml(scope)}</strong><br>` : ''}Chụp lúc ${pad(now.getHours())}:${pad(now.getMinutes())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}</div>`;
+        try {
+            await tkmLoadH2c();
+            if (collapsed) { document.getElementById(toggleId).click(); await new Promise(r => setTimeout(r, 450)); }
+            el.insertBefore(head, el.firstChild); el.classList.add('qs-cap-on');
+            await new Promise(r => setTimeout(r, 150));
+            let canvas = await html2canvas(el, { scale: shotScale(el.scrollWidth, el.scrollHeight + 120), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight,
+                windowHeight: Math.max(window.innerHeight, el.scrollHeight + 400),
+                onclone: doc => { for (let n = doc.querySelector('.qs-cap-on'); n && n !== doc.documentElement; n = n.parentElement) { n.style.overflow = 'visible'; n.style.height = 'auto'; n.style.maxHeight = 'none'; } } });
+            let slug = hiNorm(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            let name = `DNI_${slug}_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.png`;
+            let blob = await new Promise(r => canvas.toBlob(r, 'image/png')), file = new File([blob], name, { type: 'image/png' });
+            el.classList.remove('qs-cap-on'); head.remove();
+            if (window.matchMedia('(max-width: 991px)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+            let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        } catch (e) { alert('Chụp hình thất bại: ' + e.message); }
+        finally {
+            el.classList.remove('qs-cap-on'); head.remove(); btn.disabled = false; btn.innerHTML = old;
+            if (collapsed && !body.classList.contains('d-none')) document.getElementById(toggleId).click();
+        }
+    }
     // 18/12/2026: Chụp hình Báo cáo BGĐ (nét 3× như Tiến độ / Bán hàng) — bỏ nút + bộ lọc (.no-print), thêm dải CHI NHÁNH ĐỒNG NAI
     async function bgdShot(btn) {
         let el = document.getElementById('bgdReport'); if (!el) return;
@@ -13312,8 +13347,8 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             await new Promise(r => setTimeout(r, 120));
             let canvas = await html2canvas(el, { scale: shotScale(el.scrollWidth, el.scrollHeight + 120), backgroundColor: '#FBF8F1', useCORS: true, logging: false, scrollX: 0, scrollY: -window.scrollY, height: el.scrollHeight,
                 windowHeight: Math.max(window.innerHeight, el.scrollHeight + 400),
-                ignoreElements: n => n.classList && (n.classList.contains('no-print') || n.classList.contains('no-capture')),
-                onclone: doc => { let r = doc.getElementById('bgdReport'); r.querySelectorAll('.no-print, .no-capture').forEach(n => n.remove()); r.querySelectorAll('.table-responsive').forEach(n => { n.style.maxHeight = 'none'; n.style.overflow = 'visible'; });
+                ignoreElements: n => n.classList && (n.classList.contains('no-print') || n.classList.contains('no-capture') || n.classList.contains('bgd-cap-skip')),
+                onclone: doc => { let r = doc.getElementById('bgdReport'); r.querySelectorAll('.no-print, .no-capture, .bgd-cap-skip').forEach(n => n.remove()); r.querySelectorAll('.table-responsive').forEach(n => { n.style.maxHeight = 'none'; n.style.overflow = 'visible'; });
                     for (let n = r.parentElement; n && n !== doc.documentElement; n = n.parentElement) { n.style.overflow = 'visible'; n.style.height = 'auto'; n.style.maxHeight = 'none'; } } });
             let name = `DNI_Bao-cao-thu-hoi_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.png`;
             let blob = await new Promise(r => canvas.toBlob(r, 'image/png')), file = new File([blob], name, { type: 'image/png' });
