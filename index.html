@@ -5054,7 +5054,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-17.4";
+    const APP_BUILD = "2026-12-18.1";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -5216,19 +5216,20 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         if (document.hidden && globalData.length) return; // tab đang ẩn: không tải ngầm (khi hiện lại sẽ tải ngay)
         try {
             let wasIncremental = !!lastSyncTimestamp;
-            let path = "api/get-data";
-            if (lastSyncTimestamp) {
-                path += "?since=" + encodeURIComponent(lastSyncTimestamp);
+            // 18/12/2026: tải theo trang (?after=<id>, ≤5000 dòng / lần) — trả 57k dòng 1 lần làm Worker vượt 128MB bộ nhớ.
+            // Mốc since giữ nguyên cho mọi trang; trang đầu báo full / syncAt.
+            let base = "api/get-data?" + (lastSyncTimestamp ? "since=" + encodeURIComponent(lastSyncTimestamp) + "&" : "");
+            let res = null, incoming = [], after = 0;
+            for (let guard = 0; guard < 200; guard++) {
+                const response = await apiFetch(base + "after=" + after, { method: "GET" });
+                const page = await response.json();
+                if (page.error) { console.error("Lỗi xác thực / lấy dữ liệu:", page.error); return; }
+                if (!res) res = page;
+                (page.dataBT || []).forEach(x => incoming.push(x));
+                if (page.next == null || page.next === after) break;
+                after = page.next;
             }
-            const response = await apiFetch(path, { method: "GET" });
-            const res = await response.json();
-
-            if (res.error) {
-                console.error("Lỗi xác thực / lấy dữ liệu:", res.error);
-                return;
-            }
-
-            let incoming = res.dataBT || [];
+            if (!res) return;
             // Không có thay đổi: khỏi ghi lại cache, dựng lại bộ lọc và vẽ lại bảng
             if (wasIncremental && incoming.length === 0 && !res.full) { updateLastSyncedLabel(); return; }
 
