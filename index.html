@@ -1387,6 +1387,13 @@ input, textarea { caret-color: var(--brand); }
 .clcs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .clcs-thumb.is-wait { display: grid; place-items: center; color: #A3A0BC; font-size: 15px; }
 .clcs-more { font-size: 12px; font-weight: 700; color: var(--slate); padding: 0 4px; }
+.clcs-mien { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #1F6B47; background: #E6F4EC; border: 1px solid #B9DEC9; white-space: nowrap; }
+.clcs-mien-box { border-top: 1px dashed var(--line, #E3E0D6); padding-top: 8px; }
+.clcs-mien-ck { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.clcs-mien-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.clcs-mien-why select { max-width: 220px; } .clcs-mien-why input { flex: 1 1 220px; }
+#clcsTable tbody tr.is-text > td:first-child { box-shadow: inset 3px 0 0 #E8A13A; }
+.clcs-stat .is-warn { color: #9A5A12; }
 .clcs-noimg-box { display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 10px; border: 1.5px dashed #E8B27A; border-radius: 8px; color: #9A5A12; font-size: 12px; background: #FFF8EF; }
 .clcs-rowup { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: #fff; color: var(--brand-dark); border-radius: 8px; height: 30px; padding: 0 9px; font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 4px; flex: none; }
 .clcs-rowup:hover { background: var(--brand-soft); }
@@ -2999,7 +3006,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                 <div class="col-md-2 col-6 f-group"><label for="clcsDoiTruong">Đội trưởng</label>
                     <select id="clcsDoiTruong" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả Đội trưởng</option></select></div>
                 <div class="col-md-3 col-6 f-group"><label for="clcsXuLy">Xử lý</label>
-                    <select id="clcsXuLy" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="chua">Chưa xử lý</option><option value="noimg">Đủ chữ, chưa có hình</option><option value="da">Đã xử lý (đủ 2 ô + ảnh)</option></select></div>
+                    <select id="clcsXuLy" class="form-select form-select-sm" onchange="clcsApply()"><option value="">Tất cả</option><option value="chua">Chưa xử lý</option><option value="noimg">Đã giải trình – chưa ảnh</option><option value="full">Hoàn tất (ảnh / miễn)</option><option value="mien">Miễn ảnh</option></select></div>
                 <div class="col-md-3 f-group"><label for="clcsSearch">Tìm Số HĐ / nhân viên / khách hàng</label>
                     <input type="search" id="clcsSearch" name="q-clcsSearch" autocomplete="off" class="form-control form-control-sm" placeholder="VD: DNAAK2380" oninput="clearTimeout(window._clcsT); window._clcsT = setTimeout(clcsApply, 250);"></div>
                 <div class="col-md-2 col-6 f-group" id="clcsNguyCoGroup"><label for="clcsNguyCo">Nguy cơ rời mạng</label>
@@ -3016,7 +3023,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="stat-strip">
                 <div class="stat-item accent-neutral"><div class="stat-label">TỔNG CA</div><div class="stat-value" id="clcsKpiTotal">0</div></div>
                 <div class="stat-item accent-red"><div class="stat-label">CHƯA XỬ LÝ</div><div class="stat-value" id="clcsKpiTodo">0</div><div class="stat-sub" id="clcsKpiTodoSub"></div></div>
-                <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div></div>
+                <div class="stat-item accent-brand"><div class="stat-label">ĐÃ XỬ LÝ</div><div class="stat-value" id="clcsKpiDone">0</div><div class="stat-sub" id="clcsKpiDoneSub"></div></div>
                 <div class="stat-item accent-amber"><div class="stat-label" id="clcsKpiExtraLabel">PHẦN TỬ LỖI NHIỀU NHẤT</div><div class="stat-value" id="clcsKpiExtra">—</div></div>
                 <button type="button" class="stat-item accent-risk text-start" id="clcsKpiRiskCard" onclick="clcsRiskFilterOn()" title="Lọc KH nguy cơ rời mạng cao">
                     <div class="stat-label">NGUY CƠ RỜI MẠNG CAO</div><div class="stat-value" id="clcsKpiRisk">0</div><div class="stat-sub" id="clcsKpiRiskSub">0 chưa chăm sóc</div></button>
@@ -3025,7 +3032,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             <div class="table-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 pb-2">
                     <div class="fw-bold"><i class="bi bi-arrow-repeat me-2" style="color:var(--brand);"></i>Danh sách ca <span class="small fw-normal" id="clcsCount" style="color:var(--slate-soft);"></span></div>
-                    <div class="small" id="clcsHint" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân / Giải pháp và úp ảnh (làm việc, biên bản, đào tạo…). Đủ 2 ô + ít nhất 1 ảnh = Đã xử lý.</div>
+                    <div class="small" id="clcsHint" style="color:var(--slate-soft);">Bấm <b>Xử lý</b> để ghi Nguyên nhân / Giải pháp và úp ảnh (làm việc, biên bản, đào tạo…). Đủ 2 ô = <b>Đã giải trình</b>; thêm ít nhất 1 ảnh (hoặc tích miễn ảnh khi xử lý từ xa) = <b>Hoàn tất</b>.</div>
                 </div>
                 <div class="table-responsive"><table class="table table-hover align-middle mb-0 clcs-table" id="clcsTable"></table></div>
                 <input type="file" accept="image/*" multiple class="d-none" id="clcsRowFile" aria-label="Chọn ảnh xử lý" onchange="clcsRowFileChange(this)">
@@ -3531,6 +3538,16 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                         <span class="fw-normal ms-1" style="color:var(--slate-soft);">— ảnh làm việc, biên bản, đào tạo…</span></div>
                     <div class="clcs-imgs" id="clcsImgs"></div>
                     <div class="small mt-1" id="clcsImgMsg" role="status" style="color:var(--slate);"></div>
+                    <div class="clcs-mien-box mt-2" id="clcsMienBox">
+                        <label class="clcs-mien-ck"><input type="checkbox" id="clcsMien" onchange="clcsMienToggle()"> Không có ảnh — xử lý từ xa</label>
+                        <div class="clcs-mien-why d-none" id="clcsMienWhy">
+                            <label for="clcsMienLy" class="visually-hidden">Lý do miễn ảnh</label>
+                            <select id="clcsMienLy" class="form-select form-select-sm" onchange="clcsMienToggle()"><option value="">— Chọn lý do —</option><option value="goi">Gọi điện cho khách</option><option value="tuxa">Chỉnh từ xa</option><option value="tuchoi">Khách từ chối gặp</option><option value="khac">Khác</option></select>
+                            <label for="clcsMienNote" class="visually-hidden">Ghi rõ lý do</label>
+                            <input type="text" id="clcsMienNote" class="form-control form-control-sm d-none" maxlength="200" placeholder="Ghi rõ lý do (bắt buộc khi chọn Khác)">
+                        </div>
+                        <div class="small" id="clcsMienBy" style="color:var(--slate-soft);"></div>
+                    </div>
                 </section>
                 <div class="bt-res-grid clcs-info mb-3" id="clcsMInfo"></div>
                 <fieldset class="risk-care clcs-risk mb-3 d-none" id="clcsMRisk">
@@ -5054,7 +5071,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         });
     })();
 
-    const APP_BUILD = "2026-12-18.1";
+    const APP_BUILD = "2026-12-18.2";
     const APP_CHECK_MS = 15 * 60 * 1000;
     let appUpdatePending = null;
     async function appServerBuild() {
@@ -10320,10 +10337,18 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         return bh ? (gp ? gp + '\nBài học: ' + bh : 'Bài học: ' + bh) : gp;
     }
     function clcsNormRows(rows) { (rows || []).forEach(r => { if (String(r.baiHoc || '').trim()) { r.giaiPhap = clcsMergeBaiHoc(r.giaiPhap, r.baiHoc); } r.baiHoc = ''; r.imgN = Number(r.imgN) || 0; }); return rows || []; }
-    // 16/12/2026: Đã xử lý = đủ 2 ô chữ + ít nhất 1 ảnh (anh Say chốt). Đủ chữ mà chưa ảnh = "Chưa có hình".
+    // 18/12/2026 (spec 2 nấc): Chưa xử lý (thiếu chữ) → Đã giải trình (đủ 2 ô, chưa ảnh) → Hoàn tất (đủ 2 ô + ≥1 ảnh hoặc miễn ảnh có lý do).
+    //   clcsDone = Đã xử lý (đã giải trình hoặc hoàn tất) — dùng cho tỉ lệ, tồn, cảnh báo Đội trưởng; clcsFull = Hoàn tất; clcsNoImg = Đã giải trình, còn thiếu ảnh.
+    const CLCS_MIEN = { goi: 'Gọi điện cho khách', tuxa: 'Chỉnh từ xa', tuchoi: 'Khách từ chối gặp', khac: 'Khác' };
     const clcsText = r => !!(String(r.nguyenNhan || '').trim() && String(r.giaiPhap || '').trim());
-    const clcsDone = r => clcsText(r) && (Number(r.imgN) || 0) > 0;
-    const clcsNoImg = r => clcsText(r) && !(Number(r.imgN) || 0);
+    const CLCS_MIEN_SHORT = { goi: 'Gọi điện', tuxa: 'Từ xa', tuchoi: 'KH từ chối', khac: 'Khác' };
+    const clcsMien = r => !!CLCS_MIEN[r.mienAnh];
+    const clcsState = r => !clcsText(r) ? 'todo' : ((Number(r.imgN) || 0) > 0 || clcsMien(r) ? 'done' : 'text');
+    const clcsDone = r => clcsState(r) !== 'todo';
+    const clcsFull = r => clcsState(r) === 'done';
+    const clcsNoImg = r => clcsState(r) === 'text';
+    const clcsStateLbl = r => ({ todo: 'Chưa xử lý', text: 'Đã giải trình (chưa ảnh)', done: 'Hoàn tất' })[clcsState(r)];
+    const clcsMienTxt = r => clcsMien(r) ? CLCS_MIEN[r.mienAnh] + (r.mienAnh === 'khac' && r.mienAnhNote ? ': ' + r.mienAnhNote : '') : '';
     function clcsParseTime(v) {
         let m = String(v || '').match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2})(?::(\d{2}))?)?/);
         return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : null;
@@ -10446,9 +10471,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             if (p && r.doiTacQuanLy !== p) return false;
             if (t && r.doiTruong !== t) return false;
             if (un && r.doiTruong) return false;
-            if (xl === 'da' && !clcsDone(r)) return false;
             if (xl === 'chua' && clcsDone(r)) return false;
             if (xl === 'noimg' && !clcsNoImg(r)) return false;
+            if (xl === 'full' && !clcsFull(r)) return false;
+            if (xl === 'mien' && !clcsMien(r)) return false;
             if (ng === 'Cao' && r.nguyCo !== 'Cao') return false;
             if (ng === '__TODO__' && (!r.nguyCo || r.chamSoc)) return false;
             if (q && !hiNorm([r.soHopDong, r.nhanVien, r.khachHang].join(' ')).includes(q)) return false;
@@ -10466,8 +10492,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let done = f.filter(clcsDone).length;
         document.getElementById('clcsKpiDone').textContent = fmt(done);
         document.getElementById('clcsKpiTodo').textContent = fmt(f.length - done);
-        let noimg = f.filter(clcsNoImg).length;
-        document.getElementById('clcsKpiTodoSub').textContent = noimg ? `trong đó ${fmt(noimg)} ca chưa có hình` : '';
+        let full = f.filter(clcsFull).length, noimg = f.filter(clcsNoImg).length, mien = f.filter(r => clcsFull(r) && clcsMien(r)).length;
+        document.getElementById('clcsKpiTodoSub').textContent = '';
+        document.getElementById('clcsKpiDoneSub').textContent = done ? `${fmt(full)} hoàn tất · ${fmt(noimg)} chưa ảnh${mien ? ` · ${fmt(mien)} miễn ảnh` : ''}` : '';
         document.getElementById('clcsCount').textContent = `· ${fmt(f.length)} ca`;
         // KH nguy cơ rời mạng (chỉ CLL3)
         let isCl = clcsLoai === 'CLL3', cao = f.filter(r => r.nguyCo === 'Cao');
@@ -10486,14 +10513,15 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
                     ? `<b>Lặp ${r.soLanLap ?? '?'} lần</b>${r.nhom ? ` · ${escapeHtml(r.nhom)}` : ''}${r.moTa ? `<div class="clcs-sub">${escapeHtml(cut(r.moTa, 60))}</div>` : ''}`
                     : `<b class="${Number(r.diem) <= 2 ? 'clcs-bad' : ''}">CSAT ${r.diem ?? '?'}</b>${r.nhom ? `<div class="clcs-sub">${escapeHtml(cut(r.nhom, 60))}</div>` : ''}`;
                 let team = r.doiTruong ? escapeHtml(r.doiTruong) : '<span class="bt-unmapped-chip">Chưa map</span>';
-                return `<tr class="${clcsDone(r) ? 'is-done' : ''}">
+                let stt = clcsState(r);
+                return `<tr class="${stt === 'done' ? 'is-done' : stt === 'text' ? 'is-text' : ''}">
                     <td><span class="mono fw-bold">${escapeHtml(r.soHopDong)}</span>${r.khachHang ? `<div class="clcs-sub">${escapeHtml(r.khachHang)}</div>` : ''}${r.loai === 'CLL3' && r.nguyCo ? clRiskChip(r) : ''}${clcsNoImg(r) ? '<div><span class="clcs-noimg"><i class="bi bi-camera" aria-hidden="true"></i>Chưa có hình</span></div>' : ''}</td>
                     <td class="clcs-imgcell" data-id="${+r.id}">${clcsImgCell(r)}</td>
                     <td class="mono small text-nowrap">${escapeHtml(r.thoiGian)}</td>
                     <td><span class="mono small">${escapeHtml(r.nhanVien || '')}</span><div class="clcs-sub">${team} · ${escapeHtml(r.doiTacQuanLy || '—')}</div></td>
                     <td class="small">${info}</td>
                     <td class="small"><div class="clcs-xl">${xlLine('NN', r.nguyenNhan, 'Nguyên nhân / Khó khăn')}${xlLine('GP', r.giaiPhap, 'Giải pháp / Bài học')}</div></td>
-                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn clcs-open" onclick="clcsOpen(${r.id})"><i class="bi ${clcsDone(r) ? 'bi-check2-circle' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${clcsDone(r) ? 'Xem' : 'Xử lý'}</button>${isSuperAdmin() ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá ${escapeHtml(r.loai + ' ' + r.soHopDong)}" onclick="clcsDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
+                    <td class="text-end text-nowrap"><button type="button" class="filter-reset-btn clcs-open" onclick="clcsOpen(${r.id})"><i class="bi ${stt === 'done' ? 'bi-check2-circle' : stt === 'text' ? 'bi-camera' : 'bi-pencil-square'} me-1" aria-hidden="true"></i>${stt === 'done' ? 'Xem' : stt === 'text' ? 'Bổ sung ảnh' : 'Xử lý'}</button>${isSuperAdmin() ? `<button type="button" class="row-act is-del ms-1" title="Xoá" aria-label="Xoá ${escapeHtml(r.loai + ' ' + r.soHopDong)}" onclick="clcsDelete(${r.id})"><i class="bi bi-trash" aria-hidden="true"></i></button>` : ''}</td>
                 </tr>`;
             }).join('') : `<tr><td colspan="7" class="text-center py-4" style="color:var(--slate);">${clcsData.length ? 'Không có ca nào khớp bộ lọc.' : `Chưa có dữ liệu ${clcsLoai} — nhập file ở tab Dữ liệu.`}</td></tr>`) + '</tbody>';
         document.getElementById('clcsPager').innerHTML = pages > 1
@@ -10508,9 +10536,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     const clcsCanUpRow = r => clcsCanEditRow(r) && (Number(r.imgN) || 0) < 10;
     function clcsImgCell(r) {
         let n = Number(r.imgN) || 0;
-        if (clcsIsViewer()) return `<span class="clcs-imgcnt">${n ? `<i class="bi bi-camera me-1" aria-hidden="true"></i>${n}` : '—'}</span>`;
-        let up = clcsCanUpRow(r) ? `<button type="button" class="clcs-rowup" onclick="clcsRowUp(${+r.id})" title="Úp ảnh cho ca ${escapeHtml(r.soHopDong)}"><i class="bi bi-camera" aria-hidden="true"></i>${n ? '' : 'Úp ảnh'}</button>` : '';
-        if (!n) return `<div class="clcs-thumbs"><span class="clcs-noimg-box">Chưa có ảnh</span>${up}</div>`;
+        let mien = clcsMien(r) ? `<span class="clcs-mien" title="${escapeHtml(clcsMienTxt(r))}"><i class="bi bi-telephone" aria-hidden="true"></i>Miễn ảnh · ${escapeHtml(CLCS_MIEN_SHORT[r.mienAnh])}</span>` : '';
+        if (clcsIsViewer()) return `<span class="clcs-imgcnt">${n ? `<i class="bi bi-camera me-1" aria-hidden="true"></i>${n}` : (mien ? '' : '—')}</span>${!n ? mien : ''}`;
+        let up = clcsCanUpRow(r) ? `<button type="button" class="clcs-rowup" onclick="clcsRowUp(${+r.id})" title="Úp ảnh cho ca ${escapeHtml(r.soHopDong)}"><i class="bi bi-camera" aria-hidden="true"></i>${n || clcsMien(r) ? '' : 'Úp ảnh'}</button>` : '';
+        if (!n) return `<div class="clcs-thumbs">${mien || '<span class="clcs-noimg-box">Chưa có ảnh</span>'}${up}</div>`;
         let t = clcsThumbs[r.id], list = Array.isArray(t) ? t : [];
         let figs = list.length ? list.map((x, i) => `<button type="button" class="clcs-thumb" onclick="clcsView(${+r.id}, ${i})" aria-label="Xem ảnh ${i + 1} của ca ${escapeHtml(r.soHopDong)}">${x.src ? `<img src="${escapeHtml(x.src)}" alt="">` : ''}</button>`).join('')
             : Array.from({ length: Math.min(3, n) }, () => '<span class="clcs-thumb is-wait"><i class="bi bi-image" aria-hidden="true"></i></span>').join('');
@@ -10628,6 +10657,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         document.getElementById('clcsMSave').classList.toggle('d-none', !can);
         document.getElementById('clcsMUp').classList.toggle('d-none', !can);
         document.getElementById('clcsMOk').textContent = '';
+        clcsMienFill(r, can);
         clcsStat(r);
         document.getElementById('clcsMRo').classList.toggle('d-none', can);
         document.getElementById('clcsMBy').textContent = r.xuLyBy ? `Cập nhật gần nhất: ${r.xuLyBy} · ${r.xuLyAt || ''}` : '';
@@ -10648,8 +10678,24 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let el = document.getElementById('clcsMStat'); if (!el || !r) return;
         let nn = String(r.nguyenNhan || '').trim(), gp = String(r.giaiPhap || '').trim(), n = Number(r.imgN) || 0;
         const it = (okk, t) => `<span class="${okk ? 'is-ok' : 'is-miss'}"><i class="bi ${okk ? 'bi-check-circle-fill' : 'bi-x-circle'}" aria-hidden="true"></i>${t}</span>`;
-        el.innerHTML = it(nn, 'Nguyên nhân') + it(gp, 'Giải pháp') + it(n > 0, `Ảnh (${n})`)
-            + (clcsDone(r) ? '<span class="is-ok is-done"><i class="bi bi-patch-check-fill" aria-hidden="true"></i>Đã xử lý</span>' : '<span class="is-miss is-done">Chưa xử lý</span>');
+        let stt = clcsState(r);
+        el.innerHTML = it(nn, 'Nguyên nhân') + it(gp, 'Giải pháp') + (n > 0 ? it(true, `Ảnh (${n})`) : clcsMien(r) ? it(true, 'Miễn ảnh') : it(false, 'Ảnh (0)'))
+            + (stt === 'done' ? '<span class="is-ok is-done"><i class="bi bi-patch-check-fill" aria-hidden="true"></i>Hoàn tất</span>'
+                : stt === 'text' ? '<span class="is-warn is-done"><i class="bi bi-camera" aria-hidden="true"></i>Đã giải trình — còn thiếu ảnh</span>' : '<span class="is-miss is-done">Chưa xử lý</span>');
+    }
+    function clcsMienFill(r, can) {
+        let box = document.getElementById('clcsMienBox'), on = clcsMien(r);
+        box.classList.toggle('d-none', !can);
+        document.getElementById('clcsMien').checked = on;
+        document.getElementById('clcsMienLy').value = on ? r.mienAnh : '';
+        document.getElementById('clcsMienNote').value = on && r.mienAnh === 'khac' ? (r.mienAnhNote || '') : '';
+        document.getElementById('clcsMienBy').textContent = on && r.mienAnhBy ? `Miễn ảnh bởi ${r.mienAnhBy} · ${r.mienAnhAt || ''}` : '';
+        clcsMienToggle();
+    }
+    function clcsMienToggle() {
+        let on = document.getElementById('clcsMien').checked, ly = document.getElementById('clcsMienLy');
+        document.getElementById('clcsMienWhy').classList.toggle('d-none', !on); ly.disabled = !on;
+        document.getElementById('clcsMienNote').classList.toggle('d-none', !(on && ly.value === 'khac'));
     }
     async function clcsLoadImgs() {
         let r = clcsEditing, box = document.getElementById('clcsImgs'), lg = document.getElementById('clcsLogs'), sec = document.getElementById('clcsImgSec');
@@ -10735,13 +10781,22 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let r = clcsEditing; if (!r) return;
         let btn = document.getElementById('clcsMSave'), err = document.getElementById('clcsMErr');
         let body = { id: r.id, nguyenNhan: document.getElementById('clcsNN').value.trim(), giaiPhap: document.getElementById('clcsGP').value.trim() };
+        // 18/12: miễn ảnh gửi kèm Lưu tạm (không tích = '' → bỏ miễn)
+        let mOn = document.getElementById('clcsMien').checked, mLy = document.getElementById('clcsMienLy').value, mNote = document.getElementById('clcsMienNote').value.trim();
+        if (mOn && !mLy) { err.textContent = 'Chọn lý do miễn ảnh.'; return; }
+        if (mOn && mLy === 'khac' && !mNote) { err.textContent = 'Chọn Khác thì ghi rõ lý do miễn ảnh.'; return; }
+        body.mienAnh = mOn ? mLy : ''; body.mienAnhNote = mOn && mLy === 'khac' ? mNote : '';
         btn.disabled = true; err.textContent = '';
         try {
             let j = await (await apiFetch(clcsApi(r.loai, 'note'), { method: 'POST', body: JSON.stringify(body) })).json();
             if (!j.success) { err.textContent = j.error || 'Không lưu được'; return; }
-            Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: '', xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt });
+            let mChanged = body.mienAnh !== (r.mienAnh || '') || body.mienAnhNote !== (r.mienAnhNote || '');
+            Object.assign(r, { nguyenNhan: body.nguyenNhan, giaiPhap: body.giaiPhap, baiHoc: '', xuLyBy: j.xuLyBy, xuLyAt: j.xuLyAt, mienAnh: body.mienAnh, mienAnhNote: body.mienAnhNote },
+                mChanged ? { mienAnhBy: body.mienAnh ? j.xuLyBy : '', mienAnhAt: body.mienAnh ? j.xuLyAt : '' } : {});
             // 16/12: Lưu tạm — cửa sổ vẫn mở để úp ảnh tiếp
-            document.getElementById('clcsMOk').textContent = clcsDone(r) ? '✓ Đã lưu — ca Đã xử lý' : (clcsText(r) ? '✓ Đã lưu tạm — còn thiếu ảnh' : '✓ Đã lưu tạm');
+            let stt = clcsState(r);
+            document.getElementById('clcsMOk').textContent = stt === 'done' ? '✓ Đã lưu — ca Hoàn tất' : stt === 'text' ? '✓ Đã lưu — Đã giải trình, còn thiếu ảnh' : '✓ Đã lưu tạm';
+            clcsMienFill(r, true);
             document.getElementById('clcsMBy').textContent = j.xuLyBy ? `Cập nhật gần nhất: ${j.xuLyBy} · ${j.xuLyAt || ''}` : '';
             clcsStat(r); clcsRefreshList();
         } catch (e) { err.textContent = 'Lỗi kết nối, thử lại'; }
@@ -10756,12 +10811,12 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     function clcsExport() {
         if (typeof XLSX === 'undefined') { alert('Thư viện Excel chưa tải xong.'); return; }
         let aoa = [['Loại', 'Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', 'Số lần lặp', 'Điểm CSAT', 'Phần tử lỗi / Loại đánh giá', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Người cập nhật', 'Lúc',
-            'Nguy cơ', 'Lý do nguy cơ', 'Gợi ý chăm sóc', 'Chăm sóc', 'Ghi chú chăm sóc', 'Người chăm sóc']]
+            'Nguy cơ', 'Lý do nguy cơ', 'Gợi ý chăm sóc', 'Chăm sóc', 'Ghi chú chăm sóc', 'Người chăm sóc', 'Trạng thái', 'Số ảnh', 'Lý do miễn ảnh']]
             .concat(clcsFiltered.map(r => [r.loai, r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', r.soLanLap ?? '', r.diem ?? '',
                 r.nhom || '', r.moTa || '', r.ghiChu || '', r.nguyenNhan || '', r.giaiPhap || '', r.xuLyBy || '', r.xuLyAt || '',
-                r.nguyCo || '', r.nguyCoLyDo || '', r.nguyCoGoiY || '', r.chamSoc || '', r.chamSocNote || '', r.chamSocBy || '']));
+                r.nguyCo || '', r.nguyCoLyDo || '', r.nguyCoGoiY || '', r.chamSoc || '', r.chamSocNote || '', r.chamSocBy || '', clcsStateLbl(r), Number(r.imgN) || 0, clcsMienTxt(r)]));
         let ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new();
-        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 45, 55, 12, 18, 8, 40, 40, 18, 40, 16].map(w => ({ wch: w }));
+        ws['!cols'] = [7, 13, 19, 22, 18, 18, 9, 8, 8, 28, 36, 40, 45, 55, 12, 18, 8, 40, 40, 18, 40, 16, 20, 7, 30].map(w => ({ wch: w }));
         XLSX.utils.book_append_sheet(wb, ws, clcsLoai);
         XLSX.writeFile(wb, `${clcsLoai}_${lichIso(new Date())}.xlsx`);
     }
@@ -11106,6 +11161,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
     // ================== BÁO CÁO CLL3 / CSAT / RM (03/12/2026) ==================
     // Module chung: rptMount dựng khung, rptRender vẽ theo cfg. cfg: { title, rows, trendRows, done(r), date(r), gaugeSub, doneLbl, todoLbl,
     //   donutTitle, donutKeys(r) → [nhãn], trendMonth, spot(ctx) → html, drill(field, key), scope, extra: rm }
+    const RPT_PART_COLOR = '#E8A13A';   // 18/12: cam = đã giải trình, còn thiếu ảnh (CLL3 / CSAT)
     const RPT_PAL = ['#6A4DF4', '#E3A23B', '#2F80ED', '#23875B', '#C2416B', '#0E9AA7', '#9AA0B4'];
     const rptGroup = {};
     const rptLevel = d => d <= 3 ? ['is-ok', 'Trong hạn'] : d <= 7 ? ['is-watch', 'Cần nhắc'] : ['is-high', 'Quá hạn'];
@@ -11175,9 +11231,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         rows.forEach(r => {
             if (cfg.groupRow && !cfg.groupRow(r)) return;
             let k = String(r[field] || '').trim(); if (!k || (field === 'doiTruong' && !String(r.doiTruong || '').trim())) return;
-            if (!m.has(k)) m.set(k, { key: k, doiTac: r.doiTacQuanLy || '', total: 0, done: 0, oldest: 0 });
+            if (!m.has(k)) m.set(k, { key: k, doiTac: r.doiTacQuanLy || '', total: 0, done: 0, part: 0, oldest: 0, extra: (cfg.groupExtra || []).map(() => 0) });
             let g = m.get(k); g.total++;
-            if (isDone(r)) g.done++; else g.oldest = Math.max(g.oldest, rptDays(cfg.date(r)));
+            if (isDone(r)) { g.done++; if (cfg.part && cfg.part(r)) g.part++; } else g.oldest = Math.max(g.oldest, rptDays(cfg.date(r)));
+            (cfg.groupExtra || []).forEach(([, fn], i) => { if (fn(r)) g.extra[i]++; });
         });
         return [...m.values()].map(g => Object.assign(g, { todo: g.total - g.done, rate: g.total ? g.done / g.total * 100 : null }))
             .sort((a, b) => b.total - a.total || a.key.localeCompare(b.key, 'vi'));
@@ -11220,7 +11277,10 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         hiDestroyChart(p + 'Rank');
         hiCharts[p + 'Rank'] = new Chart(document.getElementById(p + 'Rank'), {
             type: 'bar',
-            data: { labels: groups.map(g => g.key), datasets: [
+            data: { labels: groups.map(g => g.key), datasets: cfg.part ? [
+                { label: cfg.fullLbl, data: groups.map(g => g.done - g.part), backgroundColor: HI_COLOR_GOOD, stack: 's' },
+                { label: cfg.partLbl, data: groups.map(g => g.part), backgroundColor: RPT_PART_COLOR, stack: 's' },
+                { label: cfg.todoLbl, data: groups.map(g => g.todo), backgroundColor: HI_COLOR_BAD, stack: 's' }] : [
                 { label: cfg.doneLbl, data: groups.map(g => g.done), backgroundColor: HI_COLOR_GOOD, stack: 's' },
                 { label: cfg.todoLbl, data: groups.map(g => g.todo), backgroundColor: HI_COLOR_BAD, stack: 's' }] },
             options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
@@ -11241,13 +11301,15 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             let c = byMonth ? new Date(a.getFullYear(), a.getMonth(), 1) : new Date(a.getFullYear(), a.getMonth(), a.getDate());
             while (c <= b && labels.length < 400) { labels.push(keyOf(c)); byMonth ? c.setMonth(c.getMonth() + 1) : c.setDate(c.getDate() + 1); }
         }
-        let tD = Object.fromEntries(labels.map(l => [l, 0])), tT = Object.fromEntries(labels.map(l => [l, 0]));
-        tr.forEach(r => { let d = cfg.date(r); if (!d) return; let k = keyOf(d); if (!(k in tD)) return; cfg.done(r) ? tD[k]++ : tT[k]++; });
+        let tD = Object.fromEntries(labels.map(l => [l, 0])), tT = Object.fromEntries(labels.map(l => [l, 0])), tP = Object.fromEntries(labels.map(l => [l, 0]));
+        tr.forEach(r => { let d = cfg.date(r); if (!d) return; let k = keyOf(d); if (!(k in tD)) return; !cfg.done(r) ? tT[k]++ : (cfg.part && cfg.part(r)) ? tP[k]++ : tD[k]++; });
         document.getElementById(p + 'TrendTitle').textContent = `Xu hướng ${byMonth ? 'theo tháng' : 'theo ngày'}${cfg.trendNote ? ' · ' + cfg.trendNote : ''}`;
         hiDestroyChart(p + 'Trend');
         hiCharts[p + 'Trend'] = new Chart(document.getElementById(p + 'Trend'), {
             type: 'bar',
-            data: { labels, datasets: [{ label: cfg.doneLbl, data: labels.map(l => tD[l]), backgroundColor: HI_COLOR_GOOD, stack: 's', maxBarThickness: 56 }, { label: cfg.todoLbl, data: labels.map(l => tT[l]), backgroundColor: HI_COLOR_BAD, stack: 's', maxBarThickness: 56 }] },
+            data: { labels, datasets: [{ label: cfg.part ? cfg.fullLbl : cfg.doneLbl, data: labels.map(l => tD[l]), backgroundColor: HI_COLOR_GOOD, stack: 's', maxBarThickness: 56 }]
+                .concat(cfg.part ? [{ label: cfg.partLbl, data: labels.map(l => tP[l]), backgroundColor: RPT_PART_COLOR, stack: 's', maxBarThickness: 56 }] : [])
+                .concat([{ label: cfg.todoLbl, data: labels.map(l => tT[l]), backgroundColor: HI_COLOR_BAD, stack: 's', maxBarThickness: 56 }]) },
             options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, font: { size: 10.5 } } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
                 plugins: { legend: { position: 'top', align: 'end' } } }
         });
@@ -11281,12 +11343,13 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         add('Tổng quan', ov, [34, 16], [1]);
         [['Theo Đối tác', 'doiTacQuanLy', ['Đối tác']], ['Theo Đội trưởng', 'doiTruong', ['Đội trưởng', 'Đối tác']]].forEach(([name, f, lb]) => {
             let gs = rptGroups(rows, f, cfg).sort((a, b) => a.key.localeCompare(b.key, 'vi'));
-            let aoa = head(name).concat([[...lb, 'Tổng ca', cfg.doneLbl, cfg.todoLbl, 'Tỉ lệ', 'Tồn lâu nhất (ngày)', 'Mức độ']],
-                gs.map(g => [g.key, ...(f === 'doiTruong' ? [g.doiTac] : []), g.total, g.done, g.todo, g.total ? g.done / g.total : '', g.todo ? g.oldest : '', g.todo ? rptLevel(g.oldest)[1] : '']));
+            const ex = cfg.groupExtra || [], exH = ex.flatMap(([l]) => [l, '% ' + l.toLowerCase()]), exV = g => g.extra.flatMap(n => [n, g.total ? n / g.total : '']);
+            let aoa = head(name).concat([[...lb, 'Tổng ca', cfg.doneLbl, cfg.todoLbl, 'Tỉ lệ', 'Tồn lâu nhất (ngày)', 'Mức độ', ...exH]],
+                gs.map(g => [g.key, ...(f === 'doiTruong' ? [g.doiTac] : []), g.total, g.done, g.todo, g.total ? g.done / g.total : '', g.todo ? g.oldest : '', g.todo ? rptLevel(g.oldest)[1] : '', ...exV(g)]));
             let un = rows.filter(r => !String(r[f] || '').trim() || (f === 'doiTruong' && !String(r.doiTruong || '').trim()));
             if (un.length) { let d = un.filter(cfg.done).length; aoa.push(['Chưa map', ...(f === 'doiTruong' ? [''] : []), un.length, d, un.length - d, d / un.length, '', '']); }
             aoa.push(['TỔNG', ...(f === 'doiTruong' ? [''] : []), rows.length, done, rows.length - done, done / rows.length, '', '']);
-            add(name, aoa, [...lb.map(l => l === 'Đối tác' ? 14 : 24), 10, 12, 12, 9, 18, 12], [lb.length + 3]);
+            add(name, aoa, [...lb.map(l => l === 'Đối tác' ? 14 : 24), 10, 12, 12, 9, 18, 12, ...ex.flatMap(() => [10, 10])], [lb.length + 3, ...ex.map((_, i) => lb.length + 7 + i * 2)]);
         });
         (cfg.sheets || []).forEach(([name, header, data, widths]) => add(name, head(name).concat([header], data), widths));
         let ls = cfg.list(rows); add('Danh sách', ls.aoa, ls.widths);
@@ -11298,7 +11361,7 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let parts = [], v = id => document.getElementById(id).value, vn = d => d.split('-').reverse().join('/');
         if (v('clcsFrom') || v('clcsTo')) parts.push(`${v('clcsFrom') ? vn(v('clcsFrom')) : '…'} → ${v('clcsTo') ? vn(v('clcsTo')) : '…'}`);
         ['clcsDoiTac', 'clcsDoiTruong'].forEach(id => { if (v(id)) parts.push(v(id)); });
-        if (v('clcsXuLy')) parts.push(v('clcsXuLy') === 'da' ? 'Đã xử lý' : 'Chưa xử lý');
+        if (v('clcsXuLy')) parts.push(({ chua: 'Chưa xử lý', noimg: 'Đã giải trình – chưa ảnh', full: 'Hoàn tất', mien: 'Miễn ảnh' })[v('clcsXuLy')] || '');
         if (v('clcsMap')) parts.push('Chưa map');
         if (v('clcsSearch').trim()) parts.push(`Tìm "${v('clcsSearch').trim()}"`);
         return parts.length ? parts.join(' · ') : 'Toàn bộ phạm vi';
@@ -11312,7 +11375,11 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
         let csat = clcsLoai === 'CSAT';
         return {
             title: `Báo cáo ${clcsLoai}`, rows: clcsFiltered, done: clcsDone, date: r => clcsParseTime(r.thoiGian), scope: clcsScopeText(),
-            gaugeTitle: 'Tỉ lệ đã xử lý', gaugeSub: 'đủ Nguyên nhân / Khó khăn + Giải pháp / Bài học', doneLbl: 'Đã xử lý', todoLbl: 'Chưa xử lý',
+            gaugeTitle: 'Tỉ lệ đã xử lý', doneLbl: 'Đã xử lý', todoLbl: 'Chưa xử lý',
+            gaugeSub: (() => { let n = clcsFiltered.length, f = clcsFiltered.filter(clcsFull).length; return `đủ 2 ô · hoàn tất (ảnh / miễn) ${n ? (f / n * 100).toFixed(1) : '0'}%`; })(),
+            // 18/12: chồng 3 nhóm — part = đã xử lý mà chưa hoàn tất; groupExtra thêm cột Excel theo đội
+            part: clcsNoImg, fullLbl: 'Hoàn tất (ảnh / miễn)', partLbl: 'Đã giải trình – chưa ảnh',
+            groupExtra: [['Hoàn tất', clcsFull], ['Miễn ảnh', clcsMien]],
             donutTitle: csat ? 'Cơ cấu theo Loại đánh giá' : 'Cơ cấu theo Phần tử lỗi', donutKeys: r => [String(r.nhom || '').trim() || '(trống)'],
             donutFoot: csat ? rows => { let a = rows.filter(r => Number(r.diem) === 1).length, b = rows.filter(r => Number(r.diem) === 2).length; return `CSAT 1 điểm: <b>${a}</b> · CSAT 2 điểm: <b>${b}</b>`; } : null,
             alertTitle: `Cảnh báo Đội trưởng — ca ${clcsLoai} chưa xử lý`,
@@ -11331,9 +11398,9 @@ html.theme-xmas .go-hero { background: radial-gradient(120% 140% at 0% 0%, #2F7A
             },
             sheets: [[csat ? 'Loại đánh giá' : 'Phần tử lỗi', [csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Số ca', 'Đã xử lý', 'Chưa xử lý'],
                 rptCount(clcsFiltered, r => [String(r.nhom || '').trim() || '(trống)']).map(([k, n]) => { let d = clcsFiltered.filter(r => (String(r.nhom || '').trim() || '(trống)') === k && clcsDone(r)).length; return [k, n, d, n - d]; }), [36, 10, 10, 10]]],
-            list: rows => ({ aoa: [['Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', csat ? 'Điểm CSAT' : 'Số lần lặp', csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Trạng thái', 'Tồn (ngày)']]
+            list: rows => ({ aoa: [['Số HĐ', 'Thời gian', 'Khách hàng', 'Nhân viên', 'Đội trưởng', 'Đối tác', csat ? 'Điểm CSAT' : 'Số lần lặp', csat ? 'Loại đánh giá' : 'Phần tử lỗi', 'Mô tả', 'Ghi chú gốc', 'Nguyên nhân / Khó khăn', 'Giải pháp / Bài học', 'Trạng thái', 'Tồn (ngày)', 'Số ảnh', 'Lý do miễn ảnh']]
                 .concat(rows.map(r => [r.soHopDong, r.thoiGian, r.khachHang || '', r.nhanVien || '', r.doiTruong || 'Chưa map', r.doiTacQuanLy || '', (csat ? r.diem : r.soLanLap) ?? '', r.nhom || '', r.moTa || '', r.ghiChu || '',
-                    r.nguyenNhan || '', r.giaiPhap || '', clcsDone(r) ? 'Đã xử lý' : 'Chưa xử lý', clcsDone(r) ? '' : rptDays(clcsParseTime(r.thoiGian))])), widths: [13, 19, 22, 18, 18, 9, 9, 28, 36, 40, 45, 55, 11, 9] }),
+                    r.nguyenNhan || '', r.giaiPhap || '', clcsStateLbl(r), clcsDone(r) ? '' : rptDays(clcsParseTime(r.thoiGian)), Number(r.imgN) || 0, clcsMienTxt(r)])), widths: [13, 19, 22, 18, 18, 9, 9, 28, 36, 40, 45, 55, 16, 9, 7, 30] }),
             file: `BaoCao_${clcsLoai}`
         };
     }
